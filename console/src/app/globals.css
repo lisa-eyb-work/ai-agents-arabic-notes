@@ -440,12 +440,11 @@ button, input, textarea, select {
 /* ------------------------------- فورم الطلب ------------------------------- */
 
 .lead-form {
-  margin-bottom: 12px;
-  padding: 16px;
+  margin: 4px 0 8px;
+  padding: 14px;
   border-color: #bfe0d5;
   background: var(--surface);
-  max-height: 60vh;
-  overflow-y: auto;
+  max-height: none;
 }
 .lead-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 14px; }
 .lead-head strong { font-size: 0.95rem; }
@@ -465,3 +464,12 @@ button, input, textarea, select {
 }
 .consent-row input { margin-top: 4px; flex: 0 0 auto; }
 .lead-form .field { margin-bottom: 12px; }
+
+/* كارت التواصل الفوري: بيظهر مع الفورم أو عند فشل المزوّد */
+.handoff-card {
+  margin: 4px 0 8px;
+  padding: 14px;
+  border-color: #bfe0d5;
+  background: var(--brand-soft);
+}
+.handoff-card .lead-head span { color: var(--text-soft); font-size: 0.82rem; }

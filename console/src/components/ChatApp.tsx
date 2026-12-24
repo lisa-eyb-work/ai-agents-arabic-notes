@@ -12,7 +12,7 @@
  *   ٣) لما الحد يخلص، الخانة بتتقفل وبتظهر رسالة فيها الإيميل والموبايل.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { api, ApiError, type PublicConfig } from '@/lib/api';
+import { api, ApiError, type PublicConfig, type Handoff } from '@/lib/api';
 import LeadForm from '@/components/LeadForm';
 
 type Turn = { id: string; role: 'user' | 'assistant'; text: string; blocked?: boolean };
@@ -32,6 +32,8 @@ export default function ChatApp() {
   const [leadStage, setLeadStage] = useState(false);
   const [leadDraft, setLeadDraft] = useState<any>(null);
   const [leadSaved, setLeadSaved] = useState<{ summary: string; whatsappUrl: string } | null>(null);
+  // كارت تواصل فوري: بيظهر لما الزائر يطلب التواصل، أو لما المزوّد يفشل
+  const [handoff, setHandoff] = useState<Handoff | null>(null);
 
   const bodyRef = useRef<HTMLDivElement>(null);
 
@@ -92,7 +94,10 @@ export default function ChatApp() {
         { id: `a-${Date.now()}`, role: 'assistant', text: reply.reply, blocked: reply.blocked },
       ]);
       setRemaining(reply.remaining);
-      if (reply.stage === 'contact_requested') setLeadStage(true);
+      if (reply.stage === 'contact_requested') {
+        setLeadStage(true);
+        setHandoff(reply.handoff ?? null);
+      }
       if (reply.blocked) setBlockedReason('رد الوكيل اتحوّل لصيغة آمنة بواسطة الحماية.');
       if (reply.remaining <= 0) {
         setLimitReached('وصلت لحد رسايل النهاردة. تقدر تكمل بكرة، أو تكلمنا على info@eybtech.com أو 01150466277.');
@@ -106,6 +111,8 @@ export default function ChatApp() {
         sessionStorage.removeItem(CONVERSATION_KEY);
         setLimitReached('المحادثة دي وصلت آخرها. اضغط «محادثة جديدة» عشان نكمل.');
       } else {
+        // فشل المزوّد: بنعرض الرسالة + كارت تواصل بملخص من كلام الزائر.
+        // لحظة الفشل دي أسخن لحظة في الفانل، ومش منطقي نضيّعها.
         setTurns((prev) => [
           ...prev,
           {
@@ -115,6 +122,10 @@ export default function ChatApp() {
             blocked: true,
           },
         ]);
+        if (err?.payload?.handoff) {
+          setHandoff(err.payload.handoff);
+          setLeadStage(true);
+        }
       }
     } finally {
       setSending(false);
@@ -125,6 +136,7 @@ export default function ChatApp() {
     sessionStorage.removeItem(CONVERSATION_KEY);
     setLimitReached(null);
     setLeadStage(false);
+    setHandoff(null);
     setLeadDraft(null);
     setLeadSaved(null);
     setTurns(config ? [{ id: 'welcome', role: 'assistant', text: config.welcomeMessage }] : []);
@@ -205,6 +217,43 @@ export default function ChatApp() {
               </div>
             </div>
           )}
+          {leadSaved && (
+            <div className="notice notice-ok" style={{ marginBottom: 10 }}>
+              <div style={{ marginBottom: 8 }}>اتحفظت بياناتك — كمّل على واتساب والرسالة جاهزة:</div>
+              <a className="btn" href={leadSaved.whatsappUrl} target="_blank" rel="noreferrer" style={{ width: '100%' }}>
+                كمّل على واتساب
+              </a>
+            </div>
+          )}
+
+          {handoff && !leadSaved && (
+            <div className="card handoff-card">
+              <div className="lead-head">
+                <strong>تحب نكمل على طول؟</strong>
+                <span>{handoff.summary}</span>
+              </div>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <a className="btn" href={handoff.whatsappUrl} target="_blank" rel="noreferrer">
+                  واتساب مباشر
+                </a>
+                <a className="btn btn-ghost" href={`mailto:${handoff.email}`}>
+                  {handoff.email}
+                </a>
+              </div>
+            </div>
+          )}
+
+          {leadStage && !leadSaved && (
+            <LeadForm
+              conversationId={sessionStorage.getItem(CONVERSATION_KEY) || ''}
+              draft={leadDraft}
+              onSaved={(result) => {
+                setLeadSaved(result);
+                setLeadStage(false);
+              }}
+            />
+          )}
+
           {blockedReason && <div className="msg-note">{blockedReason}</div>}
         </div>
 
@@ -230,26 +279,6 @@ export default function ChatApp() {
               </button>
             </div>
           )}
-          {leadSaved && (
-            <div className="notice notice-ok" style={{ marginBottom: 10 }}>
-              <div style={{ marginBottom: 8 }}>اتحفظت بياناتك ✅ — كمّل على واتساب والرسالة جاهزة:</div>
-              <a className="btn" href={leadSaved.whatsappUrl} target="_blank" rel="noreferrer" style={{ width: '100%' }}>
-                كمّل على واتساب
-              </a>
-            </div>
-          )}
-
-          {leadStage && !leadSaved && (
-            <LeadForm
-              conversationId={sessionStorage.getItem(CONVERSATION_KEY) || ''}
-              draft={leadDraft}
-              onSaved={(result) => {
-                setLeadSaved(result);
-                setLeadStage(false);
-              }}
-            />
-          )}
-
           <div className="chat-meta">
             <span className="only-desktop" style={{ color: 'var(--text-faint)' }}>
               Enter يبعت · Shift+Enter سطر جديد

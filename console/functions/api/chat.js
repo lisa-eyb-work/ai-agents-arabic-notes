@@ -19,7 +19,10 @@ import { checkAndBump } from '../lib/rate-limit.js';
 import { parseRules, checkInput, checkOutput, REFUSAL_TEXT } from '../lib/guardrails.js';
 import { buildMessages } from '../lib/prompt.js';
 import { callModel } from '../lib/provider.js';
-import { parseAssistantReply } from '../lib/leads.js';
+import { parseAssistantReply, buildConversationSummary, buildWhatsAppUrl } from '../lib/leads.js';
+
+/** رقم واتساب الشركة المنشور على الموقع. */
+const WHATSAPP_NUMBER = '201150466277';
 
 /** أقصى طول للرسالة على مستوى النقل (قبل فلتر الحماية). */
 const MAX_TRANSPORT_CHARS = 2000;
@@ -147,11 +150,29 @@ export async function onRequestPost(context) {
       blockedReason: `provider:${result.code}:${result.status}`,
     });
     await touchConversation(db, conversation.id, 1);
+
+    /**
+     * الفشل مش بيقفل المحادثة.
+     * لو المزوّد رد 429/5xx/timeout، الزائر لسه عايز يتكلم — فبنعرضله كارت
+     * تواصل مباشر (إيميل + واتساب) بملخص من كلامه هو. لحظة الفشل دي هي
+     * أسخن لحظة في الفانل، ومش منطقي نضيّعها برسالة «مشكلة مؤقتة» لوحدها.
+     */
+    const userMessages = await db
+      .prepare("SELECT content FROM messages WHERE conversation_id = ? AND role = 'user' ORDER BY id DESC LIMIT 6")
+      .bind(conversation.id)
+      .all();
+    const summary = buildConversationSummary((userMessages.results || []).map((row) => row.content).reverse(), null);
+
     return fail('provider_error', PROVIDER_ERROR_TEXT, 502, {
       conversationId: conversation.id,
       code: result.code,
       remaining: gate.remaining,
       limit: gate.limit,
+      handoff: {
+        email: 'info@eybtech.com',
+        whatsappUrl: buildWhatsAppUrl(summary, WHATSAPP_NUMBER),
+        summary,
+      },
     });
   }
 
@@ -190,6 +211,22 @@ export async function onRequestPost(context) {
     reply: replyText,
     blocked: Boolean(filtered.replaced),
     stage: parsed.contactRequested ? 'contact_requested' : 'chatting',
+    handoff: parsed.contactRequested
+      ? {
+          email: 'info@eybtech.com',
+          whatsappUrl: buildWhatsAppUrl(
+            buildConversationSummary(
+              [...ordered.filter((item) => item.role === 'user').map((item) => item.content), message],
+              parsed.draft
+            ),
+            WHATSAPP_NUMBER
+          ),
+          summary: buildConversationSummary(
+            [...ordered.filter((item) => item.role === 'user').map((item) => item.content), message],
+            parsed.draft
+          ),
+        }
+      : null,
     remaining: gate.remaining,
     limit: gate.limit,
   });

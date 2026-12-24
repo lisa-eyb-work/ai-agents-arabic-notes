@@ -163,6 +163,30 @@ export function scoreLead(lead) {
   return Math.min(100, score);
 }
 
+/**
+ * ملخص من كلام الزائر نفسه — لما الموديل ما يوصّلش حقول التأهيل.
+ * ليه: لحظة طلب التواصل هي أهم لحظة في الفانل. لو الموديل فشل أو رد بخطأ،
+ * لازم يبقى فيه ملخص حقيقي نبعته على واتساب، مش رسالة «حصلت مشكلة».
+ * بنستخدم كلام الزائر بالحرف (مقصوص)، ومفيش أي رقم سعر بيدخل فيه.
+ */
+export function buildConversationSummary(userMessages, draft) {
+  const cleaned = (userMessages || [])
+    .map((text) => String(text || '').trim())
+    .filter(Boolean)
+    // بنشيل أي رقم + عملة، عشان الملخص ما يبقاش فيه سعر أبدًا
+    .map((text) => text.replace(/\d[\d,\.]*\s*(ج\.?م|جنيه|ريال|درهم|دينار|دولار|EGP|SAR|AED|USD|\$)/gi, '[رقم]'));
+
+  const picked = cleaned.slice(-4).join(' · ').slice(0, 300);
+
+  const parts = ['زائر من الموقع طلب التواصل.'];
+  if (draft?.service && draft.service !== 'unsure') parts.push(`الخدمة: ${SERVICE_LABELS[draft.service]}.`);
+  if (draft?.timeline && draft.timeline !== 'unsure') parts.push(`التوقيت: ${TIMELINE_LABELS[draft.timeline]}.`);
+  if (draft?.budgetBand && draft.budgetBand !== 'unsure') parts.push(`الميزانية: ${BUDGET_LABELS[draft.budgetBand]}.`);
+  if (picked) parts.push(`من كلامه: ${picked}`);
+
+  return parts.join(' ');
+}
+
 /** لينك واتساب جاهز بالملخص مرمّز. */
 export function buildWhatsAppUrl(summary, phone = '201150466277') {
   return `https://wa.me/${phone}?text=${encodeURIComponent(summary)}`;

@@ -11,10 +11,13 @@
 export class ApiError extends Error {
   code: string;
   status: number;
-  constructor(code: string, message: string, status: number) {
+  /** الرد الكامل — فيه أحيانًا handoff (كارت تواصل) مع رسالة الخطأ */
+  payload: any;
+  constructor(code: string, message: string, status: number, payload?: any) {
     super(message);
     this.code = code;
     this.status = status;
+    this.payload = payload;
   }
 }
 
@@ -42,7 +45,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     throw new ApiError(
       payload?.error || 'unknown',
       payload?.message || 'حصل خطأ غير متوقع.',
-      response.status
+      response.status,
+      payload
     );
   }
   return payload as T;
@@ -66,9 +70,12 @@ export type ChatReply = {
   reply: string;
   blocked?: boolean;
   stage?: 'chatting' | 'contact_requested';
+  handoff?: Handoff | null;
   remaining: number;
   limit: number;
 };
+
+export type Handoff = { email: string; whatsappUrl: string; summary: string };
 
 export type Lead = {
   id: number;

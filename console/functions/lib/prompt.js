@@ -89,9 +89,33 @@ export async function buildMessages({ settings, history, userText, db }) {
 
   const messages = [{ role: 'system', content: sections.filter(Boolean).join('\n\n') }];
 
+  /**
+   * نافذة التاريخ: آخر N رسالة بالحرف + سطر ملخص للي قبلها.
+   * ليه: محادثة بيع بتطول، وبعت التاريخ كله وصل الطلب لـ16 ألف توكن،
+   * والطبقة المجانية في Groq ردت 429 في أهم لحظة. النافذة بتحل السبب
+   * مش النتيجة: الزائر ما بيحسّش إن الوكيل نسي (الملخص بيغطي اللي فات)،
+   * والطلب بيفضل في حجم آمن.
+   */
   const turns = Number(settings.history_turns) || 0;
   if (turns > 0 && Array.isArray(history) && history.length) {
-    for (const item of history.slice(-turns * 2)) {
+    const windowSize = Math.max(6, Math.min(10, turns * 2));
+    const recent = history.slice(-windowSize);
+    const older = history.slice(0, Math.max(0, history.length - windowSize));
+
+    if (older.length) {
+      const recap = older
+        .filter((item) => item?.content)
+        .slice(-6)
+        .map((item) => `${item.role === 'assistant' ? 'الوكيل' : 'الزائر'}: ${String(item.content).slice(0, 140)}`)
+        .join('\n')
+        .slice(0, 900);
+      messages.push({
+        role: 'system',
+        content: `=== ملخص ما قيل قبل كده (مش جزء من الحوار الحالي) ===\n${recap}`,
+      });
+    }
+
+    for (const item of recent) {
       if (!item?.content) continue;
       messages.push({ role: item.role === 'assistant' ? 'assistant' : 'user', content: String(item.content) });
     }
