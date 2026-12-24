@@ -2,6 +2,7 @@
   "name": "eyb-agent-console",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "لوحة تحكم لوكيل دعم عملاء EYB Tech: صفحة عامة للشات + لوحة أدمن، على Cloudflare Pages المجاني",
   "scripts": {
     "dev": "npm run build && npm run dev:pages",
@@ -15,7 +16,8 @@
     "hash": "node scripts/hash-password.mjs",
     "prebuild": "node scripts/build-knowledge.mjs",
     "predev": "node scripts/build-knowledge.mjs",
-    "sync:knowledge": "node scripts/sync-knowledge.mjs"
+    "sync:knowledge": "node scripts/sync-knowledge.mjs",
+    "test": "node --test \"tests/**/*.test.js\""
   },
   "dependencies": {
     "next": "15.5.7",

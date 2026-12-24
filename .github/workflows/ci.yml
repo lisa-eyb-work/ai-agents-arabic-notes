@@ -1,0 +1,58 @@
+# CI — بيشتغل على كل push على main وعلى كل PR.
+#
+# حاجتين بيتشيكوا:
+#   ١) الكونسول: ٣٨ اختبار على دوال Pages، من غير أي مفتاح API ومن غير شبكة
+#      (المزوّد الوهمي scripts/mock-provider.mjs هو اللي بيقف مكان الموديل).
+#   ٢) الأمثلة: كل مثال لازم يشتغل في وضع الديمو، وده اللي بيمنع أي كسر
+#      في الكود اللي الناس بتنسخه.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  console-tests:
+    name: console · tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: console
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: console/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: البيلد لازم يعدي (ستاتيك export)
+        run: npm run build
+
+  examples:
+    name: examples · python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r examples/requirements.txt
+      - name: 03 — الحماية (من غير موديل ولا مفتاح)
+        run: python examples/sales/03_guardrails.py
+      - name: 01 — تأهيل lead في وضع الديمو
+        run: |
+          python examples/sales/01_lead_qualification.py --demo --json > /tmp/lead.json
+          python - <<'PY'
+          import json
+          data = json.load(open('/tmp/lead.json', encoding='utf-8'))
+          required = {'score', 'qualified', 'budget_egp', 'service', 'reason', 'next_action', 'followup_question'}
+          assert required <= set(data), data
+          assert 0 <= data['score'] <= 100
+          print('lead JSON ok:', data['score'], data['service'])
+          PY
+      - name: 02 — وكيل بأدوات في وضع الديمو
+        run: python examples/sales/02_order_status.py --demo
