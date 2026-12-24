@@ -16,4 +16,4 @@ pages_build_output_dir = "out"
 [[d1_databases]]
 binding = "DB"
 database_name = "eyb-console"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "ab70c0de-e767-49b1-9dff-14c8882ef286"

@@ -143,9 +143,13 @@ export default function ChatApp() {
             {/* على الموبايل سطر قصير — السطر الطويل كان بيتكسر بشكل مش حلو */}
             <div className="chat-sub">
               <span className="only-desktop">
-                {config?.providerConfigured === false ? 'المزوّد مش مضبوط بعد' : 'مساعد آلي — بيرد في ثواني'}
+                {config?.demoMode
+                  ? 'وضع تجريبي — ردود جاهزة'
+                  : config?.providerConfigured === false
+                    ? 'المزوّد مش مضبوط بعد'
+                    : 'مساعد آلي — بيرد في ثواني'}
               </span>
-              <span className="only-mobile">مساعد آلي</span>
+              <span className="only-mobile">{config?.demoMode ? 'وضع تجريبي' : 'مساعد آلي'}</span>
             </div>
           </div>
           <div style={{ marginInlineStart: 'auto', display: 'flex', gap: 8, alignItems: 'center' }}>

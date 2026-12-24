@@ -2,6 +2,20 @@
 
 # النشر على Cloudflare Pages
 
+## النسخة المنشورة حاليًا
+
+| البند | القيمة |
+| --- | --- |
+| اللينك | https://eyb-agent-console.pages.dev |
+| مشروع Pages | `eyb-agent-console` |
+| قاعدة D1 | `eyb-console` (`ab70c0de-e767-49b1-9dff-14c8882ef286`) |
+| الربط | `DB` |
+| الحساب | Account ID `88ff1963a77cd6b78d6e3b6bcf12f5f6` |
+
+الأسرار المضبوطة على المشروع: `ADMIN_EMAIL`، `ADMIN_PASSWORD_HASH`، `SESSION_SECRET`، `IP_SALT`. `AI_API_KEY` **مش مضبوط** — فالموقع شغال بوضع الديمو. أول ما المفتاح يتضاف: أعد النشر (أو Retry deployment) عشان السر يتحمّل، وبعدها غيّر المزوّد لـGroq من اللوحة.
+
+**ملاحظة:** تغيير أي Secret على Pages بيأثر على **النشر الجاي** مش على النسخة الشغالة. أي تعديل سر لازم يتبعه نشر.
+
 ## ١) قاعدة D1
 
 من الداشبورد: **Storage & Databases → D1 → Create database**، الاسم `eyb-console`.

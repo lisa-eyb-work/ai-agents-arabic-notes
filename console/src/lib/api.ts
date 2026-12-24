@@ -57,6 +57,7 @@ export type PublicConfig = {
   dailyLimit: number;
   remaining: number;
   providerConfigured: boolean;
+  demoMode: boolean;
   contact: { email: string; phone: string };
 };
 

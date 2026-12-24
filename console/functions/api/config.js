@@ -41,6 +41,8 @@ export async function onRequestGet(context) {
     dailyLimit: limit,
     remaining: Math.max(0, limit - used),
     providerConfigured: Boolean(env[settings.api_key_env || 'AI_API_KEY']),
+    // وضع الديمو: الردود جاهزة من غير موديل — بيبان في الهيدر بدل ما يبان كخطأ
+    demoMode: settings.provider === 'mock',
     contact: { email: 'info@eybtech.com', phone: '01150466277' },
   });
 }

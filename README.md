@@ -37,6 +37,8 @@ console/schema.sql      جداول D1
 console/docs/           الدوكيومنتيشن
 ```
 
+**الديمو شغال:** https://eyb-agent-console.pages.dev
+
 التفاصيل والتشغيل المحلي في [`console/README.md`](console/README.md).
 
 ---
