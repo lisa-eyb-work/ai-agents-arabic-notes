@@ -1,34 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" font-family="'Noto Sans Arabic','Segoe UI','Tahoma',sans-serif">
-<rect width="1000" height="600" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" font-family="'Noto Sans Arabic','Segoe UI','Tahoma',sans-serif">
+<rect width="1000" height="650" fill="#ffffff"/>
 <defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker></defs>
 <text x="500.0" y="54" text-anchor="middle" font-size="27" fill="#0f172a" direction="rtl">دورة شغل الوكيل: هدف ← تخطيط ← تنفيذ ← نتيجة</text>
 <text x="500.0" y="84" text-anchor="middle" font-size="15" fill="#94a3b8" direction="rtl">AI Agent Loop — من الفيديو ١</text>
 <rect x="770" y="150" width="190" height="96" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
 <text x="865.0" y="190.0" text-anchor="middle" font-size="21" fill="#0f172a" direction="rtl">هدف</text>
-<text x="865.0" y="218.0" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">اللي بتطلبه منه</text>
+<text x="865.0" y="219.0" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">اللي بتطلبه منه</text>
 <rect x="520" y="150" width="190" height="96" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
 <text x="615.0" y="190.0" text-anchor="middle" font-size="21" fill="#0f172a" direction="rtl">تخطيط</text>
-<text x="615.0" y="218.0" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">قسّم الهدف لخطوات</text>
+<text x="615.0" y="219.0" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">قسّم الهدف لخطوات</text>
 <rect x="270" y="150" width="190" height="96" rx="14" fill="#fefce8" stroke="#facc15" stroke-width="2"/>
 <text x="365.0" y="190.0" text-anchor="middle" font-size="21" fill="#0f172a" direction="rtl">تنفيذ بأداة</text>
-<text x="365.0" y="218.0" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">بحث / حساب / إرسال</text>
+<text x="365.0" y="219.0" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">بحث / حساب / إرسال</text>
 <line x1="770" y1="198" x2="712" y2="198" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
 <line x1="520" y1="198" x2="462" y2="198" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
-<rect x="270" y="330" width="190" height="96" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
-<text x="365.0" y="370.0" text-anchor="middle" font-size="21" fill="#0f172a" direction="rtl">نتيجة</text>
-<text x="365.0" y="398.0" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">داتا راجعة من الأداة</text>
-<rect x="520" y="330" width="210" height="96" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
-<text x="625.0" y="386.0" text-anchor="middle" font-size="21" fill="#0f172a" direction="rtl">النتيجة سليمة؟</text>
-<rect x="780" y="330" width="180" height="96" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
-<text x="870.0" y="370.0" text-anchor="middle" font-size="21" fill="#0f172a" direction="rtl">رد نهائي</text>
-<text x="870.0" y="398.0" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">للمستخدم</text>
-<line x1="365" y1="246" x2="365" y2="328" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
-<line x1="462" y1="378" x2="518" y2="378" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
-<line x1="732" y1="378" x2="778" y2="378" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
-<text x="755" y="356" text-anchor="middle" font-size="14" fill="#16a34a" direction="rtl">أيوه</text>
-<rect x="490" y="470" width="270" height="96" rx="14" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
-<text x="625.0" y="510.0" text-anchor="middle" font-size="20" fill="#0f172a" direction="rtl">إعادة تخطيط</text>
-<text x="625.0" y="538.0" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">وبعدها يرجع للتخطيط من جديد</text>
-<line x1="625" y1="426" x2="625" y2="468" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
-<text x="650" y="455" text-anchor="middle" font-size="14" fill="#dc2626" direction="rtl">لأ</text>
+<rect x="250" y="340" width="190" height="96" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="345.0" y="380.0" text-anchor="middle" font-size="21" fill="#0f172a" direction="rtl">نتيجة</text>
+<text x="345.0" y="409.0" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">داتا راجعة من الأداة</text>
+<rect x="520" y="340" width="200" height="96" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="620.0" y="397.0" text-anchor="middle" font-size="21" fill="#0f172a" direction="rtl">النتيجة سليمة؟</text>
+<rect x="800" y="340" width="170" height="96" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="885.0" y="380.0" text-anchor="middle" font-size="21" fill="#0f172a" direction="rtl">رد نهائي</text>
+<text x="885.0" y="409.0" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">للمستخدم</text>
+<line x1="365" y1="246" x2="365" y2="338" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<line x1="440" y1="388" x2="518" y2="388" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<line x1="720" y1="388" x2="798" y2="388" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="720" y="341" width="78" height="30" rx="15" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+<text x="759" y="362" text-anchor="middle" font-size="18" fill="#16a34a" direction="rtl">أيوه</text>
+<rect x="495" y="490" width="250" height="96" rx="14" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+<text x="620.0" y="530.0" text-anchor="middle" font-size="20" fill="#0f172a" direction="rtl">إعادة تخطيط</text>
+<text x="620.0" y="559.0" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">وبعدها يرجع للتخطيط من جديد</text>
+<line x1="620" y1="436" x2="620" y2="488" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="649" y="447" width="54" height="30" rx="15" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<text x="676" y="468" text-anchor="middle" font-size="18" fill="#dc2626" direction="rtl">لأ</text>
+<text x="500" y="604" text-anchor="middle" font-size="16" fill="#334155" direction="rtl">أول خطأ من غير إعادة تخطيط بيوقف الوكيل.</text>
+<text x="500" y="630" text-anchor="middle" font-size="16" fill="#334155" direction="rtl">وده الفرق بين وكيل شغال وديمو.</text>
 </svg>
