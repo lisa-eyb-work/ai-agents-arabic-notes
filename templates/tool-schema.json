@@ -1,0 +1,84 @@
+{
+  "_readme": "ملف قوالب لأدوات function calling. انسخ الـ object اللي جوه 'template' أو أي مثال من 'examples' وحطه في مصفوفة tools. الـ 'notes' شرح مش جزء من السكيما — متحطهاش في الكود.",
+  "template": {
+    "type": "function",
+    "function": {
+      "name": "snake_case_tool_name",
+      "description": "جملة واحدة: الأداة دي بتعمل إيه، وامتى تستخدمها. الوصف ده هو اللي الوكيل بيقراه عشان يقرر.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "param_one": {
+            "type": "string",
+            "description": "وصف الباراميتر + مثال للشكل المطلوب"
+          },
+          "param_two": {
+            "type": "integer",
+            "description": "وصف الرقم + الوحدة (عدد أيام؟ عدد مشاركين؟)"
+          }
+        },
+        "required": ["param_one"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "examples": {
+    "calculator": {
+      "type": "function",
+      "function": {
+        "name": "calculate_price",
+        "description": "احسب سعر ورشة تدريب من عدد المشاركين وعدد الأيام وصيغة التقديم. استخدمها لأي حساب سعر؛ ممنوع تحسب بنفسك.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "participants": {
+              "type": "integer",
+              "description": "عدد المشاركين في الورشة، مثلاً 25"
+            },
+            "days": {
+              "type": "integer",
+              "description": "عدد أيام الورشة، مثلاً 5"
+            },
+            "delivery_format": {
+              "type": "string",
+              "enum": ["virtual", "on_site"],
+              "description": "صيغة التقديم. لو المستخدم ما ذكرش، استخدم virtual"
+            }
+          },
+          "required": ["participants", "days"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "knowledge_search": {
+      "type": "function",
+      "function": {
+        "name": "search_knowledge_base",
+        "description": "ابحث في مستندات الشركة (بوليسيز، كتالوج، أسعار) عن إجابة سؤال. استخدمها قبل أي رد فيه معلومة عن الشركة.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "question": {
+              "type": "string",
+              "description": "سؤال المستخدم كما هو، من غير إعادة صياغة"
+            },
+            "top_k": {
+              "type": "integer",
+              "description": "عدد النتائج المطلوبة، الافتراضي 3",
+              "default": 3
+            }
+          },
+          "required": ["question"],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "notes": {
+    "description_rule": "الوصف هو اللي بيخلي الأداة تتستخدم. من غير وصف واضح، الوكيل مش هيعرف امتى ينادي عليها.",
+    "required_rule": "أي باراميتر إلزامي لازم يكون في required. الباقي خليه optional بقيمة افتراضية.",
+    "enum_rule": "لو القيمة محدودة (زي صيغة التقديم)، استخدم enum بدل نص حر — ده بيمنع قيم غلط.",
+    "types_rule": "استخدم integer للأرقام الصحيحة، number للكسور، string للنص، boolean للحالة.",
+    "n8n_rule": "في n8n، الـ Code Tool بياخد نفس الفكرة: باراميترات + وصف، والكود هو اللي بيحسب."
+  }
+}
