@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS settings (
   -- ضبط توليد الرد
   temperature         REAL    NOT NULL DEFAULT 0.3,
   max_output_tokens   INTEGER NOT NULL DEFAULT 600,
-  history_turns       INTEGER NOT NULL DEFAULT 6,   -- كام رسالة قديمة تتحسب سياق
+  history_turns       INTEGER NOT NULL DEFAULT 4,   -- كام رسالة قديمة تتحسب سياق
 
   -- الحدود (حماية المفتاح من الحرق)
   daily_message_limit INTEGER NOT NULL DEFAULT 35,  -- لكل IP في اليوم
@@ -162,6 +162,7 @@ CREATE TABLE IF NOT EXISTS leads (
   timeline       TEXT,   -- now | quarter | later | unsure
   budget_band    TEXT,   -- small | medium | large | unsure
 
+  score          INTEGER NOT NULL DEFAULT 0,  -- 0-100، ترتيب تأهيل الطلب
   summary        TEXT,   -- جملتين للمحادثة على واتساب
   consent        INTEGER NOT NULL DEFAULT 0,
   consent_at     TEXT,

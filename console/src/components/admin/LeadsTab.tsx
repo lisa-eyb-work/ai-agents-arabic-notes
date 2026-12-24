@@ -159,6 +159,9 @@ export default function LeadsTab() {
                     {lead.requested_at ? formatDate(lead.requested_at) : '—'}
                   </div>
                 </div>
+                <span className={`badge ${lead.score >= 70 ? 'badge-ok' : lead.score >= 40 ? 'badge-warn' : ''}`}>
+                  {formatNumber(lead.score)} / 100
+                </span>
                 <span className={`badge ${lead.status === 'submitted' ? 'badge-ok' : ''}`}>
                   {STATUS_LABELS[lead.status] ?? lead.status}
                 </span>

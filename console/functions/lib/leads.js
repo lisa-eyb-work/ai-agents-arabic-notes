@@ -141,6 +141,28 @@ export function buildSummary(lead) {
   return parts.join(' ');
 }
 
+/**
+ * ترتيب تأهيل الطلب (0-100).
+ * ليه: تاب الطلبات بيبقى مفيد لو الأولوية واضحة. الترتيب ده **إرشادي**،
+ * ومبني على اللي الزائر قاله بنفسه — مش على تخمين.
+ */
+export function scoreLead(lead) {
+  let score = 0;
+  if (lead.contact) score += 20;
+  if (lead.name) score += 10;
+  if (lead.company) score += 5;
+  if (lead.service && lead.service !== 'unsure') score += 15;
+  if (lead.problem && lead.problem.length >= 20) score += 20;
+
+  const timelineScore = { now: 20, quarter: 12, later: 5, unsure: 0 };
+  score += timelineScore[lead.timeline] ?? 0;
+
+  const bandScore = { large: 15, medium: 12, small: 6, unsure: 0 };
+  score += bandScore[lead.budget_band] ?? 0;
+
+  return Math.min(100, score);
+}
+
 /** لينك واتساب جاهز بالملخص مرمّز. */
 export function buildWhatsAppUrl(summary, phone = '201150466277') {
   return `https://wa.me/${phone}?text=${encodeURIComponent(summary)}`;

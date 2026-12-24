@@ -9,7 +9,7 @@
  * إجبارية، والحقول كلها بتتحقق قبل الحفظ.
  */
 import { json, fail, readJson, clientIp, sha256Hex } from '../lib/http.js';
-import { validateLeadInput, buildSummary, buildWhatsAppUrl } from '../lib/leads.js';
+import { validateLeadInput, buildSummary, buildWhatsAppUrl, scoreLead } from '../lib/leads.js';
 
 /** رقم واتساب الشركة المنشور على الموقع. */
 const WHATSAPP_NUMBER = '201150466277';
@@ -72,14 +72,18 @@ export async function onRequestPost(context) {
     .first();
 
   const summary = buildSummary(lead);
-  await env.DB.prepare('UPDATE leads SET summary = ?, updated_at = datetime(\'now\') WHERE id = ?')
-    .bind(summary, lead.id)
+  const score = scoreLead(lead);
+  await env.DB.prepare(
+    "UPDATE leads SET summary = ?, score = ?, updated_at = datetime('now') WHERE id = ?"
+  )
+    .bind(summary, score, lead.id)
     .run();
 
   return json({
     ok: true,
     leadId: lead.id,
     summary,
+    score,
     // الزر بيظهر بعد الحفظ بس — لو الحفظ فشل، الرد ده مش بيوصل والواجهة مش بتعرض زر
     whatsappUrl: buildWhatsAppUrl(summary, WHATSAPP_NUMBER),
   });

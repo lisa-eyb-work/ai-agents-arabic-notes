@@ -84,6 +84,7 @@ export type Lead = {
   timeline: string | null;
   budget_band: string | null;
   summary: string | null;
+  score: number;
   created_at: string;
 };
 

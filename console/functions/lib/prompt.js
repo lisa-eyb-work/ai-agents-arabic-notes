@@ -6,7 +6,7 @@
  * أي حد يقدر يزوّر سياق ويخلي الوكيل يقول أي حاجة.
  */
 
-import { KNOWLEDGE_FILES } from './knowledge.generated.js';
+import { KNOWLEDGE_FILES, STYLE_FILES } from './knowledge.generated.js';
 import { loadLivePages } from './site-sync.js';
 
 /**
@@ -15,7 +15,9 @@ import { loadLivePages } from './site-sync.js';
  * أول تجربة كانت المعرفة 16 كيلو، فالطلب الواحد بقى ~5300 توكن، وGroq رد
  * 429 بعد أول رسالة. تقليل السياق بيرفع عدد الرسايل الممكنة في الدقيقة.
  */
-const MAX_KNOWLEDGE_CHARS = 4_000;
+const MAX_KNOWLEDGE_CHARS = 2_600;
+/** ميزانية دليل الأسلوب لوحده — مش بتاكل من ميزانية معلومات الشركة. */
+const MAX_STYLE_CHARS = 1_800;
 
 /**
  * تجميع المعرفة في بلوك واحد.
@@ -64,6 +66,17 @@ export async function buildMessages({ settings, history, userText, db }) {
           'كل اللي تحت مأخوذ من موقع الشركة الرسمي. لو السؤال مش متغطي هنا، متخمّنش: قول إنك مش متأكد وحوّل للفريق.\n\n' +
           knowledge
       );
+    }
+  }
+
+  {
+    // دليل الأسلوب: سلوك البيع. بيتحط بعد المعرفة وقبل قاعدة السعر، عشان
+    // آخر حاجة يقراها الموديل تكون القواعد الصارمة.
+    const style = STYLE_FILES.map((file) => `## ${file.title}\n\n${file.body}`)
+      .join('\n\n')
+      .slice(0, MAX_STYLE_CHARS);
+    if (style) {
+      sections.push('=== دليل الأسلوب (إجباري) ===\n' + style);
     }
   }
 

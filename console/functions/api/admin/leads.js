@@ -30,8 +30,8 @@ export async function onRequestGet(context) {
 
   const rows = await env.DB.prepare(
     `SELECT id, conversation_id, status, requested_at, name, contact, contact_kind, company,
-            service, timeline, budget_band, created_at
-     FROM leads ORDER BY COALESCE(requested_at, created_at) DESC LIMIT 100`
+            service, timeline, budget_band, score, created_at
+     FROM leads ORDER BY score DESC, COALESCE(requested_at, created_at) DESC LIMIT 100`
   ).all();
 
   const counts = await env.DB.prepare(
