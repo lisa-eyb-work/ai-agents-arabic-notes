@@ -57,6 +57,16 @@ export const PROVIDER_PRESETS = {
 const TIMEOUT_MS = 25_000;
 
 /**
+ * إعادة محاولة واحدة عند 429 أو 5xx.
+ * ليه: الطبقة المجانية في Groq بتحدد الطلبات/التوكنز في الدقيقة، وطلبين
+ * ورا بعض بيرجعوا 429 بسهولة. انتظار قصير وإعادة محاولة بيحل معظم الحالات
+ * من غير ما الزائر يشوف خطأ. مفيش إعادة عند 4xx تاني (مفتاح غلط أو موديل
+ * مش موجود — إعادة المحاولة مش هتغير حاجة).
+ */
+const RETRY_DELAYS_MS = [1_500, 3_000];
+const RETRYABLE = new Set([429, 500, 502, 503, 504]);
+
+/**
  * استدعاء الموديل.
  * بيرجّع دايمًا object مش exception:
  *   { ok:true, text, usage, model, latencyMs }
@@ -115,7 +125,7 @@ export async function callModel({ settings, messages, env }) {
   const startedAt = Date.now();
 
   try {
-    const response = await fetch(`${baseUrl}/chat/completions`, {
+    let response = await fetch(`${baseUrl}/chat/completions`, {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
@@ -130,6 +140,23 @@ export async function callModel({ settings, messages, env }) {
       }),
       signal: controller.signal,
     });
+
+    for (const delay of RETRY_DELAYS_MS) {
+      if (response.ok || !RETRYABLE.has(response.status)) break;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      response = await fetch(`${baseUrl}/chat/completions`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
+        body: JSON.stringify({
+          model: settings.model,
+          messages,
+          temperature: settings.temperature,
+          max_tokens: settings.max_output_tokens,
+          stream: false,
+        }),
+        signal: controller.signal,
+      });
+    }
 
     const latencyMs = Date.now() - startedAt;
 

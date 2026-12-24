@@ -365,10 +365,15 @@ button, input, textarea, select {
 .log-row .log-preview div:first-child { font-weight: 600; font-size: 0.9rem; }
 
 .transcript { display: flex; flex-direction: column; gap: 10px; max-height: 60vh; overflow-y: auto; padding: 4px; }
-.turn { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; background: var(--surface); }
-.turn-user { background: var(--surface-2); }
+/* flex: none ضروري: .transcript حاوية flex عمودية بـmax-height، وبدون كده
+   العناصر بتتقلّص لما المحتوى يزيد، والنص بيطلع بره الصندوق (فقاعة فاضية
+   والنص تحتها). ده اللي كان بيحصل في السجل. */
+.turn { flex: none; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; background: var(--surface); }
+/* خلفية مختلفة للزائر: الصندوق كان بيفضل فاتح جدًا فحده ما بيفرقش، والنص
+   تحت الهيدر كان بيتقري كأنه برّه الصندوق. اللون بيميّز الرسالة على طول. */
+.turn-user { background: var(--brand-soft); border-color: #bfe0d5; }
 .turn-head { display: flex; gap: 8px; align-items: center; font-size: 0.74rem; color: var(--text-faint); margin-bottom: 4px; }
-.turn-body { white-space: pre-wrap; font-size: 0.9rem; line-height: 1.75; }
+.turn-body { white-space: pre-wrap; font-size: 0.9rem; line-height: 1.75; margin-top: 6px; }
 
 .knowledge-file { border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 10px; overflow: hidden; }
 .knowledge-file summary {

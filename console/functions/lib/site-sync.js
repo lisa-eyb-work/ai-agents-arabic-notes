@@ -138,8 +138,8 @@ const PRIORITY = [
   '/ar',
 ];
 
-/** أقصى طول لصفحة واحدة داخل السياق — الباقي بيتقص. */
-const MAX_CHARS_PER_PAGE = 3200;
+/** أقصى طول لصفحة واحدة داخل السياق — الباقي بيتقص (شوف docs/knowledge.md). */
+const MAX_CHARS_PER_PAGE = 1400;
 
 /** آخر نسخة محفوظة في القاعدة، مرتبة بالأهمية ومقصوصة. */
 export async function loadLivePages(db, maxChars = 16_000) {
