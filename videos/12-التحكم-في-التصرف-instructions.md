@@ -2,9 +2,9 @@
 
 # ١٢ — إزاي نتحكم في تصرّف الـ AI Agent؟ (Instructions في n8n)
 
-**العنوان الأصلي:** إزاي نتحكم في تصرّف AI Agent؟ (Instructions في n8n)
-**لينك الفيديو:** https://www.youtube.com/watch?v=w-ECvpDQDnQ
-**رقم الفيديو في البلاي ليست:** ١٢ · **المدة:** ٦:١٩
+- **العنوان الأصلي:** إزاي نتحكم في تصرّف AI Agent؟ (Instructions في n8n)
+- **لينك الفيديو:** https://www.youtube.com/watch?v=w-ECvpDQDnQ
+- **رقم الفيديو في البلاي ليست:** ١٢ · **المدة:** ٦:١٩
 
 ---
 

@@ -2,9 +2,9 @@
 
 # ١٨ — Gen AI؟ Agentic؟ RAG؟ (المصطلحات والفرق بينها)
 
-**العنوان الأصلي:** Gen AI؟ Agentic؟ RAG؟
-**لينك الفيديو:** https://www.youtube.com/watch?v=c2b1YyUQuVI
-**رقم الفيديو في البلاي ليست:** ١٨ · **المدة:** ١٥:١٨
+- **العنوان الأصلي:** Gen AI؟ Agentic؟ RAG؟
+- **لينك الفيديو:** https://www.youtube.com/watch?v=c2b1YyUQuVI
+- **رقم الفيديو في البلاي ليست:** ١٨ · **المدة:** ١٥:١٨
 
 ---
 

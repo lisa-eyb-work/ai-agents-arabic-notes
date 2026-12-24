@@ -2,9 +2,9 @@
 
 # ٠١ — يعني إيه AI Agent؟
 
-**العنوان الأصلي:** AI Agents Simplified
-**لينك الفيديو:** https://www.youtube.com/watch?v=LkM38ksBvEc
-**رقم الفيديو في البلاي ليست:** ١ · **المدة:** ٦:٠١
+- **العنوان الأصلي:** AI Agents Simplified
+- **لينك الفيديو:** https://www.youtube.com/watch?v=LkM38ksBvEc
+- **رقم الفيديو في البلاي ليست:** ١ · **المدة:** ٦:٠١
 
 ---
 

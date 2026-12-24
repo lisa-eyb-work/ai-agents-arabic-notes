@@ -2,9 +2,9 @@
 
 # ٠٥ — مفتاح OpenAI API وتخزينه بأمان
 
-**العنوان الأصلي:** 5 | Getting an OpenAI API Key
-**لينك الفيديو:** https://www.youtube.com/watch?v=cotBCWCvNOk
-**رقم الفيديو في البلاي ليست:** ٥ · **المدة:** ٣:١٨
+- **العنوان الأصلي:** 5 | Getting an OpenAI API Key
+- **لينك الفيديو:** https://www.youtube.com/watch?v=cotBCWCvNOk
+- **رقم الفيديو في البلاي ليست:** ٥ · **المدة:** ٣:١٨
 
 ---
 
