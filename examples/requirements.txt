@@ -1,0 +1,2 @@
+# المكتبة الوحيدة اللي الأمثلة محتاجة (OpenAI-compatible، بتشتغل مع Groq وGemini وOpenRouter).
+openai>=1.40
