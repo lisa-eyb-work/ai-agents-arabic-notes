@@ -30,9 +30,11 @@ CREATE TABLE IF NOT EXISTS settings (
 
   -- المزوّد: مفتاح المزوّد بيجي من متغيّر بيئة اسمه api_key_env، مش من الجدول.
   -- ده أهم قرار أمني هنا: القاعدة فيها اسم المتغيّر بس، مش المفتاح نفسه.
-  provider            TEXT    NOT NULL DEFAULT 'groq',
-  base_url            TEXT    NOT NULL DEFAULT 'https://api.groq.com/openai/v1',
-  model               TEXT    NOT NULL DEFAULT 'openai/gpt-oss-120b',
+  -- الوضع الافتراضي: ديمو (ردود ثابتة) عشان الصفحة العامة تشتغل قبل ما
+  -- مفتاح المزوّد يتضبط. أول ما تحط المفتاح: غيّر المزوّد لـgroq من اللوحة.
+  provider            TEXT    NOT NULL DEFAULT 'mock',
+  base_url            TEXT    NOT NULL DEFAULT '',
+  model               TEXT    NOT NULL DEFAULT 'demo',
   api_key_env         TEXT    NOT NULL DEFAULT 'AI_API_KEY',
 
   -- ضبط توليد الرد

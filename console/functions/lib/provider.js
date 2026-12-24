@@ -12,6 +12,12 @@
 
 /** مزوّدين جاهزين — القيم دي مجرد اقتراحات، واللوحة بتسمح بتعديل كل حقل. */
 export const PROVIDER_PRESETS = {
+  mock: {
+    label: 'وضع الديمو — ردود ثابتة، من غير موديل',
+    baseUrl: '',
+    model: 'demo',
+    keyEnv: 'AI_API_KEY',
+  },
   groq: {
     label: 'Groq (مجاني في الطبقة المجانية)',
     baseUrl: 'https://api.groq.com/openai/v1',
@@ -54,7 +60,39 @@ const TIMEOUT_MS = 25_000;
  *   { ok:false, code, status, detail }
  * الكود (code) هو اللي الواجهة بتقراه: no_key / upstream_error / timeout / bad_response.
  */
+/** ردود وضع الديمو — ثابتة، ومكتوب فيها إنها ديمو. */
+function demoReply(messages) {
+  const last = [...messages].reverse().find((m) => m.role === 'user')?.content || '';
+  const text = String(last);
+  if (/سعر|تكلفة|كام|price|cost/i.test(text)) {
+    return 'الأسعار بتتحدد بعد ما نفهم احتياجاتك، وكل التفاصيل منشورة على صفحة الأسعار: https://eybtech.com/ar/pricing — ولو حابب، ابعت وصف المشروع والفريق هيبعتلك عرض مكتوب.';
+  }
+  if (/خدم|بتعملوا|services/i.test(text)) {
+    return 'بنشتغل في تلات حاجات: تطبيقات ويب وأنظمة داخلية، ذكاء اصطناعي داخل المنتج، واستشارات تقنية. كل خدمة بنطاق مكتوب ومدة معتادة معلنة، والمدة بتتثبت في العرض المكتوب.';
+  }
+  if (/كود|مستودع|repo|code/i.test(text)) {
+    return 'أيوه، الكود بيتسلّم على مستودع خاص بحسابك من أول يوم، ومعاه توثيق التشغيل.';
+  }
+  if (/وقت|مدة|متى|time|duration/i.test(text)) {
+    return 'المدة المعتادة المنشورة: تطبيقات ويب من 6 إلى 12 أسبوع، الذكاء الاصطناعي من 3 إلى 6 أسابيع، والاستشارات من 2 إلى 4 أسابيع. دي مدد معتادة، والملزم هو اللي في العرض المكتوب.';
+  }
+  return 'أهلاً بيك. EYB Tech شركة تقنية في أسوان بتشتغل مع عملاء في مصر والخليج: تطبيقات ويب، ذكاء اصطناعي، واستشارات تقنية. تحب نبدأ بإيه؟';
+}
+
 export async function callModel({ settings, messages, env }) {
+  // وضع الديمو: ردود ثابتة من غير أي نداء خارجي — عشان الصفحة العامة تشتغل
+  // قبل ما مفتاح المزوّد يتضبط. الردود بتتسجل عادي في السجل بعلامة mock.
+  if (settings.provider === 'mock') {
+    const text = demoReply(messages);
+    return {
+      ok: true,
+      text,
+      usage: { promptTokens: null, completionTokens: null },
+      model: 'demo',
+      latencyMs: 0,
+    };
+  }
+
   const keyName = settings.api_key_env || 'AI_API_KEY';
   const apiKey = env[keyName];
   if (!apiKey) {

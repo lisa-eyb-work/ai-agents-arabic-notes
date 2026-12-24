@@ -116,7 +116,14 @@ export default function SettingsTab() {
 
       {error && <div className="notice notice-danger" style={{ marginBottom: 14 }}>{error}</div>}
       {saved && <div className="notice notice-ok" style={{ marginBottom: 14 }}>{saved}</div>}
-      {stats && !stats.provider.keyConfigured && (
+      {form.provider === 'mock' && (
+        <div className="notice notice-warn" style={{ marginBottom: 14 }}>
+          وضع الديمو شغال: الردود ثابتة من غير أي موديل، عشان الصفحة العامة ما تطلعش خطأ قبل ما
+          مفتاح المزوّد يتضبط. أول ما تحط المفتاح، اختار المزوّد (Groq مثلاً) من تحت واحفظ.
+        </div>
+      )}
+
+      {stats && !stats.provider.keyConfigured && form.provider !== 'mock' && (
         <div className="notice notice-warn" style={{ marginBottom: 14 }}>
           مفتاح المزوّد ({stats.provider.keyEnv}) مش مضبوط على السيرفر. الوكيل هيرفض يرد لحد ما
           تحطه في متغيرات بيئة Cloudflare.
