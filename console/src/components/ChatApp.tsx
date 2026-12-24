@@ -1,0 +1,216 @@
+'use client';
+
+/**
+ * الشات العام — المكوّن الوحيد في الصفحة الرئيسية.
+ *
+ * قرارات مهمة هنا:
+ *   ١) معرّف المحادثة بيتخزن في sessionStorage مش localStorage: لما الزائر
+ *      يقفل التاب، المحادثة تخلص. ده أنضف للديمو ومش بيخلي حد يرجّع محادثة
+ *      قديمة بعد أيام.
+ *   ٢) لو الرد رجع blocked، بيتعرض كرسالة عادية في المحادثة — مش خطأ أحمر.
+ *      السبب: الزائر شاف رد، فالسجل لازم يطابق اللي شافه.
+ *   ٣) لما الحد يخلص، الخانة بتتقفل وبتظهر رسالة فيها الإيميل والموبايل.
+ */
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { api, ApiError, type PublicConfig } from '@/lib/api';
+
+type Turn = { id: string; role: 'user' | 'assistant'; text: string; blocked?: boolean };
+
+const CONVERSATION_KEY = 'eyb_chat_conversation';
+
+export default function ChatApp() {
+  const [config, setConfig] = useState<PublicConfig | null>(null);
+  const [configError, setConfigError] = useState<string | null>(null);
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [draft, setDraft] = useState('');
+  const [sending, setSending] = useState(false);
+  const [remaining, setRemaining] = useState<number | null>(null);
+  const [blockedReason, setBlockedReason] = useState<string | null>(null);
+  const [limitReached, setLimitReached] = useState<string | null>(null);
+
+  const bodyRef = useRef<HTMLDivElement>(null);
+
+  /* ------------------------- تحميل الإعدادات ------------------------- */
+  useEffect(() => {
+    let alive = true;
+    api
+      .getConfig()
+      .then((data) => {
+        if (!alive) return;
+        setConfig(data);
+        setRemaining(data.remaining);
+        // رسالة الترحيب بتظهر كأول رد من الوكيل — مش فقاعة منفصلة فوق الشات
+        setTurns([
+          { id: 'welcome', role: 'assistant', text: data.welcomeMessage },
+        ]);
+      })
+      .catch((error) => {
+        if (alive) setConfigError(error instanceof ApiError ? error.message : 'مش قادر أحمّل الصفحة.');
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  /* -------------------------- تمرير لآخر رسالة -------------------------- */
+  useEffect(() => {
+    bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight, behavior: 'smooth' });
+  }, [turns, sending]);
+
+  /* ----------------------------- الإرسال ----------------------------- */
+  const send = useCallback(async () => {
+    const text = draft.trim();
+    if (!text || sending || limitReached) return;
+
+    const conversationId = sessionStorage.getItem(CONVERSATION_KEY);
+    setTurns((prev) => [...prev, { id: `u-${Date.now()}`, role: 'user', text }]);
+    setDraft('');
+    setSending(true);
+    setBlockedReason(null);
+
+    try {
+      const reply = await api.sendMessage(text, conversationId);
+      sessionStorage.setItem(CONVERSATION_KEY, reply.conversationId);
+      setTurns((prev) => [
+        ...prev,
+        { id: `a-${Date.now()}`, role: 'assistant', text: reply.reply, blocked: reply.blocked },
+      ]);
+      setRemaining(reply.remaining);
+      if (reply.blocked) setBlockedReason('رد الوكيل اتحوّل لصيغة آمنة بواسطة الحماية.');
+      if (reply.remaining <= 0) {
+        setLimitReached('وصلت لحد رسايل النهاردة. تقدر تكمل بكرة، أو تكلمنا على info@eybtech.com أو 01150466277.');
+      }
+    } catch (error) {
+      const err = error instanceof ApiError ? error : null;
+      if (err?.code === 'daily_limit' || err?.code === 'global_limit') {
+        setRemaining(0);
+        setLimitReached(err.message);
+      } else if (err?.code === 'conversation_full') {
+        sessionStorage.removeItem(CONVERSATION_KEY);
+        setLimitReached('المحادثة دي وصلت آخرها. اضغط «محادثة جديدة» عشان نكمل.');
+      } else {
+        setTurns((prev) => [
+          ...prev,
+          {
+            id: `e-${Date.now()}`,
+            role: 'assistant',
+            text: err?.message || 'حصل خطأ. جرّب تاني.',
+            blocked: true,
+          },
+        ]);
+      }
+    } finally {
+      setSending(false);
+    }
+  }, [draft, sending, limitReached]);
+
+  const reset = () => {
+    sessionStorage.removeItem(CONVERSATION_KEY);
+    setLimitReached(null);
+    setTurns(config ? [{ id: 'welcome', role: 'assistant', text: config.welcomeMessage }] : []);
+  };
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    // Enter يبعت، Shift+Enter سطر جديد — نفس سلوك الشاتات المعروفة
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      void send();
+    }
+  };
+
+  /* ------------------------------ العرض ------------------------------ */
+  if (configError) {
+    return (
+      <div className="chat-shell">
+        <div className="card chat-card" style={{ padding: 24, display: 'grid', placeItems: 'center' }}>
+          <div style={{ textAlign: 'center' }}>
+            <p style={{ fontWeight: 700, marginBottom: 8 }}>الصفحة مش جاهزة</p>
+            <p style={{ color: 'var(--text-soft)', fontSize: '0.9rem' }}>{configError}</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="chat-shell">
+      <div className="card chat-card">
+        {/* رأس الشات: اسم الوكيل وحالته */}
+        <header className="chat-head">
+          <div className="chat-avatar" aria-hidden="true">EYB</div>
+          <div>
+            <div className="chat-title">{config?.agentName ?? 'مساعد EYB Tech'}</div>
+            <div className="chat-sub">
+              {config?.providerConfigured === false ? 'المزوّد مش مضبوط بعد' : 'مساعد آلي — بيرد في ثواني'}
+            </div>
+          </div>
+          <div style={{ marginInlineStart: 'auto', display: 'flex', gap: 8, alignItems: 'center' }}>
+            {remaining !== null && (
+              <span className="badge" title="الرسايل الفاضلة النهاردة">
+                {remaining} رسالة
+              </span>
+            )}
+            <button type="button" className="btn btn-ghost btn-sm" onClick={reset}>
+              محادثة جديدة
+            </button>
+          </div>
+        </header>
+
+        {/* تنبيه الديمو — ثابت وواضح فوق الشات */}
+        <div className="notice notice-warn chat-demo">
+          {config?.demoNotice ?? 'عرض تجريبي — مش قناة دعم رسمية.'}
+        </div>
+
+        {/* جسم المحادثة */}
+        <div className="chat-body" ref={bodyRef}>
+          {turns.map((turn) => (
+            <div key={turn.id} className={`msg ${turn.role === 'user' ? 'msg-user' : 'msg-agent'}`}>
+              <div className="bubble">{turn.text}</div>
+            </div>
+          ))}
+          {sending && (
+            <div className="msg msg-agent">
+              <div className="bubble">
+                <span className="typing" aria-label="بيكتب">
+                  <i /><i /><i />
+                </span>
+              </div>
+            </div>
+          )}
+          {blockedReason && <div className="msg-note">{blockedReason}</div>}
+        </div>
+
+        {/* خانة الكتابة */}
+        <div className="chat-foot">
+          {limitReached ? (
+            <div className="notice notice-danger" style={{ textAlign: 'center' }}>
+              {limitReached}
+            </div>
+          ) : (
+            <div className="composer">
+              <textarea
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+                onKeyDown={onKeyDown}
+                placeholder="اكتب سؤالك… (Enter يبعت، Shift+Enter سطر جديد)"
+                maxLength={2000}
+                rows={1}
+                aria-label="رسالتك"
+              />
+              <button type="button" className="btn" onClick={() => void send()} disabled={sending || !draft.trim()}>
+                {sending ? '…' : 'ابعت'}
+              </button>
+            </div>
+          )}
+          <div className="chat-meta">
+            <span>
+              للتواصل الفعلي: <a href="mailto:info@eybtech.com">info@eybtech.com</a> ·{' '}
+              <a href="tel:+201150466277">01150466277</a>
+            </span>
+            <span>{config ? `الحد اليومي ${config.dailyLimit} رسالة` : ''}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

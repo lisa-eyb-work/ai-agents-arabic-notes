@@ -1,0 +1,19 @@
+# ============================================================================
+# إعداد wrangler للمشروع.
+#
+# الاسم ده هو اسم مشروع Pages لو نشرت بالأمر `wrangler pages deploy`.
+# pages_build_output_dir بيقول لـ wrangler إن المخرجات الستاتيك في out/،
+# وإن دوال Pages في functions/ (ده المسار الافتراضي، مش محتاج تكتبه).
+# ============================================================================
+name = "eyb-agent-console"
+compatibility_date = "2025-12-01"
+pages_build_output_dir = "out"
+
+# ربط قاعدة البيانات D1.
+#   - محليًا: database_id مش مهم، wrangler بيبني SQLite محلية في .wrangler/state
+#   - على Cloudflare: استبدل database_id بالـID اللي بيطلع من
+#     `wrangler d1 create eyb-console` (أو اربطها من الداشبورد وامسح البلوك ده)
+[[d1_databases]]
+binding = "DB"
+database_name = "eyb-console"
+database_id = "00000000-0000-0000-0000-000000000000"

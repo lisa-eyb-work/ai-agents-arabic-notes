@@ -1,0 +1,16 @@
+# مخرجات البيلد والتبعيات — مش بتترفع
+node_modules/
+.next/
+out/
+.wrangler/
+*.tsbuildinfo
+next-env.d.ts
+
+# الأسرار — الملفات دي فيها مفاتيح، متترفعش أبدًا
+.env
+.env.local
+.dev.vars
+.dev.vars.*
+
+# ملفات نظام
+.DS_Store

@@ -1,0 +1,32 @@
+{
+  "name": "eyb-agent-console",
+  "version": "1.0.0",
+  "private": true,
+  "description": "لوحة تحكم لوكيل دعم عملاء EYB Tech: صفحة عامة للشات + لوحة أدمن، على Cloudflare Pages المجاني",
+  "scripts": {
+    "dev": "npm run build && npm run dev:pages",
+    "dev:pages": "wrangler pages dev out --persist-to .wrangler/state --port 8788",
+    "dev:ui": "next dev",
+    "build": "next build",
+    "knowledge": "node scripts/build-knowledge.mjs",
+    "db:local": "wrangler d1 execute DB --local --file=./schema.sql --persist-to .wrangler/state",
+    "db:remote": "wrangler d1 execute DB --remote --file=./schema.sql",
+    "deploy": "npm run build && wrangler pages deploy out",
+    "hash": "node scripts/hash-password.mjs",
+    "prebuild": "node scripts/build-knowledge.mjs",
+    "predev": "node scripts/build-knowledge.mjs",
+    "sync:knowledge": "node scripts/sync-knowledge.mjs"
+  },
+  "dependencies": {
+    "next": "15.5.7",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "typescript": "^5.7.2",
+    "wrangler": "^4.42.0"
+  }
+}
