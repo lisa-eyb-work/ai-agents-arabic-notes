@@ -8,13 +8,16 @@
 
 ## الافتراضي
 
-**Groq** — `https://api.groq.com/openai/v1`، موديل `openai/gpt-oss-120b`.
+**وضع الديمو (`mock`)** — ردود ثابتة من غير أي موديل، عشان الصفحة العامة تشتغل قبل ما المفتاح يتضبط. الردود بتتسجل في السجل بعلامة `demo`، واللوحة بتعرض تنبيه إن وضع الديمو شغال.
+
+**المزوّد الحقيقي المقترح: Groq** — `https://api.groq.com/openai/v1`، موديل `openai/gpt-oss-120b`.
 اتأكدت إن الموديل ده موجود في قائمة موديلات Groq الحالية (دوكس Groq، 25 ديسمبر 2026). ومتوافق كمان مع `.env.example` بتاع الريبو.
 
 ## المزوّدين الجاهزين في اللوحة
 
 | المفتاح | الـBase URL | الموديل الافتراضي |
 | --- | --- | --- |
+| `mock` | — | `demo` (بدون نداء خارجي) |
 | `groq` | `https://api.groq.com/openai/v1` | `openai/gpt-oss-120b` |
 | `openai` | `https://api.openai.com/v1` | `gpt-4o-mini` |
 | `openrouter` | `https://openrouter.ai/api/v1` | `meta-llama/llama-3.3-70b-instruct:free` |
