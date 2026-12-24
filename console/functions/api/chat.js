@@ -19,6 +19,7 @@ import { checkAndBump } from '../lib/rate-limit.js';
 import { parseRules, checkInput, checkOutput, REFUSAL_TEXT } from '../lib/guardrails.js';
 import { buildMessages } from '../lib/prompt.js';
 import { callModel } from '../lib/provider.js';
+import { parseAssistantReply } from '../lib/leads.js';
 
 /** أقصى طول للرسالة على مستوى النقل (قبل فلتر الحماية). */
 const MAX_TRANSPORT_CHARS = 2000;
@@ -160,10 +161,19 @@ export async function onRequestPost(context) {
     rules,
   });
 
+  // العلامات المخفية: لو الزائر طلب التواصل، الموديل بيحطها في آخر الرد.
+  // بنشيلها من النص قبل التخزين والعرض، وبنفتح «طلب» بحالة draft.
+  const parsed = parseAssistantReply(filtered.text);
+  const replyText = parsed.text || filtered.text;
+
+  if (parsed.contactRequested) {
+    await upsertDraftLead(db, conversation.id, parsed.draft);
+  }
+
   await recordMessage(db, {
     conversationId: conversation.id,
     role: 'assistant',
-    content: filtered.text,
+    content: replyText,
     blocked: filtered.replaced ? 1 : 0,
     blockedReason: filtered.replaced ? `output:${filtered.replaced}` : null,
     provider: settings.provider,
@@ -177,8 +187,9 @@ export async function onRequestPost(context) {
   return json({
     ok: true,
     conversationId: conversation.id,
-    reply: filtered.text,
+    reply: replyText,
     blocked: Boolean(filtered.replaced),
+    stage: parsed.contactRequested ? 'contact_requested' : 'chatting',
     remaining: gate.remaining,
     limit: gate.limit,
   });
@@ -235,6 +246,37 @@ async function recordMessage(db, msg) {
       msg.promptTokens ?? null,
       msg.completionTokens ?? null,
       msg.latencyMs ?? null
+    )
+    .run();
+}
+
+/**
+ * تسجيل إن الزائر طلب التواصل + الحقول اللي اتجمعت في الحوار.
+ * الحقول بتتحفظ كـdraft بس — بيانات التواصل نفسها مش بتتحفظ هنا أبدًا،
+ * لأنها بتيجي من الفورم بعد موافقة صريحة (POST /api/lead).
+ */
+async function upsertDraftLead(db, conversationId, draft) {
+  await db
+    .prepare(
+      `INSERT INTO leads (conversation_id, status, requested_at, service, problem, timeline, budget_band, company)
+       VALUES (?, 'draft', datetime('now'), ?, ?, ?, ?, ?)
+       ON CONFLICT(conversation_id) DO UPDATE SET
+         requested_at = COALESCE(leads.requested_at, datetime('now')),
+         service      = COALESCE(excluded.service, leads.service),
+         problem      = COALESCE(excluded.problem, leads.problem),
+         timeline     = COALESCE(excluded.timeline, leads.timeline),
+         budget_band  = COALESCE(excluded.budget_band, leads.budget_band),
+         company      = COALESCE(excluded.company, leads.company),
+         updated_at   = datetime('now')
+       WHERE leads.status = 'draft'`
+    )
+    .bind(
+      conversationId,
+      draft?.service ?? null,
+      draft?.problem ?? null,
+      draft?.timeline ?? null,
+      draft?.budgetBand ?? null,
+      draft?.company ?? null
     )
     .run();
 }

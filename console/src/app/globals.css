@@ -436,3 +436,32 @@ button, input, textarea, select {
   .chat-meta { font-size: 0.7rem; flex-wrap: wrap; gap: 4px 10px; }
   .composer textarea { min-height: 44px; padding: 10px 12px; }
 }
+
+/* ------------------------------- فورم الطلب ------------------------------- */
+
+.lead-form {
+  margin-bottom: 12px;
+  padding: 16px;
+  border-color: #bfe0d5;
+  background: var(--surface);
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.lead-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 14px; }
+.lead-head strong { font-size: 0.95rem; }
+.lead-head span { font-size: 0.78rem; color: var(--text-faint); }
+.consent-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--text-soft);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.consent-row input { margin-top: 4px; flex: 0 0 auto; }
+.lead-form .field { margin-bottom: 12px; }

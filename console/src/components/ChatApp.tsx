@@ -13,6 +13,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api, ApiError, type PublicConfig } from '@/lib/api';
+import LeadForm from '@/components/LeadForm';
 
 type Turn = { id: string; role: 'user' | 'assistant'; text: string; blocked?: boolean };
 
@@ -27,6 +28,10 @@ export default function ChatApp() {
   const [remaining, setRemaining] = useState<number | null>(null);
   const [blockedReason, setBlockedReason] = useState<string | null>(null);
   const [limitReached, setLimitReached] = useState<string | null>(null);
+  // مرحلة البيع: الفورم بيفتح لما الزائر يطلب التواصل بنفسه
+  const [leadStage, setLeadStage] = useState(false);
+  const [leadDraft, setLeadDraft] = useState<any>(null);
+  const [leadSaved, setLeadSaved] = useState<{ summary: string; whatsappUrl: string } | null>(null);
 
   const bodyRef = useRef<HTMLDivElement>(null);
 
@@ -43,6 +48,17 @@ export default function ChatApp() {
         setTurns([
           { id: 'welcome', role: 'assistant', text: data.welcomeMessage },
         ]);
+
+        // لو الزائر سبق وحفظ بياناته، زر واتساب بيرجع يظهر بدل الفورم
+        const saved = sessionStorage.getItem(CONVERSATION_KEY);
+        if (saved) {
+          api
+            .getLead(saved)
+            .then((result) => {
+              if (result.lead) setLeadSaved({ summary: result.lead.summary, whatsappUrl: result.lead.whatsappUrl });
+            })
+            .catch(() => null);
+        }
       })
       .catch((error) => {
         if (alive) setConfigError(error instanceof ApiError ? error.message : 'مش قادر أحمّل الصفحة.');
@@ -76,6 +92,7 @@ export default function ChatApp() {
         { id: `a-${Date.now()}`, role: 'assistant', text: reply.reply, blocked: reply.blocked },
       ]);
       setRemaining(reply.remaining);
+      if (reply.stage === 'contact_requested') setLeadStage(true);
       if (reply.blocked) setBlockedReason('رد الوكيل اتحوّل لصيغة آمنة بواسطة الحماية.');
       if (reply.remaining <= 0) {
         setLimitReached('وصلت لحد رسايل النهاردة. تقدر تكمل بكرة، أو تكلمنا على info@eybtech.com أو 01150466277.');
@@ -107,6 +124,9 @@ export default function ChatApp() {
   const reset = () => {
     sessionStorage.removeItem(CONVERSATION_KEY);
     setLimitReached(null);
+    setLeadStage(false);
+    setLeadDraft(null);
+    setLeadSaved(null);
     setTurns(config ? [{ id: 'welcome', role: 'assistant', text: config.welcomeMessage }] : []);
   };
 
@@ -210,6 +230,26 @@ export default function ChatApp() {
               </button>
             </div>
           )}
+          {leadSaved && (
+            <div className="notice notice-ok" style={{ marginBottom: 10 }}>
+              <div style={{ marginBottom: 8 }}>اتحفظت بياناتك ✅ — كمّل على واتساب والرسالة جاهزة:</div>
+              <a className="btn" href={leadSaved.whatsappUrl} target="_blank" rel="noreferrer" style={{ width: '100%' }}>
+                كمّل على واتساب
+              </a>
+            </div>
+          )}
+
+          {leadStage && !leadSaved && (
+            <LeadForm
+              conversationId={sessionStorage.getItem(CONVERSATION_KEY) || ''}
+              draft={leadDraft}
+              onSaved={(result) => {
+                setLeadSaved(result);
+                setLeadStage(false);
+              }}
+            />
+          )}
+
           <div className="chat-meta">
             <span className="only-desktop" style={{ color: 'var(--text-faint)' }}>
               Enter يبعت · Shift+Enter سطر جديد

@@ -65,8 +65,26 @@ export type ChatReply = {
   conversationId: string;
   reply: string;
   blocked?: boolean;
+  stage?: 'chatting' | 'contact_requested';
   remaining: number;
   limit: number;
+};
+
+export type Lead = {
+  id: number;
+  conversation_id: string;
+  status: 'draft' | 'submitted' | 'contacted' | 'won' | 'lost';
+  requested_at: string | null;
+  name: string | null;
+  contact: string | null;
+  contact_kind: string | null;
+  company: string | null;
+  service: string | null;
+  problem: string | null;
+  timeline: string | null;
+  budget_band: string | null;
+  summary: string | null;
+  created_at: string;
 };
 
 export type Settings = {
@@ -192,6 +210,43 @@ export const api = {
       failures: { url: string; status?: number }[];
       fetchedAt: string;
     }>('/api/admin/knowledge-sync', { method: 'POST' }),
+
+  saveLead: (payload: {
+    conversationId: string;
+    name: string;
+    contact: string;
+    company?: string;
+    service: string;
+    problem?: string;
+    timeline: string;
+    budgetBand: string;
+    consent: boolean;
+  }) =>
+    request<{ leadId: number; summary: string; whatsappUrl: string }>('/api/lead', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  getLead: (conversationId: string) =>
+    request<{ lead: { id: number; status: string; summary: string; whatsappUrl: string } | null }>(
+      `/api/lead?conversationId=${encodeURIComponent(conversationId)}`
+    ),
+
+  getLeads: () => request<{ leads: Lead[]; counts: { status: string; n: number }[] }>('/api/admin/leads'),
+
+  getLeadDetail: (id: number) =>
+    request<{ lead: Lead; messages: { role: string; content: string; created_at: string }[] }>(
+      `/api/admin/leads?id=${id}`
+    ),
+
+  setLeadStatus: (id: number, status: string) =>
+    request<{ lead: Lead }>(`/api/admin/leads?id=${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    }),
+
+  deleteLead: (id: number) =>
+    request<{ deleted: boolean }>(`/api/admin/leads?id=${id}`, { method: 'DELETE' }),
 
   getKnowledge: () =>
     request<{ enabled: boolean; files: KnowledgeFile[] }>('/api/admin/knowledge'),
