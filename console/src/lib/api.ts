@@ -256,6 +256,15 @@ export const api = {
   deleteLead: (id: number) =>
     request<{ deleted: boolean }>(`/api/admin/leads?id=${id}`, { method: 'DELETE' }),
 
+  getVisitors: () =>
+    request<{ visitors: any[]; totals: { visitors: number; conversations: number; leads: number } }>(
+      '/api/admin/visitors'
+    ),
+
+  getVisitor: (id: string) => request<{ visitor: any; conversations: any[]; leads: any[] }>(
+    `/api/admin/visitors?id=${encodeURIComponent(id)}`
+  ),
+
   getKnowledge: () =>
     request<{ enabled: boolean; files: KnowledgeFile[] }>('/api/admin/knowledge'),
 };

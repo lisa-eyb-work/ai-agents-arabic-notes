@@ -14,12 +14,14 @@ import GuardrailsTab from './GuardrailsTab';
 import KnowledgeTab from './KnowledgeTab';
 import LogsTab from './LogsTab';
 import LeadsTab from './LeadsTab';
+import VisitorsTab from './VisitorsTab';
 
-type TabKey = 'settings' | 'leads' | 'guardrails' | 'knowledge' | 'logs';
+type TabKey = 'settings' | 'leads' | 'visitors' | 'guardrails' | 'knowledge' | 'logs';
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: 'settings', label: 'الإعدادات' },
   { key: 'leads', label: 'الطلبات' },
+  { key: 'visitors', label: 'الزوار' },
   { key: 'guardrails', label: 'الحماية' },
   { key: 'knowledge', label: 'المعرفة' },
   { key: 'logs', label: 'السجل' },
@@ -122,6 +124,7 @@ export default function AdminDashboard() {
       <main className="admin-main">
         {tab === 'settings' && <SettingsTab />}
         {tab === 'leads' && <LeadsTab />}
+        {tab === 'visitors' && <VisitorsTab />}
         {tab === 'guardrails' && <GuardrailsTab />}
         {tab === 'knowledge' && <KnowledgeTab />}
         {tab === 'logs' && <LogsTab />}

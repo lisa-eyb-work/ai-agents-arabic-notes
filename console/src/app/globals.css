@@ -473,3 +473,18 @@ button, input, textarea, select {
   background: var(--brand-soft);
 }
 .handoff-card .lead-head span { color: var(--text-soft); font-size: 0.82rem; }
+
+/* سطر الخصوصية تحت خانة الكتابة — الإشعار لازم يبان مش يتخبى */
+.privacy-line {
+  font-size: 0.68rem;
+  color: var(--text-faint);
+  line-height: 1.6;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  display: block;
+  text-align: center;
+}
+.privacy-line span { display: block; }
+.privacy-line a { display: inline-block; margin-top: 2px; }
+.privacy-line a { color: var(--text-soft); text-decoration: underline; }

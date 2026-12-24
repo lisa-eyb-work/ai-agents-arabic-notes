@@ -68,10 +68,33 @@ CREATE TABLE IF NOT EXISTS conversations (
   created_at     TEXT    NOT NULL DEFAULT (datetime('now')),
   last_seen_at   TEXT    NOT NULL DEFAULT (datetime('now')),
   message_count  INTEGER NOT NULL DEFAULT 0,   -- عدد رسائل الزائر (مش ردود الوكيل)
-  country        TEXT                          -- كود الدولة من Cloudflare (اختياري، للتشخيص)
+  country        TEXT,                         -- كود الدولة من Cloudflare (اختياري، للتشخيص)
+  visitor_id     TEXT,                         -- صاحب المحادثة (شوف جدول visitors)
+  referrer       TEXT                          -- مصدر الزيارة
 );
 CREATE INDEX IF NOT EXISTS idx_conversations_ip      ON conversations (ip_hash, created_at);
 CREATE INDEX IF NOT EXISTS idx_conversations_seen    ON conversations (last_seen_at);
+CREATE INDEX IF NOT EXISTS idx_conversations_visitor ON conversations (visitor_id);
+
+-- ---------------------------------------------------------------------------
+-- visitors: الزائر الواحد — بيجمع محادثاته كلها في ملف واحد.
+--
+-- الهوية كوكي أول-طرف (eyb_vid) مدتها سنة، مش IP: الـIP بيتغير والـIP الخام
+-- بيانات شخصية مش محتاجينها. الـIP بيتخزن مشفّر كمرجع تقني بس.
+-- الإشعار ظاهر للزائر، وصفحة الخصوصية بتقول إن الزيارات بتتربط ببعضها.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS visitors (
+  id            TEXT    PRIMARY KEY,          -- معرّف عشوائي في الكوكي
+  ip_hash       TEXT    NOT NULL,             -- SHA-256 + ملح (مش IP خام)
+  first_seen    TEXT    NOT NULL DEFAULT (datetime('now')),
+  last_seen     TEXT    NOT NULL DEFAULT (datetime('now')),
+  sessions      INTEGER NOT NULL DEFAULT 0,   -- عدد مرات الرجوع
+  conversations INTEGER NOT NULL DEFAULT 0,   -- عدد المحادثات
+  country       TEXT,
+  city          TEXT,
+  referrer      TEXT                          -- مصدر أول زيارة (لينكدإن/جوجل/مباشر)
+);
+CREATE INDEX IF NOT EXISTS idx_visitors_last_seen ON visitors (last_seen);
 
 -- ---------------------------------------------------------------------------
 -- messages: كل رسالة (الزائر والوكيل) في سطر.

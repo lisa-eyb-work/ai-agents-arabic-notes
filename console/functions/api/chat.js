@@ -20,6 +20,7 @@ import { parseRules, checkInput, checkOutput, REFUSAL_TEXT } from '../lib/guardr
 import { buildMessages } from '../lib/prompt.js';
 import { callModel } from '../lib/provider.js';
 import { parseAssistantReply, buildConversationSummary, buildWhatsAppUrl } from '../lib/leads.js';
+import { ensureVisitor, geoFromRequest } from '../lib/visitors.js';
 
 /** رقم واتساب الشركة المنشور على الموقع. */
 const WHATSAPP_NUMBER = '201150466277';
@@ -55,10 +56,17 @@ export async function onRequestPost(context) {
   }
 
   const ipHash = await sha256Hex(`${env.IP_SALT || ''}:${clientIp(request)}`);
+  const visitor = await ensureVisitor(db, request, env, {
+    ipHash,
+    ...geoFromRequest(request),
+    referrer: request.headers.get('referer') || null,
+  });
+  // العدّاد على الزائر: نفس الشخص بيفتح الصفحة كذا مرة ما بيستهلكش الحد مرتين
+  const rateKey = `v:${visitor.visitorId}`;
 
   /* ---------------------- ٢) حد الرسائل ---------------------- */
   const gate = await checkAndBump(db, {
-    ipHash,
+    ipHash: rateKey,
     perIpLimit: Number(settings.daily_message_limit) || 30,
     globalLimit: Number(settings.global_daily_limit) || 0,
   });
@@ -77,7 +85,9 @@ export async function onRequestPost(context) {
   const conversation = await resolveConversation(db, {
     requestedId: typeof body.conversationId === 'string' ? body.conversationId : null,
     ipHash,
+    visitorId: visitor.visitorId,
     country: request.headers.get('cf-ipcountry') || null,
+    referrer: request.headers.get('referer') || null,
   });
   if (conversation.message_count >= MAX_MESSAGES_PER_CONVERSATION) {
     return fail(
@@ -244,7 +254,7 @@ export async function onRequest() {
  * فحص ملكية المحادثة مهم: من غيره حد يقدر يبعت conversationId بتاع حد
  * تاني ويقرأ سياقه أو يكمّل مكانه.
  */
-async function resolveConversation(db, { requestedId, ipHash, country }) {
+async function resolveConversation(db, { requestedId, ipHash, visitorId, country, referrer }) {
   if (requestedId) {
     const existing = await db
       .prepare('SELECT id, message_count FROM conversations WHERE id = ? AND ip_hash = ?')
@@ -255,11 +265,15 @@ async function resolveConversation(db, { requestedId, ipHash, country }) {
   const id = crypto.randomUUID();
   await db
     .prepare(
-      `INSERT INTO conversations (id, ip_hash, country, created_at, last_seen_at)
-       VALUES (?, ?, ?, datetime('now'), datetime('now'))`
+      `INSERT INTO conversations (id, ip_hash, country, visitor_id, referrer, created_at, last_seen_at)
+       VALUES (?, ?, ?, ?, ?, datetime('now'), datetime('now'))`
     )
-    .bind(id, ipHash, country)
+    .bind(id, ipHash, country, visitorId ?? null, referrer ?? null)
     .run();
+  // عدّاد محادثات الزائر
+  if (visitorId) {
+    await db.prepare('UPDATE visitors SET conversations = conversations + 1 WHERE id = ?').bind(visitorId).run();
+  }
   return { id, message_count: 0 };
 }
 

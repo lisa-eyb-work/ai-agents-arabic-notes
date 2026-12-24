@@ -279,6 +279,10 @@ export default function ChatApp() {
               </button>
             </div>
           )}
+          <div className="privacy-line">
+            <span>بنحتفظ بالمحادثة ونراجعها آليًا لتحسين دقة الردود، وبنستخدم بيانات تقنية عن الاستخدام.</span>
+            <a href="/privacy/">سياسة الخصوصية</a>
+          </div>
           <div className="chat-meta">
             <span className="only-desktop" style={{ color: 'var(--text-faint)' }}>
               Enter يبعت · Shift+Enter سطر جديد

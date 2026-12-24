@@ -11,6 +11,7 @@
 import { json, fail, clientIp, sha256Hex, todayUtc } from '../lib/http.js';
 import { getSettings } from '../lib/settings.js';
 import { peek } from '../lib/rate-limit.js';
+import { ensureVisitor, geoFromRequest } from '../lib/visitors.js';
 
 /** تنبيه ثابت فوق الشات — مطلوب من أحمد، ومش إعداد. */
 const DEMO_NOTICE =
@@ -28,10 +29,17 @@ export async function onRequestGet(context) {
     });
   }
 
-  // تشفير الـIP قبل استخدامه كمفتاح عداد — القاعدة مش بتشوف IP خام
+  // الزائر: هوية واحدة بين المحادثات. الـIP بيتخزن مشفّر بس.
   const ipHash = await sha256Hex(`${env.IP_SALT || ''}:${clientIp(request)}`);
-  const used = await peek(env.DB, ipHash, todayUtc());
-  const limit = Number(settings.daily_message_limit) || 30;
+  const geo = geoFromRequest(request);
+  const referrer = request.headers.get('referer') || null;
+  const visitor = await ensureVisitor(env.DB, request, env, { ipHash, ...geo, referrer });
+
+  // العدّاد بقى على الزائر مش على الجلسة — فتح وقفل الصفحة ما يلفّش على الحد
+  const used = await peek(env.DB, `v:${visitor.visitorId}`, todayUtc());
+  const limit = Number(settings.daily_message_limit) || 35;
+
+  const headers = visitor.setCookie ? { 'set-cookie': visitor.setCookie } : {};
 
   return json({
     ok: true,
@@ -44,5 +52,5 @@ export async function onRequestGet(context) {
     // وضع الديمو: الردود جاهزة من غير موديل — بيبان في الهيدر بدل ما يبان كخطأ
     demoMode: settings.provider === 'mock',
     contact: { email: 'info@eybtech.com', phone: '01150466277' },
-  });
+  }, 200, headers);
 }
