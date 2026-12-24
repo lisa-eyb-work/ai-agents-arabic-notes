@@ -37,10 +37,13 @@ export const PROVIDER_PRESETS = {
     keyEnv: 'AI_API_KEY',
   },
   gemini: {
-    label: 'Google AI Studio (واجهة متوافقة مع OpenAI)',
-    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
-    model: 'gemini-2.0-flash',
-    keyEnv: 'AI_API_KEY',
+    // واجهة Gemini المتوافقة مع OpenAI. الكود بيشيل الشرطة الأخيرة من
+    // base_url وبيضيف /chat/completions، فالشكلين شغالين.
+    // الموديل من قائمة موديلات Gemini الرسمية (مقروءة 25 ديسمبر 2026).
+    label: 'Google AI Studio — Gemini (متوافق مع OpenAI)',
+    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/',
+    model: 'gemini-3.8-flash',
+    keyEnv: 'GEMINI_API_KEY',
   },
   custom: {
     label: 'مزوّد تاني (OpenAI-compatible)',

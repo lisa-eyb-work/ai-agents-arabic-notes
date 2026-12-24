@@ -77,21 +77,24 @@ export default function LogsTab() {
       {stats && (
         <div className="stat-grid" style={{ marginBottom: 18 }}>
           <div className="stat">
-            <div className="stat-label">محادثات</div>
+            <div className="stat-label">إجمالي المحادثات</div>
             <div className="stat-value">{formatNumber(stats.totals.conversations)}</div>
+            <div className="stat-label">كل المحادثات من البداية</div>
           </div>
           <div className="stat">
             <div className="stat-label">رسايل النهاردة</div>
             <div className="stat-value">{formatNumber(stats.today.messages)}</div>
+            <div className="stat-label">زائر + وكيل</div>
           </div>
           <div className="stat">
-            <div className="stat-label">مستخدمين النهاردة</div>
-            <div className="stat-value">{formatNumber(stats.limits.usedToday)}</div>
-            <div className="stat-label">من سقف {formatNumber(stats.limits.perIp)} لكل IP</div>
+            <div className="stat-label">رسايل الزوار النهاردة</div>
+            <div className="stat-value">{formatNumber(stats.today.userMessages)}</div>
+            <div className="stat-label">اللي اتحسبت على الحد</div>
           </div>
           <div className="stat">
-            <div className="stat-label">توكنز النهاردة</div>
-            <div className="stat-value">{formatNumber(stats.today.tokens)}</div>
+            <div className="stat-label">اترفض بالحماية النهاردة</div>
+            <div className="stat-value">{formatNumber(stats.today.blocked)}</div>
+            <div className="stat-label">إنبوت أو أوت بوت</div>
           </div>
         </div>
       )}

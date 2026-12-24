@@ -21,10 +21,18 @@
 | `groq` | `https://api.groq.com/openai/v1` | `openai/gpt-oss-120b` |
 | `openai` | `https://api.openai.com/v1` | `gpt-4o-mini` |
 | `openrouter` | `https://openrouter.ai/api/v1` | `meta-llama/llama-3.3-70b-instruct:free` |
-| `gemini` | `https://generativelanguage.googleapis.com/v1beta/openai` | `gemini-2.0-flash` |
+| `gemini` | `https://generativelanguage.googleapis.com/v1beta/openai/` | `gemini-3.8-flash` |
 | `custom` | — | — |
 
 القيم دي اقتراحات بتتملا في الفورم، وكلها قابلة للتعديل. تغيير المزوّد مش محتاج نشر.
+
+## Gemini (بديل لو Groq اتأخر)
+
+- **الـBase URL:** `https://generativelanguage.googleapis.com/v1beta/openai/`
+- **الموديل الافتراضي:** `gemini-3.8-flash` (من قائمة موديلات Gemini الرسمية، مقروءة 25 ديسمبر 2026؛ ومنها كذلك `gemini-3.5-flash-lite` و`gemini-4-neon` و`gemini-4-carbon`).
+- **المفتاح:** Google AI Studio بيدّي مفتاح لـGemini API. لو حطيته في متغير اسمه `GEMINI_API_KEY`، غيّر خانة «اسم متغير المفتاح» في اللوحة لـ`GEMINI_API_KEY`؛ ولو سميته `AI_API_KEY` سيب الخانة زي ما هي.
+- **الاستخدام:** اختار Gemini من قائمة المزوّد في اللوحة (بيملا الـBase URL والموديل)، احفظ، وابعت رسالة تجربة.
+- **ملاحظة:** Gemini بيرفض طلبات فيها `reasoning_effort: minimal` على بعض موديلات الجيل الرابع، والتطبيق مش بيبعت الحقل ده أصلًا — فمفيش مشكلة.
 
 ## المفتاح
 
