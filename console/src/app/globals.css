@@ -398,6 +398,9 @@ button, input, textarea, select {
 .login-card h1 { font-size: 1.1rem; margin: 0 0 4px; }
 .login-card p { color: var(--text-faint); font-size: 0.84rem; margin: 0 0 22px; }
 
+/* إظهار/إخفاء حسب حجم الشاشة — بيستخدم في نصوص الهيدر والتلميحات */
+.only-mobile { display: none; }
+
 /* --------------------------------- الموبايل ------------------------------ */
 
 @media (max-width: 760px) {
@@ -419,4 +422,12 @@ button, input, textarea, select {
   .section { padding: 16px; }
   .table th:nth-child(3), .table td:nth-child(3) { display: none; }
   .bubble { max-width: 90%; }
+  .only-desktop { display: none; }
+  .only-mobile { display: inline; }
+  /* الهيدر على الموبايل: عدّاد الرسايل وزر «محادثة جديدة» بيكتفوا بسطر واحد */
+  .chat-head { padding: 12px 14px; gap: 10px; }
+  .chat-sub { font-size: 0.72rem; }
+  .chat-title { font-size: 0.95rem; }
+  .chat-meta { font-size: 0.7rem; flex-wrap: wrap; gap: 4px 10px; }
+  .composer textarea { min-height: 44px; padding: 10px 12px; }
 }

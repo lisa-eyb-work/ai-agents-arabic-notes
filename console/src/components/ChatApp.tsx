@@ -140,8 +140,12 @@ export default function ChatApp() {
           <div className="chat-avatar" aria-hidden="true">EYB</div>
           <div>
             <div className="chat-title">{config?.agentName ?? 'مساعد EYB Tech'}</div>
+            {/* على الموبايل سطر قصير — السطر الطويل كان بيتكسر بشكل مش حلو */}
             <div className="chat-sub">
-              {config?.providerConfigured === false ? 'المزوّد مش مضبوط بعد' : 'مساعد آلي — بيرد في ثواني'}
+              <span className="only-desktop">
+                {config?.providerConfigured === false ? 'المزوّد مش مضبوط بعد' : 'مساعد آلي — بيرد في ثواني'}
+              </span>
+              <span className="only-mobile">مساعد آلي</span>
             </div>
           </div>
           <div style={{ marginInlineStart: 'auto', display: 'flex', gap: 8, alignItems: 'center' }}>
@@ -192,7 +196,7 @@ export default function ChatApp() {
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 onKeyDown={onKeyDown}
-                placeholder="اكتب سؤالك… (Enter يبعت، Shift+Enter سطر جديد)"
+                placeholder="اكتب سؤالك…"
                 maxLength={2000}
                 rows={1}
                 aria-label="رسالتك"
@@ -203,6 +207,9 @@ export default function ChatApp() {
             </div>
           )}
           <div className="chat-meta">
+            <span className="only-desktop" style={{ color: 'var(--text-faint)' }}>
+              Enter يبعت · Shift+Enter سطر جديد
+            </span>
             <span>
               للتواصل الفعلي: <a href="mailto:info@eybtech.com">info@eybtech.com</a> ·{' '}
               <a href="tel:+201150466277">01150466277</a>
