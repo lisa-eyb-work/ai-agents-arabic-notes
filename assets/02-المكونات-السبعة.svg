@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="'Noto Sans Arabic','Segoe UI','Tahoma',sans-serif">
+<rect width="1000" height="560" fill="#ffffff"/>
+<defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker></defs>
+<text x="500.0" y="52" text-anchor="middle" font-size="28" fill="#0f172a" direction="rtl">المكونات السبعة لتصميم AI Agent</text>
+<text x="500.0" y="82" text-anchor="middle" font-size="15" fill="#94a3b8" direction="rtl">Seven Building Blocks — من الفيديو ٢</text>
+<rect x="660" y="120" width="280" height="110" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="918" y="158" text-anchor="middle" font-size="20" fill="#60a5fa">١</text>
+<text x="800.0" y="164" text-anchor="middle" font-size="21" fill="#0f172a" direction="rtl">طبقة الذكاء</text>
+<text x="800.0" y="200" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">الموديل المناسب للمهمة</text>
+<rect x="345" y="120" width="280" height="110" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+<text x="603" y="158" text-anchor="middle" font-size="20" fill="#4ade80">٢</text>
+<text x="485.0" y="164" text-anchor="middle" font-size="21" fill="#0f172a" direction="rtl">الذاكرة</text>
+<text x="485.0" y="200" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">قصيرة / طويلة المدى</text>
+<rect x="30" y="120" width="280" height="110" rx="14" fill="#fefce8" stroke="#facc15" stroke-width="2"/>
+<text x="288" y="158" text-anchor="middle" font-size="20" fill="#facc15">٣</text>
+<text x="170.0" y="164" text-anchor="middle" font-size="21" fill="#0f172a" direction="rtl">الأدوات</text>
+<text x="170.0" y="200" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">إيميل، بحث، حساب</text>
+<rect x="660" y="250" width="280" height="110" rx="14" fill="#faf5ff" stroke="#c084fc" stroke-width="2"/>
+<text x="918" y="288" text-anchor="middle" font-size="20" fill="#c084fc">٤</text>
+<text x="800.0" y="294" text-anchor="middle" font-size="21" fill="#0f172a" direction="rtl">التحقق من الـ Output</text>
+<text x="800.0" y="330" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">JSON schema قبل الاستخدام</text>
+<rect x="345" y="250" width="280" height="110" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="603" y="288" text-anchor="middle" font-size="20" fill="#fb923c">٥</text>
+<text x="485.0" y="294" text-anchor="middle" font-size="21" fill="#0f172a" direction="rtl">التحكم والمنطق</text>
+<text x="485.0" y="330" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">routing بدل ترك القرار كله</text>
+<rect x="30" y="250" width="280" height="110" rx="14" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+<text x="288" y="288" text-anchor="middle" font-size="20" fill="#f87171">٦</text>
+<text x="170.0" y="294" text-anchor="middle" font-size="21" fill="#0f172a" direction="rtl">الاسترجاع</text>
+<text x="170.0" y="330" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">retry وfallback وerror handling</text>
+<rect x="660" y="380" width="280" height="110" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="918" y="418" text-anchor="middle" font-size="20" fill="#34d399">٧</text>
+<text x="800.0" y="424" text-anchor="middle" font-size="21" fill="#0f172a" direction="rtl">الموافقة البشرية</text>
+<text x="800.0" y="460" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">human in the loop للأكشنز الحساسة</text>
+<rect x="660" y="380" width="280" height="110" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="800.0" y="431.0" text-anchor="middle" font-size="22" fill="#0f172a" direction="rtl">كلهم مع بعض</text>
+<text x="800.0" y="457.0" text-anchor="middle" font-size="15" fill="#64748b">ناقص واحد = ديمو</text>
+</svg>

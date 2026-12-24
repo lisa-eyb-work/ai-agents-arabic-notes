@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" font-family="'Noto Sans Arabic','Segoe UI','Tahoma',sans-serif">
+<rect width="1000" height="620" fill="#ffffff"/>
+<defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker></defs>
+<text x="500.0" y="52" text-anchor="middle" font-size="28" fill="#0f172a" direction="rtl">دورة شغل الوكيل: هدف → تخطيط → تنفيذ → نتيجة</text>
+<text x="500.0" y="82" text-anchor="middle" font-size="15" fill="#94a3b8" direction="rtl">AI Agent Loop — من الفيديو ١</text>
+<rect x="770" y="140" width="190" height="96" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="865.0" y="184.0" text-anchor="middle" font-size="22" fill="#0f172a" direction="rtl">هدف</text>
+<text x="865.0" y="210.0" text-anchor="middle" font-size="15" fill="#64748b">اللي بتطلبه منه</text>
+<rect x="520" y="140" width="190" height="96" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+<text x="615.0" y="184.0" text-anchor="middle" font-size="22" fill="#0f172a" direction="rtl">تخطيط</text>
+<text x="615.0" y="210.0" text-anchor="middle" font-size="15" fill="#64748b">قسّم الهدف لخطوات</text>
+<rect x="270" y="140" width="190" height="96" rx="14" fill="#fefce8" stroke="#facc15" stroke-width="2"/>
+<text x="365.0" y="184.0" text-anchor="middle" font-size="22" fill="#0f172a" direction="rtl">تنفيذ بأداة</text>
+<text x="365.0" y="210.0" text-anchor="middle" font-size="15" fill="#64748b">بحث / حساب / إرسال</text>
+<line x1="770" y1="188.0" x2="710" y2="188.0" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<line x1="520" y1="188.0" x2="460" y2="188.0" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="270" y="320" width="190" height="96" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="365.0" y="364.0" text-anchor="middle" font-size="22" fill="#0f172a" direction="rtl">نتيجة</text>
+<text x="365.0" y="390.0" text-anchor="middle" font-size="15" fill="#64748b">داتا راجعة من الأداة</text>
+<line x1="365.0" y1="236" x2="365" y2="320" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="500" y="320" width="210" height="96" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="605.0" y="376.0" text-anchor="middle" font-size="22" fill="#0f172a" direction="rtl">النتيجة سليمة؟</text>
+<line x1="460" y1="368" x2="500" y2="368" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<text x="480" y="356" text-anchor="middle" font-size="13" fill="#475569" direction="rtl"></text>
+<rect x="760" y="320" width="200" height="96" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="860.0" y="364.0" text-anchor="middle" font-size="22" fill="#0f172a" direction="rtl">رد نهائي</text>
+<text x="860.0" y="390.0" text-anchor="middle" font-size="15" fill="#64748b">للمستخدم</text>
+<line x1="710" y1="368" x2="760" y2="368" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<text x="735" y="356" text-anchor="middle" font-size="14" fill="#16a34a" direction="rtl">أيوه</text>
+<rect x="500" y="480" width="210" height="96" rx="14" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+<text x="605.0" y="524.0" text-anchor="middle" font-size="22" fill="#0f172a" direction="rtl">إعادة تخطيط</text>
+<text x="605.0" y="550.0" text-anchor="middle" font-size="15" fill="#64748b">Replan: خطة تانية</text>
+<line x1="605" y1="416" x2="605" y2="480" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<text x="628" y="452" text-anchor="middle" font-size="14" fill="#dc2626" direction="rtl">لأ</text>
+<path d="M 500 528 L 615 528 L 615 300 L 615 236" fill="none" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<text x="700" y="540" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">يرجع يخطط من جديد بدل ما يستسلم</text>
+<text x="500" y="600" text-anchor="middle" font-size="15" fill="#334155" direction="rtl">من غير إعادة التخطيط، أول خطأ بيوقف الوكيل — وده الفرق بين وكيل شغال وديمو.</text>
+</svg>
