@@ -1,0 +1,12 @@
+# أسرار — .env بيتعمل من .env.example ويفضل محلي
+.env
+.env.local
+
+# بايثون
+.venv/
+__pycache__/
+*.pyc
+
+# مخرجات تجريبية
+out.txt
+*.sqlite3
