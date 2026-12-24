@@ -46,13 +46,21 @@ ai-agents-arabic-notes/
 ```bash
 cd console
 npm install
-cp .dev.vars.example .dev.vars     # حط القيم
+cp .env.example .dev.vars          # حط القيم (القالب اسمه .env.example)
 npm run db:local                    # ينشئ قاعدة D1 محلية
 npm run dev                         # build + wrangler pages dev على 8788
 ```
 
 من غير مفتاح API: `node scripts/mock-provider.mjs` في تيرمنال تاني، وبعدها من اللوحة حط
 Base URL = `http://127.0.0.1:8899/v1`. (ردود ثابتة — مش موديل حقيقي.)
+
+## الاختبارات
+
+```bash
+npm test        # ٣٨ اختبار، من غير مفتاح API ومن غير قاعدة بيانات
+```
+
+التفاصيل (إيه اللي مغطّى وإيه اللي لأ، وإزاي الـD1 والمزوّد بيتقلّدوا) في [`docs/testing.md`](docs/testing.md). نفس الاختبارات بتشتغل في GitHub Actions على كل push على main.
 
 ## النشر
 

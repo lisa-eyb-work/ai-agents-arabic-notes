@@ -7,7 +7,7 @@
 ```bash
 cd console
 npm install
-cp .dev.vars.example .dev.vars      # وحط القيم
+cp .env.example .dev.vars           # وحط القيم — wrangler بيقرا .dev.vars، والقالب في الريبو اسمه .env.example
 npm run db:local                     # بينشئ قاعدة D1 محلية ويطبق schema.sql
 ```
 
@@ -43,6 +43,7 @@ npm run dev:ui    # next dev على 3000
 | `npm run db:local` | يطبق `schema.sql` على D1 المحلية |
 | `npm run hash` | بصمة SHA-256 لكلمة سر الأدمن |
 | `npm run build` | ستاتيك export في `out/` |
+| `npm test` | ٣٨ اختبار على دوال Pages — من غير قاعدة ولا مفتاح (شوف [testing.md](testing.md)) |
 
 ## ملاحظات
 
