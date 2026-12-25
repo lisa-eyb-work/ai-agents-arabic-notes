@@ -423,9 +423,15 @@ button, input, textarea, select {
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
   .admin-main { padding: 16px 12px 48px; }
-  .admin-top { padding: 0 12px; }
-  .admin-top-inner { height: 56px; }
+  .admin-top { padding: 8px 12px; }
+  /* الهيدر على الموبايل: العنوان سطر كامل، والأزرار سطر تحته.
+     قبل كده كانوا في سطر واحد بارتفاع ثابت فكانوا بيدخلوا في بعض. */
+  .admin-top-inner { height: auto; flex-wrap: wrap; gap: 8px 10px; }
+  .admin-brand { flex: 1 1 100%; }
+  .admin-actions { margin-inline-start: 0; flex: 1 1 100%; flex-wrap: wrap; gap: 8px; }
+  .admin-actions .badge { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .tabs { padding: 0 8px; }
+  .tabs-inner { margin: 0; }
   .section { padding: 16px; }
   .table th:nth-child(3), .table td:nth-child(3) { display: none; }
   .bubble { max-width: 90%; }

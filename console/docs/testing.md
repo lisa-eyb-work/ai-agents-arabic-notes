@@ -5,7 +5,7 @@
 ```bash
 cd console
 npm ci
-npm test          # ٣٨ اختبار، من غير مفتاح API ومن غير إنترنت
+npm test          # ٦٤ اختبار، من غير مفتاح API ومن غير إنترنت
 ```
 
 الأمر بيشغّل `node --test` على `tests/**/*.test.js` — مفيش Jest ولا Vitest ولا اعتماد زيادة: الـ test runner جوه Node.

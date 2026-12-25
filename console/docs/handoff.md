@@ -31,9 +31,9 @@ stays open, so they can keep talking or jump to WhatsApp.
 This is deliberate: the moment of failure is the hottest moment in the funnel.
 A "temporary problem" bubble alone throws it away.
 
-Verified live on 25 Dec 2026 by forcing `model=model-does-not-exist`: the reply
-came back as `provider_error`, and the card rendered with
-`handoff.email = info@eybtech.com` and a summary built from the visitor's text.
+Covered by `tests/chat.test.js` ("مزوّد مش متاح"): a failing provider returns
+HTTP 502 with `error: 'provider_error'`, the visitor-facing message carries
+`info@eybtech.com`, and the provider key never appears in the response body.
 
 ## The saved link (return path)
 
