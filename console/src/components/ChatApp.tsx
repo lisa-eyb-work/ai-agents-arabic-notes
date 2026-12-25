@@ -1,5 +1,8 @@
 'use client';
 
+import { parseBlocks } from '@/lib/markdown';
+import type { Block, Inline } from '@/lib/markdown';
+
 /**
  * الشات العام — المكوّن الوحيد في الصفحة الرئيسية.
  *
@@ -21,18 +24,46 @@ const CONVERSATION_KEY = 'eyb_chat_conversation';
 
 
 /**
- * عرض نص الرد: النموذج أحيانًا بيرجّع ماركداون (**عريض**، *مائل*، `كود`)
- * والمتصفح ما بيفهمهوش، فكانت النجوم بتظهر حرفيًا في فقاعة الشات.
- * هنا بنحوّل **العريض** لـ<strong> وبنشيل أي نجوم أو باكتات سايبة،
- * من غير ما نستخدم innerHTML (أمانًا من أي حقن).
+ * رسم رد الوكيل من غير أي HTML خام.
+ *
+ * المحلّل (src/lib/markdown.js) بيرجّع بلوكات بيانات، وهنا بنحوّلها لعناصر
+ * React. يعني أي <script> في الرد بيتعرض نص عادي، مش بيتنفّذ.
+ * اللينكات بتفتح في تاب جديد وrel="noopener noreferrer" عشان الصفحة
+ * اللي بتفتح ما تقدرش تلعب في تاب الشات.
  */
-function renderRich(text: string) {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
-  return parts.map((part, i) => {
-    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-      return <strong key={i}>{part.slice(2, -2)}</strong>;
+function renderInlines(nodes: Inline[], keyPrefix: string) {
+  return nodes.map((node, i) => {
+    const key = `${keyPrefix}-${i}`;
+    if (node.type === 'strong') return <strong key={key}>{node.text}</strong>;
+    if (node.type === 'code') return <code key={key}>{node.text}</code>;
+    if (node.type === 'link') {
+      return (
+        <a key={key} href={node.href} target="_blank" rel="noopener noreferrer">
+          {node.text}
+        </a>
+      );
     }
-    return <span key={i}>{part.replace(/\*\*?|`/g, '')}</span>;
+    return <span key={key}>{node.text}</span>;
+  });
+}
+
+function renderMessage(text: string) {
+  return parseBlocks(text).map((block, i) => {
+    if (block.type === 'h') {
+      const Tag = (block.level <= 2 ? 'h3' : 'h4') as 'h3' | 'h4';
+      return <Tag key={i} className="md-h">{renderInlines(block.inlines, `h${i}`)}</Tag>;
+    }
+    if (block.type === 'ul' || block.type === 'ol') {
+      const Tag = block.type === 'ul' ? 'ul' : 'ol';
+      return (
+        <Tag key={i} className="md-list">
+          {block.items.map((item, j) => (
+            <li key={j}>{renderInlines(item, `l${i}-${j}`)}</li>
+          ))}
+        </Tag>
+      );
+    }
+    return <p key={i} className="md-p">{renderInlines(block.inlines, `p${i}`)}</p>;
   });
 }
 
@@ -233,7 +264,7 @@ export default function ChatApp() {
         <div className="chat-body" ref={bodyRef}>
           {turns.map((turn) => (
             <div key={turn.id} className={`msg ${turn.role === 'user' ? 'msg-user' : 'msg-agent'}`}>
-              <div className="bubble">{renderRich(turn.text)}</div>
+              <div className="bubble">{renderMessage(turn.text)}</div>
             </div>
           ))}
           {sending && (
