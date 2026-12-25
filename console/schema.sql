@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS settings (
 
   -- شكل الوكيل في الصفحة العامة
   agent_name          TEXT    NOT NULL DEFAULT 'مساعد EYB Tech',
+  welcome_message_b   TEXT,   -- سطر الافتتاحية الثاني في اختبار A/B (NULL = الاختبار مقفول)
   welcome_message     TEXT    NOT NULL DEFAULT 'أهلاً بيك في EYB Tech.
 اسألني عن خدماتنا، طريقة شغلنا، أو إزاي تبدأ مشروع.',
 
@@ -71,7 +72,8 @@ CREATE TABLE IF NOT EXISTS conversations (
   country        TEXT,                         -- كود الدولة من Cloudflare (اختياري، للتشخيص)
   visitor_id     TEXT,                         -- صاحب المحادثة (شوف جدول visitors)
   referrer       TEXT,                         -- مصدر الزيارة
-  return_token   TEXT                          -- توكن اللينك المحفوظ (شوف api/resume.js)
+  return_token   TEXT,                         -- توكن اللينك المحفوظ (شوف api/resume.js)
+  variant        TEXT                          -- نسخة اختبار الافتتاحية (a/b)
 );
 CREATE INDEX IF NOT EXISTS idx_conversations_ip      ON conversations (ip_hash, created_at);
 CREATE INDEX IF NOT EXISTS idx_conversations_seen    ON conversations (last_seen_at);
@@ -94,7 +96,8 @@ CREATE TABLE IF NOT EXISTS visitors (
   conversations INTEGER NOT NULL DEFAULT 0,   -- عدد المحادثات
   country       TEXT,
   city          TEXT,
-  referrer      TEXT                          -- مصدر أول زيارة (لينكدإن/جوجل/مباشر)
+  referrer      TEXT,                         -- مصدر أول زيارة (لينكدإن/جوجل/مباشر)
+  variant       TEXT                          -- نسخة اختبار الافتتاحية: a أو b (ثابتة للزائر)
 );
 CREATE INDEX IF NOT EXISTS idx_visitors_last_seen ON visitors (last_seen);
 

@@ -39,19 +39,29 @@ export async function ensureVisitor(db, request, env, { ipHash, country, city, r
       )
       .bind(country ?? null, city ?? null, referrer ?? null, existing)
       .run();
-    return { visitorId: existing, setCookie: null, hadCookie: true };
+    // نسخة الاختبار بتتقرأ من صف الزائر — الزائر بيثبت على نسخة واحدة
+    let variant = 'a';
+    try {
+      const row = await db.prepare('SELECT variant FROM visitors WHERE id = ?').bind(existing).first();
+      if (row && (row.variant === 'a' || row.variant === 'b')) variant = row.variant;
+    } catch {
+      // العمود لسه مش موجود (قاعدة قديمة) — منكمل بالنسخة a
+    }
+    return { visitorId: existing, setCookie: null, hadCookie: true, variant };
   }
 
   const id = crypto.randomUUID();
+  // اختبار A/B: الزائر الجديد بياخد نسخة عشوائية ٥٠/٥٠ ويثبت عليها
+  const variant = crypto.getRandomValues(new Uint8Array(1))[0] < 128 ? 'a' : 'b';
   await db
     .prepare(
-      `INSERT INTO visitors (id, ip_hash, first_seen, last_seen, sessions, conversations, country, city, referrer)
-       VALUES (?, ?, datetime('now'), datetime('now'), 1, 0, ?, ?, ?)`
+      `INSERT INTO visitors (id, ip_hash, first_seen, last_seen, sessions, conversations, country, city, referrer, variant)
+       VALUES (?, ?, datetime('now'), datetime('now'), 1, 0, ?, ?, ?, ?)`
     )
-    .bind(id, ipHash, country ?? null, city ?? null, referrer ?? null)
+    .bind(id, ipHash, country ?? null, city ?? null, referrer ?? null, variant)
     .run();
 
-  return { visitorId: id, setCookie: visitorCookie(id, { secure }), hadCookie: false };
+  return { visitorId: id, setCookie: visitorCookie(id, { secure }), hadCookie: false, variant };
 }
 
 /** هاش الـIP بنفس طريقة بقية المشروع. */

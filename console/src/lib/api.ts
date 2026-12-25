@@ -111,6 +111,7 @@ export type Lead = {
 export type Settings = {
   agentName: string;
   welcomeMessage: string;
+  welcomeMessageB?: string | null;
   systemPrompt: string;
   provider: string;
   baseUrl: string;
@@ -134,6 +135,15 @@ export type Stats = {
   totals: { conversations: number; messages: number };
   limits: { perIp: number; global: number; usedToday: number; globalUsedToday: number };
   provider: { name: string; model: string; keyConfigured: boolean; keyEnv: string };
+  /** قمع التحويل لكل نسخة من اختبار الافتتاحية */
+  funnel?: {
+    variant: string;
+    conversations: number;
+    talked: number;
+    contactRequests: number;
+    leads: number;
+    rate: number;
+  }[];
 };
 
 export type ConversationRow = {

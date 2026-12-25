@@ -68,6 +68,17 @@ export function createFakeD1(options = {}) {
       return { first: () => (count === undefined ? null : { count }) };
     }
 
+    // نسخة اختبار A/B للزائر (شوف functions/lib/visitors.js)
+    if (sql.startsWith('SELECT variant FROM visitors WHERE id = ?')) {
+      const row = state.visitors?.find((v) => v.id === args[0]);
+      return { first: () => (row ? { variant: row.variant ?? 'a' } : null) };
+    }
+    if (sql.startsWith('DELETE FROM conversations WHERE created_at <')) {
+      const before = state.conversations.length;
+      state.conversations = [];
+      return { run: () => ({ success: true, meta: { changes: before } }) };
+    }
+
     /* ----------------------------- conversations ---------------------------- */
     if (sql.startsWith('INSERT INTO conversations')) {
       state.conversations.push({

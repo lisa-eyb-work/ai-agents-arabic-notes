@@ -22,6 +22,7 @@ import { callModel } from '../lib/provider.js';
 import { parseAssistantReply, buildConversationSummary, buildWhatsAppUrl } from '../lib/leads.js';
 import { ensureVisitor, geoFromRequest } from '../lib/visitors.js';
 import { ensureReturnToken, buildResumeUrl } from '../lib/resume.js';
+import { maybePurgeOldData } from '../lib/retention.js';
 
 /** رقم واتساب الشركة المنشور على الموقع. */
 const WHATSAPP_NUMBER = '201150466277';
@@ -122,11 +123,15 @@ export async function onRequestPost(context) {
     );
   }
 
+  // تنظيف كسول: باحتمال ١/٥٠ بنشيل المحادثات الأقدم من ٩٠ يوم (docs/privacy.md)
+  await maybePurgeOldData(db);
+
   /* ------------------------ المحادثة ------------------------ */
   const conversation = await resolveConversation(db, {
     requestedId: typeof body.conversationId === 'string' ? body.conversationId : null,
     ipHash,
     visitorId: visitor.visitorId,
+    variant: visitor.variant ?? null,
     country: request.headers.get('cf-ipcountry') || null,
     referrer: request.headers.get('referer') || null,
   });
@@ -303,7 +308,7 @@ export async function onRequest() {
  * فحص ملكية المحادثة مهم: من غيره حد يقدر يبعت conversationId بتاع حد
  * تاني ويقرأ سياقه أو يكمّل مكانه.
  */
-async function resolveConversation(db, { requestedId, ipHash, visitorId, country, referrer }) {
+async function resolveConversation(db, { requestedId, ipHash, visitorId, variant, country, referrer }) {
   if (requestedId) {
     const existing = await db
       .prepare('SELECT id, message_count FROM conversations WHERE id = ? AND ip_hash = ?')
@@ -314,10 +319,10 @@ async function resolveConversation(db, { requestedId, ipHash, visitorId, country
   const id = crypto.randomUUID();
   await db
     .prepare(
-      `INSERT INTO conversations (id, ip_hash, country, visitor_id, referrer, created_at, last_seen_at)
-       VALUES (?, ?, ?, ?, ?, datetime('now'), datetime('now'))`
+      `INSERT INTO conversations (id, ip_hash, country, visitor_id, referrer, variant, created_at, last_seen_at)
+       VALUES (?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))`
     )
-    .bind(id, ipHash, country, visitorId ?? null, referrer ?? null)
+    .bind(id, ipHash, country, visitorId ?? null, referrer ?? null, variant ?? null)
     .run();
   // عدّاد محادثات الزائر
   if (visitorId) {

@@ -12,6 +12,7 @@ import { json, fail, clientIp, sha256Hex, todayUtc } from '../lib/http.js';
 import { getSettings } from '../lib/settings.js';
 import { peek } from '../lib/rate-limit.js';
 import { ensureVisitor, geoFromRequest } from '../lib/visitors.js';
+import { pickWelcome } from '../lib/ab.js';
 
 /** تنبيه ثابت فوق الشات — مطلوب من أحمد، ومش إعداد. */
 const DEMO_NOTICE =
@@ -52,7 +53,12 @@ export async function onRequestGet(context) {
   return json({
     ok: true,
     agentName: settings.agent_name,
-    welcomeMessage: settings.welcome_message,
+    // اختبار A/B: النسخة b بتظهر بس لو الأدمن كتب لها سطر؛ غير كده الكل بياخد a
+    welcomeMessage: pickWelcome(
+      { welcomeMessage: settings.welcome_message, welcomeMessageB: settings.welcome_message_b },
+      visitor.variant
+    ),
+    variant: visitor.variant,
     demoNotice: DEMO_NOTICE,
     dailyLimit: limit,
     remaining: Math.max(0, limit - used),

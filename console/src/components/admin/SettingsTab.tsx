@@ -114,6 +114,43 @@ export default function SettingsTab() {
         </div>
       )}
 
+
+      {/* قمع التحويل — A/B بيتحسم بأرقام مش بإحساس */}
+      {stats && stats.funnel && stats.funnel.length > 0 && (
+        <div className="card section" style={{ marginBottom: 16 }}>
+          <h3 style={{ marginTop: 0 }}>قمع التحويل (اختبار الافتتاحية)</h3>
+          <div className="table-wrap">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>النسخة</th>
+                  <th>محادثات</th>
+                  <th>اتكلموا</th>
+                  <th>طلبوا تواصل</th>
+                  <th>ليدز</th>
+                  <th>نسبة التحويل</th>
+                </tr>
+              </thead>
+              <tbody>
+                {stats.funnel.map((row) => (
+                  <tr key={row.variant}>
+                    <td>{row.variant === 'b' ? 'ب' : 'أ'}</td>
+                    <td>{formatNumber(row.conversations)}</td>
+                    <td>{formatNumber(row.talked)}</td>
+                    <td>{formatNumber(row.contactRequests)}</td>
+                    <td>{formatNumber(row.leads)}</td>
+                    <td>{row.rate}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="hint" style={{ marginBottom: 0 }}>
+            النسبة = طلبوا تواصل ÷ اللي اتكلموا فعلًا. النسخة (ب) بتظهر للزوار الجدد بس لما السطر التاني مليان.
+          </p>
+        </div>
+      )}
+
       {error && <div className="notice notice-danger" style={{ marginBottom: 14 }}>{error}</div>}
       {saved && <div className="notice notice-ok" style={{ marginBottom: 14 }}>{saved}</div>}
       {form.provider === 'mock' && (
@@ -172,6 +209,20 @@ export default function SettingsTab() {
             maxLength={600}
             style={{ minHeight: 80 }}
           />
+        </div>
+
+        <div className="field">
+          <label htmlFor="welcomeMessageB">رسالة الترحيب — النسخة (ب) لاختبار A/B</label>
+          <textarea
+            id="welcomeMessageB"
+            className="textarea"
+            value={form.welcomeMessageB ?? ''}
+            onChange={(event) => set('welcomeMessageB', event.target.value)}
+            maxLength={600}
+            placeholder="سيبها فاضية لو مش عايز تشغّل الاختبار"
+            style={{ minHeight: 80 }}
+          />
+          <span className="hint">الزائر الجديد بياخد نسخة واحدة ويثبت عليها. نص الزوار هيشوفوا السطر ده.</span>
         </div>
 
         <div className="field" style={{ marginBottom: 0 }}>

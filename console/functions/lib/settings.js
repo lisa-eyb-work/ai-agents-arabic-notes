@@ -12,6 +12,8 @@ import { json } from './http.js';
 export const SETTINGS_FIELDS = {
   agent_name: { type: 'string', max: 80 },
   welcome_message: { type: 'string', max: 600 },
+  // سطر الافتتاحية الثاني في اختبار A/B — اختياري (فاضي = الاختبار مقفول)
+  welcome_message_b: { type: 'string', max: 600, nullable: true },
   system_prompt: { type: 'string', max: 8000 },
   provider: { type: 'string', max: 40 },
   base_url: { type: 'string', max: 200, url: true },
@@ -33,6 +35,7 @@ export function toApiShape(row) {
   return {
     agentName: row.agent_name,
     welcomeMessage: row.welcome_message,
+    welcomeMessageB: row.welcome_message_b ?? null,
     systemPrompt: row.system_prompt,
     provider: row.provider,
     baseUrl: row.base_url,
@@ -55,6 +58,7 @@ export function toApiShape(row) {
 const API_TO_COLUMN = {
   agentName: 'agent_name',
   welcomeMessage: 'welcome_message',
+  welcomeMessageB: 'welcome_message_b',
   systemPrompt: 'system_prompt',
   provider: 'provider',
   baseUrl: 'base_url',
