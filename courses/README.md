@@ -10,6 +10,7 @@
 |---|---|---|---|---|---|---|---|
 | ١ | AI Engineering Full Course — LLMs, RAG, LangChain, LangGraph, AI Agents | [neonlearn](https://www.youtube.com/channel/UCGMRROa0-RfC9mTDyI3DVhQ) | 8:31:32 | ٦٥ فصل | إنجليزي (الشرح عربي) | [الشرح](course-01-neonlearn-ai-engineering/README.md) | ٢٥ ديسمبر ٢٠٢٦ |
 | ٢ | AI Agents من الصفر للاحتراف — **أصل الريبو** | [Sarah Ghanem](https://www.youtube.com/@SarahGhanemAI) | 2:36:45 | ١٨ فيديو | عربي | [نظرة عامة + فهرس](course-02-sarah-ghanem-ai-agents-from-scratch/README.md) | أصل الريبو — اتنقل للفولدر ٢٥ ديسمبر ٢٠٢٦ |
+| ٣ | Agentic AI Full Course 2027 — Build AI Agents From Scratch | [Mayank Aggarwal](https://www.youtube.com/channel/UCcYKjf55fmOsJW_on8UIs9w) | 11:58:27 | ٢٢ فصل · ١٨ موضوع | إنجليزي (الشرح عربي) | [الشرح](course-03-mayank-agentic-ai-2027/README.md) | ٢٦ ديسمبر ٢٠٢٦ |
 
 ---
 

@@ -146,6 +146,7 @@ TROUBLESHOOTING.md     أعراض وحلول للمشاكل الشائعة
 |---|---|---|---|---|---|
 | ١ | AI Engineering Full Course (LLMs, RAG, LangChain, LangGraph, AI Agents) | [neonlearn](https://www.youtube.com/channel/UCGMRROa0-RfC9mTDyI3DVhQ) | 8:31:32 | ٦٥ | [الشرح](courses/course-01-neonlearn-ai-engineering/README.md) |
 | ٢ | AI Agents من الصفر للاحتراف — **أصل الريبو** | [Sarah Ghanem](https://www.youtube.com/@SarahGhanemAI) | 2:36:45 | ١٨ | [نظرة عامة + فهرس](courses/course-02-sarah-ghanem-ai-agents-from-scratch/README.md) |
+| ٣ | Agentic AI Full Course 2027 — Build AI Agents From Scratch | [Mayank Aggarwal](https://www.youtube.com/channel/UCcYKjf55fmOsJW_on8UIs9w) | 11:58:27 | ٢٢ | [الشرح](courses/course-03-mayank-agentic-ai-2027/README.md) |
 
 ---
 
