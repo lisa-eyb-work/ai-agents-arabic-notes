@@ -58,5 +58,5 @@ jobs:
         run: python examples/sales/02_order_status.py --demo
       - name: 04 — رد من ملف المعرفة في وضع الديمو
         run: python examples/sales/04_customer_reply.py --demo
-      - name: 05 — كوتيشن: الموديل يقرر والأداة تحسب (ديمو)
+      - name: "05 — كوتيشن: الموديل يقرر والأداة تحسب (ديمو)"
         run: python examples/sales/05_quotation.py --demo
