@@ -13,10 +13,11 @@
 | ٣ | Agentic AI Full Course 2027 — Build AI Agents From Scratch | [Mayank Aggarwal](https://www.youtube.com/channel/UCcYKjf55fmOsJW_on8UIs9w) | 11:58:27 | ٢٢ فصل · ١٨ موضوع | إنجليزي (الشرح عربي) | [الشرح](course-03-mayank-agentic-ai-2027/README.md) | ٢٦ ديسمبر ٢٠٢٦ |
 | ٤ | Learn Agentic AI From Zero in 2027 — Build Real-World AI Agents (12 Hours) | [Asadullah AI](https://www.youtube.com/@aiasadullah) | 11:53:12 | ٣٤ فصل · ٢٧ موضوع | هندي/أوردو (الشرح عربي) | [الشرح](course-04-asadullah-agentic-ai-12h/README.md) | ٢٦ ديسمبر ٢٠٢٦ |
 | ٨ | التحسين الذاتي (RSI) + نظام تقييم بـ DeepEval | [Sean's AI Stories](https://www.youtube.com/channel/UCx-OfB7xsTN_GnoplitHfXg) + [AI Career Lab](https://www.youtube.com/channel/UC021qI1mjAMJWG8p1jUE2ZA) | 21:42 + 2:53:28 | فيديوهين · ١٠ مواضيع | إنجليزي (الشرح عربي) | [الشرح](course-08-eval-self-improvement/README.md) | ٢٦ ديسمبر ٢٠٢٦ |
-| ٩ | بيع وبناء وكلاء الـ AI (٣ كورسات: Albert Olgaard + Michele Torti + Callum Carver) | ٣ قنوات | ٧س٣٠د + ٣س٤١د + ٤س٣٠د | ٣ فيديوهات · ٢٣ موضوع | إنجليزي (الشرح عربي) | [الشرح](course-10-selling-ai-agents/README.md) | ٢٦ ديسمبر ٢٠٢٦ |
+| ٩ | منصة وكلاء AI متعددة على MERN — ميكروسيرفس + LangGraph | [VIRTUAL CODE](https://youtu.be/HqXltXGn16E) | ١٠س٤٣د | ٢٥ فصل · ١٠ مواضيع | هندي (الشرح عربي) | [الشرح](course-09-multi-agent-platform-mern/README.md) | ٢٦ ديسمبر ٢٠٢٦ |
+| ١٠ | بيع وبناء وكلاء الـ AI (٣ كورسات: Albert Olgaard + Michele Torti + Callum Carver) | ٣ قنوات | ٧س٣٠د + ٣س٤١د + ٤س٣٠د | ٣ فيديوهات · ٢٣ موضوع | إنجليزي (الشرح عربي) | [الشرح](course-10-selling-ai-agents/README.md) | ٢٦ ديسمبر ٢٠٢٦ |
 | ٦ | AI Engineering Full Course for Beginners (LLMs, RAG, LangChain, Agents) | Tech With Mala | ١١س٤٣د | ٥٩ فصل · ١٣ موضوع | إنجليزي (كابشن بشري) | [الشرح](course-06-ai-engineering-full-course/README.md) | ٢٦ ديسمبر ٢٠٢٦ |
 
-> **أرقام ٥ و٦ و٧ محجوزة** للكورسات اللي جاية بنفس التقسيمة المتفق عليها (Aayush، Tech With Mala، مسار Simplilearn) — الفولدرات بتتعمل لما كل كورس يخلص، والأرقام ما بتتغيرش.
+> **أرقام ٥ و٧ محجوزة** للكورسات اللي جاية بنفس التقسيمة المتفق عليها (Aayush، Tech With Mala، مسار Simplilearn) — الفولدرات بتتعمل لما كل كورس يخلص، والأرقام ما بتتغيرش.
 
 ---
 
