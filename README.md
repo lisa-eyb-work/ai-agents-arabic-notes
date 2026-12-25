@@ -57,9 +57,10 @@ console/docs/           الدوكيومنتيشن
 
 ```
 README.md              الملف اللي إنت فيه: الفهرس وطريقة الاستخدام
-videos/                ملف لكل فيديو، مرقّم بترتيب البلاي ليست
+courses/               الكورسات، كل كورس فولدر مستقل (بترتيب إضافته)
+  course-01-…/         كورس neonlearn — الشرح الكامل في README
+  course-02-…/         كورس سارة غانم (أصل الريبو) — نظرة عامة + videos/ جواه
 topics/                ملف لكل محور بيجمع الفيديوهات اللي بتتكلم في نفس الحاجة
-courses/               كورس كامل في فولدر مستقل (من أي مصدر)، بترتيب إضافتنا
 glossary.md            المصطلحات عربي/إنجليزي
 assets/                دياجرامز وصور، مرقّمة زي الفيديوهات
 templates/             قوالب جاهزة للنسخ (prompt، guardrails، سكيما أداة، n8n)
@@ -70,7 +71,8 @@ LEARNING-PATH.md       تلات مسارات تعلّم حسب الوقت الم
 TROUBLESHOOTING.md     أعراض وحلول للمشاكل الشائعة
 ```
 
-- **الترقيم بترتيب البلاي ليست** مش بتاريخ النشر، عشان اللينك يبقى ثابت. أرقام الفيديو اللي في عناوين يوتيوب مش متطابقة مع الترتيب، فالعنوان الأصلي مكتوب بالحرف في أول كل ملف، والترقيم بتاعنا في اسم الملف بس.
+- **ترقيم الفيديوهات (١–١٨) بترتيب البلاي ليست** مش بتاريخ النشر، عشان اللينك يبقى ثابت، والفيديوهات دي بقت جوه [`courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/`](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/) بأرقامها زي ما هي. أرقام الفيديو اللي في عناوين يوتيوب مش متطابقة مع الترتيب، فالعنوان الأصلي مكتوب بالحرف في أول كل ملف.
+- **ترقيم الكورسات في `courses/` مختلف:** الرقم = ترتيب إضافته للفولدر مش ترتيب مشاهدة، فكورس سارة رقمه ٢ مع إنه أصل الريبو وأقدم. التفاصيل في [`courses/README.md`](courses/README.md).
 - كل ملف فيديو فيه: العنوان الأصلي واللينك، ثم الفكرة في سطرين، ثم الشرح، ثم مثال عملي متسلسل، ثم «خد بالك»، ثم أهم حاجة تاخدها.
 - ملفات `topics/` هي اللي بتحوّل الريبو من أرشيف لمرجع: كل محور فيه خلاصة وربط بالفيديوهات بتاعته.
 
@@ -82,38 +84,40 @@ TROUBLESHOOTING.md     أعراض وحلول للمشاكل الشائعة
 
 | المكوّن | الشرح | في أمثلة بايثون | في الكونسول (النسخة المنشورة) |
 |---|---|---|---|
-| ١. طبقة الذكاء (الموديل) | [فيديو ٢](videos/02-سبع-مكونات-اساسية.md) | `resolve_provider()` في [01](examples/sales/01_lead_qualification.py) — تلات مزوّدين، تبديل بمتغير | [`functions/lib/provider.js`](console/functions/lib/provider.js) |
-| ٢. الذاكرة | [فيديو ١٠](videos/10-الذاكرة-والوكيل-النهائي.md) | — (الأمثلة مقصودة من غير ذاكرة، عشان الملف يبقى مقروء) | [`functions/lib/prompt.js`](console/functions/lib/prompt.js) + جدول `messages` في [`schema.sql`](console/schema.sql) |
-| ٣. الأدوات | [فيديو ٧](videos/07-اضافة-ادوات-لوكيل-البايثون.md) | [02](examples/sales/02_order_status.py) — تلات أدوات على `data/orders.csv` | — (الديمو بيرد من المعرفة، من غير أدوات) |
-| ٤. التحقق من الـoutput | [فيديو ٢](videos/02-سبع-مكونات-اساسية.md) · [فيديو ٦](videos/06-اول-وكيل-بالبايثون.md) | `validate_lead()` في [01](examples/sales/01_lead_qualification.py) | `checkOutput()` في [`functions/lib/guardrails.js`](console/functions/lib/guardrails.js) |
-| ٥. التحكم والمنطق | [فيديو ١٢](videos/12-التحكم-في-التصرف-instructions.md) | الـloop وحد الخطوات في [02](examples/sales/02_order_status.py) | ترتيب الخطوات في [`functions/api/chat.js`](console/functions/api/chat.js) |
-| ٦. الاسترجاع من الأخطاء | [فيديو ١٧](videos/17-جاهز-للبرودكشن.md) | `run_tool()` بيرجّع `ERROR:` بدل ما يوقف البرنامج | أكواد الخطأ في [`provider.js`](console/functions/lib/provider.js) و`chat.js` |
-| ٧. الحماية والموافقة البشرية | [فيديو ٩](videos/09-حماية-الوكيل-جواردريلز.md) · [فيديو ١٦](videos/16-جواردريلز-في-n8n.md) | [03](examples/sales/03_guardrails.py) — الحارس كامل من غير موديل | [`functions/lib/guardrails.js`](console/functions/lib/guardrails.js) + [قواعد جاهزة](templates/guardrail-rules.md) |
+| ١. طبقة الذكاء (الموديل) | [فيديو ٢](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/02-سبع-مكونات-اساسية.md) | `resolve_provider()` في [01](examples/sales/01_lead_qualification.py) — تلات مزوّدين، تبديل بمتغير | [`functions/lib/provider.js`](console/functions/lib/provider.js) |
+| ٢. الذاكرة | [فيديو ١٠](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/10-الذاكرة-والوكيل-النهائي.md) | — (الأمثلة مقصودة من غير ذاكرة، عشان الملف يبقى مقروء) | [`functions/lib/prompt.js`](console/functions/lib/prompt.js) + جدول `messages` في [`schema.sql`](console/schema.sql) |
+| ٣. الأدوات | [فيديو ٧](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/07-اضافة-ادوات-لوكيل-البايثون.md) | [02](examples/sales/02_order_status.py) — تلات أدوات على `data/orders.csv` | — (الديمو بيرد من المعرفة، من غير أدوات) |
+| ٤. التحقق من الـoutput | [فيديو ٢](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/02-سبع-مكونات-اساسية.md) · [فيديو ٦](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/06-اول-وكيل-بالبايثون.md) | `validate_lead()` في [01](examples/sales/01_lead_qualification.py) | `checkOutput()` في [`functions/lib/guardrails.js`](console/functions/lib/guardrails.js) |
+| ٥. التحكم والمنطق | [فيديو ١٢](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/12-التحكم-في-التصرف-instructions.md) | الـloop وحد الخطوات في [02](examples/sales/02_order_status.py) | ترتيب الخطوات في [`functions/api/chat.js`](console/functions/api/chat.js) |
+| ٦. الاسترجاع من الأخطاء | [فيديو ١٧](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/17-جاهز-للبرودكشن.md) | `run_tool()` بيرجّع `ERROR:` بدل ما يوقف البرنامج | أكواد الخطأ في [`provider.js`](console/functions/lib/provider.js) و`chat.js` |
+| ٧. الحماية والموافقة البشرية | [فيديو ٩](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/09-حماية-الوكيل-جواردريلز.md) · [فيديو ١٦](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/16-جواردريلز-في-n8n.md) | [03](examples/sales/03_guardrails.py) — الحارس كامل من غير موديل | [`functions/lib/guardrails.js`](console/functions/lib/guardrails.js) + [قواعد جاهزة](templates/guardrail-rules.md) |
 
 ---
 
 ## الفهرس
 
+فيديوهات كورس سارة غانم (أصل الريبو)، وملفاتها في [`courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/`](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/).
+
 | # | العنوان الأصلي | الفيديو | الملف | أهم فكرة في سطر |
 |---|---|---|---|---|
-| ١ | AI Agents Simplified | [لينك](https://www.youtube.com/watch?v=LkM38ksBvEc) | [الملف](videos/01-يعني-ايه-ai-agent.md) | الوكيل = هدف + تخطيط + أدوات + ذاكرة + إعادة تخطيط، مش شات بوت |
-| ٢ | 7 مكونات أساسية لتصميم AI Agent صح | [لينك](https://www.youtube.com/watch?v=oRZaO96Y3aA) | [الملف](videos/02-سبع-مكونات-اساسية.md) | التصميم قبل الكود: ٧ مكونات هي الفرق بين ديمو وبرودكشن |
-| ٣ | 3 \| Setting up the development environment | [لينك](https://www.youtube.com/watch?v=53T0hWbJTwA) | [الملف](videos/03-تجهيز-بيئة-التطوير.md) | Python + VS Code + بيئة افتراضية قبل أي سطر كود |
-| ٤ | 4 \| Installing the required libraries | [لينك](https://www.youtube.com/watch?v=wMGRVZLrbpY) | [الملف](videos/04-تثبيت-المكتبات.md) | أمر واحد بيقرأ requirements.txt ويثبّت كل حاجة |
-| ٥ | 5 \| Getting an OpenAI API Key | [لينك](https://www.youtube.com/watch?v=cotBCWCvNOk) | [الملف](videos/05-مفتاح-openai-api.md) | السر في .env من غير تنصيص، ومش جوه الكود |
-| ٦ | 6 \| بناء أول AI Agent بـ Python و OpenAI | [لينك](https://www.youtube.com/watch?v=sRCwU7OumEY) | [الملف](videos/06-اول-وكيل-بالبايثون.md) | عرّف شكل الـ output الأول، وبعدها ابني الوكيل |
-| ٧ | إضافة Tools للـ AI Agent | [لينك](https://www.youtube.com/watch?v=TELXxw6r644) | [الملف](videos/07-اضافة-ادوات-لوكيل-البايثون.md) | أداة مش معرّفة في الـ instructions = أداة مش مستخدمة |
-| ٨ | Building Multi AI Agents | [لينك](https://www.youtube.com/watch?v=24exfqVogOs) | [الملف](videos/08-وكلاء-متعددين.md) | handoff ولا agents as tools؟ القرار حسب المسؤولية |
-| ٩ | Agent Guardrails | [لينك](https://www.youtube.com/watch?v=VI4qoD7YAos) | [الملف](videos/09-حماية-الوكيل-جواردريلز.md) | حارس قبل الموديل يوقف الإنبوت الغلط في ثواني |
-| ١٠ | Memory + Final AI Agent | [لينك](https://www.youtube.com/watch?v=rQAAwCpAtbQ) | [الملف](videos/10-الذاكرة-والوكيل-النهائي.md) | session + فايل واحد بيفرق بين وكيل بيفتكر ووكيل بيبدأ من الصفر |
-| ١١ | بناء AI Sales Agent بـ n8n | [لينك](https://www.youtube.com/watch?v=uWP6UXeD518) | [الملف](videos/11-وكيل-مبيعات-على-n8n.md) | نفس المكونات في أداة تانية، والموديل حسب سرعة الرد المطلوبة |
-| ١٢ | إزاي نتحكم في تصرّف AI Agent؟ | [لينك](https://www.youtube.com/watch?v=w-ECvpDQDnQ) | [الملف](videos/12-التحكم-في-التصرف-instructions.md) | دور، هدف، تاسكس، أدوات، فلو — وبعدها نقد من موديل تاني |
-| ١٣ | Adding a Knowledge Base | [لينك](https://www.youtube.com/watch?v=34f1cY-9GYU) | [الملف](videos/13-قاعدة-معرفة.md) | ملف + استخراج نص + موديل يجاوب من النص بس |
-| ١٤ | إضافة Tools (أسعار – بيانات – APIs) | [لينك](https://www.youtube.com/watch?v=lJX-fnIpP54) | [الملف](videos/14-ادوات-في-n8n.md) | الموديل يقرر، والأداة تحسب وتنفّذ |
-| ١٥ | اختبار AI Sales Agent | [لينك](https://www.youtube.com/watch?v=AGBl2Oz9KnA) | [الملف](videos/15-اختبار-الوكيل.md) | اختبر زي البرودكشن، والنجاح مش معناه الجاهزية |
-| ١٦ | حماية AI Agent بـ Guardrails في n8n | [لينك](https://www.youtube.com/watch?v=ba47F5JVURQ) | [الملف](videos/16-جواردريلز-في-n8n.md) | كلمات مفتاحية للبديهي، وjailbreak بموديل يفهم المحاولة |
-| ١٧ | جعل AI Agent جاهز للبرودكشن | [لينك](https://www.youtube.com/watch?v=vI4HGh-aJK8) | [الملف](videos/17-جاهز-للبرودكشن.md) | سجّل الفشل، أعِد المحاولة، خطة بديلة، ومعالج عام |
-| ١٨ | Gen AI؟ Agentic؟ RAG؟ | [لينك](https://www.youtube.com/watch?v=c2b1YyUQuVI) | [الملف](videos/18-genai-agentic-rag.md) | محتاج AI أصلاً؟ ومحتاج أكشن ولا محتوى؟ |
+| ١ | AI Agents Simplified | [لينك](https://www.youtube.com/watch?v=LkM38ksBvEc) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/01-يعني-ايه-ai-agent.md) | الوكيل = هدف + تخطيط + أدوات + ذاكرة + إعادة تخطيط، مش شات بوت |
+| ٢ | 7 مكونات أساسية لتصميم AI Agent صح | [لينك](https://www.youtube.com/watch?v=oRZaO96Y3aA) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/02-سبع-مكونات-اساسية.md) | التصميم قبل الكود: ٧ مكونات هي الفرق بين ديمو وبرودكشن |
+| ٣ | 3 \| Setting up the development environment | [لينك](https://www.youtube.com/watch?v=53T0hWbJTwA) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/03-تجهيز-بيئة-التطوير.md) | Python + VS Code + بيئة افتراضية قبل أي سطر كود |
+| ٤ | 4 \| Installing the required libraries | [لينك](https://www.youtube.com/watch?v=wMGRVZLrbpY) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/04-تثبيت-المكتبات.md) | أمر واحد بيقرأ requirements.txt ويثبّت كل حاجة |
+| ٥ | 5 \| Getting an OpenAI API Key | [لينك](https://www.youtube.com/watch?v=cotBCWCvNOk) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/05-مفتاح-openai-api.md) | السر في .env من غير تنصيص، ومش جوه الكود |
+| ٦ | 6 \| بناء أول AI Agent بـ Python و OpenAI | [لينك](https://www.youtube.com/watch?v=sRCwU7OumEY) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/06-اول-وكيل-بالبايثون.md) | عرّف شكل الـ output الأول، وبعدها ابني الوكيل |
+| ٧ | إضافة Tools للـ AI Agent | [لينك](https://www.youtube.com/watch?v=TELXxw6r644) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/07-اضافة-ادوات-لوكيل-البايثون.md) | أداة مش معرّفة في الـ instructions = أداة مش مستخدمة |
+| ٨ | Building Multi AI Agents | [لينك](https://www.youtube.com/watch?v=24exfqVogOs) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/08-وكلاء-متعددين.md) | handoff ولا agents as tools؟ القرار حسب المسؤولية |
+| ٩ | Agent Guardrails | [لينك](https://www.youtube.com/watch?v=VI4qoD7YAos) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/09-حماية-الوكيل-جواردريلز.md) | حارس قبل الموديل يوقف الإنبوت الغلط في ثواني |
+| ١٠ | Memory + Final AI Agent | [لينك](https://www.youtube.com/watch?v=rQAAwCpAtbQ) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/10-الذاكرة-والوكيل-النهائي.md) | session + فايل واحد بيفرق بين وكيل بيفتكر ووكيل بيبدأ من الصفر |
+| ١١ | بناء AI Sales Agent بـ n8n | [لينك](https://www.youtube.com/watch?v=uWP6UXeD518) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/11-وكيل-مبيعات-على-n8n.md) | نفس المكونات في أداة تانية، والموديل حسب سرعة الرد المطلوبة |
+| ١٢ | إزاي نتحكم في تصرّف AI Agent؟ | [لينك](https://www.youtube.com/watch?v=w-ECvpDQDnQ) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/12-التحكم-في-التصرف-instructions.md) | دور، هدف، تاسكس، أدوات، فلو — وبعدها نقد من موديل تاني |
+| ١٣ | Adding a Knowledge Base | [لينك](https://www.youtube.com/watch?v=34f1cY-9GYU) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/13-قاعدة-معرفة.md) | ملف + استخراج نص + موديل يجاوب من النص بس |
+| ١٤ | إضافة Tools (أسعار – بيانات – APIs) | [لينك](https://www.youtube.com/watch?v=lJX-fnIpP54) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/14-ادوات-في-n8n.md) | الموديل يقرر، والأداة تحسب وتنفّذ |
+| ١٥ | اختبار AI Sales Agent | [لينك](https://www.youtube.com/watch?v=AGBl2Oz9KnA) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/15-اختبار-الوكيل.md) | اختبر زي البرودكشن، والنجاح مش معناه الجاهزية |
+| ١٦ | حماية AI Agent بـ Guardrails في n8n | [لينك](https://www.youtube.com/watch?v=ba47F5JVURQ) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/16-جواردريلز-في-n8n.md) | كلمات مفتاحية للبديهي، وjailbreak بموديل يفهم المحاولة |
+| ١٧ | جعل AI Agent جاهز للبرودكشن | [لينك](https://www.youtube.com/watch?v=vI4HGh-aJK8) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/17-جاهز-للبرودكشن.md) | سجّل الفشل، أعِد المحاولة، خطة بديلة، ومعالج عام |
+| ١٨ | Gen AI؟ Agentic؟ RAG؟ | [لينك](https://www.youtube.com/watch?v=c2b1YyUQuVI) | [الملف](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/18-genai-agentic-rag.md) | محتاج AI أصلاً؟ ومحتاج أكشن ولا محتوى؟ |
 
 ---
 
@@ -136,11 +140,12 @@ TROUBLESHOOTING.md     أعراض وحلول للمشاكل الشائعة
 
 كورسات كاملة من قنوات تانية، بتتشرح بنفس الأسلوب، لكن مش من البلاي ليست.
 
-**الفرق في سطر:** `videos/` = فيديو من البلاي ليست، رقمه = ترتيبه في البلاي ليست، وملف واحد لكل فيديو. `courses/` = كورس كامل من أي مصدر، فولدر مستقل لكل كورس، ورقمه = ترتيب إضافته للريبو (مش ترتيب مشاهدة). التفاصيل والاصطلاح في [courses/README.md](courses/README.md).
+**الفرق:** كل كورس فولدر مستقل جوه `courses/`، ورقمه = ترتيب إضافته للريبو (مش ترتيب مشاهدة). وفيديوهات كورس سارة — اللي كان فولدرها `videos/` في الجذر قبل التنظيم ده — بقت جوه فولدر الكورس في `videos/`، بأرقامها وأسمائها زي ما هي. التفاصيل والاصطلاح في [courses/README.md](courses/README.md).
 
 | # | الكورس | المصدر | المدة | الفصول | الملف |
 |---|---|---|---|---|---|
 | ١ | AI Engineering Full Course (LLMs, RAG, LangChain, LangGraph, AI Agents) | [neonlearn](https://www.youtube.com/channel/UCGMRROa0-RfC9mTDyI3DVhQ) | 8:31:32 | ٦٥ | [الشرح](courses/course-01-neonlearn-ai-engineering/README.md) |
+| ٢ | AI Agents من الصفر للاحتراف — **أصل الريبو** | [Sarah Ghanem](https://www.youtube.com/@SarahGhanemAI) | 2:36:45 | ١٨ | [نظرة عامة + فهرس](courses/course-02-sarah-ghanem-ai-agents-from-scratch/README.md) |
 
 ---
 
@@ -167,7 +172,7 @@ TROUBLESHOOTING.md     أعراض وحلول للمشاكل الشائعة
 | RAG حقيقي | المعرفة بتتحط نص في الـprompt (سحب من `llms.txt` + ملفات `knowledge/`) | قاعدة فيكتور (pgvector أو D1 + Vectorize) + chunking، بدل نص كامل |
 | تقييم الجودة (evals) | ٦٤ اختبار على الكود (`npm test`) — بيتأكدوا إن الكود بيعمل اللي متوقع | مجموعة حالات حقيقية + مقياس نجاح لكل رد، مش تجربة يدوية |
 | متابعة الخطوات (observability) | سجل محادثات كامل + توكنز وزمن الرد لكل رسالة | tracing لكل خطوة وأداة، وتكلفة لكل محادثة |
-| وكلاء متعددين | مشروح في [فيديو ٨](videos/08-وكلاء-متعددين.md) | مثال شغال واحد (handoff وagents-as-tools) في `examples/` |
+| وكلاء متعددين | مشروح في [فيديو ٨](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/08-وكلاء-متعددين.md) | مثال شغال واحد (handoff وagents-as-tools) في `examples/` |
 | n8n | القوالب نصية ([templates/n8n-system-message.md](templates/n8n-system-message.md)) | workflow JSON جاهز للاستيراد |
 | مجالات غير المبيعات | `examples/sales/` بس | كل مجال فولدر لوحده، زي [قاعدة المساهمة](#إزاي-تساهم) |
 

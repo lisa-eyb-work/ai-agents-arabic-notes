@@ -26,11 +26,11 @@ examples/
 
 | المثال | بيعلّم إيه | الفيديو | محتاج مفتاح؟ |
 |---|---|---|---|
-| [01 — تأهيل lead](sales/01_lead_qualification.py) | تعرّف شكل الـ output الأول، وتتحقق من الحقول قبل ما تستخدمها | [٦](../videos/06-اول-وكيل-بالبايثون.md) · [٢](../videos/02-سبع-مكونات-اساسية.md) | لأ — ديمو |
-| [02 — حالة أوردر](sales/02_order_status.py) | أدوات + loop + خطأ بيرجع للموديل بدل ما يوقف البرنامج | [٧](../videos/07-اضافة-ادوات-لوكيل-البايثون.md) · [١٧](../videos/17-جاهز-للبرودكشن.md) | لأ — ديمو |
-| [03 — الحماية](sales/03_guardrails.py) | حارس على الإنبوت قبل الموديل والأوت بوت بعده | [٩](../videos/09-حماية-الوكيل-جواردريلز.md) · [١٦](../videos/16-جواردريلز-في-n8n.md) | لأ خالص |
-| [04 — رد بمعرفة](sales/04_customer_reply.py) | الإجابة من ملف معرفة بس، و«مش موجودة» بدل التخمين | [١٣](../videos/13-قاعدة-معرفة.md) | لأ — ديمو |
-| [05 — كوتيشن](sales/05_quotation.py) | الموديل بيقرر، الأداة بتحسب، ونتحقق إن الرقم جاي من الأداة | [٢](../videos/02-سبع-مكونات-اساسية.md) · [١٤](../videos/14-ادوات-في-n8n.md) | لأ — ديمو |
+| [01 — تأهيل lead](sales/01_lead_qualification.py) | تعرّف شكل الـ output الأول، وتتحقق من الحقول قبل ما تستخدمها | [٦](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/06-اول-وكيل-بالبايثون.md) · [٢](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/02-سبع-مكونات-اساسية.md) | لأ — ديمو |
+| [02 — حالة أوردر](sales/02_order_status.py) | أدوات + loop + خطأ بيرجع للموديل بدل ما يوقف البرنامج | [٧](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/07-اضافة-ادوات-لوكيل-البايثون.md) · [١٧](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/17-جاهز-للبرودكشن.md) | لأ — ديمو |
+| [03 — الحماية](sales/03_guardrails.py) | حارس على الإنبوت قبل الموديل والأوت بوت بعده | [٩](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/09-حماية-الوكيل-جواردريلز.md) · [١٦](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/16-جواردريلز-في-n8n.md) | لأ خالص |
+| [04 — رد بمعرفة](sales/04_customer_reply.py) | الإجابة من ملف معرفة بس، و«مش موجودة» بدل التخمين | [١٣](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/13-قاعدة-معرفة.md) | لأ — ديمو |
+| [05 — كوتيشن](sales/05_quotation.py) | الموديل بيقرر، الأداة بتحسب، ونتحقق إن الرقم جاي من الأداة | [٢](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/02-سبع-مكونات-اساسية.md) · [١٤](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/14-ادوات-في-n8n.md) | لأ — ديمو |
 
 ## إزاي تشغّل؟
 
