@@ -33,6 +33,28 @@ const MAX_MESSAGES_PER_CONVERSATION = 60;
 const PROVIDER_ERROR_TEXT =
   'معلش، حصلت مشكلة مؤقتة عندي. جرّب تاني بعد شوية، ولو فضلت ابعتلنا على info@eybtech.com.';
 
+
+/**
+ * شيل جملة إعادة صياغة السؤال من أول الرد.
+ * النموذج بيفضل يبدأ بـ«فهمت إنك عايز تعرف الخدمات…» قبل ما يجاوب،
+ * وأحمد طلب صراحة إن أي سؤال مباشر يتجاوب على طول من غير لف.
+ * الشرط محافظ: نشيل أول جملة بس، وبس لو باقي الرد فيه جملة كاملة،
+ * وبس لو الجملة فعلاً صياغة سؤال (بتبدأ بفهمت/يعني/عايز تعرف/بتسأل).
+ */
+const RESTATE_HEAD = /^(فهمت|فهمتك|يعني|بص|طيب)?\s*(إنك|انك|حضرتك|إنت|انت)?\s*(عايز|عاوز|بتسأل|بتسال|تسأل|بتحاول)\s*(تعرف|تفهم|تسأل عن)?/;
+
+export function stripRestatement(text) {
+  const trimmed = String(text || '').trim();
+  const dot = trimmed.search(/[.؟!]\s/);
+  if (dot < 0 || dot > 90) return trimmed;
+  const first = trimmed.slice(0, dot + 1).trim();
+  const rest = trimmed.slice(dot + 1).trim();
+  if (rest.length < 15) return trimmed;
+  if (!RESTATE_HEAD.test(first)) return trimmed;
+  if (!/فهمت|يعني|بتسأل|عايز تعرف/.test(first)) return trimmed;
+  return rest;
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   const db = env.DB;
@@ -61,15 +83,33 @@ export async function onRequestPost(context) {
     ...geoFromRequest(request),
     referrer: request.headers.get('referer') || null,
   });
-  // العدّاد على الزائر: نفس الشخص بيفتح الصفحة كذا مرة ما بيستهلكش الحد مرتين
-  const rateKey = `v:${visitor.visitorId}`;
+  /**
+   * الحد بيتحسب على حاجتين مع بعض:
+   *   ١) الـIP المشفّر — ده اللي بيمنع حد يفتح الطاب كذا مرة أو يمسح الكوكي
+   *      وياخد حد جديد كل مرة. من غيره الحماية بتتلف حولها بمسح كوكي.
+   *   ٢) معرّف الزائر (لو الكوكي موجود) — عشان الزائر اللي بيتنقل بين شبكات
+   *      يفضل بنفس العدّاد، والفتح والقفل ما يستهلكش الحد.
+   * الأشد هو اللي بيتطبق.
+   */
+  const perIpLimit = Number(settings.daily_message_limit) || 35;
+  const globalLimit = Number(settings.global_daily_limit) || 0;
 
-  /* ---------------------- ٢) حد الرسائل ---------------------- */
-  const gate = await checkAndBump(db, {
-    ipHash: rateKey,
-    perIpLimit: Number(settings.daily_message_limit) || 30,
-    globalLimit: Number(settings.global_daily_limit) || 0,
+  let gate = await checkAndBump(db, {
+    ipHash: `ip:${ipHash}`,
+    perIpLimit,
+    globalLimit,
   });
+
+  if (gate.allowed && visitor.hadCookie) {
+    const visitorGate = await checkAndBump(db, {
+      ipHash: `v:${visitor.visitorId}`,
+      perIpLimit,
+      globalLimit: 0,
+    });
+    if (!visitorGate.allowed) gate = visitorGate;
+    else gate = { ...gate, remaining: Math.min(gate.remaining, visitorGate.remaining) };
+  }
+
   if (!gate.allowed) {
     return fail(
       gate.scope === 'global' ? 'global_limit' : 'daily_limit',
@@ -195,7 +235,7 @@ export async function onRequestPost(context) {
   // العلامات المخفية: لو الزائر طلب التواصل، الموديل بيحطها في آخر الرد.
   // بنشيلها من النص قبل التخزين والعرض، وبنفتح «طلب» بحالة draft.
   const parsed = parseAssistantReply(filtered.text);
-  const replyText = parsed.text || filtered.text;
+  const replyText = stripRestatement(parsed.text || filtered.text);
 
   if (parsed.contactRequested) {
     await upsertDraftLead(db, conversation.id, parsed.draft);

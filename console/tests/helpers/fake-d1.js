@@ -40,6 +40,8 @@ export function createFakeD1(options = {}) {
     messages: [],
     audit: [],
     knowledgePages: options.knowledgePages || [],
+    visitors: [],
+    leads: [],
     nextMessageId: 1,
   };
 
@@ -200,6 +202,49 @@ export function createFakeD1(options = {}) {
     }
     if (sql.startsWith('SELECT url, title, body, bytes, fetched_at FROM knowledge_pages')) {
       return { all: () => state.knowledgePages };
+    }
+
+    /* -------------------------------- visitors ------------------------------- */
+    if (sql.startsWith('INSERT INTO visitors')) {
+      state.visitors.push({
+        id: args[0],
+        ip_hash: args[1],
+        sessions: 1,
+        conversations: 0,
+        country: args[2] ?? null,
+        city: args[3] ?? null,
+        referrer: args[4] ?? null,
+      });
+      return { run: () => ({ success: true, meta: { changes: 1 } }) };
+    }
+    if (sql.startsWith('UPDATE visitors SET last_seen')) {
+      const visitor = state.visitors.find((item) => item.id === args[3]);
+      if (visitor) visitor.sessions += 1;
+      return { run: () => ({ success: true, meta: { changes: visitor ? 1 : 0 } }) };
+    }
+    if (sql.startsWith('UPDATE visitors SET conversations')) {
+      const visitor = state.visitors.find((item) => item.id === args[0]);
+      if (visitor) visitor.conversations += 1;
+      return { run: () => ({ success: true, meta: { changes: visitor ? 1 : 0 } }) };
+    }
+
+    /* --------------------------------- leads -------------------------------- */
+    if (sql.startsWith('INSERT INTO leads')) {
+      state.leads.push({ conversation_id: args[0], status: 'draft', service: args[1] ?? null });
+      return { run: () => ({ success: true, meta: { changes: 1 } }) };
+    }
+    if (sql.startsWith('SELECT * FROM leads WHERE conversation_id')) {
+      return { first: () => state.leads.find((item) => item.conversation_id === args[0]) ?? null };
+    }
+    if (sql.startsWith('SELECT content FROM messages WHERE conversation_id = ? AND role')) {
+      return {
+        all: () =>
+          state.messages
+            .filter((item) => item.conversation_id === args[0] && item.role === 'user')
+            .slice(-args[1])
+            .reverse()
+            .map((item) => ({ content: item.content })),
+      };
     }
 
     throw new Error(`fake D1: استعلام مش مدعوم: ${sql.slice(0, 120)}`);

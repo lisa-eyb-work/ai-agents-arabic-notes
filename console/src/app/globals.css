@@ -412,7 +412,9 @@ button, input, textarea, select {
   .chat-shell { padding: 0; align-items: stretch; }
   .chat-card {
     max-width: none;
-    height: 100dvh;
+    height: auto;
+    flex: 1;
+    min-height: 0;
     border-radius: 0;
     border-left: none;
     border-right: none;
@@ -488,3 +490,29 @@ button, input, textarea, select {
 .privacy-line span { display: block; }
 .privacy-line a { display: inline-block; margin-top: 2px; }
 .privacy-line a { color: var(--text-soft); text-decoration: underline; }
+
+/* ------------------------------ الفانل حوالين الشات ----------------------- */
+
+.chat-wrap {
+  width: 100%;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hero { text-align: center; padding: 0 6px; }
+.hero h1 {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: var(--text);
+}
+.hero p { font-size: 0.84rem; line-height: 1.8; color: var(--text-soft); margin: 0; }
+
+@media (max-width: 760px) {
+  .chat-wrap { gap: 0; }
+  .hero { padding: 16px 16px 12px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .hero h1 { font-size: 0.95rem; }
+  .hero p { font-size: 0.78rem; }
+}

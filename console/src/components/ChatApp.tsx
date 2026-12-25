@@ -19,6 +19,23 @@ type Turn = { id: string; role: 'user' | 'assistant'; text: string; blocked?: bo
 
 const CONVERSATION_KEY = 'eyb_chat_conversation';
 
+
+/**
+ * عرض نص الرد: النموذج أحيانًا بيرجّع ماركداون (**عريض**، *مائل*، `كود`)
+ * والمتصفح ما بيفهمهوش، فكانت النجوم بتظهر حرفيًا في فقاعة الشات.
+ * هنا بنحوّل **العريض** لـ<strong> وبنشيل أي نجوم أو باكتات سايبة،
+ * من غير ما نستخدم innerHTML (أمانًا من أي حقن).
+ */
+function renderRich(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={i}>{part.slice(2, -2)}</strong>;
+    }
+    return <span key={i}>{part.replace(/\*\*?|`/g, '')}</span>;
+  });
+}
+
 export default function ChatApp() {
   const [config, setConfig] = useState<PublicConfig | null>(null);
   const [configError, setConfigError] = useState<string | null>(null);
@@ -166,6 +183,17 @@ export default function ChatApp() {
 
   return (
     <div className="chat-shell">
+      <div className="chat-wrap">
+        {/* الفانل حوالين الشات: الوعد + الدليل قبل ما الزائر يبدأ.
+            الشات آخر خطوة في الفانل، مش الفانل نفسه. */}
+        <div className="hero">
+          <h1>نظام مكتوب النطاق، مسلَّم على مراحل، ومختبر قبل التسليم</h1>
+          <p>
+            تطبيقات ويب وأنظمة داخلية، ذكاء اصطناعي، واستشارات تقنية — لأكتر من ٥٠ عميل في مصر والخليج.
+            احكيلي مشكلتك وأنا أقولك أول حاجة محتاجها.
+          </p>
+        </div>
+
       <div className="card chat-card">
         {/* رأس الشات: اسم الوكيل وحالته */}
         <header className="chat-head">
@@ -205,7 +233,7 @@ export default function ChatApp() {
         <div className="chat-body" ref={bodyRef}>
           {turns.map((turn) => (
             <div key={turn.id} className={`msg ${turn.role === 'user' ? 'msg-user' : 'msg-agent'}`}>
-              <div className="bubble">{turn.text}</div>
+              <div className="bubble">{renderRich(turn.text)}</div>
             </div>
           ))}
           {sending && (
@@ -294,6 +322,7 @@ export default function ChatApp() {
             <span>{config ? `الحد اليومي ${config.dailyLimit} رسالة` : ''}</span>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

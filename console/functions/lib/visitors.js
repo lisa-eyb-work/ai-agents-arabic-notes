@@ -39,7 +39,7 @@ export async function ensureVisitor(db, request, env, { ipHash, country, city, r
       )
       .bind(country ?? null, city ?? null, referrer ?? null, existing)
       .run();
-    return { visitorId: existing, setCookie: null };
+    return { visitorId: existing, setCookie: null, hadCookie: true };
   }
 
   const id = crypto.randomUUID();
@@ -51,7 +51,7 @@ export async function ensureVisitor(db, request, env, { ipHash, country, city, r
     .bind(id, ipHash, country ?? null, city ?? null, referrer ?? null)
     .run();
 
-  return { visitorId: id, setCookie: visitorCookie(id, { secure }) };
+  return { visitorId: id, setCookie: visitorCookie(id, { secure }), hadCookie: false };
 }
 
 /** هاش الـIP بنفس طريقة بقية المشروع. */

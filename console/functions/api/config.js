@@ -35,9 +35,17 @@ export async function onRequestGet(context) {
   const referrer = request.headers.get('referer') || null;
   const visitor = await ensureVisitor(env.DB, request, env, { ipHash, ...geo, referrer });
 
-  // العدّاد بقى على الزائر مش على الجلسة — فتح وقفل الصفحة ما يلفّش على الحد
-  const used = await peek(env.DB, `v:${visitor.visitorId}`, todayUtc());
+  /**
+   * العدّاد المعروض = نفس العدّاد اللي بيتطبق في /api/chat:
+   * الـIP المشفّر (الحماية الأساسية)، ولو في كوكي زائر بناخد الأشد من الاتنين.
+   * كده الرقم اللي الزائر شايفه هو الرقم اللي بيتحاسب عليه فعلًا.
+   */
   const limit = Number(settings.daily_message_limit) || 35;
+  const day = todayUtc();
+  let used = await peek(env.DB, `ip:${ipHash}`, day);
+  if (visitor.hadCookie) {
+    used = Math.max(used, await peek(env.DB, `v:${visitor.visitorId}`, day));
+  }
 
   const headers = visitor.setCookie ? { 'set-cookie': visitor.setCookie } : {};
 

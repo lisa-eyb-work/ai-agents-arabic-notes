@@ -49,7 +49,14 @@ test('العداد بيتخزن مشفّر: مفيش IP خام في القاعد
   const keys = [...state.rateLimits.keys()];
   assert.ok(keys.length > 0);
   assert.ok(!keys.some((key) => key.includes('203.0.113.7')), 'الـIP الخام مش المفروض يظهر في المفتاح');
-  assert.ok(keys.every((key) => /^[a-f0-9]{64}\|/.test(key) || key.startsWith('__global__|')));
+  // المفاتيح: ip:<هاش 64> أو v:<معرّف زائر> أو __global__
+  assert.ok(
+    keys.every(
+      (key) =>
+        /^ip:[a-f0-9]{64}\|/.test(key) || /^v:[0-9a-f-]{36}\|/.test(key) || key.startsWith('__global__|')
+    ),
+    `مفاتيح غير متوقعة: ${keys.join(', ')}`
+  );
 });
 
 test('الرسالة الفاضية بترجع 400 قبل ما تلمس العداد', async () => {
