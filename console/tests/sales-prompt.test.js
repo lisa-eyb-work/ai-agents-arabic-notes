@@ -38,3 +38,14 @@ test('الملف المولّد محدّث من knowledge/ وprompt/', () => {
   assert.match(generated, /STYLE_FILES/);
   assert.match(generated, /KNOWLEDGE_FILES/);
 });
+
+/**
+ * تسريب العلامة: لو الموديل نسي يقفل [[/LEAD]]، الـJSON الخام ما يوصلش
+ * للزائر. حصلت فعلًا على اللايف في اختبار ٢٥ ديسمبر.
+ */
+test('علامة LEAD مفتوحة من غير قفل ما تظهرش للزائر', async () => {
+  const { parseAssistantReply } = await import('../functions/lib/leads.js');
+  const out = parseAssistantReply('حاضر، هناخد بياناتك عشان فريقنا يبعتلك عرض. [[LEAD]]{"service":"web","problem":"مخزون"');
+  assert.ok(!out.text.includes('[['), out.text);
+  assert.ok(out.text.includes('هناخد بياناتك'), out.text);
+});

@@ -70,11 +70,13 @@ CREATE TABLE IF NOT EXISTS conversations (
   message_count  INTEGER NOT NULL DEFAULT 0,   -- عدد رسائل الزائر (مش ردود الوكيل)
   country        TEXT,                         -- كود الدولة من Cloudflare (اختياري، للتشخيص)
   visitor_id     TEXT,                         -- صاحب المحادثة (شوف جدول visitors)
-  referrer       TEXT                          -- مصدر الزيارة
+  referrer       TEXT,                         -- مصدر الزيارة
+  return_token   TEXT                          -- توكن اللينك المحفوظ (شوف api/resume.js)
 );
 CREATE INDEX IF NOT EXISTS idx_conversations_ip      ON conversations (ip_hash, created_at);
 CREATE INDEX IF NOT EXISTS idx_conversations_seen    ON conversations (last_seen_at);
 CREATE INDEX IF NOT EXISTS idx_conversations_visitor ON conversations (visitor_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_conversations_return ON conversations (return_token);
 
 -- ---------------------------------------------------------------------------
 -- visitors: الزائر الواحد — بيجمع محادثاته كلها في ملف واحد.

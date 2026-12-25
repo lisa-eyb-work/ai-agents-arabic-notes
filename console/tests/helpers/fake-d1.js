@@ -84,6 +84,16 @@ export function createFakeD1(options = {}) {
       const row = state.conversations.find((c) => c.id === args[0] && c.ip_hash === args[1]);
       return { first: () => (row ? { id: row.id, message_count: row.message_count } : null) };
     }
+    // اللينك المحفوظ: قراءة التوكن وتحديثه (شوف functions/lib/resume.js)
+    if (sql.startsWith('SELECT return_token FROM conversations WHERE id = ?')) {
+      const row = state.conversations.find((c) => c.id === args[0]);
+      return { first: () => (row ? { return_token: row.return_token ?? null } : null) };
+    }
+    if (sql.startsWith('UPDATE conversations SET return_token = ?')) {
+      const row = state.conversations.find((c) => c.id === args[1]);
+      if (row) row.return_token = args[0];
+      return { run: () => ({ success: true, meta: { changes: row ? 1 : 0 } }) };
+    }
     if (sql.startsWith('UPDATE conversations SET last_seen_at')) {
       const row = state.conversations.find((c) => c.id === args[1]);
       if (row) {

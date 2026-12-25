@@ -541,3 +541,26 @@ button, input, textarea, select {
   word-break: normal;
   unicode-bidi: isolate;
 }
+
+/* --------------------------- صندوق اللينك المحفوظ ------------------------- */
+
+.resume-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+.resume-box input {
+  width: 100%;
+  font-size: 0.76rem;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2, #f7f9f8);
+  color: var(--text);
+  text-align: left;
+}

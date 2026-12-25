@@ -49,6 +49,15 @@ export function parseAssistantReply(raw) {
   const contactRequested = /\[\[\s*CONTACT_REQUEST\s*\]\]/i.test(text);
   text = text.replace(/\[\[\s*CONTACT_REQUEST\s*\]\]/gi, '');
 
+  /**
+   * أي أثر علامة لسه في النص ما يوصلش للزائر.
+   * الموديل ساعات بينسى يقفل [[/LEAD]] أو بيكتب العلامة غلط، وكانت
+   * بتظهر خام في الفقاعة ([[LEAD]]{"service":...}). القاعدة: من أول
+   * [[LEAD]] لآخر النص بيتشال، وأي [[...]] سايبة بتتشال كمان.
+   */
+  text = text.replace(/\[\[\s*LEAD\s*\]\][\s\S]*$/i, '');
+  text = text.replace(/\[\[[^\]]{0,40}\]\]/g, '');
+
   let draft = null;
   const block = text.match(/\[\[\s*LEAD\s*\]\]([\s\S]*?)\[\[\s*\/\s*LEAD\s*\]\]/i);
   if (block) {

@@ -75,7 +75,20 @@ export type ChatReply = {
   limit: number;
 };
 
-export type Handoff = { email: string; whatsappUrl: string; summary: string };
+export type Handoff = {
+  email: string;
+  whatsappUrl: string;
+  summary: string;
+  /** اللينك المحفوظ — الزائر بيرجع بيه لمحادثته من غير إيميل ولا تسجيل */
+  resumeUrl?: string | null;
+};
+
+/** محادثة مسترجعة من لينك محفوظ */
+export type ResumedConversation = {
+  conversationId: string;
+  createdAt: string;
+  messages: { role: 'user' | 'assistant'; text: string; at: string }[];
+};
 
 export type Lead = {
   id: number;
@@ -162,6 +175,8 @@ export type KnowledgeFile = {
 
 export const api = {
   getConfig: () => request<PublicConfig>('/api/config'),
+
+  resume: (token: string) => request<ResumedConversation>(`/api/resume?c=${encodeURIComponent(token)}`),
 
   sendMessage: (message: string, conversationId?: string | null) =>
     request<ChatReply>('/api/chat', {

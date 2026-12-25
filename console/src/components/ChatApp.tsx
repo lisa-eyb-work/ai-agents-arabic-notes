@@ -82,6 +82,7 @@ export default function ChatApp() {
   const [leadSaved, setLeadSaved] = useState<{ summary: string; whatsappUrl: string } | null>(null);
   // كارت تواصل فوري: بيظهر لما الزائر يطلب التواصل، أو لما المزوّد يفشل
   const [handoff, setHandoff] = useState<Handoff | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const bodyRef = useRef<HTMLDivElement>(null);
 
@@ -98,6 +99,28 @@ export default function ChatApp() {
         setTurns([
           { id: 'welcome', role: 'assistant', text: data.welcomeMessage },
         ]);
+
+        /**
+         * لينك محفوظ؟ لو الزائر رجع بـ?c=<token> بنسترجع محادثته.
+         * ده مسار الرجوع اللي أحمد اختاره: لينك بس، من غير إيميل ولا تسجيل.
+         */
+        const token = new URLSearchParams(window.location.search).get('c');
+        if (token) {
+          api
+            .resume(token)
+            .then((resumed) => {
+              if (!alive) return;
+              sessionStorage.setItem(CONVERSATION_KEY, resumed.conversationId);
+              setTurns(
+                resumed.messages.map((m, index) => ({
+                  id: `r-${index}`,
+                  role: m.role,
+                  text: m.text,
+                }))
+              );
+            })
+            .catch(() => null);
+        }
 
         // لو الزائر سبق وحفظ بياناته، زر واتساب بيرجع يظهر بدل الفورم
         const saved = sessionStorage.getItem(CONVERSATION_KEY);
@@ -299,6 +322,25 @@ export default function ChatApp() {
                   {handoff.email}
                 </a>
               </div>
+
+              {/* اللينك المحفوظ: مسار الرجوع الوحيد اللي أحمد اختاره — بدون إيميل */}
+              {handoff.resumeUrl && (
+                <div className="resume-box">
+                  <span>احفظ اللينك ده ترجع تكمل كلامك في أي وقت:</span>
+                  <input readOnly value={handoff.resumeUrl} onFocus={(e) => e.currentTarget.select()} dir="ltr" />
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    onClick={() => {
+                      void navigator.clipboard?.writeText(handoff.resumeUrl as string);
+                      setCopied(true);
+                      setTimeout(() => setCopied(false), 2000);
+                    }}
+                  >
+                    {copied ? 'اتنسخ ✓' : 'انسخ اللينك'}
+                  </button>
+                </div>
+              )}
             </div>
           )}
 

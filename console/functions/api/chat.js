@@ -21,6 +21,7 @@ import { buildMessages } from '../lib/prompt.js';
 import { callModel } from '../lib/provider.js';
 import { parseAssistantReply, buildConversationSummary, buildWhatsAppUrl } from '../lib/leads.js';
 import { ensureVisitor, geoFromRequest } from '../lib/visitors.js';
+import { ensureReturnToken, buildResumeUrl } from '../lib/resume.js';
 
 /** رقم واتساب الشركة المنشور على الموقع. */
 const WHATSAPP_NUMBER = '201150466277';
@@ -213,6 +214,7 @@ export async function onRequestPost(context) {
       .all();
     const summary = buildConversationSummary((userMessages.results || []).map((row) => row.content).reverse(), null);
 
+    const resumeUrl = buildResumeUrl(new URL(request.url).origin, await ensureReturnToken(db, conversation.id));
     return fail('provider_error', PROVIDER_ERROR_TEXT, 502, {
       conversationId: conversation.id,
       code: result.code,
@@ -222,6 +224,7 @@ export async function onRequestPost(context) {
         email: 'info@eybtech.com',
         whatsappUrl: buildWhatsAppUrl(summary, WHATSAPP_NUMBER),
         summary,
+        resumeUrl,
       },
     });
   }
@@ -255,6 +258,11 @@ export async function onRequestPost(context) {
   });
   await touchConversation(db, conversation.id, 1);
 
+  // اللينك المحفوظ: بيتعمل لحظة ما الزائر يطلب تواصل (أو يفشل المزوّد)
+  const resumeUrl = parsed.contactRequested
+    ? buildResumeUrl(new URL(request.url).origin, await ensureReturnToken(db, conversation.id))
+    : null;
+
   return json({
     ok: true,
     conversationId: conversation.id,
@@ -275,6 +283,7 @@ export async function onRequestPost(context) {
             [...ordered.filter((item) => item.role === 'user').map((item) => item.content), message],
             parsed.draft
           ),
+          resumeUrl,
         }
       : null,
     remaining: gate.remaining,
