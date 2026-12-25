@@ -153,3 +153,21 @@ KV المجاني 1000 كتابة/يوم، والعداد بيكتب على كل
 ## ١٣) الاحتفاظ بالبيانات: ٩٠ يوم (٢٥ ديسمبر ٢٠٢٦)
 
 المحادثات الأقدم من ٩٠ يوم بتتشال هي ورسايلها وطلباتها. Pages Functions مش بتدعم Cron Triggers، فالتنظيف **كسول**: باحتمال ١ من ٥٠ مع أي طلب شات (`functions/lib/retention.js`). التفاصيل في `docs/privacy.md`.
+
+## ١٤) قرارات أحمد بالنص (٢٤–٢٥ ديسمبر ٢٠٢٦)
+
+These are the owner's calls, quoted verbatim so later work cannot quietly
+reinterpret them.
+
+| Decision | His words / the call | Where it lives |
+| --- | --- | --- |
+| Daily cap | **٣٥ رسالة في اليوم** للزائر الواحد | `settings.daily_message_limit` |
+| Budget | **فئة عامة، مش رقم** (ميزانية محدودة / متوسطة / أكبر / لسه مش واضح) | `leads.budget_band`, `BUDGET_LABELS` |
+| Leads tab | تاب مستقل للطلبات في اللوحة | `src/components/admin/LeadsTab.tsx` |
+| Return path | **«الرجوع يكون بلينك محفوظ بس، من غير إيميل»** | `conversations.return_token`, `/api/resume` |
+| Retention | **«خلّيها ٩٠ يوم»** — automatic deletion after 90 days | `functions/lib/retention.js` |
+| Answer style | **«أي سؤال مباشر يتجاوب الأول … وممنوع يرد على سؤال بسؤال»** | `prompt/01-sales-playbook.md`, `stripRestatement()` |
+| Markdown | الردود تتعرض منسّقة، مفيش HTML خام، واللينكات في تاب جديد | `src/lib/markdown.js` |
+| Honesty | **«الإقناع بالقوة، والكذب ممنوع»** — no invented numbers, scarcity or clients | playbook + `knowledge/` sources |
+| A/B | على مستوى الزائر مش الجلسة | `visitors.variant`, `functions/lib/ab.js` |
+| Privacy text | السطران المعتمدان تحت الشات + صفحة الخصوصية | `ChatApp.tsx`, `/privacy/` |

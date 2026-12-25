@@ -97,3 +97,11 @@ npm test        # ٣٨ اختبار، من غير مفتاح API ومن غير �
 الكود جزء من ريبو ملاحظات «AI Agents من الصفر للاحتراف»، ومبني على نفس مفاهيمه (guardrails، حدود، سجل).
 
 </div>
+
+## Docs
+
+- Part-by-part documentation: [`docs/`](docs/) — start at [`docs/README.md`](docs/README.md)
+- New this round: [`sales-agent.md`](docs/sales-agent.md), [`leads.md`](docs/leads.md),
+  [`handoff.md`](docs/handoff.md), [`visitors.md`](docs/visitors.md),
+  [`funnel.md`](docs/funnel.md), [`operations.md`](docs/operations.md)
+- Every decision and the owner's verbatim calls: [`docs/DECISIONS.md`](docs/DECISIONS.md)
