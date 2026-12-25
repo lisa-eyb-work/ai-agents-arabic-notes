@@ -4,9 +4,14 @@ Everything about the app lives here. If you are reading the code for the first
 time, start with `architecture.md`, then open the file for the part you are
 working on.
 
-Newer files are written in English (the repo convention for code docs). The
-older part-docs are still in Arabic with the RTL wrapper — they are accurate,
-just not migrated yet.
+Language is split on purpose, not by accident:
+
+- **Arabic** (with the RTL wrapper) for learner-facing content — the part-docs
+  that explain the app to Arabic-speaking readers, and anything Ahmed reads.
+- **English** for engineering documentation — architecture decisions, runbooks,
+  data models, the docs in this folder.
+
+Both are correct in their place. There is no migration pending.
 
 | File | What it covers |
 | --- | --- |
