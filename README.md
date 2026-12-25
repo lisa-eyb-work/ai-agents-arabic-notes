@@ -59,7 +59,7 @@ console/docs/           الدوكيومنتيشن
 README.md              الملف اللي إنت فيه: الفهرس وطريقة الاستخدام
 videos/                ملف لكل فيديو، مرقّم بترتيب البلاي ليست
 topics/                ملف لكل محور بيجمع الفيديوهات اللي بتتكلم في نفس الحاجة
-courses/               فيديوهات وكورسات من برّه البلاي ليست، بترتيب إضافتنا
+courses/               كورس كامل في فولدر مستقل (من أي مصدر)، بترتيب إضافتنا
 glossary.md            المصطلحات عربي/إنجليزي
 assets/                دياجرامز وصور، مرقّمة زي الفيديوهات
 templates/             قوالب جاهزة للنسخ (prompt، guardrails، سكيما أداة، n8n)
@@ -132,13 +132,15 @@ TROUBLESHOOTING.md     أعراض وحلول للمشاكل الشائعة
 
 ---
 
-## كورسات وفيديوهات من برّه البلاي ليست
+## الكورسات (من برّه البلاي ليست)
 
-فيديوهات من قنوات تانية، بتتشرح بنفس الأسلوب، لكن مش من البلاي ليست — عشان كده مش بتاخد رقم في `videos/` ومش بتدخل في ترتيب المسارات. التفاصيل في [courses/README.md](courses/README.md).
+كورسات كاملة من قنوات تانية، بتتشرح بنفس الأسلوب، لكن مش من البلاي ليست.
 
-| # | الفيديو | القناة | المدة | الملف | أهم فكرة في سطر |
+**الفرق في سطر:** `videos/` = فيديو من البلاي ليست، رقمه = ترتيبه في البلاي ليست، وملف واحد لكل فيديو. `courses/` = كورس كامل من أي مصدر، فولدر مستقل لكل كورس، ورقمه = ترتيب إضافته للريبو (مش ترتيب مشاهدة). التفاصيل والاصطلاح في [courses/README.md](courses/README.md).
+
+| # | الكورس | المصدر | المدة | الفصول | الملف |
 |---|---|---|---|---|---|
-| ١ | AI Engineering Full Course (LLMs, RAG, LangChain, LangGraph, AI Agents) | [neonlearn](https://www.youtube.com/channel/UCGMRROa0-RfC9mTDyI3DVhQ) | 8:31:32 | [الشرح](courses/01-neonlearn-ai-engineering-full-course.md) | ١٠ مشاريع ورا بعض بالترتيب، من شات بوت لمتعدد الوكلاء — أساس قوي، بس من غير تقييم ولا أمان ولا برودكشن |
+| ١ | AI Engineering Full Course (LLMs, RAG, LangChain, LangGraph, AI Agents) | [neonlearn](https://www.youtube.com/channel/UCGMRROa0-RfC9mTDyI3DVhQ) | 8:31:32 | ٦٥ | [الشرح](courses/course-01-neonlearn-ai-engineering/README.md) |
 
 ---
 
