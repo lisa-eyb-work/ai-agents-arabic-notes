@@ -123,4 +123,12 @@ courses/course-04-asadullah-agentic-ai-12h/
 
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو «Learn Agentic AI From Zero in 2027» لقناة Asadullah AI — https://youtu.be/pKgWFAaS28U. الملاحظات مستقلة، ومش تابعة للقناة ولا معتمدة منها.*
 
+---
+
+## مترابط مع
+
+- **[كورس ٨ — التقييم والتحسين الذاتي](../course-08-eval-self-improvement/README.md):** الفيديو ده بيبني الوكلاء، وكورس ٨ بيشرح **ليه التقييم هو سقف** أي تحسين ذاتي — اقراه بعد موضوع ٢٧ (المراقبة) عشان تفهم الفرق بين المراقبة والتقييم.
+- **[كورس ٣ — Agentic AI 2027](../course-03-mayank-agentic-ai-2027/README.md):** نفس الموضوع من زاوية تانية — MCP وRAG وجاهزية البرودكشن. موضوع MCP هنا ([١٣](topics/13-mcp.md)) بيقابله في كورس ٣ ([١٣ — MCP](../course-03-mayank-agentic-ai-2027/topics/13-mcp.md)).
+- **[كورس ٢ — AI Agents من الصفر](../course-02-sarah-ghanem-ai-agents-from-scratch/README.md):** الأساس النظري (سبع مكونات، guardrails) قبل التطبيق هنا.
+
 </div>

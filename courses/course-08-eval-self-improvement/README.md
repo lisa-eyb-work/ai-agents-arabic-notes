@@ -102,4 +102,12 @@ courses/<هذا الكورس>/
 
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو «You Can Learn Recursive Self-Improvement In 21 Min» لقناة Sean's AI Stories — https://youtu.be/Tx5XOjJhdQ8. الملاحظات مستقلة، ومش تابعة للقناة ولا معتمدة منها.*
 
+---
+
+## مترابط مع
+
+- **[كورس ٤ — Agentic AI (Asadullah AI)](../course-04-asadullah-agentic-ai-12h/README.md):** التطبيق العملي للـ guardrails والموافقة البشرية والمراقبة — [١٠ — Guardrails](../course-04-asadullah-agentic-ai-12h/topics/10-الـguardrails.md)، [١٩ — interrupt/resume](../course-04-asadullah-agentic-ai-12h/topics/19-interrupt-و-resume.md)، [٢٧ — المراقبة](../course-04-asadullah-agentic-ai-12h/topics/27-التنفيذ-الآمن-والمراقبة.md).
+- **[كورس ٢ — AI Agents من الصفر](../course-02-sarah-ghanem-ai-agents-from-scratch/README.md):** فيديو ٩ عن حماية الوكيل (guardrails) بيقول نفس الفكرة بشكل أبسط.
+- **الجزء التاني من الكورس ده** (DeepEval) هو التطبيق البرمجي على الفكرة اللي هنا.
+
 </div>
