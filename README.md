@@ -149,12 +149,14 @@ TROUBLESHOOTING.md     أعراض وحلول للمشاكل الشائعة
 | ٣ | Agentic AI Full Course 2027 — Build AI Agents From Scratch | [Mayank Aggarwal](https://www.youtube.com/channel/UCcYKjf55fmOsJW_on8UIs9w) | 11:58:27 | ٢٢ | [الشرح](courses/course-03-mayank-agentic-ai-2027/README.md) |
 | ٤ | Learn Agentic AI From Zero in 2027 — Build Real-World AI Agents (12 Hours) | [Asadullah AI](https://www.youtube.com/@aiasadullah) | ١١س٥٣د | ٣٤ فصل · ٢٧ موضوع | [الشرح](courses/course-04-asadullah-agentic-ai-12h/README.md) |
 | ٦ | AI Engineering Full Course for Beginners (LLMs, RAG, LangChain, Agents) | [Tech With Mala](https://www.youtube.com/channel/UC2_X9JyHWEPtSatHfVmglcA) | ١١س٤٣د | ٥٩ فصل · ١٣ موضوع | [الشرح](courses/course-06-ai-engineering-full-course/README.md) |
+| ٧ | Agentic AI Full Course in 21 Hours — Master AI Agents & Automation | [Simplilearn](https://youtu.be/CW01eBY9rGk) | ٢١س٥١د | ٦٦ مقطع · ١٣ موضوع | [الشرح](courses/course-07-simplilearn-agentic-ai/README.md) |
 | ٨ | التحسين الذاتي (RSI) + نظام تقييم بـ DeepEval | [Sean's AI Stories](https://www.youtube.com/channel/UCx-OfB7xsTN_GnoplitHfXg) + [AI Career Lab](https://www.youtube.com/channel/UC021qI1mjAMJWG8p1jUE2ZA) | ٠س٢١د + ٢س٥٣د | ١٠ مواضيع | [الشرح](courses/course-08-eval-self-improvement/README.md) |
 | ٩ | منصة وكلاء AI متعددة على MERN — ميكروسيرفس + LangGraph | [VIRTUAL CODE](https://youtu.be/HqXltXGn16E) | ١٠س٤٣د | ٢٥ فصل · ١٠ مواضيع | [الشرح](courses/course-09-multi-agent-platform-mern/README.md) |
 | ١٠ | بيع وبناء وكلاء الـ AI (Albert Olgaard + Michele Torti + Callum Carver) | ٣ قنوات | ٧س٣٠د + ٣س٤١د + ٤س٣٠د | ٣ فيديوهات · ٢٣ موضوع | [الشرح](courses/course-10-selling-ai-agents/README.md) |
 
-**كورس ٧ (مؤجل مؤقتًا):** فيديوهين Simplilearn — [AI Engineer Full Course in 42 Hours](https://youtu.be/xl4dvczQWOA) (٤٢س٤٢د) و[Agentic AI Full Course in 21 Hours](https://youtu.be/CW01eBY9rGk) (٢١س٥١د). يوتيوب حاجب تحميل الكابشن والصوت من عندنا حاليًا (تحقق «Sign in to confirm you're not a bot»)، فمفيش تفريغ لسه. الفيديوهين متاحين للمشاهدة من اللينكات دي، والكورس هيتضاف أول ما التحميل يشتغل تاني.
 
+
+**كورس ٧ — ناقصه فيديو:** الجزء التاني (AI Engineer Full Course in 42 Hours — https://youtu.be/xl4dvczQWOA) لسه مش متفرّغ، وهيتضاف في نفس الفولدر أول ما يتوفر.
 
 ---
 
