@@ -1,0 +1,12 @@
+[
+{"id":"C09-01","title":"نظرة على المشروع: المعمارية والست خدمات","file":"topics/01-نظرة-على-المشروع.md","where":"00:00","concepts":["K59","K42"]},
+{"id":"C09-02","title":"الهيكل والميكروسيرفس والـGateway","file":"topics/02-الهيكل-والميكروسيرفس-والgateway.md","where":"16:29","concepts":["K59"]},
+{"id":"C09-03","title":"تسجيل الدخول بجوجل والسيشن","file":"topics/03-تسجيل-الدخول-والسيشن.md","where":"32:58","concepts":["K60"]},
+{"id":"C09-04","title":"Redis والسيشن والحماية","file":"topics/04-redis-والسيشن-والحماية.md","where":"1:46","concepts":["K60"]},
+{"id":"C09-05","title":"خدمة الشات وRedux Toolkit","file":"topics/05-خدمة-الشات.md","where":"2:36","concepts":["K61"]},
+{"id":"C09-06","title":"خدمة الوكيل ومعمارية LangGraph","file":"topics/06-خدمة-الوكيل-و-langgraph.md","where":"3:52","concepts":["K42","K35"]},
+{"id":"C09-07","title":"تنفيذ الـGraph والراوتر والموديلات","file":"topics/07-تنفيذ-ال-graph.md","where":"4:14","concepts":["K36","K42"]},
+{"id":"C09-08","title":"الواجهة والسايدبار","file":"topics/08-الواجهة-والسايدبار.md","where":"5:16","concepts":["K61"]},
+{"id":"C09-09","title":"الرسائل والإدخال وذاكرة Redis","file":"topics/09-الرسائل-والإدخال-وذاكرة-redis.md","where":"6:53","concepts":["K32","K61"]},
+{"id":"C09-10","title":"العنوان ووكيل البحث والعرض","file":"topics/10-العنوان-ووكيل-البحث-والعرض.md","where":"8:48","concepts":["K61","K27"]}
+]

@@ -1,0 +1,15 @@
+[
+{"id":"C06-01","title":"من AI للـGenerative AI","file":"topics/01-من-ai-لل-generative-ai.md","where":"00:00","concepts":["K01"]},
+{"id":"C06-02","title":"جوه الـTransformer: التوكنة والإمبيدنج والـAttention","file":"topics/02-جوه-الtransformer.md","where":"17:00","concepts":["K02","K03","K17"]},
+{"id":"C06-03","title":"الـDecoder: التوليد كلمة كلمة","file":"topics/03-ال-decoder-والتوليد.md","where":"44:00","concepts":["K02","K03"]},
+{"id":"C06-04","title":"الـFoundation Models واختيار الموديل","file":"topics/04-ال-foundation-models-واختيار-الموديل.md","where":"69:00","concepts":["K05"]},
+{"id":"C06-05","title":"LangChain وRAG","file":"topics/05-langchain-و-rag.md","where":"1:56 – 3:19","concepts":["K16","K20","K24","K03"]},
+{"id":"C06-06","title":"قواعد المتجهات وطرق التقطيع","file":"topics/06-قواعد-المتجهات-والتقطيع.md","where":"3:19 – 4:20","concepts":["K18","K19"]},
+{"id":"C06-07","title":"هندسة الـPrompt: خمس تقنيات","file":"topics/07-هندسة-ال-prompt.md","where":"4:20 – 5:18","concepts":["K13","K15"]},
+{"id":"C06-08","title":"الذاكرة في LangChain","file":"topics/08-الذاكرة-في-langchain.md","where":"5:33 – 6:21","concepts":["K26"]},
+{"id":"C06-09","title":"السلاسل (Chains)","file":"topics/09-السلاسل-chains.md","where":"6:21 – 7:39","concepts":["K25"]},
+{"id":"C06-10","title":"سلاسل RAG وRouter وSQL","file":"topics/10-سلاسل-rag-و-router-و-sql.md","where":"7:39 – 8:23","concepts":["K25","K20","K27"]},
+{"id":"C06-11","title":"CrewAI: فريق وكلاء","file":"topics/11-crewai-فريق-وكلاء.md","where":"8:23 – 10:04","concepts":["K49","K50"]},
+{"id":"C06-12","title":"أدوات الوكلاء: Apify وMath وSQL","file":"topics/12-أدوات-الوكلاء-apify-و-math-و-sql.md","where":"10:04 – 10:58","concepts":["K27","K43"]},
+{"id":"C06-13","title":"Hugging Face","file":"topics/13-hugging-face.md","where":"10:58 – 11:43","concepts":["K11"]}
+]
