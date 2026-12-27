@@ -1,0 +1,20 @@
+[
+{"id":"C02-01","title":"يعني إيه AI Agent؟","file":"videos/01-يعني-ايه-ai-agent.md","where":"فيديو ١","concepts":["K43"]},
+{"id":"C02-02","title":"٧ مكونات أساسية لتصميم AI Agent","file":"videos/02-سبع-مكونات-اساسية.md","where":"فيديو ٢","concepts":["K43"]},
+{"id":"C02-03","title":"تجهيز بيئة التطوير بـPython","file":"videos/03-تجهيز-بيئة-التطوير.md","where":"فيديو ٣","concepts":["K68","K06"]},
+{"id":"C02-04","title":"تثبيت المكتبات المطلوبة","file":"videos/04-تثبيت-المكتبات.md","where":"فيديو ٤","concepts":["K68"]},
+{"id":"C02-05","title":"مفتاح OpenAI API وتخزينه بأمان","file":"videos/05-مفتاح-openai-api.md","where":"فيديو ٥","concepts":["K68","K70"]},
+{"id":"C02-06","title":"بناء أول وكيل بـPython وOpenAI","file":"videos/06-اول-وكيل-بالبايثون.md","where":"فيديو ٦","concepts":["K28","K06"]},
+{"id":"C02-07","title":"إضافة أدوات للوكيل","file":"videos/07-اضافة-ادوات-لوكيل-البايثون.md","where":"فيديو ٧","concepts":["K27"]},
+{"id":"C02-08","title":"وكلاء متعددين وتواصلهم","file":"videos/08-وكلاء-متعددين.md","where":"فيديو ٨","concepts":["K46"]},
+{"id":"C02-09","title":"Guardrails: حماية مدخلات الوكيل","file":"videos/09-حماية-الوكيل-جواردريلز.md","where":"فيديو ٩","concepts":["K30"]},
+{"id":"C02-10","title":"الذاكرة والوكيل النهائي","file":"videos/10-الذاكرة-والوكيل-النهائي.md","where":"فيديو ١٠","concepts":["K32"]},
+{"id":"C02-11","title":"وكيل مبيعات على n8n من الصفر","file":"videos/11-وكيل-مبيعات-على-n8n.md","where":"فيديو ١١","concepts":["K62","K43"]},
+{"id":"C02-12","title":"التحكم في التصرف بالـinstructions","file":"videos/12-التحكم-في-التصرف-instructions.md","where":"فيديو ١٢","concepts":["K13","K62"]},
+{"id":"C02-13","title":"إضافة قاعدة معرفة للوكيل","file":"videos/13-قاعدة-معرفة.md","where":"فيديو ١٣","concepts":["K16","K20","K62"]},
+{"id":"C02-14","title":"أدوات في n8n (أسعار، بيانات، APIs)","file":"videos/14-ادوات-في-n8n.md","where":"فيديو ١٤","concepts":["K27","K62"]},
+{"id":"C02-15","title":"اختبار الوكيل بسيناريوهات حقيقية","file":"videos/15-اختبار-الوكيل.md","where":"فيديو ١٥","concepts":["K55"]},
+{"id":"C02-16","title":"Guardrails في n8n","file":"videos/16-جواردريلز-في-n8n.md","where":"فيديو ١٦","concepts":["K30","K62"]},
+{"id":"C02-17","title":"جاهز للبرودكشن: الاسترجاع من الأخطاء","file":"videos/17-جاهز-للبرودكشن.md","where":"فيديو ١٧","concepts":["K57","K34"]},
+{"id":"C02-18","title":"GenAI وAgentic وRAG: المصطلحات والفرق","file":"videos/18-genai-agentic-rag.md","where":"فيديو ١٨","concepts":["K01","K23"]}
+]

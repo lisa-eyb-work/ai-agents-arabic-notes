@@ -1,0 +1,166 @@
+[
+ {
+  "id": "C03-01",
+  "title": "مقدمة الكورس",
+  "file": "topics/01-مقدمة-الكورس.md",
+  "where": "00:00:00",
+  "concepts": [
+   "K01"
+  ]
+ },
+ {
+  "id": "C03-02",
+  "title": "الأتمتة وAI automation وagents",
+  "file": "topics/02-الأتمتة-وAI-automation-وagents.md",
+  "where": "00:04:32",
+  "concepts": [
+   "K43",
+   "K01"
+  ]
+ },
+ {
+  "id": "C03-03",
+  "title": "تطبيق عملي: تلات طرق",
+  "file": "topics/03-تطبيق-عملي-تلات-طرق.md",
+  "where": "00:39:33",
+  "concepts": [
+   "K43"
+  ]
+ },
+ {
+  "id": "C03-04",
+  "title": "خريطة الأدوات وكلود",
+  "file": "topics/04-خريطة-الأدوات-وكلود.md",
+  "where": "01:10:31",
+  "concepts": [
+   "K27"
+  ]
+ },
+ {
+  "id": "C03-05",
+  "title": "أساسيات n8n",
+  "file": "topics/05-أساسيات-n8n.md",
+  "where": "01:21:38",
+  "concepts": [
+   "K62"
+  ]
+ },
+ {
+  "id": "C03-06",
+  "title": "الـtriggers وأول workflow حقيقي",
+  "file": "topics/06-الـtriggers-وأول-workflow-حقيقي.md",
+  "where": "02:03:36 + 02:21:32",
+  "concepts": [
+   "K62"
+  ]
+ },
+ {
+  "id": "C03-07",
+  "title": "صندوق عدّة كلود",
+  "file": "topics/07-صندوق-عدة-كلود.md",
+  "where": "02:54:44",
+  "concepts": [
+   "K27"
+  ]
+ },
+ {
+  "id": "C03-08",
+  "title": "JSON",
+  "file": "topics/08-json.md",
+  "where": "03:18:32",
+  "concepts": [
+   "K69"
+  ]
+ },
+ {
+  "id": "C03-09",
+  "title": "APIs: تشبيه المطعم",
+  "file": "topics/09-apis-تشبيه-المطعم.md",
+  "where": "~03:51",
+  "concepts": [
+   "K70"
+  ]
+ },
+ {
+  "id": "C03-10",
+  "title": "مفاتيح API وأكواد الحالة والتكلفة",
+  "file": "topics/10-مفاتيح-API-وأكواد-الحالة-والتكلفة.md",
+  "where": "04:24:37",
+  "concepts": [
+   "K70"
+  ]
+ },
+ {
+  "id": "C03-11",
+  "title": "curl وPostman ومشروع الأخبار",
+  "file": "topics/11-curl-وpostman-ومشروع-الأخبار.md",
+  "where": "05:07:10 + 05:18:05",
+  "concepts": [
+   "K70",
+   "K62"
+  ]
+ },
+ {
+  "id": "C03-12",
+  "title": "من API call لوكيل",
+  "file": "topics/12-من-api-call-لوكيل.md",
+  "where": "06:07:05 + 06:39:07",
+  "concepts": [
+   "K28"
+  ]
+ },
+ {
+  "id": "C03-13",
+  "title": "MCP",
+  "file": "topics/13-mcp.md",
+  "where": "07:02:07",
+  "concepts": [
+   "K51"
+  ]
+ },
+ {
+  "id": "C03-14",
+  "title": "RAG",
+  "file": "topics/14-rag.md",
+  "where": "07:57:07",
+  "concepts": [
+   "K20"
+  ]
+ },
+ {
+  "id": "C03-15",
+  "title": "Skills وأول وكيل",
+  "file": "topics/15-skills-وأول-وكيل.md",
+  "where": "09:10:06",
+  "concepts": [
+   "K28"
+  ]
+ },
+ {
+  "id": "C03-16",
+  "title": "أنظمة متعددة الوكلاء",
+  "file": "topics/16-أنظمة-متعددة-الوكلاء.md",
+  "where": "09:28:12",
+  "concepts": [
+   "K46"
+  ]
+ },
+ {
+  "id": "C03-17",
+  "title": "Open vs Closed وOllama",
+  "file": "topics/17-open-vs-closed-وollama.md",
+  "where": "10:12:39 + 10:31:07",
+  "concepts": [
+   "K71"
+  ]
+ },
+ {
+  "id": "C03-18",
+  "title": "جاهزية البرودكشن",
+  "file": "topics/18-جاهزية-البرودكشن.md",
+  "where": "10:59:09 + 11:54:07",
+  "concepts": [
+   "K57"
+  ]
+ }
+]

@@ -16,7 +16,7 @@ for c in COURSES:
         t["course"] = c["id"]
     TOPICS += chunk
 CONCEPTS = []
-for f in ("k1.json", "k2.json", "k3.json", "k4.json"):
+for f in ("k1.json", "k2.json", "k3.json", "k4.json", "k5.json"):
     CONCEPTS += json.load(open(os.path.join(B, f), encoding="utf-8"))
 STAGES = json.load(open(os.path.join(B, "stages.json"), encoding="utf-8"))
 
@@ -28,7 +28,10 @@ CDIR = {c["id"]: c["dir"] for c in COURSES}
 # 1) تغطية الملفات: كل ملف موضوع في الكورسات الستة لازم يكون في الخريطة، والعكس
 on_disk = set()
 for c in COURSES:
-    d = os.path.join(REPO, "courses", c["dir"], "topics")
+    if not c["topic_dir"]:
+        on_disk.add((c["id"], "README.md"))
+        continue
+    d = os.path.join(REPO, "courses", c["dir"], c["topic_dir"])
     for f in os.listdir(d):
         if f.endswith(".md"):
             on_disk.add((c["id"], f))
@@ -133,7 +136,7 @@ if errors:
 if "--check" in sys.argv:
     sys.exit(0)
 
-MAP = {"version": 1, "scope": "الكورسات الستة (٤، ٦، ٧، ٨، ٩، ١٠) — ١٠ فيديوهات من ١١؛ فيديو Aayush (كورس ٥) لسه مش في الريبو",
+MAP = {"version": 1, "scope": "تسع كورسات في الريبو (١–٤، ٦–١٠)؛ فيديو Aayush (كورس ٥) لسه مش متفرّغ",
        "courses": COURSES,
        "stages": STAGES,
        "concepts": [{**c, "appearances": appear[c["id"]], "unlocks": sorted(unlocks[c["id"]])}

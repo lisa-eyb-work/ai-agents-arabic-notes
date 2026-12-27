@@ -1,6 +1,6 @@
 <div dir="rtl" align="right">
 
-# كتالوج المفاهيم — ٦٦ مفهومًا في ستة كورسات
+# كتالوج المفاهيم — ٧٢ مفهومًا في ستة كورسات
 **إيه ده:** كل مفهوم اترح في الكورسات الستة، وكل مكان ظهر فيه، وأنهي نسخة أعمق.
 
 **إزاي تقراه:** لو بتدور على موضوع، اقرا صفه في الفهرس اللي تحت. لو بتخطط تتعلم، امشي على `learning-path.md` — ده مرتّب بالمتطلبات مش بالأبجدية.
@@ -12,10 +12,10 @@
 
 | المجال | المفاهيم |
 |---|---|
-| **أساسيات** | K01 · K02 · K03 · K04 · K05 · K06 · K07 · K08 · K09 · K10 · K11 · K12 |
-| **برومبت وسياق** | K13 · K14 · K15 |
+| **أساسيات** | K01 · K02 · K03 · K04 · K05 · K06 · K07 · K08 · K09 · K10 · K11 · K12 · K68 · K69 · K70 · K71 |
+| **برومبت وسياق** | K13 · K14 · K15 · K67 |
 | **استرجاع** | K16 · K17 · K18 · K19 · K20 · K21 · K22 · K23 |
-| **LangChain** | K24 · K25 · K26 · K27 · K28 · K29 |
+| **LangChain** | K24 · K25 · K26 · K27 · K28 · K29 · K72 |
 | **تحكم وأمان** | K30 · K31 · K32 · K33 · K34 |
 | **LangGraph** | K35 · K36 · K37 · K38 · K39 · K40 · K41 · K42 |
 | **أنماط الوكلاء** | K43 · K44 · K45 · K46 · K47 · K48 · K49 · K50 · K51 · K52 · K53 |
@@ -37,6 +37,9 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C02-18](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/18-genai-agentic-rag.md) | فيديو ١٨ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C03-01](../courses/course-03-mayank-agentic-ai-2027/topics/01-مقدمة-الكورس.md) | 00:00:00 | Agentic AI 2027 — Mayank Aggarwal | تغطية إضافية |
+| [C03-02](../courses/course-03-mayank-agentic-ai-2027/topics/02-الأتمتة-وAI-automation-وagents.md) | 00:04:32 | Agentic AI 2027 — Mayank Aggarwal | تغطية إضافية |
 | [C06-01](../courses/course-06-ai-engineering-full-course/topics/01-من-ai-لل-generative-ai.md) | 00:00 | هندسة الـAI من الصفر — Tech With Mala | **النسخة الأكمل** |
 | [C07-01](../courses/course-07-simplilearn-agentic-ai/topics/01-المقدمة-وأساسيات-ai.md) | 00:00 – 02:00 | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | تغطية إضافية |
 | [C07-14](../courses/course-07-simplilearn-agentic-ai/topics/14-أساسيات-هندسة-الai.md) | 00:00 – 01:00 (فيديو ٢) | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | تغطية إضافية |
@@ -85,6 +88,7 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-02](../courses/course-01-neonlearn-ai-engineering/README.md) | 13:35 – 2:55:53 | AI Engineering كامل — neonlearn | تغطية إضافية |
 | [C06-02](../courses/course-06-ai-engineering-full-course/topics/02-جوه-الtransformer.md) | 17:00 | هندسة الـAI من الصفر — Tech With Mala | تغطية إضافية |
 | [C06-03](../courses/course-06-ai-engineering-full-course/topics/03-ال-decoder-والتوليد.md) | 44:00 | هندسة الـAI من الصفر — Tech With Mala | تغطية إضافية |
 | [C06-05](../courses/course-06-ai-engineering-full-course/topics/05-langchain-و-rag.md) | 1:56 – 3:19 | هندسة الـAI من الصفر — Tech With Mala | تغطية إضافية |
@@ -96,7 +100,7 @@
 
 **قبلها:** K01 خريطة AI/ML/DL/GenAI
 
-**بتفتح:** K04 الـLLM كتوقّع للكلمة وحدوده · K16 ليه RAG · K17 التضمينات · K26 ذاكرة LangChain
+**بتفتح:** K04 الـLLM كتوقّع للكلمة وحدوده · K16 ليه RAG · K17 التضمينات · K26 ذاكرة LangChain · K72 الشات بوت من الصفر
 
 **المرحلة:** ٠
 
@@ -110,6 +114,7 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-02](../courses/course-01-neonlearn-ai-engineering/README.md) | 13:35 – 2:55:53 | AI Engineering كامل — neonlearn | تغطية إضافية |
 | [C07-02](../courses/course-07-simplilearn-agentic-ai/topics/02-الـllm-وحدود-السياق.md) | 02:00 – 02:40 | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | **النسخة الأكمل** |
 | [C10-09](../courses/course-10-selling-ai-agents/topics/09-الأساسيات-مكونات-الوكيل.md) | 00:00 (فيديو ٢) | بيع وبناء وكلاء الـAI — ٣ قنوات | تغطية إضافية |
 
@@ -119,7 +124,7 @@
 
 **قبلها:** K03 التوكنة ونافذة السياق
 
-**بتفتح:** K13 هندسة البرومبت · K16 ليه RAG · K27 الأدوات (tools) · K43 تشريح الوكيل
+**بتفتح:** K13 هندسة البرومبت · K16 ليه RAG · K27 الأدوات (tools) · K43 تشريح الوكيل · K72 الشات بوت من الصفر
 
 **المرحلة:** ٠
 
@@ -142,7 +147,7 @@
 
 **قبلها:** K01 خريطة AI/ML/DL/GenAI
 
-**بتفتح:** K24 LangChain: إيه وليه
+**بتفتح:** K24 LangChain: إيه وليه · K71 موديلات مفتوحة vs مغلقة
 
 **المرحلة:** ١
 
@@ -156,6 +161,9 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-01](../courses/course-01-neonlearn-ai-engineering/README.md) | 00:00 – 13:35 | AI Engineering كامل — neonlearn | تغطية إضافية |
+| [C02-03](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/03-تجهيز-بيئة-التطوير.md) | فيديو ٣ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C02-06](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/06-اول-وكيل-بالبايثون.md) | فيديو ٦ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
 | [C07-15](../courses/course-07-simplilearn-agentic-ai/topics/15-python-لل-ai.md) | 01:00 – 05:00 (فيديو ٢) | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | **النسخة الأكمل** |
 
 **النسخة الأكمل:** [C07-15](../courses/course-07-simplilearn-agentic-ai/topics/15-python-لل-ai.md) — Python للـAI (الموضع 01:00 – 05:00 (فيديو ٢))
@@ -245,6 +253,7 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-03](../courses/course-01-neonlearn-ai-engineering/README.md) | 2:55:53 – 3:32:48 | AI Engineering كامل — neonlearn | تغطية إضافية |
 | [C07-20](../courses/course-07-simplilearn-agentic-ai/topics/20-معالجة-اللغة-الطبيعية.md) | 15:00 – 17:00 (فيديو ٢) | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | **النسخة الأكمل** |
 
 **النسخة الأكمل:** [C07-20](../courses/course-07-simplilearn-agentic-ai/topics/20-معالجة-اللغة-الطبيعية.md) — معالجة اللغة الطبيعية (الموضع 15:00 – 17:00 (فيديو ٢))
@@ -304,6 +313,101 @@
 
 **المرحلة:** ٧
 
+### K68 — بيئة العمل والمفاتيح
+
+**Dev setup & API keys** · `K68`
+
+**التعريف:** بايثون ومكتباته، وبيئة افتراضية، ومفتاح API محفوظ في .env مش في الكود.
+
+**فين بيتغطى:**
+
+| الموضوع | الموضع في الفيديو | الكورس | التغطية |
+|---|---|---|---|
+| [C01-01](../courses/course-01-neonlearn-ai-engineering/README.md) | 00:00 – 13:35 | AI Engineering كامل — neonlearn | تغطية إضافية |
+| [C02-03](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/03-تجهيز-بيئة-التطوير.md) | فيديو ٣ | AI Agents من الصفر — سارة غانم | **النسخة الأكمل** |
+| [C02-04](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/04-تثبيت-المكتبات.md) | فيديو ٤ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C02-05](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/05-مفتاح-openai-api.md) | فيديو ٥ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+
+**النسخة الأكمل:** [C02-03](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/03-تجهيز-بيئة-التطوير.md) — تجهيز بيئة التطوير بـPython (الموضع فيديو ٣)
+
+**الفرق بين التغطيات:** كورس ٢-٠٣/٠٤/٠٥ هو التغطية الكاملة (بيئة Python، المكتبات، مفتاح OpenAI وتخزينه). كورس ١-٠١ بيعمل نفس الحاجة في ١٣ دقيقة، وكورس ٧-٠٧ بيشرح ويندوز وPATH بالتفصيل — أنفع لو المشكلة في الجهاز مش في الكود.
+
+**قبلها:** مفيش
+
+**بتفتح:** K70 APIs وأكواد الحالة والتكلفة
+
+**المرحلة:** ٠
+
+### K69 — JSON
+
+**JSON** · `K69`
+
+**التعريف:** الشكل اللي البيانات بتمشي بيه بين الأدوات والـAPIs: مفاتيح وقيم متداخلة.
+
+**فين بيتغطى:**
+
+| الموضوع | الموضع في الفيديو | الكورس | التغطية |
+|---|---|---|---|
+| [C03-08](../courses/course-03-mayank-agentic-ai-2027/topics/08-json.md) | 03:18:32 | Agentic AI 2027 — Mayank Aggarwal | **النسخة الأكمل** |
+
+**النسخة الأكمل:** [C03-08](../courses/course-03-mayank-agentic-ai-2027/topics/08-json.md) — JSON (الموضع 03:18:32)
+
+**الفرق بين التغطيات:** موضوع واحد في المجموعة كلها (كورس ٣-٠٨). مهم إنه موجود: كل الكورسات التانية بتستخدم JSON في الأدوات والـAPIs من غير ما تشرحه.
+
+**قبلها:** مفيش
+
+**بتفتح:** K70 APIs وأكواد الحالة والتكلفة
+
+**المرحلة:** ٠
+
+### K70 — APIs وأكواد الحالة والتكلفة
+
+**APIs, status codes, cost** · `K70`
+
+**التعريف:** الطلب والرد بين الأنظمة: مفتاح، endpoint، كود حالة، وتكلفة كل نداء.
+
+**فين بيتغطى:**
+
+| الموضوع | الموضع في الفيديو | الكورس | التغطية |
+|---|---|---|---|
+| [C01-02](../courses/course-01-neonlearn-ai-engineering/README.md) | 13:35 – 2:55:53 | AI Engineering كامل — neonlearn | تغطية إضافية |
+| [C02-05](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/05-مفتاح-openai-api.md) | فيديو ٥ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C03-09](../courses/course-03-mayank-agentic-ai-2027/topics/09-apis-تشبيه-المطعم.md) | ~03:51 | Agentic AI 2027 — Mayank Aggarwal | **النسخة الأكمل** |
+| [C03-10](../courses/course-03-mayank-agentic-ai-2027/topics/10-مفاتيح-API-وأكواد-الحالة-والتكلفة.md) | 04:24:37 | Agentic AI 2027 — Mayank Aggarwal | تغطية إضافية |
+| [C03-11](../courses/course-03-mayank-agentic-ai-2027/topics/11-curl-وpostman-ومشروع-الأخبار.md) | 05:07:10 + 05:18:05 | Agentic AI 2027 — Mayank Aggarwal | تغطية إضافية |
+
+**النسخة الأكمل:** [C03-09](../courses/course-03-mayank-agentic-ai-2027/topics/09-apis-تشبيه-المطعم.md) — APIs: تشبيه المطعم (الموضع ~03:51)
+
+**الفرق بين التغطيات:** كورس ٣-٠٩/١٠/١١ أوسع (تشبيه المطعم، المفاتيح، أكواد الحالة، التكلفة، curl وPostman). كورس ٢-٠٥ بيغطي المفتاح بس، وكورس ١-٠٢ بيستخدم API المزوّد عمليًا من غير ما يشرح الـHTTP.
+
+**قبلها:** K68 بيئة العمل والمفاتيح · K69 JSON
+
+**بتفتح:** مفيش
+
+**المرحلة:** ٣
+
+### K71 — موديلات مفتوحة vs مغلقة
+
+**Open vs closed models (Ollama)** · `K71`
+
+**التعريف:** موديل تجاري عبر API مقابل موديل مفتوح تشغّله عندك — والفرق في التكلفة والخصوصية والتحكم.
+
+**فين بيتغطى:**
+
+| الموضوع | الموضع في الفيديو | الكورس | التغطية |
+|---|---|---|---|
+| [C03-17](../courses/course-03-mayank-agentic-ai-2027/topics/17-open-vs-closed-وollama.md) | 10:12:39 + 10:31:07 | Agentic AI 2027 — Mayank Aggarwal | **النسخة الأكمل** |
+
+**النسخة الأكمل:** [C03-17](../courses/course-03-mayank-agentic-ai-2027/topics/17-open-vs-closed-وollama.md) — Open vs Closed وOllama (الموضع 10:12:39 + 10:31:07)
+
+**الفرق بين التغطيات:** موضوع واحد (كورس ٣-١٧). كورس ٦-٠٤ بيقارن موديلات تجاريًا، وكورس ٤-٠٢ بيسمّي Hugging Face وGroq كخيارات، لكن مفيش شرح تاني لـopen vs closed ولا لتشغيل موديل محلي.
+
+**قبلها:** K05 الـFoundation Models واختيار الموديل
+
+**بتفتح:** مفيش
+
+**المرحلة:** ١
+
 ## برومبت وسياق
 
 ### K13 — هندسة البرومبت
@@ -316,6 +420,8 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-03](../courses/course-01-neonlearn-ai-engineering/README.md) | 2:55:53 – 3:32:48 | AI Engineering كامل — neonlearn | تغطية إضافية |
+| [C02-12](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/12-التحكم-في-التصرف-instructions.md) | فيديو ١٢ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
 | [C06-07](../courses/course-06-ai-engineering-full-course/topics/07-هندسة-ال-prompt.md) | 4:20 – 5:18 | هندسة الـAI من الصفر — Tech With Mala | **النسخة الأكمل** |
 | [C07-03](../courses/course-07-simplilearn-agentic-ai/topics/03-هندسة-البرومبت-والسياق.md) | 02:40 – 03:40 | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | تغطية إضافية |
 | [C07-21](../courses/course-07-simplilearn-agentic-ai/topics/21-الذكاء-التوليدي-وهندسة-البرومبت.md) | 17:00 – 22:00 (فيديو ٢) | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | تغطية إضافية |
@@ -365,6 +471,7 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-07](../courses/course-01-neonlearn-ai-engineering/README.md) | 6:18:43 – 6:55:55 | AI Engineering كامل — neonlearn | تغطية إضافية |
 | [C04-05](../courses/course-04-asadullah-agentic-ai-12h/topics/05-سلسلة-rag-و-lcel.md) | 02:05 – 02:39:31 | Agentic AI الكامل 2027 — Asadullah AI | تغطية إضافية |
 | [C06-07](../courses/course-06-ai-engineering-full-course/topics/07-هندسة-ال-prompt.md) | 4:20 – 5:18 | هندسة الـAI من الصفر — Tech With Mala | **النسخة الأكمل** |
 | [C07-04](../courses/course-07-simplilearn-agentic-ai/topics/04-langchain-والسلاسل.md) | 03:40 – 04:40 | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | تغطية إضافية |
@@ -375,9 +482,31 @@
 
 **قبلها:** K13 هندسة البرومبت
 
-**بتفتح:** K20 خط RAG الكامل · K25 السلاسل وLCEL
+**بتفتح:** K20 خط RAG الكامل · K25 السلاسل وLCEL · K67 المخرجات المنظمة
 
 **المرحلة:** ٢
+
+### K67 — المخرجات المنظمة
+
+**Structured output** · `K67`
+
+**التعريف:** تخلي الموديل يرجّع بيانات بشكل محدد (سكيما) بدل نص حر، فتتعامل معاها كود.
+
+**فين بيتغطى:**
+
+| الموضوع | الموضع في الفيديو | الكورس | التغطية |
+|---|---|---|---|
+| [C01-07](../courses/course-01-neonlearn-ai-engineering/README.md) | 6:18:43 – 6:55:55 | AI Engineering كامل — neonlearn | **النسخة الأكمل** |
+
+**النسخة الأكمل:** [C01-07](../courses/course-01-neonlearn-ai-engineering/README.md) — الكوكب ٦: القوالب والمخرجات المنظمة (الموضع 6:18:43 – 6:55:55)
+
+**الفرق بين التغطيات:** كورس ١-٠٧ هو الشرح (PromptTemplate وChatPromptTemplate وMessagesPlaceholder، وبعدها استخراج معلومات بـstructured output). كورس ٨-٠٦ بيستخدم Pydantic في مشروعه (objects.py) من غير ما يشرح الفكرة.
+
+**قبلها:** K15 قوالب البرومبت
+
+**بتفتح:** مفيش
+
+**المرحلة:** ٧
 
 ## استرجاع
 
@@ -391,6 +520,8 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-05](../courses/course-01-neonlearn-ai-engineering/README.md) | 3:58:35 – 5:26:02 | AI Engineering كامل — neonlearn | تغطية إضافية |
+| [C02-13](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/13-قاعدة-معرفة.md) | فيديو ١٣ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
 | [C04-03](../courses/course-04-asadullah-agentic-ai-12h/topics/03-الأدوات-وما-هو-rag.md) | 01:15:57 + 01:27:57 | Agentic AI الكامل 2027 — Asadullah AI | تغطية إضافية |
 | [C06-05](../courses/course-06-ai-engineering-full-course/topics/05-langchain-و-rag.md) | 1:56 – 3:19 | هندسة الـAI من الصفر — Tech With Mala | **النسخة الأكمل** |
 | [C07-06](../courses/course-07-simplilearn-agentic-ai/topics/06-rag-و-llamaindex.md) | 06:20 – 08:20 | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | تغطية إضافية |
@@ -415,6 +546,7 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-04](../courses/course-01-neonlearn-ai-engineering/README.md) | 3:32:48 – 3:58:35 | AI Engineering كامل — neonlearn | تغطية إضافية |
 | [C04-04](../courses/course-04-asadullah-agentic-ai-12h/topics/04-تنفيذ-rag.md) | 01:40:07 | Agentic AI الكامل 2027 — Asadullah AI | **النسخة الأكمل** |
 | [C06-02](../courses/course-06-ai-engineering-full-course/topics/02-جوه-الtransformer.md) | 17:00 | هندسة الـAI من الصفر — Tech With Mala | تغطية إضافية |
 | [C07-05](../courses/course-07-simplilearn-agentic-ai/topics/05-التضمينات-وقواعد-المتجهات.md) | 04:40 – 06:20 | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | تغطية إضافية |
@@ -440,6 +572,7 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-05](../courses/course-01-neonlearn-ai-engineering/README.md) | 3:58:35 – 5:26:02 | AI Engineering كامل — neonlearn | تغطية إضافية |
 | [C04-04](../courses/course-04-asadullah-agentic-ai-12h/topics/04-تنفيذ-rag.md) | 01:40:07 | Agentic AI الكامل 2027 — Asadullah AI | تغطية إضافية |
 | [C06-06](../courses/course-06-ai-engineering-full-course/topics/06-قواعد-المتجهات-والتقطيع.md) | 3:19 – 4:20 | هندسة الـAI من الصفر — Tech With Mala | **النسخة الأكمل** |
 | [C07-06](../courses/course-07-simplilearn-agentic-ai/topics/06-rag-و-llamaindex.md) | 06:20 – 08:20 | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | تغطية إضافية |
@@ -464,6 +597,7 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-05](../courses/course-01-neonlearn-ai-engineering/README.md) | 3:58:35 – 5:26:02 | AI Engineering كامل — neonlearn | تغطية إضافية |
 | [C04-04](../courses/course-04-asadullah-agentic-ai-12h/topics/04-تنفيذ-rag.md) | 01:40:07 | Agentic AI الكامل 2027 — Asadullah AI | تغطية إضافية |
 | [C06-06](../courses/course-06-ai-engineering-full-course/topics/06-قواعد-المتجهات-والتقطيع.md) | 3:19 – 4:20 | هندسة الـAI من الصفر — Tech With Mala | **النسخة الأكمل** |
 | [C07-05](../courses/course-07-simplilearn-agentic-ai/topics/05-التضمينات-وقواعد-المتجهات.md) | 04:40 – 06:20 | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | تغطية إضافية |
@@ -489,6 +623,9 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-05](../courses/course-01-neonlearn-ai-engineering/README.md) | 3:58:35 – 5:26:02 | AI Engineering كامل — neonlearn | تغطية إضافية |
+| [C02-13](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/13-قاعدة-معرفة.md) | فيديو ١٣ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C03-14](../courses/course-03-mayank-agentic-ai-2027/topics/14-rag.md) | 07:57:07 | Agentic AI 2027 — Mayank Aggarwal | تغطية إضافية |
 | [C04-04](../courses/course-04-asadullah-agentic-ai-12h/topics/04-تنفيذ-rag.md) | 01:40:07 | Agentic AI الكامل 2027 — Asadullah AI | **النسخة الأكمل** |
 | [C04-05](../courses/course-04-asadullah-agentic-ai-12h/topics/05-سلسلة-rag-و-lcel.md) | 02:05 – 02:39:31 | Agentic AI الكامل 2027 — Asadullah AI | تغطية إضافية |
 | [C06-05](../courses/course-06-ai-engineering-full-course/topics/05-langchain-و-rag.md) | 1:56 – 3:19 | هندسة الـAI من الصفر — Tech With Mala | تغطية إضافية |
@@ -562,6 +699,7 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C02-18](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/18-genai-agentic-rag.md) | فيديو ١٨ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
 | [C04-23](../courses/course-04-asadullah-agentic-ai-12h/topics/23-agentic-rag.md) | 08:57:08 | Agentic AI الكامل 2027 — Asadullah AI | **النسخة الأكمل** |
 | [C07-06](../courses/course-07-simplilearn-agentic-ai/topics/06-rag-و-llamaindex.md) | 06:20 – 08:20 | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | تغطية إضافية |
 
@@ -636,6 +774,7 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-02](../courses/course-01-neonlearn-ai-engineering/README.md) | 13:35 – 2:55:53 | AI Engineering كامل — neonlearn | تغطية إضافية |
 | [C06-08](../courses/course-06-ai-engineering-full-course/topics/08-الذاكرة-في-langchain.md) | 5:33 – 6:21 | هندسة الـAI من الصفر — Tech With Mala | **النسخة الأكمل** |
 | [C07-04](../courses/course-07-simplilearn-agentic-ai/topics/04-langchain-والسلاسل.md) | 03:40 – 04:40 | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | تغطية إضافية |
 
@@ -659,6 +798,11 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-06](../courses/course-01-neonlearn-ai-engineering/README.md) | 5:26:02 – 6:18:43 | AI Engineering كامل — neonlearn | تغطية إضافية |
+| [C02-07](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/07-اضافة-ادوات-لوكيل-البايثون.md) | فيديو ٧ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C02-14](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/14-ادوات-في-n8n.md) | فيديو ١٤ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C03-04](../courses/course-03-mayank-agentic-ai-2027/topics/04-خريطة-الأدوات-وكلود.md) | 01:10:31 | Agentic AI 2027 — Mayank Aggarwal | تغطية إضافية |
+| [C03-07](../courses/course-03-mayank-agentic-ai-2027/topics/07-صندوق-عدة-كلود.md) | 02:54:44 | Agentic AI 2027 — Mayank Aggarwal | تغطية إضافية |
 | [C04-03](../courses/course-04-asadullah-agentic-ai-12h/topics/03-الأدوات-وما-هو-rag.md) | 01:15:57 + 01:27:57 | Agentic AI الكامل 2027 — Asadullah AI | **النسخة الأكمل** |
 | [C06-10](../courses/course-06-ai-engineering-full-course/topics/10-سلاسل-rag-و-router-و-sql.md) | 7:39 – 8:23 | هندسة الـAI من الصفر — Tech With Mala | تغطية إضافية |
 | [C06-12](../courses/course-06-ai-engineering-full-course/topics/12-أدوات-الوكلاء-apify-و-math-و-sql.md) | 10:04 – 10:58 | هندسة الـAI من الصفر — Tech With Mala | تغطية إضافية |
@@ -685,6 +829,10 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-06](../courses/course-01-neonlearn-ai-engineering/README.md) | 5:26:02 – 6:18:43 | AI Engineering كامل — neonlearn | تغطية إضافية |
+| [C02-06](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/06-اول-وكيل-بالبايثون.md) | فيديو ٦ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C03-12](../courses/course-03-mayank-agentic-ai-2027/topics/12-من-api-call-لوكيل.md) | 06:07:05 + 06:39:07 | Agentic AI 2027 — Mayank Aggarwal | تغطية إضافية |
+| [C03-15](../courses/course-03-mayank-agentic-ai-2027/topics/15-skills-وأول-وكيل.md) | 09:10:06 | Agentic AI 2027 — Mayank Aggarwal | تغطية إضافية |
 | [C04-06](../courses/course-04-asadullah-agentic-ai-12h/topics/06-الوكلاء-في-langchain.md) | 02:39:31 | Agentic AI الكامل 2027 — Asadullah AI | **النسخة الأكمل** |
 
 **النسخة الأكمل:** [C04-06](../courses/course-04-asadullah-agentic-ai-12h/topics/06-الوكلاء-في-langchain.md) — الوكلاء في LangChain: create_agent (الموضع 02:39:31)
@@ -707,6 +855,7 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-09](../courses/course-01-neonlearn-ai-engineering/README.md) | 7:22:32 – 7:35:03 | AI Engineering كامل — neonlearn | تغطية إضافية |
 | [C04-08](../courses/course-04-asadullah-agentic-ai-12h/topics/08-الـmiddleware.md) | 03:10:58 | Agentic AI الكامل 2027 — Asadullah AI | **النسخة الأكمل** |
 
 **النسخة الأكمل:** [C04-08](../courses/course-04-asadullah-agentic-ai-12h/topics/08-الـmiddleware.md) — الـMiddleware (الموضع 03:10:58)
@@ -718,6 +867,28 @@
 **بتفتح:** مفيش
 
 **المرحلة:** ٧
+
+### K72 — الشات بوت من الصفر
+
+**Chat from scratch (loop, history, cost)** · `K72`
+
+**التعريف:** حلقة محادثة بتحفظ التاريخ وتبعته مع كل سؤال، مع عدّ توكنز وتكلفة وستريمنج.
+
+**فين بيتغطى:**
+
+| الموضوع | الموضع في الفيديو | الكورس | التغطية |
+|---|---|---|---|
+| [C01-02](../courses/course-01-neonlearn-ai-engineering/README.md) | 13:35 – 2:55:53 | AI Engineering كامل — neonlearn | **النسخة الأكمل** |
+
+**النسخة الأكمل:** [C01-02](../courses/course-01-neonlearn-ai-engineering/README.md) — الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج) (الموضع 13:35 – 2:55:53)
+
+**الفرق بين التغطيات:** كورس ١-٠٢ هو التفصيل (حلقة، تاريخ، system role، عدّ توكنز، تكلفة، ستريمنج، sliding window، تلخيص). كورس ٦-٠٨ بيغطي استراتيجيات الذاكرة بعد كده، وكورس ٤-٠٧ بيعمل نفس الحاجة جوه إطار LangChain.
+
+**قبلها:** K03 التوكنة ونافذة السياق · K04 الـLLM كتوقّع للكلمة وحدوده
+
+**بتفتح:** مفيش
+
+**المرحلة:** ٤
 
 ## تحكم وأمان
 
@@ -731,6 +902,8 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C02-09](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/09-حماية-الوكيل-جواردريلز.md) | فيديو ٩ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C02-16](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/16-جواردريلز-في-n8n.md) | فيديو ١٦ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
 | [C04-10](../courses/course-04-asadullah-agentic-ai-12h/topics/10-الـguardrails.md) | 03:33:44 | Agentic AI الكامل 2027 — Asadullah AI | **النسخة الأكمل** |
 | [C04-27](../courses/course-04-asadullah-agentic-ai-12h/topics/27-التنفيذ-الآمن-والمراقبة.md) | 11:02:23 + 11:22:46 | Agentic AI الكامل 2027 — Asadullah AI | تغطية إضافية |
 | [C07-11](../courses/course-07-simplilearn-agentic-ai/topics/11-التقييم-والمسؤولية-والخصوصية.md) | 16:20 – 18:20 | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | تغطية إضافية |
@@ -781,6 +954,8 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-08](../courses/course-01-neonlearn-ai-engineering/README.md) | 6:55:55 – 7:22:32 | AI Engineering كامل — neonlearn | تغطية إضافية |
+| [C02-10](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/10-الذاكرة-والوكيل-النهائي.md) | فيديو ١٠ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
 | [C04-07](../courses/course-04-asadullah-agentic-ai-12h/topics/07-الستريمنج-والذاكرة-والأخطاء.md) | 03:00 – 03:10:58 | Agentic AI الكامل 2027 — Asadullah AI | تغطية إضافية |
 | [C04-11](../courses/course-04-asadullah-agentic-ai-12h/topics/11-الذاكرة-قصيرة-وطويلة-المدى.md) | 04:08:08 | Agentic AI الكامل 2027 — Asadullah AI | تغطية إضافية |
 | [C04-18](../courses/course-04-asadullah-agentic-ai-12h/topics/18-الذاكرة-في-langgraph.md) | 06:36:58 + 06:55:06 | Agentic AI الكامل 2027 — Asadullah AI | **النسخة الأكمل** |
@@ -831,6 +1006,8 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-02](../courses/course-01-neonlearn-ai-engineering/README.md) | 13:35 – 2:55:53 | AI Engineering كامل — neonlearn | تغطية إضافية |
+| [C02-17](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/17-جاهز-للبرودكشن.md) | فيديو ١٧ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
 | [C04-07](../courses/course-04-asadullah-agentic-ai-12h/topics/07-الستريمنج-والذاكرة-والأخطاء.md) | 03:00 – 03:10:58 | Agentic AI الكامل 2027 — Asadullah AI | تغطية إضافية |
 | [C04-21](../courses/course-04-asadullah-agentic-ai-12h/topics/21-الستريمنج-والـsubgraph.md) | 07:57:23 + 08:11:53 | Agentic AI الكامل 2027 — Asadullah AI | **النسخة الأكمل** |
 
@@ -856,6 +1033,7 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-10](../courses/course-01-neonlearn-ai-engineering/README.md) | 7:35:03 – 8:16:00 | AI Engineering كامل — neonlearn | تغطية إضافية |
 | [C04-14](../courses/course-04-asadullah-agentic-ai-12h/topics/14-langgraph-مقدمة.md) | 05:24:28 | Agentic AI الكامل 2027 — Asadullah AI | **النسخة الأكمل** |
 | [C04-15](../courses/course-04-asadullah-agentic-ai-12h/topics/15-أول-graph-والحالة-والتوجيه.md) | 05:25:28 + 05:48:46 | Agentic AI الكامل 2027 — Asadullah AI | تغطية إضافية |
 | [C09-06](../courses/course-09-multi-agent-platform-mern/topics/06-خدمة-الوكيل-و-langgraph.md) | 3:52 | منصة وكلاء MERN — VIRTUAL CODE | تغطية إضافية |
@@ -880,6 +1058,7 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-10](../courses/course-01-neonlearn-ai-engineering/README.md) | 7:35:03 – 8:16:00 | AI Engineering كامل — neonlearn | تغطية إضافية |
 | [C04-15](../courses/course-04-asadullah-agentic-ai-12h/topics/15-أول-graph-والحالة-والتوجيه.md) | 05:25:28 + 05:48:46 | Agentic AI الكامل 2027 — Asadullah AI | **النسخة الأكمل** |
 | [C09-07](../courses/course-09-multi-agent-platform-mern/topics/07-تنفيذ-ال-graph.md) | 4:14 | منصة وكلاء MERN — VIRTUAL CODE | تغطية إضافية |
 
@@ -948,6 +1127,7 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-08](../courses/course-01-neonlearn-ai-engineering/README.md) | 6:55:55 – 7:22:32 | AI Engineering كامل — neonlearn | تغطية إضافية |
 | [C04-18](../courses/course-04-asadullah-agentic-ai-12h/topics/18-الذاكرة-في-langgraph.md) | 06:36:58 + 06:55:06 | Agentic AI الكامل 2027 — Asadullah AI | **النسخة الأكمل** |
 | [C04-19](../courses/course-04-asadullah-agentic-ai-12h/topics/19-interrupt-و-resume.md) | 07:21:37 | Agentic AI الكامل 2027 — Asadullah AI | تغطية إضافية |
 | [C04-20](../courses/course-04-asadullah-agentic-ai-12h/topics/20-time-travel-وفحص-الحالة.md) | 07:38:04 | Agentic AI الكامل 2027 — Asadullah AI | تغطية إضافية |
@@ -1042,6 +1222,12 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-06](../courses/course-01-neonlearn-ai-engineering/README.md) | 5:26:02 – 6:18:43 | AI Engineering كامل — neonlearn | تغطية إضافية |
+| [C02-01](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/01-يعني-ايه-ai-agent.md) | فيديو ١ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C02-02](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/02-سبع-مكونات-اساسية.md) | فيديو ٢ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C02-11](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/11-وكيل-مبيعات-على-n8n.md) | فيديو ١١ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C03-02](../courses/course-03-mayank-agentic-ai-2027/topics/02-الأتمتة-وAI-automation-وagents.md) | 00:04:32 | Agentic AI 2027 — Mayank Aggarwal | تغطية إضافية |
+| [C03-03](../courses/course-03-mayank-agentic-ai-2027/topics/03-تطبيق-عملي-تلات-طرق.md) | 00:39:33 | Agentic AI 2027 — Mayank Aggarwal | تغطية إضافية |
 | [C04-01](../courses/course-04-asadullah-agentic-ai-12h/topics/01-مقدمة-وما-هو-agentic-ai.md) | 00:00:00 – 00:02:30 | Agentic AI الكامل 2027 — Asadullah AI | **النسخة الأكمل** |
 | [C06-12](../courses/course-06-ai-engineering-full-course/topics/12-أدوات-الوكلاء-apify-و-math-و-sql.md) | 10:04 – 10:58 | هندسة الـAI من الصفر — Tech With Mala | تغطية إضافية |
 | [C07-08](../courses/course-07-simplilearn-agentic-ai/topics/08-مفاهيم-ال-agentic-ai-و-bedrock.md) | 09:40 – 12:20 | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | تغطية إضافية |
@@ -1116,6 +1302,9 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-11](../courses/course-01-neonlearn-ai-engineering/README.md) | 8:16:00 – النهاية | AI Engineering كامل — neonlearn | تغطية إضافية |
+| [C02-08](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/08-وكلاء-متعددين.md) | فيديو ٨ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C03-16](../courses/course-03-mayank-agentic-ai-2027/topics/16-أنظمة-متعددة-الوكلاء.md) | 09:28:12 | Agentic AI 2027 — Mayank Aggarwal | تغطية إضافية |
 | [C04-25](../courses/course-04-asadullah-agentic-ai-12h/topics/25-نظام-متعدد-الوكلاء-بمشرف.md) | 09:48:50 | Agentic AI الكامل 2027 — Asadullah AI | **النسخة الأكمل** |
 | [C07-10](../courses/course-07-simplilearn-agentic-ai/topics/10-الأطر-و-mcp-والأنظمة-متعددة-الوكلاء.md) | 13:40 – 16:20 | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | تغطية إضافية |
 | [C07-24](../courses/course-07-simplilearn-agentic-ai/topics/24-الوسائط-المتعددة-والوكلاء.md) | 30:00 – 35:00 (فيديو ٢) | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | تغطية إضافية |
@@ -1234,6 +1423,8 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C01-06](../courses/course-01-neonlearn-ai-engineering/README.md) | 5:26:02 – 6:18:43 | AI Engineering كامل — neonlearn | تغطية إضافية |
+| [C03-13](../courses/course-03-mayank-agentic-ai-2027/topics/13-mcp.md) | 07:02:07 | Agentic AI 2027 — Mayank Aggarwal | تغطية إضافية |
 | [C04-13](../courses/course-04-asadullah-agentic-ai-12h/topics/13-mcp.md) | 05:04:45 | Agentic AI الكامل 2027 — Asadullah AI | **النسخة الأكمل** |
 | [C07-10](../courses/course-07-simplilearn-agentic-ai/topics/10-الأطر-و-mcp-والأنظمة-متعددة-الوكلاء.md) | 13:40 – 16:20 | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | تغطية إضافية |
 
@@ -1330,6 +1521,7 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C02-15](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/15-اختبار-الوكيل.md) | فيديو ١٥ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
 | [C07-11](../courses/course-07-simplilearn-agentic-ai/topics/11-التقييم-والمسؤولية-والخصوصية.md) | 16:20 – 18:20 | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | تغطية إضافية |
 | [C08-05](../courses/course-08-eval-self-improvement/topics/05-المشروع-وكيل-استرجاع.md) | 00:00 (فيديو ٢) | التقييم والتحسين الذاتي — Sean's AI Stories + AI Career Lab | تغطية إضافية |
 | [C08-06](../courses/course-08-eval-self-improvement/topics/06-الإعداد-وهيكل-المشروع.md) | 00:02:45 | التقييم والتحسين الذاتي — Sean's AI Stories + AI Career Lab | تغطية إضافية |
@@ -1381,6 +1573,8 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C02-17](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/17-جاهز-للبرودكشن.md) | فيديو ١٧ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C03-18](../courses/course-03-mayank-agentic-ai-2027/topics/18-جاهزية-البرودكشن.md) | 10:59:09 + 11:54:07 | Agentic AI 2027 — Mayank Aggarwal | تغطية إضافية |
 | [C04-27](../courses/course-04-asadullah-agentic-ai-12h/topics/27-التنفيذ-الآمن-والمراقبة.md) | 11:02:23 + 11:22:46 | Agentic AI الكامل 2027 — Asadullah AI | **النسخة الأكمل** |
 
 **النسخة الأكمل:** [C04-27](../courses/course-04-asadullah-agentic-ai-12h/topics/27-التنفيذ-الآمن-والمراقبة.md) — التنفيذ الآمن والمراقبة بـLangSmith (الموضع 11:02:23 + 11:22:46)
@@ -1500,6 +1694,14 @@
 
 | الموضوع | الموضع في الفيديو | الكورس | التغطية |
 |---|---|---|---|
+| [C02-11](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/11-وكيل-مبيعات-على-n8n.md) | فيديو ١١ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C02-12](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/12-التحكم-في-التصرف-instructions.md) | فيديو ١٢ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C02-13](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/13-قاعدة-معرفة.md) | فيديو ١٣ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C02-14](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/14-ادوات-في-n8n.md) | فيديو ١٤ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C02-16](../courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/16-جواردريلز-في-n8n.md) | فيديو ١٦ | AI Agents من الصفر — سارة غانم | تغطية إضافية |
+| [C03-05](../courses/course-03-mayank-agentic-ai-2027/topics/05-أساسيات-n8n.md) | 01:21:38 | Agentic AI 2027 — Mayank Aggarwal | تغطية إضافية |
+| [C03-06](../courses/course-03-mayank-agentic-ai-2027/topics/06-الـtriggers-وأول-workflow-حقيقي.md) | 02:03:36 + 02:21:32 | Agentic AI 2027 — Mayank Aggarwal | تغطية إضافية |
+| [C03-11](../courses/course-03-mayank-agentic-ai-2027/topics/11-curl-وpostman-ومشروع-الأخبار.md) | 05:07:10 + 05:18:05 | Agentic AI 2027 — Mayank Aggarwal | تغطية إضافية |
 | [C07-12](../courses/course-07-simplilearn-agentic-ai/topics/12-مشاريع-وأتمتة-و-fastapi.md) | 18:20 – 21:00 | Simplilearn — ٢١س٥١د + ٤٢س٤٢د | **النسخة الأكمل** |
 | [C10-06](../courses/course-10-selling-ai-agents/topics/06-البناء-التقني-الكامل.md) | 3:58 (فيديو ١) | بيع وبناء وكلاء الـAI — ٣ قنوات | تغطية إضافية |
 | [C10-12](../courses/course-10-selling-ai-agents/topics/12-speed-to-lead.md) | 1:33 (فيديو ٢) | بيع وبناء وكلاء الـAI — ٣ قنوات | تغطية إضافية |

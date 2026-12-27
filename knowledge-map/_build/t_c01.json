@@ -1,0 +1,13 @@
+[
+{"id":"C01-01","title":"الكوكب ٠: البداية وبيئة العمل","file":"README.md","where":"00:00 – 13:35","concepts":["K68","K06"]},
+{"id":"C01-02","title":"الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)","file":"README.md","where":"13:35 – 2:55:53","concepts":["K72","K03","K04","K26","K34","K70"]},
+{"id":"C01-03","title":"الكوكب ٢: التصنيف (تحليل المشاعر، هندسة البرومبت، NLI، BERT، pipeline)","file":"README.md","where":"2:55:53 – 3:32:48","concepts":["K10","K13"]},
+{"id":"C01-04","title":"الكوكب ٣: الـEmbeddings والبحث الدلالي","file":"README.md","where":"3:32:48 – 3:58:35","concepts":["K17"]},
+{"id":"C01-05","title":"الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)","file":"README.md","where":"3:58:35 – 5:26:02","concepts":["K16","K18","K19","K20"]},
+{"id":"C01-06","title":"الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)","file":"README.md","where":"5:26:02 – 6:18:43","concepts":["K43","K28","K27","K51"]},
+{"id":"C01-07","title":"الكوكب ٦: القوالب والمخرجات المنظمة","file":"README.md","where":"6:18:43 – 6:55:55","concepts":["K15","K67"]},
+{"id":"C01-08","title":"الكوكب ٧: الذاكرة (checkpointers وPostgresSaver)","file":"README.md","where":"6:55:55 – 7:22:32","concepts":["K32","K39"]},
+{"id":"C01-09","title":"الكوكب ٨: الـMiddleware","file":"README.md","where":"7:22:32 – 7:35:03","concepts":["K29"]},
+{"id":"C01-10","title":"الكوكب ٩: LangGraph (الحالة والتوجيه الشرطي)","file":"README.md","where":"7:35:03 – 8:16:00","concepts":["K35","K36"]},
+{"id":"C01-11","title":"الكوكب ١٠: الوكلاء المتعددين والمشرف","file":"README.md","where":"8:16:00 – النهاية","concepts":["K46"]}
+]
