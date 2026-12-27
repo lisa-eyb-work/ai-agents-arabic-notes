@@ -133,7 +133,7 @@ if errors:
 if "--check" in sys.argv:
     sys.exit(0)
 
-MAP = {"version": 1, "scope": "الكورسات الستة اللي جت من الـ١١ فيديو (٤، ٦، ٧، ٨، ٩، ١٠)",
+MAP = {"version": 1, "scope": "الكورسات الستة (٤، ٦، ٧، ٨، ٩، ١٠) — ١٠ فيديوهات من ١١؛ فيديو Aayush (كورس ٥) لسه مش في الريبو",
        "courses": COURSES,
        "stages": STAGES,
        "concepts": [{**c, "appearances": appear[c["id"]], "unlocks": sorted(unlocks[c["id"]])}
