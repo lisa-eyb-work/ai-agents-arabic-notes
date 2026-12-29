@@ -1,0 +1,38 @@
+name: اقتراح (Feature)
+description: فكرة بتخلي الريبو أنفع كمرجع
+title: "[اقتراح] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: المشكلة اللي بيحلها الاقتراح
+      description: ابدأ بالمشكلة مش بالحل
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: الفكرة المقترحة
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: إيه اللي يخليها «خلصت»؟
+      description: معيار إنجاز تقدر تتحقق منه
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: الجزء المتأثر
+      options:
+        - الشرح والملاحظات (courses / topics / glossary)
+        - خريطة المعرفة (knowledge-map)
+        - الموقع (site)
+        - الكونسول (console)
+        - الأمثلة (examples)
+        - CI وملفات الريبو
+    validations:
+      required: true

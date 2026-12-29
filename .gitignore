@@ -10,3 +10,6 @@ __pycache__/
 # مخرجات تجريبية
 out.txt
 *.sqlite3
+
+# مخرجات موقع site/ (مولّدة من knowledge-map — مش بتترفع)
+site/dist/

@@ -1,0 +1,50 @@
+name: عيب (Bug)
+description: حاجة غلط في الشرح، أو لينك مكسور، أو كود مش شغال
+title: "[عيب] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        شكرًا إنك بلّغت. كل ما التفاصيل تكون أدق، الإصلاح يبقى أسرع.
+  - type: input
+    id: where
+    attributes:
+      label: فين المشكلة؟
+      description: مسار الملف (والسطر لو تقدر)
+      placeholder: "مثال: knowledge-map/build.py:186"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: إيه اللي بيحصل فعلًا؟
+      description: ولو المشكلة في محتوى، اكتب الجملة الغلط والصحيح المقترح
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: إيه اللي المفروض يحصل؟
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: الجزء المتأثر
+      options:
+        - الشرح والملاحظات (courses / topics / glossary)
+        - خريطة المعرفة (knowledge-map)
+        - الموقع (site)
+        - الكونسول (console)
+        - الأمثلة (examples)
+        - CI وملفات الريبو
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: قبل ما تفتح
+      options:
+        - label: دورت على Issue مشابه ومفيش
+          required: true

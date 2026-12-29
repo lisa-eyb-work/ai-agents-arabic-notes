@@ -24,7 +24,9 @@
 
 ```
 ai-agents-arabic-notes/
-├── videos/  topics/  examples/  templates/  setup/    ← ملاحظات الكورس
+├── courses/  knowledge-map/  topics/  examples/  templates/  setup/  tools/
+│   glossary.md  LEARNING-PATH.md  TROUBLESHOOTING.md   ← ملاحظات الكورس وخريطة المعرفة
+├── site/                           ← مولّد موقع ستاتيك من بيانات الخريطة
 └── console/                        ← التطبيق كله هنا
     ├── src/app/page.tsx            الصفحة العامة (الشات، بدون تسجيل)
     ├── src/app/admin/…             لوحة الأدمن (بتسجيل)
@@ -37,6 +39,7 @@ ai-agents-arabic-notes/
     ├── scripts/                    تحويل المعرفة، تجزئة كلمة السر، سحب المعرفة، مزوّد وهمي
     ├── schema.sql                  جداول D1
     ├── docs/                       الدوكيومنتيشن كله
+    ├── tests/                      الاختبارات (٦٤ اختبار على دوال Pages)
     ├── out/                        مخرجات البيلد الستاتيك (مولّد — مش في git)
     └── README.md                   الملف ده
 ```
