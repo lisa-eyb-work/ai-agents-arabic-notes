@@ -46,4 +46,21 @@
 
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Simplilearn في كورس ٧ — https://youtu.be/xl4dvczQWOA*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [LangChain وRAG](../../course-06-ai-engineering-full-course/topics/05-langchain-و-rag.md) (كورس ٦) · [الـLLM: توقّع الكلمة والتوكنز ونافذة السياق](02-الـllm-وحدود-السياق.md) (كورس ٧) · [هندسة الـPrompt: خمس تقنيات](../../course-06-ai-engineering-full-course/topics/07-هندسة-ال-prompt.md) (كورس ٦) · [السلاسل (Chains)](../../course-06-ai-engineering-full-course/topics/09-السلاسل-chains.md) (كورس ٦) · [قواعد المتجهات وطرق التقطيع](../../course-06-ai-engineering-full-course/topics/06-قواعد-المتجهات-والتقطيع.md) (كورس ٦)
+- **نفس المفاهيم في كورسات تانية:**
+  - **خط RAG الكامل:** [تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور](../../course-04-asadullah-agentic-ai-12h/topics/04-تنفيذ-rag.md) (كورس ٤) · [الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 3:58:35 – 5:26:02) · [إضافة قاعدة معرفة للوكيل](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/13-قاعدة-معرفة.md) (كورس ٢) · [RAG](../../course-03-mayank-agentic-ai-2027/topics/14-rag.md) (كورس ٣) · و٣ تانيين في [كتالوج المفاهيم](../../../knowledge-map/concepts.md)
+  - **الاسترجاع المتقدم:** [سلسلة RAG وretriever وLCEL](../../course-04-asadullah-agentic-ai-12h/topics/05-سلسلة-rag-و-lcel.md) (كورس ٤)
+  - **قواعد المتجهات:** [قواعد المتجهات وطرق التقطيع](../../course-06-ai-engineering-full-course/topics/06-قواعد-المتجهات-والتقطيع.md) (كورس ٦) · [الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 3:58:35 – 5:26:02) · [تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور](../../course-04-asadullah-agentic-ai-12h/topics/04-تنفيذ-rag.md) (كورس ٤)
+  - **التضمينات:** [تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور](../../course-04-asadullah-agentic-ai-12h/topics/04-تنفيذ-rag.md) (كورس ٤) · [الكوكب ٣: الـEmbeddings والبحث الدلالي](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 3:32:48 – 3:58:35) · [جوه الـTransformer: التوكنة والإمبيدنج والـAttention](../../course-06-ai-engineering-full-course/topics/02-جوه-الtransformer.md) (كورس ٦)
+
+<!-- link-topics:end -->
+
 </div>

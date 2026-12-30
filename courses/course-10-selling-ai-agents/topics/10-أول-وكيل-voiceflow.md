@@ -96,4 +96,18 @@
 
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل للفيديو التاني في كورس ١٠ — https://youtu.be/0C6xYvQhjwQ*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [هندسة الـPrompt: خمس تقنيات](../../course-06-ai-engineering-full-course/topics/07-هندسة-ال-prompt.md) (كورس ٦) · [مقدمة الكورس وما هو Agentic AI](../../course-04-asadullah-agentic-ai-12h/topics/01-مقدمة-وما-هو-agentic-ai.md) (كورس ٤) · [التقييم والمسؤولية والخصوصية](../../course-07-simplilearn-agentic-ai/topics/11-التقييم-والمسؤولية-والخصوصية.md) (كورس ٧) · [الوكلاء في LangChain: create_agent](../../course-04-asadullah-agentic-ai-12h/topics/06-الوكلاء-في-langchain.md) (كورس ٤)
+- **نفس المفاهيم في كورسات تانية:**
+  - **الـGuardrails:** [الـGuardrails](../../course-04-asadullah-agentic-ai-12h/topics/10-الـguardrails.md) (كورس ٤) · [Guardrails: حماية مدخلات الوكيل](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/09-حماية-الوكيل-جواردريلز.md) (كورس ٢) · [Guardrails في n8n](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/16-جواردريلز-في-n8n.md) (كورس ٢) · [التنفيذ الآمن والمراقبة بـLangSmith](../../course-04-asadullah-agentic-ai-12h/topics/27-التنفيذ-الآمن-والمراقبة.md) (كورس ٤) · و٢ تانيين في [كتالوج المفاهيم](../../../knowledge-map/concepts.md)
+
+<!-- link-topics:end -->
+
 </div>

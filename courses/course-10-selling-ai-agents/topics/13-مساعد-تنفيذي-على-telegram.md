@@ -100,4 +100,19 @@ Telegram (input)
 
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل للفيديو التاني في كورس ١٠ — https://youtu.be/0C6xYvQhjwQ*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [مقدمة الكورس وما هو Agentic AI](../../course-04-asadullah-agentic-ai-12h/topics/01-مقدمة-وما-هو-agentic-ai.md) (كورس ٤) · [أول graph: الحالة والتوجيه الشرطي](../../course-04-asadullah-agentic-ai-12h/topics/15-أول-graph-والحالة-والتوجيه.md) (كورس ٤) · [ReAct وPlanner-Executor](../../course-04-asadullah-agentic-ai-12h/topics/24-react-و-planner-executor.md) (كورس ٤)
+- **نفس المفاهيم في كورسات تانية:**
+  - **n8n وZapier والربط بين الأدوات:** [مشاريع: RAG وn8n/Zapier وFastAPI](../../course-07-simplilearn-agentic-ai/topics/12-مشاريع-وأتمتة-و-fastapi.md) (كورس ٧) · [وكيل مبيعات على n8n من الصفر](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/11-وكيل-مبيعات-على-n8n.md) (كورس ٢) · [التحكم في التصرف بالـinstructions](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/12-التحكم-في-التصرف-instructions.md) (كورس ٢) · [إضافة قاعدة معرفة للوكيل](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/13-قاعدة-معرفة.md) (كورس ٢) · و٥ تانيين في [كتالوج المفاهيم](../../../knowledge-map/concepts.md)
+  - **Supervisor (تعدد وكلاء):** [نظام دعم عملاء متعدد الوكلاء بمشرف](../../course-04-asadullah-agentic-ai-12h/topics/25-نظام-متعدد-الوكلاء-بمشرف.md) (كورس ٤) · [الكوكب ١٠: الوكلاء المتعددين والمشرف](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 8:16:00 – النهاية) · [وكلاء متعددين وتواصلهم](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/08-وكلاء-متعددين.md) (كورس ٢) · [أنظمة متعددة الوكلاء](../../course-03-mayank-agentic-ai-2027/topics/16-أنظمة-متعددة-الوكلاء.md) (كورس ٣) · و٢ تانيين في [كتالوج المفاهيم](../../../knowledge-map/concepts.md)
+
+<!-- link-topics:end -->
+
 </div>

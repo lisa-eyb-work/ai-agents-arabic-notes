@@ -116,4 +116,18 @@ return { aiResponse: res.content };
 
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو VIRTUAL CODE في كورس ٩ — https://youtu.be/HqXltXGn16E*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [LangGraph: إيه هو وليه](../../course-04-asadullah-agentic-ai-12h/topics/14-langgraph-مقدمة.md) (كورس ٤)
+- **نفس المفاهيم في كورسات تانية:**
+  - **الحالة والـreducers والتوجيه الشرطي:** [أول graph: الحالة والتوجيه الشرطي](../../course-04-asadullah-agentic-ai-12h/topics/15-أول-graph-والحالة-والتوجيه.md) (كورس ٤) · [الكوكب ٩: LangGraph (الحالة والتوجيه الشرطي)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 7:35:03 – 8:16:00)
+
+<!-- link-topics:end -->
+
 </div>
