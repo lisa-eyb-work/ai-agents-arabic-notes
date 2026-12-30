@@ -22,6 +22,24 @@ examples/
 
 كل مجال في فولدر لوحده، عشان إضافة مجال جديد ما تلمسش اللي قبله.
 
+## أمثلة كل كورس
+
+جنب أمثلة المبيعات، فيه ٣ أمثلة لكل كورس من التسعة (٢٧ مثال)، كلهم stdlib بس وبيشتغلوا بوضع ديمو من غير مفتاح، وكل مجلد فيه README بيربط كل مثال بمواضيع كورسه وأمر تشغيله:
+
+| الكورس | الأمثلة |
+|---|---|
+| ١ — neonlearn | [course-01/](course-01/README.md) — embeddings وكوساين، خط RAG، توكنز وtemperature وتكلفة |
+| ٢ — سارة غانم | [course-02/](course-02/README.md) — وكيل سفر JSON، حلقة أدوات، حارس وTripwire |
+| ٣ — Mayank | [course-03/](course-03/README.md) — JSON متداخل، عميل API وهمي وأكواد حالة، workflow بـtrigger ونود |
+| ٤ — Asadullah | [course-04/](course-04/README.md) — graph بحالة وتوجيه، checkpoint وذاكرة thread، interrupt واستئناف |
+| ٦ — Tech With Mala | [course-06/](course-06/README.md) — خمس طرق تقطيع، سلاسل وrouter، فريق CrewAI بمحاكاة |
+| ٧ — Simplilearn | [course-07/](course-07/README.md) — تنقيح خصوصية وتقييمه، خدمة FastAPI بمحاكاة، RAG بمحاكاة تضمينات |
+| ٨ — التقييم | [course-08/](course-08/README.md) — وكيل استرجاع بأدوات، المقاييس السبعة، تجميع وقرارات |
+| ٩ — MERN | [course-09/](course-09/README.md) — سيشن Redis بمحاكاة، توجيه gateway، ذاكرة شات وراوتر وكلاء |
+| ١٠ — البيع | [course-10/](course-10/README.md) — تسعير على القيمة، speed-to-lead، حسابات بيزنس |
+
+والمثال التطبيقي المنشور كامل — مش محاكاة — هو [الإيجنت الحي: وكيل خدمة عملاء شغال](https://eyb-agent-console.pages.dev)، وازاي اتبنى في [دراسة حالة الكونسول](../console/case-study.md).
+
 ## الأمثلة
 
 | المثال | بيعلّم إيه | الفيديو | محتاج مفتاح؟ |
