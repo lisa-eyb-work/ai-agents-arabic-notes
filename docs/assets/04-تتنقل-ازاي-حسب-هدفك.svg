@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1260" viewBox="0 0 1680 1260" font-family="'Noto Sans Arabic','Segoe UI','Tahoma',sans-serif">
+<rect width="1680" height="1260" fill="#ffffff"/>
+<defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker></defs>
+<text x="840" y="62" text-anchor="middle" font-size="34" font-weight="bold" fill="#0f172a" direction="rtl">تتنقّل إزاي حسب هدفك؟</text>
+<text x="840" y="98" text-anchor="middle" font-size="17" fill="#94a3b8" direction="rtl">اختار هدفك وامشِ على مساره من اليمين لليسار — كل خطوة بمسارها في الريبو</text>
+<rect x="1300" y="150" width="320" height="150" rx="18" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.5"/>
+<text x="1460" y="217" text-anchor="middle" font-size="25" font-weight="bold" fill="#0f172a" direction="rtl">عايز أتعلم من الصفر</text>
+<text x="1460" y="253" text-anchor="middle" font-size="15" fill="#64748b" direction="rtl">ابدأ خفيف وبعدين امشِ على الخطة</text>
+<line x1="1292" y1="225" x2="1240" y2="225" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="978" y="162" width="252" height="126" rx="14" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
+<text x="1104" y="219" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">بداية سريعة حسب وقتك</text>
+<text x="1104" y="249" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">LEARNING-PATH.md</text>
+<line x1="970" y1="225" x2="936" y2="225" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="674" y="162" width="252" height="126" rx="14" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
+<text x="800" y="219" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">خطة المبتدئ الأسبوعية</text>
+<text x="800" y="249" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">study-plans/beginner.md</text>
+<line x1="666" y1="225" x2="632" y2="225" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="370" y="162" width="252" height="126" rx="14" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
+<text x="496" y="219" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">كورس سارة غانم من الصفر</text>
+<text x="496" y="249" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">courses/course-02-…/</text>
+<line x1="362" y1="225" x2="328" y2="225" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="66" y="162" width="252" height="126" rx="14" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
+<text x="192" y="219" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">تمارين كل مرحلة بحلولها</text>
+<text x="192" y="249" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">exercises/</text>
+<rect x="1300" y="326" width="320" height="150" rx="18" fill="#f0fdf4" stroke="#4ade80" stroke-width="2.5"/>
+<text x="1460" y="393" text-anchor="middle" font-size="25" font-weight="bold" fill="#0f172a" direction="rtl">عايز أبني وكيل</text>
+<text x="1460" y="429" text-anchor="middle" font-size="15" fill="#64748b" direction="rtl">ترتيب تعلّم واحد بدل تسع ترتيبات</text>
+<line x1="1292" y1="401" x2="1240" y2="401" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="978" y="338" width="252" height="126" rx="14" fill="#ffffff" stroke="#4ade80" stroke-width="2"/>
+<text x="1104" y="395" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">مسار الـ١٤ مرحلة بالترتيب</text>
+<text x="1104" y="425" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">knowledge-map/learning-path.md</text>
+<line x1="970" y1="401" x2="936" y2="401" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="674" y="338" width="252" height="126" rx="14" fill="#ffffff" stroke="#4ade80" stroke-width="2"/>
+<text x="800" y="395" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">خطة باني الوكلاء</text>
+<text x="800" y="425" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">study-plans/agent-builder.md</text>
+<line x1="666" y1="401" x2="632" y2="401" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="370" y="338" width="252" height="126" rx="14" fill="#ffffff" stroke="#4ade80" stroke-width="2"/>
+<text x="496" y="395" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">أمثلة شغالة لكل كورس</text>
+<text x="496" y="425" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">examples/</text>
+<line x1="362" y1="401" x2="328" y2="401" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="66" y="338" width="252" height="126" rx="14" fill="#ffffff" stroke="#4ade80" stroke-width="2"/>
+<text x="192" y="395" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">مشاريع capstone متدرجة</text>
+<text x="192" y="425" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">projects/</text>
+<rect x="1300" y="502" width="320" height="150" rx="18" fill="#fefce8" stroke="#eab308" stroke-width="2.5"/>
+<text x="1460" y="569" text-anchor="middle" font-size="25" font-weight="bold" fill="#0f172a" direction="rtl">عايز أبيع وكلاء</text>
+<text x="1460" y="605" text-anchor="middle" font-size="15" fill="#64748b" direction="rtl">من الفكرة لأول عميل</text>
+<line x1="1292" y1="577" x2="1240" y2="577" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="978" y="514" width="252" height="126" rx="14" fill="#ffffff" stroke="#eab308" stroke-width="2"/>
+<text x="1104" y="571" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">خطة البيع الأسبوعية</text>
+<text x="1104" y="601" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">study-plans/selling.md</text>
+<line x1="970" y1="577" x2="936" y2="577" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="674" y="514" width="252" height="126" rx="14" fill="#ffffff" stroke="#eab308" stroke-width="2"/>
+<text x="800" y="571" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">كورس بيع وبناء الوكلاء</text>
+<text x="800" y="601" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">courses/course-10-…/</text>
+<line x1="666" y1="577" x2="632" y2="577" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="370" y="514" width="252" height="126" rx="14" fill="#ffffff" stroke="#eab308" stroke-width="2"/>
+<text x="496" y="571" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">أمثلة البيع العملية</text>
+<text x="496" y="601" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">examples/sales/</text>
+<line x1="362" y1="577" x2="328" y2="577" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="66" y="514" width="252" height="126" rx="14" fill="#ffffff" stroke="#eab308" stroke-width="2"/>
+<text x="192" y="571" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">مشروع وكيل المبيعات</text>
+<text x="192" y="601" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">projects/05-sales-agent.md</text>
+<rect x="1300" y="678" width="320" height="150" rx="18" fill="#faf5ff" stroke="#c084fc" stroke-width="2.5"/>
+<text x="1460" y="745" text-anchor="middle" font-size="25" font-weight="bold" fill="#0f172a" direction="rtl">بدوّر على مفهوم</text>
+<text x="1460" y="781" text-anchor="middle" font-size="15" fill="#64748b" direction="rtl">تعريف موحد ومواضع ظهوره</text>
+<line x1="1292" y1="753" x2="1240" y2="753" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="978" y="690" width="252" height="126" rx="14" fill="#ffffff" stroke="#c084fc" stroke-width="2"/>
+<text x="1104" y="747" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">صفحة المفهوم الموحدة</text>
+<text x="1104" y="777" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">concepts/</text>
+<line x1="970" y1="753" x2="936" y2="753" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="674" y="690" width="252" height="126" rx="14" fill="#ffffff" stroke="#c084fc" stroke-width="2"/>
+<text x="800" y="747" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">المفهوم في خريطة المعرفة</text>
+<text x="800" y="777" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">knowledge-map/concepts.md</text>
+<line x1="666" y1="753" x2="632" y2="753" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="370" y="690" width="252" height="126" rx="14" fill="#ffffff" stroke="#c084fc" stroke-width="2"/>
+<text x="496" y="747" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">المصطلح بالعربي والإنجليزي</text>
+<text x="496" y="777" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">glossary.md</text>
+<line x1="362" y1="753" x2="328" y2="753" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="66" y="690" width="252" height="126" rx="14" fill="#ffffff" stroke="#c084fc" stroke-width="2"/>
+<text x="192" y="747" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">مقارنات: أختار إيه وامتى</text>
+<text x="192" y="777" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">comparisons/</text>
+<rect x="1300" y="854" width="320" height="150" rx="18" fill="#fff7ed" stroke="#fb923c" stroke-width="2.5"/>
+<text x="1460" y="921" text-anchor="middle" font-size="25" font-weight="bold" fill="#0f172a" direction="rtl">عايز أطبّق عملي</text>
+<text x="1460" y="957" text-anchor="middle" font-size="15" fill="#64748b" direction="rtl">شغّل وعدّل وابنِ بنفسك</text>
+<line x1="1292" y1="929" x2="1240" y2="929" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="978" y="866" width="252" height="126" rx="14" fill="#ffffff" stroke="#fb923c" stroke-width="2"/>
+<text x="1104" y="923" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">أمثلة بايثون بوضع ديمو</text>
+<text x="1104" y="953" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">examples/</text>
+<line x1="970" y1="929" x2="936" y2="929" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="674" y="866" width="252" height="126" rx="14" fill="#ffffff" stroke="#fb923c" stroke-width="2"/>
+<text x="800" y="923" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">تمارين تطبيقية بمعايير قبول</text>
+<text x="800" y="953" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">exercises/</text>
+<line x1="666" y1="929" x2="632" y2="929" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="370" y="866" width="252" height="126" rx="14" fill="#ffffff" stroke="#fb923c" stroke-width="2"/>
+<text x="496" y="923" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">مشروع كامل بمعايير تقييم</text>
+<text x="496" y="953" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">projects/</text>
+<line x1="362" y1="929" x2="328" y2="929" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="66" y="866" width="252" height="126" rx="14" fill="#ffffff" stroke="#fb923c" stroke-width="2"/>
+<text x="192" y="923" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">قوالب جاهزة للنسخ</text>
+<text x="192" y="953" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">templates/</text>
+<rect x="1300" y="1030" width="320" height="150" rx="18" fill="#ecfdf5" stroke="#34d399" stroke-width="2.5"/>
+<text x="1460" y="1097" text-anchor="middle" font-size="25" font-weight="bold" fill="#0f172a" direction="rtl">عايز أشوف مثال حي</text>
+<text x="1460" y="1133" text-anchor="middle" font-size="15" fill="#64748b" direction="rtl">وكيل شغال وازاي اتبنى</text>
+<line x1="1292" y1="1105" x2="1240" y2="1105" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="978" y="1042" width="252" height="126" rx="14" fill="#ffffff" stroke="#34d399" stroke-width="2"/>
+<text x="1104" y="1099" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">جرّب الإيجنت الحي</text>
+<text x="1104" y="1129" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">eyb-agent-console.pages.dev</text>
+<line x1="970" y1="1105" x2="936" y2="1105" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="674" y="1042" width="252" height="126" rx="14" fill="#ffffff" stroke="#34d399" stroke-width="2"/>
+<text x="800" y="1099" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">دراسة حالة البناء</text>
+<text x="800" y="1129" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">console/case-study.md</text>
+<line x1="666" y1="1105" x2="632" y2="1105" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="370" y="1042" width="252" height="126" rx="14" fill="#ffffff" stroke="#34d399" stroke-width="2"/>
+<text x="496" y="1099" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">الكود نفسه</text>
+<text x="496" y="1129" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">console/</text>
+<line x1="362" y1="1105" x2="328" y2="1105" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arw)"/>
+<rect x="66" y="1042" width="252" height="126" rx="14" fill="#ffffff" stroke="#34d399" stroke-width="2"/>
+<text x="192" y="1099" text-anchor="middle" font-size="18" fill="#0f172a" direction="rtl">توثيق كل جزء</text>
+<text x="192" y="1129" text-anchor="middle" font-size="13.5" fill="#64748b" direction="ltr">console/docs/</text>
+<text x="840" y="1232" text-anchor="middle" font-size="16" fill="#94a3b8" direction="rtl">من إعداد أحمد عبدالله</text>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1180" viewBox="0 0 1680 1180" font-family="'Noto Sans Arabic','Segoe UI','Tahoma',sans-serif">
+<rect width="1680" height="1180" fill="#ffffff"/>
+<defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker></defs>
+<text x="840" y="62" text-anchor="middle" font-size="34" font-weight="bold" fill="#0f172a" direction="rtl">الريبو متنظّم إزاي؟</text>
+<text x="840" y="98" text-anchor="middle" font-size="17" fill="#94a3b8" direction="rtl">كل محتوى مكانه فين — ستة فروع حوالين الريبو، وكل سطر بمساره الفعلي</text>
+<path d="M 1000 610 C 1060 610, 1060 295, 1120 295" fill="none" stroke="#60a5fa" stroke-width="3"/>
+<path d="M 1000 610 C 1060 610, 1060 625, 1120 625" fill="none" stroke="#4ade80" stroke-width="3"/>
+<path d="M 1000 610 C 1060 610, 1060 955, 1120 955" fill="none" stroke="#eab308" stroke-width="3"/>
+<path d="M 680 610 C 620 610, 620 295, 560 295" fill="none" stroke="#c084fc" stroke-width="3"/>
+<path d="M 680 610 C 620 610, 620 625, 560 625" fill="none" stroke="#fb923c" stroke-width="3"/>
+<path d="M 680 610 C 620 610, 620 955, 560 955" fill="none" stroke="#34d399" stroke-width="3"/>
+<rect x="1120" y="150" width="500" height="290" rx="18" fill="#eff6ff" stroke="#60a5fa" stroke-width="2.5"/>
+<text x="1370" y="194" text-anchor="middle" font-size="26" font-weight="bold" fill="#0f172a" direction="rtl">اتعلّم</text>
+<text x="1370" y="222" text-anchor="middle" font-size="15" fill="#64748b" direction="rtl">المحتوى التعليمي نفسه وترتيبه</text>
+<text x="1370" y="262" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">الكورسات التسعة — ١٥٥ موضوع</text>
+<text x="1370" y="286" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">courses/</text>
+<text x="1370" y="308" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">خريطة المعرفة — ٧٢ مفهوم في ١٤ مرحلة</text>
+<text x="1370" y="332" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">knowledge-map/</text>
+<text x="1370" y="354" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">خطط دراسة أسبوعية — ٤ مسارات</text>
+<text x="1370" y="378" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">study-plans/ + LEARNING-PATH.md</text>
+<text x="1370" y="400" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">محاور كورس سارة والمصطلحات</text>
+<text x="1370" y="424" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">topics/ + glossary.md</text>
+<rect x="1120" y="480" width="500" height="290" rx="18" fill="#f0fdf4" stroke="#4ade80" stroke-width="2.5"/>
+<text x="1370" y="524" text-anchor="middle" font-size="26" font-weight="bold" fill="#0f172a" direction="rtl">طبّق بإيدك</text>
+<text x="1370" y="552" text-anchor="middle" font-size="15" fill="#64748b" direction="rtl">كود وتمارين ومشاريع جاهزة للتجربة</text>
+<text x="1370" y="592" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">٢٧ مثال بايثون شغال من غير مفتاح</text>
+<text x="1370" y="616" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">examples/</text>
+<text x="1370" y="638" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">تمارين واختبارات الـ١٤ مرحلة بحلولها</text>
+<text x="1370" y="662" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">exercises/</text>
+<text x="1370" y="684" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">خمسة مشاريع capstone متدرجة</text>
+<text x="1370" y="708" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">projects/</text>
+<text x="1370" y="730" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">قوالب جاهزة وإعداد المزوّد</text>
+<text x="1370" y="754" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">templates/ + setup/</text>
+<rect x="1120" y="810" width="500" height="290" rx="18" fill="#fefce8" stroke="#eab308" stroke-width="2.5"/>
+<text x="1370" y="854" text-anchor="middle" font-size="26" font-weight="bold" fill="#0f172a" direction="rtl">افهم وقارن وراجع</text>
+<text x="1370" y="882" text-anchor="middle" font-size="15" fill="#64748b" direction="rtl">تجميع عبر الكورسات ومراجعة سريعة</text>
+<text x="1370" y="922" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">صفحة موحدة لكل مفهوم من الـ٧٢</text>
+<text x="1370" y="946" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">concepts/</text>
+<text x="1370" y="968" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">٨ جداول مقارنة وقرار</text>
+<text x="1370" y="992" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">comparisons/</text>
+<text x="1370" y="1014" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">١٥ خريطة ذهنية معرفية</text>
+<text x="1370" y="1038" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">assets/mindmaps/</text>
+<text x="1370" y="1060" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">١٤٠ كارت Anki وملخص كل مرحلة</text>
+<text x="1370" y="1084" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">flashcards/ + cheat-sheets/</text>
+<rect x="60" y="150" width="500" height="290" rx="18" fill="#faf5ff" stroke="#c084fc" stroke-width="2.5"/>
+<text x="310" y="194" text-anchor="middle" font-size="26" font-weight="bold" fill="#0f172a" direction="rtl">مثال حي كامل</text>
+<text x="310" y="222" text-anchor="middle" font-size="15" fill="#64748b" direction="rtl">تطبيق حقيقي مبني بمفاهيم الريبو</text>
+<text x="310" y="262" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">وكيل خدمة عملاء وبيع شغال دلوقتي</text>
+<text x="310" y="286" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">eyb-agent-console.pages.dev</text>
+<text x="310" y="308" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">ازاي اتبنى خطوة بخطوة</text>
+<text x="310" y="332" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">console/case-study.md</text>
+<text x="310" y="354" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">الكود: صفحة عامة + لوحة أدمن</text>
+<text x="310" y="378" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">console/</text>
+<text x="310" y="400" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">توثيق كل جزء في التطبيق</text>
+<text x="310" y="424" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">console/docs/</text>
+<rect x="60" y="480" width="500" height="290" rx="18" fill="#fff7ed" stroke="#fb923c" stroke-width="2.5"/>
+<text x="310" y="524" text-anchor="middle" font-size="26" font-weight="bold" fill="#0f172a" direction="rtl">تصفّح وانشر</text>
+<text x="310" y="552" text-anchor="middle" font-size="15" fill="#64748b" direction="rtl">نفس المحتوى كموقع قابل للبحث</text>
+<text x="310" y="592" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">الموقع العربي: بحث وفلترة وتقدم</text>
+<text x="310" y="616" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">lisa-eyb-work.github.io/ai-agents-arabic-notes</text>
+<text x="310" y="638" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">ناتج البناء الجاهز للنشر</text>
+<text x="310" y="662" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">docs/</text>
+<text x="310" y="684" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">مولّد الموقع من ملفات الريبو</text>
+<text x="310" y="708" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">site/build_site.py</text>
+<text x="310" y="730" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">حل المشاكل الشائعة</text>
+<text x="310" y="754" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">TROUBLESHOOTING.md</text>
+<rect x="60" y="810" width="500" height="290" rx="18" fill="#ecfdf5" stroke="#34d399" stroke-width="2.5"/>
+<text x="310" y="854" text-anchor="middle" font-size="26" font-weight="bold" fill="#0f172a" direction="rtl">جودة وتوليد</text>
+<text x="310" y="882" text-anchor="middle" font-size="15" fill="#64748b" direction="rtl">ازاي المحتوى بيتبني وبيتفحص</text>
+<text x="310" y="922" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">فحص روابط وأرقام ورابط الإيجنت</text>
+<text x="310" y="946" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">tools/check_quality.py</text>
+<text x="310" y="968" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">مولّدات الخرائط والمفاهيم والموقع</text>
+<text x="310" y="992" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">mindmaps.py + build_pages.py + build_site.py</text>
+<text x="310" y="1014" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">حاسبة تكلفة الموديلات</text>
+<text x="310" y="1038" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">tools/cost_calculator.py</text>
+<text x="310" y="1060" text-anchor="middle" font-size="19" fill="#0f172a" direction="rtl">قواعد إضافة كورس جديد</text>
+<text x="310" y="1084" text-anchor="middle" font-size="14" fill="#64748b" direction="ltr">courses/README.md</text>
+<rect x="680" y="525" width="320" height="170" rx="22" fill="#0f172a" stroke="#0f172a" stroke-width="2.5"/>
+<text x="840" y="583" text-anchor="middle" font-size="27" font-weight="bold" fill="#ffffff" direction="rtl">وكلاء الذكاء الاصطناعي</text>
+<text x="840" y="619" text-anchor="middle" font-size="19" fill="#cbd5e1" direction="rtl">ملاحظات وشرح بالعربي</text>
+<text x="840" y="655" text-anchor="middle" font-size="16" fill="#94a3b8" direction="rtl">٩ كورسات · ١٥٥ موضوع · ٧٢ مفهوم</text>
+<text x="840" y="1152" text-anchor="middle" font-size="16" fill="#94a3b8" direction="rtl">من إعداد أحمد عبدالله</text>
+</svg>

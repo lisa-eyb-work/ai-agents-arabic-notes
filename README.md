@@ -15,6 +15,30 @@
 >
 > ده التطبيق العملي للي الكورسات دي بتشرحه: وكيل بيع ودعم بيرد من قاعدة معرفة، بحدود وحماية والتقاط طلبات ولوحة تحكم — مبني على مفاهيم الريبو نفسه، وتفاصيله في [قسم الديمو](#ديمو-واجهة-تحكم-للوكيل) تحت وفي [`console/`](console/README.md).
 
+## خريطة الريبو: كل حاجة مكانها فين
+
+الريبو كبير، فالخريطتين دول بيختصروا عليك اللف: الأولى بتقول كل محتوى مكانه فين، والتانية بتقول تبدأ منين حسب هدفك. ولو الصور ما فتحتش، الروابط النصية تحت كل خريطة بتوصّلك لنفس الأماكن.
+
+![الريبو متنظّم إزاي: ستة فروع حوالين الريبو — اتعلّم، طبّق بإيدك، افهم وقارن وراجع، مثال حي كامل، تصفّح وانشر، جودة وتوليد](assets/03-الريبو-متنظم-ازاي.svg)
+
+- **اتعلّم:** [الكورسات التسعة](courses/README.md) · [خريطة المعرفة](knowledge-map/README.md) · [خطط الدراسة](study-plans/README.md) و[البداية السريعة](LEARNING-PATH.md) · [المحاور](topics/README.md) و[المصطلحات](glossary.md)
+- **طبّق بإيدك:** [الأمثلة العملية](examples/README.md) · [التمارين](exercises/README.md) · [مشاريع capstone](projects/README.md) · [القوالب](templates/README.md) و[الإعداد](setup/providers.md)
+- **افهم وقارن وراجع:** [صفحات المفاهيم](concepts/README.md) · [المقارنات](comparisons/README.md) · [الخرائط الذهنية المعرفية](assets/mindmaps/README.md) · [الفلاش كاردز](flashcards/README.md) و[الـcheat sheets](cheat-sheets/README.md)
+- **مثال حي كامل:** [الإيجنت الحي](https://eyb-agent-console.pages.dev) · [دراسة حالة البناء](console/case-study.md) · [الكود](console/README.md) · [التوثيق](console/docs/README.md)
+- **تصفّح وانشر:** [الموقع](https://lisa-eyb-work.github.io/ai-agents-arabic-notes/) · ناتج البناء في `docs/` · مولّده في [`site/`](site/README.md) · [حل المشاكل](TROUBLESHOOTING.md)
+- **جودة وتوليد:** فحص الجودة في [`tools/`](tools/README.md) · وقواعد إضافة كورس جديد في [`courses/README.md`](courses/README.md)
+
+![تتنقّل إزاي حسب هدفك: ستة مسارات — أتعلم من الصفر، أبني وكيل، أبيع وكلاء، أدوّر على مفهوم، أطبّق عملي، أشوف مثال حي](assets/04-تتنقل-ازاي-حسب-هدفك.svg)
+
+- **أتعلم من الصفر:** [بداية سريعة](LEARNING-PATH.md) ← [خطة المبتدئ](study-plans/beginner.md) ← [كورس سارة غانم](courses/course-02-sarah-ghanem-ai-agents-from-scratch/README.md) ← [التمارين](exercises/README.md)
+- **أبني وكيل:** [مسار الـ١٤ مرحلة](knowledge-map/learning-path.md) ← [خطة باني الوكلاء](study-plans/agent-builder.md) ← [الأمثلة](examples/README.md) ← [المشاريع](projects/README.md)
+- **أبيع وكلاء:** [خطة البيع](study-plans/selling.md) ← [كورس البيع](courses/course-10-selling-ai-agents/README.md) ← [أمثلة البيع](examples/sales/) ← [مشروع وكيل المبيعات](projects/05-sales-agent.md)
+- **أدوّر على مفهوم:** [صفحات المفاهيم](concepts/README.md) ← [خريطة المعرفة](knowledge-map/concepts.md) ← [المصطلحات](glossary.md) ← [المقارنات](comparisons/README.md)
+- **أطبّق عملي:** [الأمثلة](examples/README.md) ← [التمارين](exercises/README.md) ← [المشاريع](projects/README.md) ← [القوالب](templates/README.md)
+- **أشوف مثال حي:** [الإيجنت الحي](https://eyb-agent-console.pages.dev) ← [دراسة الحالة](console/case-study.md) ← [الكود](console/README.md) ← [التوثيق](console/docs/README.md)
+
+الخريطتين مولّدين برمجيًا بـ[`assets/build_repo_maps.py`](assets/build_repo_maps.py)، ودي خرائط تنظيم الريبو نفسه — الخرائط المعرفية للمحتوى مكانها [`assets/mindmaps/`](assets/mindmaps/README.md).
+
 ## الدياجرامز
 
 ![دورة شغل الوكيل](assets/01-دورة-شغل-الوكيل.svg)
@@ -73,7 +97,7 @@ knowledge-map/         خريطة المعرفة: ١٥٥ موضوع في ٩ كو
 concepts/              صفحة موحدة لكل مفهوم من الـ٧٢: تعريف ومواضع ظهور وفروق تغطيات
 topics/                المحاور الستة بتاعة كورس سارة غانم، وربطها بباقي الكورسات
 glossary.md            المصطلحات عربي/إنجليزي من كل الكورسات
-assets/                دياجرامز، وmindmaps/ فيها ١٥ خريطة ذهنية مولّدة من خريطة المعرفة
+assets/                دياجرامز وخرائط تنظيم الريبو (03 و04)، وmindmaps/ فيها ١٥ خريطة ذهنية معرفية
 templates/             قوالب جاهزة للنسخ (prompt، guardrails، سكيما أداة، n8n)
 examples/              أمثلة بايثون شغالة: sales/ + ٢٧ مثال، ٣ لكل كورس من التسعة — من غير مفتاح (وضع ديمو)
 exercises/             تمارين واختبارات لكل مرحلة من الـ١٤، بحلول قابلة للطي
