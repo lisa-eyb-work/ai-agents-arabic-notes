@@ -73,4 +73,19 @@
 
 *الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Mayank Aggarwal — https://youtu.be/rSD2smHw_R8*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [الـLLM: توقّع الكلمة والتوكنز ونافذة السياق](../../course-07-simplilearn-agentic-ai/topics/02-الـllm-وحدود-السياق.md) (كورس ٧)
+- **نفس المفاهيم في كورسات تانية:**
+  - **تشريح الوكيل:** [مقدمة الكورس وما هو Agentic AI](../../course-04-asadullah-agentic-ai-12h/topics/01-مقدمة-وما-هو-agentic-ai.md) (كورس ٤) · [الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 5:26:02 – 6:18:43) · [يعني إيه AI Agent؟](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/01-يعني-ايه-ai-agent.md) (كورس ٢) · [٧ مكونات أساسية لتصميم AI Agent](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/02-سبع-مكونات-اساسية.md) (كورس ٢) · و٨ تانيين في [كتالوج المفاهيم](../../../knowledge-map/concepts.md)
+  - **خريطة AI/ML/DL/GenAI:** [من AI للـGenerative AI](../../course-06-ai-engineering-full-course/topics/01-من-ai-لل-generative-ai.md) (كورس ٦) · [GenAI وAgentic وRAG: المصطلحات والفرق](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/18-genai-agentic-rag.md) (كورس ٢) · [المقدمة وأساسيات الـAI التوليدي](../../course-07-simplilearn-agentic-ai/topics/01-المقدمة-وأساسيات-ai.md) (كورس ٧) · [أساسيات هندسة الـAI والمسار الوظيفي](../../course-07-simplilearn-agentic-ai/topics/14-أساسيات-هندسة-الai.md) (كورس ٧)
+
+<!-- link-topics:end -->
+
 </div>

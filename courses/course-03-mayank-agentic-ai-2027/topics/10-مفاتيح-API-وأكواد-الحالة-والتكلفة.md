@@ -57,4 +57,18 @@
 
 *الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Mayank Aggarwal — https://youtu.be/rSD2smHw_R8*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [تجهيز بيئة التطوير بـPython](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/03-تجهيز-بيئة-التطوير.md) (كورس ٢) · [JSON](08-json.md) (كورس ٣)
+- **نفس المفاهيم في كورسات تانية:**
+  - **APIs وأكواد الحالة والتكلفة:** [الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 13:35 – 2:55:53) · [مفتاح OpenAI API وتخزينه بأمان](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/05-مفتاح-openai-api.md) (كورس ٢)
+
+<!-- link-topics:end -->
+
 </div>

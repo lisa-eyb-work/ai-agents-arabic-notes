@@ -80,4 +80,19 @@
 
 *الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [من AI للـGenerative AI](../../course-06-ai-engineering-full-course/topics/01-من-ai-لل-generative-ai.md) (كورس ٦)
+- **نفس المفاهيم في كورسات تانية:**
+  - **LangChain: إيه وليه:** [LangChain وRAG](../../course-06-ai-engineering-full-course/topics/05-langchain-و-rag.md) (كورس ٦) · [LangChain: القوالب والسلاسل والذاكرة](../../course-07-simplilearn-agentic-ai/topics/04-langchain-والسلاسل.md) (كورس ٧)
+  - **الـFoundation Models واختيار الموديل:** [الـFoundation Models واختيار الموديل](../../course-06-ai-engineering-full-course/topics/04-ال-foundation-models-واختيار-الموديل.md) (كورس ٦)
+
+<!-- link-topics:end -->
+
 </div>

@@ -47,4 +47,18 @@
 
 *الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [الذاكرة في LangGraph: checkpointer وstore](18-الذاكرة-في-langgraph.md) (كورس ٤) · [أول graph: الحالة والتوجيه الشرطي](15-أول-graph-والحالة-والتوجيه.md) (كورس ٤)
+- **نفس المفاهيم في كورسات تانية:**
+  - **الـCheckpointing وtime travel:** [الكوكب ٧: الذاكرة (checkpointers وPostgresSaver)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 6:55:55 – 7:22:32)
+
+<!-- link-topics:end -->
+
 </div>

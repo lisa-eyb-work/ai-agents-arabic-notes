@@ -54,4 +54,19 @@
 
 *الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [التقييم والمسؤولية والخصوصية](../../course-07-simplilearn-agentic-ai/topics/11-التقييم-والمسؤولية-والخصوصية.md) (كورس ٧) · [الوكلاء في LangChain: create_agent](06-الوكلاء-في-langchain.md) (كورس ٤)
+- **بعده — الموضوع ده بيفتح:** [جاهز للبرودكشن: الاسترجاع من الأخطاء](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/17-جاهز-للبرودكشن.md) (كورس ٢) · [جاهزية البرودكشن](../../course-03-mayank-agentic-ai-2027/topics/18-جاهزية-البرودكشن.md) (كورس ٣) · [البناء التقني الكامل](../../course-10-selling-ai-agents/topics/06-البناء-التقني-الكامل.md) (كورس ١٠) · [Speed-to-Lead](../../course-10-selling-ai-agents/topics/12-speed-to-lead.md) (كورس ١٠) · [بناء الديمو وحضور المكالمة](../../course-10-selling-ai-agents/topics/03-بناء-الديمو-وحضور-المكالمة.md) (كورس ١٠) · [Voice Agent لمكتب محامين (Retell)](../../course-10-selling-ai-agents/topics/11-voice-agent-لمكتب-محامين.md) (كورس ١٠)
+- **نفس المفاهيم في كورسات تانية:**
+  - **الـGuardrails:** [Guardrails: حماية مدخلات الوكيل](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/09-حماية-الوكيل-جواردريلز.md) (كورس ٢) · [Guardrails في n8n](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/16-جواردريلز-في-n8n.md) (كورس ٢) · [التقييم والمسؤولية والخصوصية](../../course-07-simplilearn-agentic-ai/topics/11-التقييم-والمسؤولية-والخصوصية.md) (كورس ٧) · [أسئلة المقابلات والمسار الوظيفي](../../course-07-simplilearn-agentic-ai/topics/13-أسئلة-المقابلات.md) (كورس ٧) · و١ تانيين في [كتالوج المفاهيم](../../../knowledge-map/concepts.md)
+
+<!-- link-topics:end -->
+
 </div>

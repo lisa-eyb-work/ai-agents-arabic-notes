@@ -46,4 +46,18 @@ LangChain بيوفّر **MCP adapter**، بتوصل بيه بسيرفر MCP، و
 
 *الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [الأدوات في LangChain وإيه هو RAG](03-الأدوات-وما-هو-rag.md) (كورس ٤)
+- **نفس المفاهيم في كورسات تانية:**
+  - **MCP:** [الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 5:26:02 – 6:18:43) · [MCP](../../course-03-mayank-agentic-ai-2027/topics/13-mcp.md) (كورس ٣) · [الأطر وMCP والأنظمة متعددة الوكلاء](../../course-07-simplilearn-agentic-ai/topics/10-الأطر-و-mcp-والأنظمة-متعددة-الوكلاء.md) (كورس ٧)
+
+<!-- link-topics:end -->
+
 </div>

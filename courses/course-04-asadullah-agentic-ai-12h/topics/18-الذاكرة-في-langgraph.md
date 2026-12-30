@@ -61,4 +61,20 @@ graph.invoke({"messages": [{"role": "user", "content": "..."}]}, config=config)
 
 *الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [الذاكرة في LangChain](../../course-06-ai-engineering-full-course/topics/08-الذاكرة-في-langchain.md) (كورس ٦) · [الوكلاء في LangChain: create_agent](06-الوكلاء-في-langchain.md) (كورس ٤) · [أول graph: الحالة والتوجيه الشرطي](15-أول-graph-والحالة-والتوجيه.md) (كورس ٤)
+- **بعده — الموضوع ده بيفتح:** [interrupt وresume](19-interrupt-و-resume.md) (كورس ٤) · [Time Travel وفحص الحالة](20-time-travel-وفحص-الحالة.md) (كورس ٤)
+- **نفس المفاهيم في كورسات تانية:**
+  - **الذاكرة في أنظمة الوكلاء:** [الكوكب ٧: الذاكرة (checkpointers وPostgresSaver)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 6:55:55 – 7:22:32) · [الذاكرة والوكيل النهائي](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/10-الذاكرة-والوكيل-النهائي.md) (كورس ٢) · [وكيل بذاكرة وتجهيز بيئة العمل](../../course-07-simplilearn-agentic-ai/topics/07-الوكيل-بذاكرة-وبيئة-العمل.md) (كورس ٧) · [الأربع حاجات اللي بتتغيّر](../../course-08-eval-self-improvement/topics/02-الأربع-حاجات-اللي-بتتغير.md) (كورس ٨) · و٢ تانيين في [كتالوج المفاهيم](../../../knowledge-map/concepts.md)
+  - **الـCheckpointing وtime travel:** [الكوكب ٧: الذاكرة (checkpointers وPostgresSaver)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 6:55:55 – 7:22:32)
+
+<!-- link-topics:end -->
+
 </div>

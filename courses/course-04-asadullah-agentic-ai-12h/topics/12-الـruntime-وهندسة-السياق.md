@@ -57,4 +57,18 @@
 
 *الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [هندسة الـPrompt: خمس تقنيات](../../course-06-ai-engineering-full-course/topics/07-هندسة-ال-prompt.md) (كورس ٦) · [الوكلاء في LangChain: create_agent](06-الوكلاء-في-langchain.md) (كورس ٤)
+- **نفس المفاهيم في كورسات تانية:**
+  - **هندسة السياق:** [هندسة البرومبت وهندسة السياق](../../course-07-simplilearn-agentic-ai/topics/03-هندسة-البرومبت-والسياق.md) (كورس ٧)
+
+<!-- link-topics:end -->
+
 </div>

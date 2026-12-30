@@ -40,4 +40,18 @@
 
 *الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [الوكلاء في LangChain: create_agent](06-الوكلاء-في-langchain.md) (كورس ٤)
+- **نفس المفاهيم في كورسات تانية:**
+  - **Human-in-the-loop:** [مفاهيم الـagentic AI ووكلاء Bedrock](../../course-07-simplilearn-agentic-ai/topics/08-مفاهيم-ال-agentic-ai-و-bedrock.md) (كورس ٧)
+
+<!-- link-topics:end -->
+
 </div>

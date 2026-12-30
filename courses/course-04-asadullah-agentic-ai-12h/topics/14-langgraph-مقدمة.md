@@ -59,4 +59,19 @@ state بثلاث حقول:
 
 *الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [الوكلاء في LangChain: create_agent](06-الوكلاء-في-langchain.md) (كورس ٤)
+- **بعده — الموضوع ده بيفتح:** [تنفيذ الـGraph والراوتر والموديلات](../../course-09-multi-agent-platform-mern/topics/07-تنفيذ-ال-graph.md) (كورس ٩) · [الأطر وMCP والأنظمة متعددة الوكلاء](../../course-07-simplilearn-agentic-ai/topics/10-الأطر-و-mcp-والأنظمة-متعددة-الوكلاء.md) (كورس ٧) · [CrewAI: فريق وكلاء](../../course-06-ai-engineering-full-course/topics/11-crewai-فريق-وكلاء.md) (كورس ٦) · [نظرة على المشروع: المعمارية والست خدمات](../../course-09-multi-agent-platform-mern/topics/01-نظرة-على-المشروع.md) (كورس ٩)
+- **نفس المفاهيم في كورسات تانية:**
+  - **ليه graph + state:** [الكوكب ٩: LangGraph (الحالة والتوجيه الشرطي)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 7:35:03 – 8:16:00) · [خدمة الوكيل ومعمارية LangGraph](../../course-09-multi-agent-platform-mern/topics/06-خدمة-الوكيل-و-langgraph.md) (كورس ٩)
+
+<!-- link-topics:end -->
+
 </div>

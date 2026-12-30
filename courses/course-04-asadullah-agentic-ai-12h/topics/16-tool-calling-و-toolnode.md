@@ -46,4 +46,17 @@
 
 *الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [الأدوات في LangChain وإيه هو RAG](03-الأدوات-وما-هو-rag.md) (كورس ٤) · [أول graph: الحالة والتوجيه الشرطي](15-أول-graph-والحالة-والتوجيه.md) (كورس ٤)
+- **بعده — الموضوع ده بيفتح:** [المشروع: وكيل استرجاع فلوس](../../course-08-eval-self-improvement/topics/05-المشروع-وكيل-استرجاع.md) (كورس ٨) · [الإعداد وهيكل المشروع](../../course-08-eval-self-improvement/topics/06-الإعداد-وهيكل-المشروع.md) (كورس ٨) · [التقييم والمسؤولية والخصوصية](../../course-07-simplilearn-agentic-ai/topics/11-التقييم-والمسؤولية-والخصوصية.md) (كورس ٧) · [ReAct وPlanner-Executor](24-react-و-planner-executor.md) (كورس ٤) · [تجميع المقاييس والقرارات](../../course-08-eval-self-improvement/topics/10-تجميع-المقاييس-والقرارات.md) (كورس ٨) · [اختبار الوكيل بسيناريوهات حقيقية](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/15-اختبار-الوكيل.md) (كورس ٢) · [مجموعة الاختبار والسيناريوهات](../../course-08-eval-self-improvement/topics/08-مجموعة-الاختبار-والسيناريوهات.md) (كورس ٨) · [المقاييس السبعة](../../course-08-eval-self-improvement/topics/09-المقاييس-السبعة.md) (كورس ٨)
+
+<!-- link-topics:end -->
+
 </div>
