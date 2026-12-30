@@ -1,0 +1,141 @@
+Front,Back,Tags
+يعني إيه «Agent»؟,وكيل — مساعد ذكي بياخد هدف، يخطط، ويستخدم أدوات لحد ما ينفّذه,ai-agents::glossary
+يعني إيه «Agentic AI»؟,ذكاء اصطناعي وكيلي — الفرع اللي بيشتغل بالأكشن والتخطيط والتنفيذ، مش بس إنتاج محتوى,ai-agents::glossary
+يعني إيه «Agents as Tools»؟,وكلاء كأدوات — نمط multi-agent: وكيل رئيسي بينادي وكلاء تانيين كأنهم أدوات، والمسؤولية تفضل عليه,ai-agents::glossary
+يعني إيه «API»؟,واجهة برمجية — الطريقة اللي الكود بيتكلم بيها مع خدمة تانية (زي موديل OpenAI),ai-agents::glossary
+يعني إيه «API Key»؟,مفتاح الوصول — سر بيدّي الكود حق استخدام الخدمة، بيتحط في `.env` مش في الكود,ai-agents::glossary
+يعني إيه «Browser-use agent»؟,وكيل متصفح — وكيل بيستخدم أدوات زي Playwright وPuppeteer عشان يتصفح ويضغط زي المستخدم,ai-agents::glossary
+يعني إيه «Chatbot»؟,شات بوت — سؤال وجواب. مش وكيل، لأنه مش بينفّذ,ai-agents::glossary
+يعني إيه «Code Tool»؟,أداة كود — أداة بتشغّل كود (زي جافا سكريبت) للحساب، بدل ما الموديل يحسب,ai-agents::glossary
+يعني إيه «Context»؟,سياق — المعلومات اللي الموديل شايفها في اللحظة دي (المحادثة، النص، الـ output السابق),ai-agents::glossary
+يعني إيه «Credential»؟,بيانات اعتماد — الحساب/المفتاح اللي بيربط أداة أو خدمة ببعضها (جوجل، جيت هاب، جيميل),ai-agents::glossary
+يعني إيه «Embeddings»؟,تحويل لتضمينات — تحويل النص لأرقام عشان البحث بالتشابه يبقى ممكن,ai-agents::glossary
+يعني إيه «Error Handling»؟,معالجة الأخطاء — إيه اللي بيحصل لما حاجة تفشل: تسجيل، إعادة محاولة، أو توقف نظيف,ai-agents::glossary
+يعني إيه «Execution agent»؟,وكيل منفّذ — وكيل بيعمل الأكشنز بنفسه (يبعت إيميل، يحجز)، مش بس بيخطط,ai-agents::glossary
+يعني إيه «Fallback»؟,خطة بديلة — مسار تاني لما الأساسي يفشل (زي backup agent بموديل مختلف),ai-agents::glossary
+يعني إيه «Generative AI»؟,ذكاء اصطناعي توليدي — الفرع اللي بينتج محتوى: نص، صورة، كود,ai-agents::glossary
+يعني إيه «Guardrail»؟,حارس/فلتر — تحقق على الإنبوت أو الأوت بوت قبل ما يكمل، بيمنع الطلبات الخبيثة أو الغلط,ai-agents::glossary
+يعني إيه «Handoff»؟,تسليم — نمط multi-agent: وكيل بيسلّم المسؤولية والكونتكست كاملين لوكيل تاني، ومفيش رجوع,ai-agents::glossary
+يعني إيه «Human in the loop»؟,موافقة بشرية — خطوة موافقة لبني آدم قبل أكشن حساس (إرسال إيميل، دفع),ai-agents::glossary
+يعني إيه «Input Guardrail»؟,حارس الإنبوت — الفلتر اللي بيتشيك على الطلب الوارد قبل ما يوصل للموديل,ai-agents::glossary
+يعني إيه «Instructions»؟,التعليمات — النص اللي بيحدد للوكيل دوره وهدفه وخطواته وشكل الـ output,ai-agents::glossary
+يعني إيه «Jailbreak»؟,اختراق التعليمات — محاولة تخلي الوكيل يخرج عن دوره أو يكشف حاجة ممنوعة، بلفّ أو تمويه,ai-agents::glossary
+يعني إيه «JSON Schema»؟,مخطط JSON — وصف رسمي لشكل الـ output المطلوب، بيتفرض على الموديل ويتحقق منه,ai-agents::glossary
+يعني إيه «Knowledge Base»؟,قاعدة معرفة — مصدر معلومات (ملف أو دوكمنتس) الوكيل بيجاوب منه بدل التخمين,ai-agents::glossary
+يعني إيه «LLM»؟,نموذج لغوي كبير — الموديل اللي بيشغّل الجينيراتيف (GPT، Claude، Gemini),ai-agents::glossary
+يعني إيه «Memory»؟,ذاكرة — قدرة الوكيل إنه يفتكر المحادثة والكونتكست (short) أو بيانات عبر الوقت (long),ai-agents::glossary
+يعني إيه «Multi-agent»؟,وكلاء متعددين — تقسيم الشغل على أكتر من وكيل متخصص بيكلموا بعض,ai-agents::glossary
+يعني إيه «Node»؟,عقدة — خطوة واحدة في ورك فلو n8n (تريجر، موديل، أداة، إرسال),ai-agents::glossary
+يعني إيه «Orchestrator»؟,منسّق — الوكيل الرئيسي اللي بيوزّع المهام على وكلاء فرعيين ويجمّع النتيجة,ai-agents::glossary
+يعني إيه «Planning»؟,تخطيط — تقسيم الهدف لخطوات، وإعادة التخطيط (Replan) لما خطوة تفشل,ai-agents::glossary
+يعني إيه «Prompt»؟,برومبت — النص اللي بتبعته للموديل. الـ system prompt بيحدد دوره,ai-agents::glossary
+يعني إيه «Prompt Injection»؟,حقن تعليمات — إنبوت مدسوس فيه تعليمات عشان يغيّر سلوك الوكيل,ai-agents::glossary
+يعني إيه «RAG»؟,توليد مدعوم بالاسترجاع — Retrieval Augmented Generation: الإجابة من داتا متخزنة عندك، مش من مصادر خارجية,ai-agents::glossary
+يعني إيه «Replan»؟,إعادة تخطيط — تغيير الخطة لما مسار يفشل، والاستمرار من نفس النقطة,ai-agents::glossary
+يعني إيه «Retry»؟,إعادة محاولة — إعادة تنفيذ خطوة فشلت، بعدد مرات محدود وبفاصل زمني,ai-agents::glossary
+يعني إيه «Reasoning effort»؟,جهد التفكير — إعداد في الموديل: قد إيه يفكر قبل ما يرد (وقت وتكلفة أكتر),ai-agents::glossary
+يعني إيه «Routing»؟,توجيه — تحويل الطلب لمسار محدد بقواعد إنت كاتبها، بدل ما الوكيل يقرر,ai-agents::glossary
+يعني إيه «Session»؟,جلسة — المحادثة الواحدة ومحتواها. الـ session id هو اللي بيربط الذاكرة بالمستخدم,ai-agents::glossary
+يعني إيه «Streaming»؟,بث متدفق — الرد بيظهر كلمة كلمة بدل ما يظهر كله مرة واحدة,ai-agents::glossary
+يعني إيه «Structured Output»؟,مخرجات منظمة — إن الوكيل يرجّع JSON بشكل محدد، مش نص حر,ai-agents::glossary
+يعني إيه «System Message»؟,رسالة النظام — التعليمات الثابتة اللي بتحدد دور الوكيل في n8n أو في الـ API,ai-agents::glossary
+يعني إيه «Tool»؟,أداة — قدرة خارجية الوكيل بينادي عليها (بحث، حساب، إيميل، كالندر),ai-agents::glossary
+يعني إيه «Trace»؟,تتبّع — سجل بيوريك ترتيب الخطوات والاستدعاءات واللي فشل، خطوة خطوة,ai-agents::glossary
+يعني إيه «Trigger»؟,مشغّل — اللي بيبدأ الورك فلو (رسالة شات، وقت، إيرور، نداء من ورك فلو تانية),ai-agents::glossary
+يعني إيه «Tripwire»؟,إنذار الإيقاف — آلية بتوقف العملية لما شرط الحارس يتحقق (الإنبوت مش سليم),ai-agents::glossary
+يعني إيه «Validation»؟,تحقق — التأكد إن الداتا (إنبوت أو أوت بوت) مطابقة للشكل والمتطلبات قبل استخدامها,ai-agents::glossary
+يعني إيه «Vector Database»؟,داتابيز متجهات — داتابيز بتخزن الـ embeddings عشان البحث بالتشابه (أساس RAG),ai-agents::glossary
+يعني إيه «Verbosity»؟,طول الكلام — إعداد في الموديل بيحدد الرد مختصر ولا مفصّل,ai-agents::glossary
+يعني إيه «Checkpoint»؟,نقطة حفظ حالة — حفظ حالة الـgraph عند كل خطوة عشان تقدر ترجع لها أو تكمل منها,ai-agents::glossary
+يعني إيه «Chunking»؟,التقطيع — تقسيم المستندات لقطع صغيرة قبل التضمين، وحجم القطعة بيحدد جودة الاسترجاع,ai-agents::glossary
+يعني إيه «Context Engineering»؟,هندسة السياق — ترتيب اللي الموديل بيشوفه فعلًا: تعليمات وذاكرة وأدوات ونتائج، مش مجرد صياغة برومبت,ai-agents::glossary
+يعني إيه «CrewAI»؟,إطار فريق وكلاء — إطار بيعرّف وكلاء بأدوار ومهام وبيشغّلهم كفريق,ai-agents::glossary
+يعني إيه «DeepEval»؟,إطار تقييم — أداة لقياس جودة وكيل الاسترجاع بمقاييس وسيناريوهات اختبار,ai-agents::glossary
+يعني إيه «Evals»؟,التقييمات — مجموعة حالات ومقاييس بتقول الوكيل شغال صح ولا لأ، بدل التجربة اليدوية,ai-agents::glossary
+يعني إيه «Function Calling»؟,نداء الأدوات — الموديل يطلب تنفيذ أداة بباراميترز منظمة، والكود هو اللي بينفّذ,ai-agents::glossary
+يعني إيه «Interrupt / Resume»؟,إيقاف واستئناف — إيقاف تنفيذ الـgraph لانتظار موافقة بشرية، ثم الاستئناف من نفس النقطة,ai-agents::glossary
+يعني إيه «LangChain»؟,إطار بناء تطبيقات LLM — مكتبة سلاسل وأدوات وذاكرة واسترجاع لبناء تطبيقات على الموديلات,ai-agents::glossary
+يعني إيه «LangGraph»؟,إطار graphs للوكلاء — بناء الوكيل كـgraph بحالة وعقد وتوجيه، فوق LangChain,ai-agents::glossary
+يعني إيه «MCP»؟,بروتوكول سياق الموديل — منفذ موحّد يربط الموديل بالأدوات والبيانات بدل تكامل مكتوب لكل تطبيق,ai-agents::glossary
+يعني إيه «Microservices»؟,خدمات مصغّرة — تقسيم النظام لخدمات مستقلة (شات، وكيل، مستخدمين) ورا Gateway واحد,ai-agents::glossary
+يعني إيه «Observability»؟,قابلية المراقبة — تسجيل وتتبّع كل خطوة وأداة وتكلفة عشان تعرف إيه حصل وليه,ai-agents::glossary
+يعني إيه «Productization»؟,المنتجة — تحويل مهارة أو خدمة لمنتج بباقات وسعر وخطوات تسليم ثابتة,ai-agents::glossary
+يعني إيه «Redis»؟,مخزن ذاكرة سريع — قاعدة في الذاكرة بتتستخدم للسيشن وذاكرة المحادثة القصيرة,ai-agents::glossary
+يعني إيه «Speed-to-Lead»؟,سرعة الرد على العميل — الرد على العميل المحتمل في ثواني قبل ما يروح لمنافس,ai-agents::glossary
+يعني إيه «State»؟,حالة الـgraph — البيانات المشتركة اللي عقد الـgraph بتقراها وتحدّثها,ai-agents::glossary
+يعني إيه «Subgraph»؟,graph فرعي — graph كامل شغال كعقدة جوه graph أكبر,ai-agents::glossary
+يعني إيه «Supervisor»؟,المشرف — وكيل بيوجّه الشغل لوكلاء متخصصين وبيجمع نتائجهم,ai-agents::glossary
+يعني إيه «Voice Agent»؟,وكيل صوتي — وكيل بيكلم العميل صوت في مكالمة وينفّذ مهام زي الحجز,ai-agents::glossary
+يعني إيه «Webhook»؟,نداء راجع — عنوان HTTP خدمة تانية بتناديه لما حدث يحصل، فبيشغّل workflow,ai-agents::glossary
+K01 — خريطة AI/ML/DL/GenAI (AI vs ML vs DL vs GenAI) يعني إيه؟,الترتيب اللي بيمنع اللخبطة: AI أوسع حاجة، جواه ML، جواه DL، وجواه GenAI. | أعمق شرح: من AI للـGenerative AI (C06-01),ai-agents::concept ai-agents::stage-00 ai-agents::أساسيات
+K02 — الـTransformer والـAttention (Transformer & attention) يعني إيه؟,الـtransformer بيحوّل الجملة لتوكنز، يدّي كل توكن embedding، يضيف مكانه، ويحسب علاقة كل كلمة بكل كلمة. | أعمق شرح: جوه الـTransformer: التوكنة والإمبيدنج والـAttention (C06-02),ai-agents::concept ai-agents::stage-01 ai-agents::أساسيات
+K03 — التوكنة ونافذة السياق (Tokens & context window) يعني إيه؟,الموديل بيشوف توكنز مش كلام، وليه حد أقصى — وده أصل الحاجة للتقطيع وللذاكرة. | أعمق شرح: الـLLM: توقّع الكلمة والتوكنز ونافذة السياق (C07-02),ai-agents::concept ai-agents::stage-00 ai-agents::أساسيات
+K04 — الـLLM كتوقّع للكلمة وحدوده (Next-token prediction & limits) يعني إيه؟,الموديل بيتوقّع الكلمة اللي بعدها؛ الهلوسة والذاكرة والحدود كلها بتتفرّع من الحقيقة دي. | أعمق شرح: الـLLM: توقّع الكلمة والتوكنز ونافذة السياق (C07-02),ai-agents::concept ai-agents::stage-00 ai-agents::أساسيات
+K05 — الـFoundation Models واختيار الموديل (Foundation models & model choice) يعني إيه؟,موديل ضخم متدرّب على بيانات عامة تبنى عليه بدل ما تبني من الصفر، وليه معايير اختيار. | أعمق شرح: الـFoundation Models واختيار الموديل (C06-04),ai-agents::concept ai-agents::stage-01 ai-agents::أساسيات
+K06 — Python للـAI (Python for AI) يعني إيه؟,أنواع البيانات والدوال والعودية والعمليات — الأساس اللي كل كود AI بعده بيفترضه. | أعمق شرح: Python للـAI (C07-15),ai-agents::concept ai-agents::stage-00 ai-agents::أساسيات
+"K07 — رياضيات وإحصاء وتحليل بيانات (Math, stats & pandas) يعني إيه؟",متجهات ومصفوفات للعمليات، احتمالات واختبار فرضيات، وPandas لتحليل البيانات. | أعمق شرح: الرياضيات والإحصاء (C07-16),ai-agents::concept ai-agents::stage-13 ai-agents::أساسيات
+K08 — تعلّم الآلة التقليدي وتقييمه (Classical ML & evaluation) يعني إيه؟,الفرق بين الإشراف وعدمه، وإزاي تعرف إن موديلك شغال بمصفوفة الالتباس مش بالإحساس. | أعمق شرح: تعلّم الآلة: المفاهيم والتقييم (C07-18),ai-agents::concept ai-agents::stage-13 ai-agents::أساسيات
+K09 — التعلّم العميق وPyTorch (Deep learning & PyTorch) يعني إيه؟,شبكة عصبية بتتدرب بحلقة واضحة: forward → loss → backprop → تحديث الأوزان. | أعمق شرح: التعلّم العميق وPyTorch (C07-19),ai-agents::concept ai-agents::stage-13 ai-agents::أساسيات
+K10 — معالجة اللغة الطبيعية (NLP) يعني إيه؟,قبل أي موديل: نضّف النص، وبعدها استخدم خطوط جاهزة بدل ما تبني من الصفر. | أعمق شرح: معالجة اللغة الطبيعية (C07-20),ai-agents::concept ai-agents::stage-13 ai-agents::أساسيات
+"K11 — الوسائط المتعددة (Multimodal (image, audio)) يعني إيه؟",الموديل بقى يشوف ويسمع: وصف صور، إجابة أسئلة عن صور، وتوليد/تحليل صوت. | أعمق شرح: الوسائط المتعددة والوكلاء وتعددهم (C07-24),ai-agents::concept ai-agents::stage-13 ai-agents::أساسيات
+"K12 — الأخلاق والمسؤولية والخصوصية (Ethics, responsibility, privacy) يعني إيه؟",مبادئ واضحة + تنفيذ صارم: وصول على أساس الحاجة، موافقة مستنيرة، وامتثال. | أعمق شرح: التقييم والمسؤولية والخصوصية (C07-11),ai-agents::concept ai-agents::stage-07 ai-agents::أساسيات
+K13 — هندسة البرومبت (Prompt engineering) يعني إيه؟,نفس الموديل بيدي نتايج مختلفة حسب طريقة السؤال: دور ومهمة وسياق وأمثلة وقيود على الشكل. | أعمق شرح: هندسة الـPrompt: خمس تقنيات (C06-07),ai-agents::concept ai-agents::stage-02 ai-agents::برومبت_وسياق
+K14 — هندسة السياق (Context engineering) يعني إيه؟,الفرق مش في صياغة السؤال، الفرق في كل حاجة حواليه: بيانات وقواعد وأدوات وذاكرة وأمثلة. | أعمق شرح: هندسة البرومبت وهندسة السياق (C07-03),ai-agents::concept ai-agents::stage-02 ai-agents::برومبت_وسياق
+K15 — قوالب البرومبت (PromptTemplate) يعني إيه؟,قالب بمتغيرات يتملى وقت التشغيل، بدل ما تلزق النص كل مرة. | أعمق شرح: هندسة الـPrompt: خمس تقنيات (C06-07),ai-agents::concept ai-agents::stage-02 ai-agents::برومبت_وسياق
+K16 — ليه RAG (Why RAG) يعني إيه؟,الموديل عارف الإنترنت مش شركتك؛ RAG بيوفّرله المعلومة الملائمة وقت السؤال بدل إعادة تدريب. | أعمق شرح: LangChain وRAG (C06-05),ai-agents::concept ai-agents::stage-05 ai-agents::استرجاع
+K17 — التضمينات (Embeddings) يعني إيه؟,تحويل المعنى لأرقام؛ لما المعنى يتقارب الأرقام تتقارب، فيبقى البحث دلالي مش بالكلمات. | أعمق شرح: تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور (C04-04),ai-agents::concept ai-agents::stage-05 ai-agents::استرجاع
+K18 — التقطيع (chunking) (Chunking) يعني إيه؟,تقسيم المستند لأجزاء صغيرة مترابطة، والـoverlap بيحفظ السياق على الحدود. | أعمق شرح: قواعد المتجهات وطرق التقطيع (C06-06),ai-agents::concept ai-agents::stage-05 ai-agents::استرجاع
+K19 — قواعد المتجهات (Vector databases) يعني إيه؟,مخزن للـembeddings بيدور بالتشابه الدلالي بدل مطابقة القيم. | أعمق شرح: قواعد المتجهات وطرق التقطيع (C06-06),ai-agents::concept ai-agents::stage-05 ai-agents::استرجاع
+K20 — خط RAG الكامل (RAG pipeline) يعني إيه؟,تحميل → تقطيع → تضمين → تخزين → استرجاع top-k → قالب فيه السياق → إجابة بمصادر. | أعمق شرح: تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور (C04-04),ai-agents::concept ai-agents::stage-05 ai-agents::استرجاع
+"K21 — الاسترجاع المتقدم (Advanced retrieval (MMR, decomposition)) يعني إيه؟",تحسين اللي بيترجع: تنويع النتائج (MMR)، تفكيك السؤال المركّب، وإعادة الترتيب. | أعمق شرح: LangChain وRAG وLlamaIndex (موسّعة) (C07-23),ai-agents::concept ai-agents::stage-06 ai-agents::استرجاع
+K22 — LlamaIndex (LlamaIndex) يعني إيه؟,إطار متخصص في الفهرسة والاسترجاع: فهارس تتحول لـquery engines وأدوات للوكيل. | أعمق شرح: RAG وLlamaIndex (C07-06),ai-agents::concept ai-agents::stage-06 ai-agents::استرجاع
+K23 — Agentic RAG (Agentic RAG) يعني إيه؟,الوكيل هو اللي يقرر يسترجع ولا لأ وبيستخدم أدوات، بدل خط استرجاع ثابت كل مرة. | أعمق شرح: Agentic RAG (C04-23),ai-agents::concept ai-agents::stage-09 ai-agents::استرجاع
+K24 — LangChain: إيه وليه (LangChain overview) يعني إيه؟,طبقة توحّد التعامل مع الموديلات والأدوات والذاكرة، فتغيّر الموديل من غير ما تعيد كتابة التطبيق. | أعمق شرح: LangChain وRAG (C06-05),ai-agents::concept ai-agents::stage-03 ai-agents::LangChain
+K25 — السلاسل وLCEL (Chains & LCEL) يعني إيه؟,توصيل خطوتين أو أكتر بحيث مخرج خطوة يبقى مدخل اللي بعدها، بـ| في LCEL. | أعمق شرح: السلاسل (Chains) (C06-09),ai-agents::concept ai-agents::stage-03 ai-agents::LangChain
+K26 — ذاكرة LangChain (LangChain memory (buffer/window/summary)) يعني إيه؟,تلات استراتيجيات للتذكر: احفظ كل حاجة، احفظ آخر K، أو احفظ ملخص — وكل واحدة ليها عيب. | أعمق شرح: الذاكرة في LangChain (C06-08),ai-agents::concept ai-agents::stage-03 ai-agents::LangChain
+K27 — الأدوات (tools) (Tools & tool calling) يعني إيه؟,الأداة دالة بواجهة معروفة للموديل؛ الموديل بيطلب تنفيذها وتطبيقك هو اللي بينفّذ. | أعمق شرح: الأدوات في LangChain وإيه هو RAG (C04-03),ai-agents::concept ai-agents::stage-04 ai-agents::LangChain
+K28 — create_agent والـharness (Agent harness) يعني إيه؟,غلاف بيدير الحلقة: موديل + أدوات + حالة، مع توزيع الرسائل وتنفيذ الأدوات. | أعمق شرح: الوكلاء في LangChain: create_agent (C04-06),ai-agents::concept ai-agents::stage-07 ai-agents::LangChain
+K29 — الـMiddleware (Middleware) يعني إيه؟,طبقة بتتحقن حوالين الوكيل أو الموديل أو الـtool call لتغيير السلوك من غير لمس الكود الأساسي. | أعمق شرح: الـMiddleware (C04-08),ai-agents::concept ai-agents::stage-07 ai-agents::LangChain
+K30 — الـGuardrails (Guardrails) يعني إيه؟,تلات نقاط حماية (مدخل، فعل، مخرج) بنوعين: قواعد حتمية وموديل بيقيّم المعنى. | أعمق شرح: الـGuardrails (C04-10),ai-agents::concept ai-agents::stage-07 ai-agents::تحكم_وأمان
+K31 — Human-in-the-loop (Human in the loop) يعني إيه؟,الوكيل بيقف عند نقطة حرجة ويستنى موافقة بشرية قبل ما ينفّذ فعل حسّاس. | أعمق شرح: interrupt وresume (C04-19),ai-agents::concept ai-agents::stage-07 ai-agents::تحكم_وأمان
+K32 — الذاكرة في أنظمة الوكلاء (Agent memory (thread vs user)) يعني إيه؟,ذاكرة قصيرة مربوطة بالـthread (المحادثة) وطويلة مربوطة بالمستخدم، ومحتاجة مخزن دائم مش الرام. | أعمق شرح: الذاكرة في LangGraph: checkpointer وstore (C04-18),ai-agents::concept ai-agents::stage-07 ai-agents::تحكم_وأمان
+K33 — الـRuntime وهندسة السياق في الوكيل (Runtime & context in agents) يعني إيه؟,بيانات لازم تكون متاحة وقت التنفيذ (مستخدم، صلاحيات، سياق) وإدارة اللي بيدخل نافذة السياق. | أعمق شرح: الـRuntime وهندسة السياق (C04-12),ai-agents::concept ai-agents::stage-07 ai-agents::تحكم_وأمان
+K34 — الستريمنج ومعالجة الأخطاء (Streaming & error handling) يعني إيه؟,بث الأحداث للمستخدم أول بأول، ومعالجة فشل الأدوات والموديل من غير ما الحلقة تقع. | أعمق شرح: الستريمنج والـSubgraph (C04-21),ai-agents::concept ai-agents::stage-07 ai-agents::تحكم_وأمان
+K35 — ليه graph + state (LangGraph: why graphs) يعني إيه؟,لما التدفق بيبقى فيه فروع ودورات وحالة مشتركة، الـgraph بيبقى أوضح من سلسلة خطية. | أعمق شرح: LangGraph: إيه هو وليه (C04-14),ai-agents::concept ai-agents::stage-08 ai-agents::LangGraph
+"K36 — الحالة والـreducers والتوجيه الشرطي (State, reducers, conditional edges) يعني إيه؟",state بيمشي بين الـnodes، والـreducer بيحدد الدمج، والـconditional edge بيوجّه حسب القيمة. | أعمق شرح: أول graph: الحالة والتوجيه الشرطي (C04-15),ai-agents::concept ai-agents::stage-08 ai-agents::LangGraph
+K37 — Tool calling وToolNode (ToolNode) يعني إيه؟,ربط الأدوات بالموديل بـbind_tools وتنفيذها في node مخصصة، مع مسار رجوع للنتيجة. | أعمق شرح: Tool Calling وToolNode (C04-16),ai-agents::concept ai-agents::stage-08 ai-agents::LangGraph
+K38 — التنفيذ المتوازي (Parallel execution) يعني إيه؟,أكتر من فرع بيشتغل في نفس الوقت على نفس الحالة، والنتايج بتتجمّع. | أعمق شرح: التنفيذ المتوازي (C04-17),ai-agents::concept ai-agents::stage-08 ai-agents::LangGraph
+K39 — الـCheckpointing وtime travel (Checkpointing & time travel) يعني إيه؟,حفظ الحالة عند كل خطوة عشان تقدر ترجع، تستأنف، وتفحص تاريخ التنفيذ. | أعمق شرح: الذاكرة في LangGraph: checkpointer وstore (C04-18),ai-agents::concept ai-agents::stage-08 ai-agents::LangGraph
+K40 — الـSubgraph (Subgraph) يعني إيه؟,graph جوه graph: تقسيم النظام لوحدات ليها حالتها، بتتوصّل بالنظام الكبير. | أعمق شرح: الستريمنج والـSubgraph (C04-21),ai-agents::concept ai-agents::stage-08 ai-agents::LangGraph
+K41 — الـSend API وmap-reduce (Send API / map-reduce) يعني إيه؟,توزيع ديناميكي: عدد العمال بيتحدد وقت التشغيل، والنتايج بتتجمّع — أساس map-reduce. | أعمق شرح: Send API والتوجيه الديناميكي (C04-22),ai-agents::concept ai-agents::stage-08 ai-agents::LangGraph
+K42 — LangGraph في خدمة إنتاجية (LangGraph in a real service) يعني إيه؟,graph جوه ميكروسيرفس: راوتر بيوزّع على وكلاء متخصصين، وموديل لكل وكيل، وحفظ في قاعدة بيانات. | أعمق شرح: تنفيذ الـGraph والراوتر والموديلات (C09-07),ai-agents::concept ai-agents::stage-11 ai-agents::LangGraph
+K43 — تشريح الوكيل (Agent anatomy) يعني إيه؟,الوكيل = موديل + تعليمات + أدوات + ذاكرة (+ معرفة)، وبيشتغل في دورة هدف→قرار→فعل→تقييم. | أعمق شرح: مقدمة الكورس وما هو Agentic AI (C04-01),ai-agents::concept ai-agents::stage-04 ai-agents::أنماط_الوكلاء
+K44 — ReAct (ReAct agent) يعني إيه؟,الموديل بيفكر (reason) وبينفّذ (act) بالتبادل لحد ما يوصل للجواب. | أعمق شرح: ReAct وPlanner-Executor (C04-24),ai-agents::concept ai-agents::stage-09 ai-agents::أنماط_الوكلاء
+K45 — Planner-Executor (Planner-Executor) يعني إيه؟,وكيل بيحط خطة الأول، ووكيل (أو نفس الوكيل) بينفّذ خطواتها بالترتيب. | أعمق شرح: ReAct وPlanner-Executor (C04-24),ai-agents::concept ai-agents::stage-09 ai-agents::أنماط_الوكلاء
+K46 — Supervisor (تعدد وكلاء) (Supervisor multi-agent) يعني إيه؟,مشرف بيوزّع المهام على وكلاء متخصصين، ويقرر يكمل بأنهي وكيل لحد ما المهمة تخلص. | أعمق شرح: نظام دعم عملاء متعدد الوكلاء بمشرف (C04-25),ai-agents::concept ai-agents::stage-09 ai-agents::أنماط_الوكلاء
+K47 — Reflection وEvaluator-Optimizer (Reflection & evaluator-optimizer) يعني إيه؟,المخرج بيتقيّم ويترجع يتصلّح في دورة، بدل ما يتسلّم من أول مرة. | أعمق شرح: Reflection وHandoffs (C04-26),ai-agents::concept ai-agents::stage-09 ai-agents::أنماط_الوكلاء
+K48 — Handoffs (Agent handoffs) يعني إيه؟,تسليم المهمة من وكيل لوكيل تاني مع السياق اللي محتاجه. | أعمق شرح: Reflection وHandoffs (C04-26),ai-agents::concept ai-agents::stage-09 ai-agents::أنماط_الوكلاء
+K49 — CrewAI (CrewAI) يعني إيه؟,فريق وكلاء بأدوار وأهداف، ومهام بمخرجات متوقعة، وprocess تسلسلي أو هراركي بمدير. | أعمق شرح: CrewAI: فريق وكلاء (C06-11),ai-agents::concept ai-agents::stage-09 ai-agents::أنماط_الوكلاء
+K50 — مقارنة الأطر (Framework comparison) يعني إيه؟,مفيش إطار أفضل: LangChain للتعلّم، AutoGen لتعدد الوكلاء، CrewAI لسير عمل الأعمال. | أعمق شرح: الأطر وMCP والأنظمة متعددة الوكلاء (C07-10),ai-agents::concept ai-agents::stage-09 ai-agents::أنماط_الوكلاء
+K51 — MCP (Model Context Protocol) يعني إيه؟,معيار واحد لتوصيل الوكيل بأدوات ومصادر خارجية بدل تكامل منفصل لكل واحد. | أعمق شرح: MCP (C04-13),ai-agents::concept ai-agents::stage-09 ai-agents::أنماط_الوكلاء
+K52 — وكلاء Amazon Bedrock (Bedrock agents) يعني إيه؟,بناء وكيل مُدار على السحابة: instructions، action groups، knowledge base، وalias منشور. | أعمق شرح: مفاهيم الـagentic AI ووكلاء Bedrock (C07-08),ai-agents::concept ai-agents::stage-09 ai-agents::أنماط_الوكلاء
+K53 — تحديات الأتمتة والمتصفح (Automation & browser challenges) يعني إيه؟,الوكيل في العالم الحقيقي بيتعثر في حاجتين: يفضل فاكر هدفه، والويب بيتغير تحته. | أعمق شرح: تحديات الأتمتة وأدوات المتصفح (C07-09),ai-agents::concept ai-agents::stage-09 ai-agents::أنماط_الوكلاء
+K54 — RSI والتقييم كسقف (Recursive self-improvement & evals) يعني إيه؟,التحسين الذاتي ليه أربع قنوات (ذاكرة، مهارات، كود، موديل)، والتقييم هو السقف اللي بيمنعهم من الانفلات. | أعمق شرح: RSI والتلات أسئلة (C08-01),ai-agents::concept ai-agents::stage-10 ai-agents::تقييم_ومراقبة
+K55 — مقاييس التقييم (DeepEval) (Agent evaluation metrics) يعني إيه؟,سبعة مقاييس في عائلتين: إتمام المهمة وجودة الخطة، وصحة الأدوات والمدخلات والإجابة. | أعمق شرح: المقاييس السبعة (C08-09),ai-agents::concept ai-agents::stage-10 ai-agents::تقييم_ومراقبة
+K56 — المراقبة والتتبع (Monitoring & tracing) يعني إيه؟,تسجيل كل خطوة (موديل، أداة، مدخل، مخرج) عشان تعرف ليه الوكيل عمل اللي عمله. | أعمق شرح: التنفيذ الآمن والمراقبة بـLangSmith (C04-27),ai-agents::concept ai-agents::stage-10 ai-agents::تقييم_ومراقبة
+K57 — التنفيذ الآمن في البرودكشن (Safe production execution) يعني إيه؟,الأمان بنية مش prompt: منع الفعل الحسّاس قبل ما يحصل، ومراقبة كل خطوة، وصلاحيات ضيقة. | أعمق شرح: التنفيذ الآمن والمراقبة بـLangSmith (C04-27),ai-agents::concept ai-agents::stage-10 ai-agents::تقييم_ومراقبة
+K58 — من السكربت للنشر (FastAPI & deployment) يعني إيه؟,الموديل في سكربت مش منتج؛ لما تحطه ورا API وتنشره في صورة، يبقى خدمة. | أعمق شرح: LLM APIs وFastAPI (C07-22),ai-agents::concept ai-agents::stage-11 ai-agents::هندسة_ومنتج
+K59 — الميكروسيرفس والـGateway (Microservices & gateway) يعني إيه؟,خدمات منفصلة ورا بوابة واحدة بتوجّه الطلبات وتتحقق من الهوية قبل ما توصل. | أعمق شرح: الهيكل والميكروسيرفس والـGateway (C09-02),ai-agents::concept ai-agents::stage-11 ai-agents::هندسة_ومنتج
+K60 — المصادقة والسيشن (Auth & sessions) يعني إيه؟,تسجيل بجوجل، تحقق من التوكن في الباك إند، وسيشن في Redis مربوطة بكوكي httpOnly. | أعمق شرح: تسجيل الدخول بجوجل والسيشن (C09-03),ai-agents::concept ai-agents::stage-11 ai-agents::هندسة_ومنتج
+K61 — الشات والواجهة (Chat UI & state) يعني إيه؟,واجهة محادثة بحالة مركزية (Redux)، رسائل من الـAPI، وعرض ماركداون وكود. | أعمق شرح: خدمة الشات وRedux Toolkit (C09-05),ai-agents::concept ai-agents::stage-11 ai-agents::هندسة_ومنتج
+K62 — n8n وZapier والربط بين الأدوات (No-code automation) يعني إيه؟,ربط نموذج أو فورم أو أداة بغير كود: trigger → خطوات → فعل في نظام تاني. | أعمق شرح: مشاريع: RAG وn8n/Zapier وFastAPI (C07-12),ai-agents::concept ai-agents::stage-11 ai-agents::هندسة_ومنتج
+K63 — منصات بناء الوكلاء (Agent platforms (Voiceflow/Retell/11Labs)) يعني إيه؟,بناء وكيل شات أو فويس على منصة جاهزة: prompt، معرفة، أدوات، رقم تليفون، وتجربة حقيقية. | أعمق شرح: Voice Agent لمكتب محامين (Retell) (C10-11),ai-agents::concept ai-agents::stage-11 ai-agents::هندسة_ومنتج
+K64 — العرض والتسعير على القيمة (Offer & value pricing) يعني إيه؟,تبيع نتيجة مش dashboard: عرض بمكونات واضحة، وسعر على القيمة اللي بتوفرها مش على ساعاتك. | أعمق شرح: بيع الأنظمة والتسعير على القيمة (C10-15),ai-agents::concept ai-agents::stage-12 ai-agents::بيع
+K65 — جلب العملاء (Client acquisition) يعني إيه؟,الوصول لناس صح برسالة صح: DM، إيميل بارد، Upwork، محتوى، وقنوات بأرقام متوقعة. | أعمق شرح: أول عميل والـDM (C10-02),ai-agents::concept ai-agents::stage-12 ai-agents::بيع
+K66 — التشغيل والتوسع وحسابات البيزنس (Operations & unit economics) يعني إيه؟,من أول عميل لبيزنس بيكرر نفسه: منتجة الخدمة، أرقام واضحة، وتشغيل بعد التسليم. | أعمق شرح: المنتجة: ١٢ مرحلة (C10-21),ai-agents::concept ai-agents::stage-12 ai-agents::بيع
+K67 — المخرجات المنظمة (Structured output) يعني إيه؟,تخلي الموديل يرجّع بيانات بشكل محدد (سكيما) بدل نص حر، فتتعامل معاها كود. | أعمق شرح: الكوكب ٦: القوالب والمخرجات المنظمة (C01-07),ai-agents::concept ai-agents::stage-07 ai-agents::برومبت_وسياق
+K68 — بيئة العمل والمفاتيح (Dev setup & API keys) يعني إيه؟,بايثون ومكتباته، وبيئة افتراضية، ومفتاح API محفوظ في .env مش في الكود. | أعمق شرح: تجهيز بيئة التطوير بـPython (C02-03),ai-agents::concept ai-agents::stage-00 ai-agents::أساسيات
+K69 — JSON (JSON) يعني إيه؟,الشكل اللي البيانات بتمشي بيه بين الأدوات والـAPIs: مفاتيح وقيم متداخلة. | أعمق شرح: JSON (C03-08),ai-agents::concept ai-agents::stage-00 ai-agents::أساسيات
+"K70 — APIs وأكواد الحالة والتكلفة (APIs, status codes, cost) يعني إيه؟",الطلب والرد بين الأنظمة: مفتاح، endpoint، كود حالة، وتكلفة كل نداء. | أعمق شرح: APIs: تشبيه المطعم (C03-09),ai-agents::concept ai-agents::stage-03 ai-agents::أساسيات
+K71 — موديلات مفتوحة vs مغلقة (Open vs closed models (Ollama)) يعني إيه؟,موديل تجاري عبر API مقابل موديل مفتوح تشغّله عندك — والفرق في التكلفة والخصوصية والتحكم. | أعمق شرح: Open vs Closed وOllama (C03-17),ai-agents::concept ai-agents::stage-01 ai-agents::أساسيات
+"K72 — الشات بوت من الصفر (Chat from scratch (loop, history, cost)) يعني إيه؟",حلقة محادثة بتحفظ التاريخ وتبعته مع كل سؤال، مع عدّ توكنز وتكلفة وستريمنج. | أعمق شرح: الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج) (C01-02),ai-agents::concept ai-agents::stage-04 ai-agents::LangChain

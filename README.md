@@ -74,6 +74,9 @@ templates/             قوالب جاهزة للنسخ (prompt، guardrails، �
 examples/              أمثلة بايثون شغالة: sales/ + ٢٧ مثال، ٣ لكل كورس من التسعة — من غير مفتاح (وضع ديمو)
 exercises/             تمارين واختبارات لكل مرحلة من الـ١٤، بحلول قابلة للطي
 projects/              خمسة مشاريع capstone متدرجة بمعايير تقييم
+comparisons/           جداول مقارنة وقرار: LangChain/LangGraph وhandoff/tools وRAG/fine-tuning وغيرها
+flashcards/            ١٤٠ كارت Anki مولّد من المصطلحات والمفاهيم + شرح الاستيراد
+cheat-sheets/          صفحة ملخص واحدة لكل مرحلة من الـ١٤، جاهزة للطباعة
 setup/                 إعداد المزوّد المجاني، وإعداد ويندوز خطوة بخطوة
 tools/                 سكربتات صغيرة (حاسبة التكلفة، وفحص جودة الريبو check_quality.py)
 LEARNING-PATH.md       بداية سريعة من كورس سارة غانم: تلات مسارات حسب الوقت المتاح
@@ -185,6 +188,8 @@ TROUBLESHOOTING.md     أعراض وحلول للمشاكل الشائعة
 - **عندك مشكلة في وكيل شغال؟** [TROUBLESHOOTING.md](TROUBLESHOOTING.md) بيبدأ من العرض مش من الكود.
 - **عايز تقدّر التكلفة قبل ما تبني؟** [tools/cost_calculator.py](tools/cost_calculator.py).
 - **مش فاهم مصطلح؟** [glossary.md](glossary.md) — كل مصطلح فيه لينك لأول فيديو شرحه.
+- **محتار بين أداتين أو نمطين؟** [comparisons/](comparisons/README.md) — ٨ جداول قرار (LangChain ولا LangGraph، handoff ولا agents as tools، n8n ولا كود، RAG ولا fine-tuning…)، كل واحد بقرار في سطر وامتى تختار كل اختيار.
+- **بتراجع بسرعة؟** [cheat-sheets/](cheat-sheets/README.md) صفحة واحدة لكل مرحلة جاهزة للطباعة، و[flashcards/](flashcards/README.md) ١٤٠ كارت Anki من المصطلحات والمفاهيم.
 
 ---
 
