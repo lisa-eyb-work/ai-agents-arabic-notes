@@ -15,6 +15,7 @@ Both are correct in their place. There is no migration pending.
 
 | File | What it covers |
 | --- | --- |
+| `../case-study.md` | how the published agent was built: problem, architecture, decisions, course-concept mapping, rebuild steps, limits (Arabic) |
 | `architecture.md` | overall architecture + folder tree (Arabic) |
 | `pages.md` | every screen: elements and states (Arabic) |
 | `functions.md` | every Pages Function: input, output, errors (Arabic) |
