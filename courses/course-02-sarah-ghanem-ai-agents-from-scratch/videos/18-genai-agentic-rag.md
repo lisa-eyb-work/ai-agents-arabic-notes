@@ -102,4 +102,20 @@ RAG = **Retrieval Augmented Generation**. الفكرة: لو الموديل لو
 ---
 
 *المصدر: التفريغ التلقائي (عربي) لفيديو «Gen AI؟ Agentic؟ RAG؟» من بلاي ليست AI Agents من الصفر للاحتراف. الشرح والصياغة من إعداد أحمد عبدالله.*
+
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [الأدوات في LangChain وإيه هو RAG](../../course-04-asadullah-agentic-ai-12h/topics/03-الأدوات-وما-هو-rag.md) (كورس ٤) · [تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور](../../course-04-asadullah-agentic-ai-12h/topics/04-تنفيذ-rag.md) (كورس ٤) · [الوكلاء في LangChain: create_agent](../../course-04-asadullah-agentic-ai-12h/topics/06-الوكلاء-في-langchain.md) (كورس ٤)
+- **نفس المفاهيم في كورسات تانية:**
+  - **خريطة AI/ML/DL/GenAI:** [من AI للـGenerative AI](../../course-06-ai-engineering-full-course/topics/01-من-ai-لل-generative-ai.md) (كورس ٦) · [مقدمة الكورس](../../course-03-mayank-agentic-ai-2027/topics/01-مقدمة-الكورس.md) (كورس ٣) · [الأتمتة وAI automation وagents](../../course-03-mayank-agentic-ai-2027/topics/02-الأتمتة-وAI-automation-وagents.md) (كورس ٣) · [المقدمة وأساسيات الـAI التوليدي](../../course-07-simplilearn-agentic-ai/topics/01-المقدمة-وأساسيات-ai.md) (كورس ٧) · و١ تانيين في [كتالوج المفاهيم](../../../knowledge-map/concepts.md)
+  - **Agentic RAG:** [Agentic RAG](../../course-04-asadullah-agentic-ai-12h/topics/23-agentic-rag.md) (كورس ٤) · [RAG وLlamaIndex](../../course-07-simplilearn-agentic-ai/topics/06-rag-و-llamaindex.md) (كورس ٧)
+
+<!-- link-topics:end -->
+
 </div>

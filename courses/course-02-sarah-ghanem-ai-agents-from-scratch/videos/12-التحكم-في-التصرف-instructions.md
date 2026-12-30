@@ -118,4 +118,20 @@
 ---
 
 *المصدر: التفريغ التلقائي (عربي) لفيديو «إزاي نتحكم في تصرّف AI Agent؟ (Instructions في n8n)» من بلاي ليست AI Agents من الصفر للاحتراف. الشرح والصياغة من إعداد أحمد عبدالله.*
+
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [الـLLM: توقّع الكلمة والتوكنز ونافذة السياق](../../course-07-simplilearn-agentic-ai/topics/02-الـllm-وحدود-السياق.md) (كورس ٧) · [مقدمة الكورس وما هو Agentic AI](../../course-04-asadullah-agentic-ai-12h/topics/01-مقدمة-وما-هو-agentic-ai.md) (كورس ٤)
+- **نفس المفاهيم في كورسات تانية:**
+  - **هندسة البرومبت:** [هندسة الـPrompt: خمس تقنيات](../../course-06-ai-engineering-full-course/topics/07-هندسة-ال-prompt.md) (كورس ٦) · [الكوكب ٢: التصنيف (تحليل المشاعر، هندسة البرومبت، NLI، BERT، pipeline)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 2:55:53 – 3:32:48) · [هندسة البرومبت وهندسة السياق](../../course-07-simplilearn-agentic-ai/topics/03-هندسة-البرومبت-والسياق.md) (كورس ٧) · [الذكاء التوليدي وهندسة البرومبت (موسّعة)](../../course-07-simplilearn-agentic-ai/topics/21-الذكاء-التوليدي-وهندسة-البرومبت.md) (كورس ٧) · و١ تانيين في [كتالوج المفاهيم](../../../knowledge-map/concepts.md)
+  - **n8n وZapier والربط بين الأدوات:** [مشاريع: RAG وn8n/Zapier وFastAPI](../../course-07-simplilearn-agentic-ai/topics/12-مشاريع-وأتمتة-و-fastapi.md) (كورس ٧) · [أساسيات n8n](../../course-03-mayank-agentic-ai-2027/topics/05-أساسيات-n8n.md) (كورس ٣) · [الـtriggers وأول workflow حقيقي](../../course-03-mayank-agentic-ai-2027/topics/06-الـtriggers-وأول-workflow-حقيقي.md) (كورس ٣) · [curl وPostman ومشروع الأخبار](../../course-03-mayank-agentic-ai-2027/topics/11-curl-وpostman-ومشروع-الأخبار.md) (كورس ٣) · و٤ تانيين في [كتالوج المفاهيم](../../../knowledge-map/concepts.md)
+
+<!-- link-topics:end -->
+
 </div>

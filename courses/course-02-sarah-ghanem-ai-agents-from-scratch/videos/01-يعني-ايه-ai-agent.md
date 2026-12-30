@@ -96,4 +96,19 @@
 ---
 
 *المصدر: التفريغ التلقائي (عربي) لفيديو «AI Agents Simplified» من بلاي ليست AI Agents من الصفر للاحتراف. الشرح والصياغة والأمثلة من إعداد أحمد عبدالله.*
+
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [الـLLM: توقّع الكلمة والتوكنز ونافذة السياق](../../course-07-simplilearn-agentic-ai/topics/02-الـllm-وحدود-السياق.md) (كورس ٧)
+- **نفس المفاهيم في كورسات تانية:**
+  - **تشريح الوكيل:** [مقدمة الكورس وما هو Agentic AI](../../course-04-asadullah-agentic-ai-12h/topics/01-مقدمة-وما-هو-agentic-ai.md) (كورس ٤) · [الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 5:26:02 – 6:18:43) · [الأتمتة وAI automation وagents](../../course-03-mayank-agentic-ai-2027/topics/02-الأتمتة-وAI-automation-وagents.md) (كورس ٣) · [تطبيق عملي: تلات طرق](../../course-03-mayank-agentic-ai-2027/topics/03-تطبيق-عملي-تلات-طرق.md) (كورس ٣) · و٧ تانيين في [كتالوج المفاهيم](../../../knowledge-map/concepts.md)
+
+<!-- link-topics:end -->
+
 </div>

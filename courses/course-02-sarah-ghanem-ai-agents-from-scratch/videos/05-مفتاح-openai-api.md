@@ -80,4 +80,20 @@ OPENAI_API_KEY=sk-...
 ---
 
 *المصدر: التفريغ التلقائي (عربي) لفيديو «Getting an OpenAI API Key» من بلاي ليست AI Agents من الصفر للاحتراف. الشرح والصياغة من إعداد أحمد عبدالله.*
+
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [JSON](../../course-03-mayank-agentic-ai-2027/topics/08-json.md) (كورس ٣)
+- **نفس المفاهيم في كورسات تانية:**
+  - **بيئة العمل والمفاتيح:** [الكوكب ٠: البداية وبيئة العمل](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 00:00 – 13:35)
+  - **APIs وأكواد الحالة والتكلفة:** [APIs: تشبيه المطعم](../../course-03-mayank-agentic-ai-2027/topics/09-apis-تشبيه-المطعم.md) (كورس ٣) · [الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 13:35 – 2:55:53) · [مفاتيح API وأكواد الحالة والتكلفة](../../course-03-mayank-agentic-ai-2027/topics/10-مفاتيح-API-وأكواد-الحالة-والتكلفة.md) (كورس ٣) · [curl وPostman ومشروع الأخبار](../../course-03-mayank-agentic-ai-2027/topics/11-curl-وpostman-ومشروع-الأخبار.md) (كورس ٣)
+
+<!-- link-topics:end -->
+
 </div>
