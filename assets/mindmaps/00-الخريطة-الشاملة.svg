@@ -1,0 +1,364 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="5638" viewBox="0 0 1460 5638" font-family="'Noto Sans Arabic','Segoe UI','Tahoma',sans-serif">
+<!-- الخريطة الشاملة: ١٤ مرحلة و٧٢ مفهوم — من إعداد أحمد عبدالله — مولّدة بـ knowledge-map/mindmaps.py من map.json -->
+<rect width="1460" height="5638" fill="#ffffff"/>
+<text x="730" y="52" text-anchor="middle" font-size="30" font-weight="bold" fill="#0f172a" direction="rtl">الخريطة الشاملة: ١٤ مرحلة و٧٢ مفهوم</text>
+<text x="730" y="86" text-anchor="middle" font-size="16" fill="#94a3b8" direction="rtl">من ٩ كورسات و١٥٥ موضوع — المراحل من الأساسيات للبيع والتشغيل</text>
+<path d="M 1046 2849 C 1008 2849, 1008 341, 970 341" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1046 2849 C 1008 2849, 1008 683, 970 683" fill="none" stroke="#4ade80" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1046 2849 C 1008 2849, 1008 911, 970 911" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1046 2849 C 1008 2849, 1008 1177, 970 1177" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1046 2849 C 1008 2849, 1008 1443, 970 1443" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1046 2849 C 1008 2849, 1008 1747, 970 1747" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1046 2849 C 1008 2849, 1008 2013, 970 2013" fill="none" stroke="#f87171" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1046 2849 C 1008 2849, 1008 2431, 970 2431" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1046 2849 C 1008 2849, 1008 3039, 970 3039" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1046 2849 C 1008 2849, 1008 3723, 970 3723" fill="none" stroke="#a3e635" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1046 2849 C 1008 2849, 1008 4293, 970 4293" fill="none" stroke="#f59e0b" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1046 2849 C 1008 2849, 1008 4711, 970 4711" fill="none" stroke="#818cf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1046 2849 C 1008 2849, 1008 5091, 970 5091" fill="none" stroke="#2dd4bf" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1046 2849 C 1008 2849, 1008 5395, 970 5395" fill="none" stroke="#e879f9" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 341 C 522 341, 522 151, 484 151" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 341 C 522 341, 522 227, 484 227" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 341 C 522 341, 522 303, 484 303" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 341 C 522 341, 522 379, 484 379" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 341 C 522 341, 522 455, 484 455" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 341 C 522 341, 522 531, 484 531" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 683 C 522 683, 522 607, 484 607" fill="none" stroke="#4ade80" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 683 C 522 683, 522 683, 484 683" fill="none" stroke="#4ade80" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 683 C 522 683, 522 759, 484 759" fill="none" stroke="#4ade80" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 911 C 522 911, 522 835, 484 835" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 911 C 522 911, 522 911, 484 911" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 911 C 522 911, 522 987, 484 987" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 1177 C 522 1177, 522 1063, 484 1063" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 1177 C 522 1177, 522 1139, 484 1139" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 1177 C 522 1177, 522 1215, 484 1215" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 1177 C 522 1177, 522 1291, 484 1291" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 1443 C 522 1443, 522 1367, 484 1367" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 1443 C 522 1443, 522 1443, 484 1443" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 1443 C 522 1443, 522 1519, 484 1519" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 1747 C 522 1747, 522 1595, 484 1595" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 1747 C 522 1747, 522 1671, 484 1671" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 1747 C 522 1747, 522 1747, 484 1747" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 1747 C 522 1747, 522 1823, 484 1823" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 1747 C 522 1747, 522 1899, 484 1899" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 2013 C 522 2013, 522 1975, 484 1975" fill="none" stroke="#f87171" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 2013 C 522 2013, 522 2051, 484 2051" fill="none" stroke="#f87171" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 2431 C 522 2431, 522 2127, 484 2127" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 2431 C 522 2431, 522 2203, 484 2203" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 2431 C 522 2431, 522 2279, 484 2279" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 2431 C 522 2431, 522 2355, 484 2355" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 2431 C 522 2431, 522 2431, 484 2431" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 2431 C 522 2431, 522 2507, 484 2507" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 2431 C 522 2431, 522 2583, 484 2583" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 2431 C 522 2431, 522 2659, 484 2659" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 2431 C 522 2431, 522 2735, 484 2735" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3039 C 522 3039, 522 2811, 484 2811" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3039 C 522 3039, 522 2887, 484 2887" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3039 C 522 3039, 522 2963, 484 2963" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3039 C 522 3039, 522 3039, 484 3039" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3039 C 522 3039, 522 3115, 484 3115" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3039 C 522 3039, 522 3191, 484 3191" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3039 C 522 3039, 522 3267, 484 3267" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3723 C 522 3723, 522 3343, 484 3343" fill="none" stroke="#a3e635" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3723 C 522 3723, 522 3419, 484 3419" fill="none" stroke="#a3e635" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3723 C 522 3723, 522 3495, 484 3495" fill="none" stroke="#a3e635" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3723 C 522 3723, 522 3571, 484 3571" fill="none" stroke="#a3e635" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3723 C 522 3723, 522 3647, 484 3647" fill="none" stroke="#a3e635" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3723 C 522 3723, 522 3723, 484 3723" fill="none" stroke="#a3e635" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3723 C 522 3723, 522 3799, 484 3799" fill="none" stroke="#a3e635" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3723 C 522 3723, 522 3875, 484 3875" fill="none" stroke="#a3e635" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3723 C 522 3723, 522 3951, 484 3951" fill="none" stroke="#a3e635" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3723 C 522 3723, 522 4027, 484 4027" fill="none" stroke="#a3e635" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 3723 C 522 3723, 522 4103, 484 4103" fill="none" stroke="#a3e635" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 4293 C 522 4293, 522 4179, 484 4179" fill="none" stroke="#f59e0b" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 4293 C 522 4293, 522 4255, 484 4255" fill="none" stroke="#f59e0b" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 4293 C 522 4293, 522 4331, 484 4331" fill="none" stroke="#f59e0b" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 4293 C 522 4293, 522 4407, 484 4407" fill="none" stroke="#f59e0b" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 4711 C 522 4711, 522 4483, 484 4483" fill="none" stroke="#818cf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 4711 C 522 4711, 522 4559, 484 4559" fill="none" stroke="#818cf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 4711 C 522 4711, 522 4635, 484 4635" fill="none" stroke="#818cf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 4711 C 522 4711, 522 4711, 484 4711" fill="none" stroke="#818cf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 4711 C 522 4711, 522 4787, 484 4787" fill="none" stroke="#818cf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 4711 C 522 4711, 522 4863, 484 4863" fill="none" stroke="#818cf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 4711 C 522 4711, 522 4939, 484 4939" fill="none" stroke="#818cf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 5091 C 522 5091, 522 5015, 484 5015" fill="none" stroke="#2dd4bf" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 5091 C 522 5091, 522 5091, 484 5091" fill="none" stroke="#2dd4bf" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 5091 C 522 5091, 522 5167, 484 5167" fill="none" stroke="#2dd4bf" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 5395 C 522 5395, 522 5243, 484 5243" fill="none" stroke="#e879f9" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 5395 C 522 5395, 522 5319, 484 5319" fill="none" stroke="#e879f9" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 5395 C 522 5395, 522 5395, 484 5395" fill="none" stroke="#e879f9" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 5395 C 522 5395, 522 5471, 484 5471" fill="none" stroke="#e879f9" stroke-width="2.5" opacity="0.55"/>
+<path d="M 560 5395 C 522 5395, 522 5547, 484 5547" fill="none" stroke="#e879f9" stroke-width="2.5" opacity="0.55"/>
+<rect x="1046" y="2793" width="370" height="112" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+<text x="1231" y="2828" text-anchor="middle" font-size="23" font-weight="bold" fill="#ffffff" direction="rtl">خريطة معرفة وكلاء الذكاء</text>
+<text x="1231" y="2862" text-anchor="middle" font-size="23" font-weight="bold" fill="#ffffff" direction="rtl">الاصطناعي</text>
+<text x="1231" y="2891" text-anchor="middle" font-size="15" fill="#cbd5e1" direction="rtl">١٤ مرحلة • ٧٢ مفهوم</text>
+<rect x="560" y="292" width="410" height="99" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="765" y="322" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">المرحلة ٠: الأساسيات اللي كل حاجة</text>
+<text x="765" y="350" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">بتفترضها</text>
+<text x="765" y="375" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">تفهم الموديل بيتعامل مع إيه، وتقدر تقرا كود بايثون.</text>
+<rect x="44" y="118" width="440" height="66" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="264" y="146" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">خريطة AI/ML/DL/GenAI</text>
+<text x="264" y="168" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">AI vs ML vs DL vs GenAI</text>
+<rect x="44" y="194" width="440" height="66" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="264" y="222" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">بيئة العمل والمفاتيح</text>
+<text x="264" y="244" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Dev setup &amp; API keys</text>
+<rect x="44" y="270" width="440" height="66" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="264" y="298" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">Python للـAI</text>
+<text x="264" y="320" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Python for AI</text>
+<rect x="44" y="346" width="440" height="66" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="264" y="374" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">JSON</text>
+<text x="264" y="396" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">JSON</text>
+<rect x="44" y="422" width="440" height="66" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="264" y="450" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">التوكنة ونافذة السياق</text>
+<text x="264" y="472" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Tokens &amp; context window</text>
+<rect x="44" y="498" width="440" height="66" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="264" y="526" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الـLLM كتوقّع للكلمة وحدوده</text>
+<text x="264" y="548" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Next-token prediction &amp; limits</text>
+<rect x="560" y="648" width="410" height="70" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+<text x="765" y="678" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">المرحلة ١: جوه الموديل واختياره</text>
+<text x="765" y="702" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">تعرف ليه الموديل بيهلوس، وإزاي تختار واحد لمشروعك.</text>
+<rect x="44" y="574" width="440" height="66" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+<text x="264" y="602" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الـTransformer والـAttention</text>
+<text x="264" y="624" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Transformer &amp; attention</text>
+<rect x="44" y="650" width="440" height="66" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+<text x="264" y="678" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الـFoundation Models واختيار الموديل</text>
+<text x="264" y="700" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Foundation models &amp; model choice</text>
+<rect x="44" y="726" width="440" height="66" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+<text x="264" y="754" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">موديلات مفتوحة vs مغلقة</text>
+<text x="264" y="776" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Open vs closed models (Ollama)</text>
+<rect x="560" y="851" width="410" height="120" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="765" y="881" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">المرحلة ٢: الحوار مع الموديل: برومبت</text>
+<text x="765" y="910" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">وسياق</text>
+<text x="765" y="934" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">تطلع نتيجة مضبوطة من نفس الموديل، وتفهم الفرق بين</text>
+<text x="765" y="955" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">سؤال ونظام.</text>
+<rect x="44" y="802" width="440" height="66" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="264" y="830" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">هندسة البرومبت</text>
+<text x="264" y="852" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Prompt engineering</text>
+<rect x="44" y="878" width="440" height="66" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="264" y="906" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">هندسة السياق</text>
+<text x="264" y="928" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Context engineering</text>
+<rect x="44" y="954" width="440" height="66" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="264" y="982" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">قوالب البرومبت</text>
+<text x="264" y="1004" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">PromptTemplate</text>
+<rect x="560" y="1128" width="410" height="99" rx="14" fill="#faf5ff" stroke="#c084fc" stroke-width="2"/>
+<text x="765" y="1158" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">المرحلة ٣: LangChain: أدوات البناء</text>
+<text x="765" y="1186" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">الأساسية</text>
+<text x="765" y="1211" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">توصّل الخطوات وتدير القوالب والذاكرة.</text>
+<rect x="44" y="1030" width="440" height="66" rx="14" fill="#faf5ff" stroke="#c084fc" stroke-width="2"/>
+<text x="264" y="1058" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">LangChain: إيه وليه</text>
+<text x="264" y="1080" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">LangChain overview</text>
+<rect x="44" y="1106" width="440" height="66" rx="14" fill="#faf5ff" stroke="#c084fc" stroke-width="2"/>
+<text x="264" y="1134" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">السلاسل وLCEL</text>
+<text x="264" y="1156" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Chains &amp; LCEL</text>
+<rect x="44" y="1182" width="440" height="66" rx="14" fill="#faf5ff" stroke="#c084fc" stroke-width="2"/>
+<text x="264" y="1210" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">ذاكرة LangChain</text>
+<text x="264" y="1232" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">LangChain memory (buffer/window/summary)</text>
+<rect x="44" y="1258" width="440" height="66" rx="14" fill="#faf5ff" stroke="#c084fc" stroke-width="2"/>
+<text x="264" y="1286" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">APIs وأكواد الحالة والتكلفة</text>
+<text x="264" y="1308" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">APIs, status codes, cost</text>
+<rect x="560" y="1397" width="410" height="92" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="765" y="1428" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">المرحلة ٤: الوكيل إيه</text>
+<text x="765" y="1452" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">تفكيك الوكيل لمكوناته وتشوف أول أداة بتخلّيه يعمل</text>
+<text x="765" y="1473" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">حاجة.</text>
+<rect x="44" y="1334" width="440" height="66" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="264" y="1362" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الشات بوت من الصفر</text>
+<text x="264" y="1384" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Chat from scratch (loop, history, cost)</text>
+<rect x="44" y="1410" width="440" height="66" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="264" y="1438" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">تشريح الوكيل</text>
+<text x="264" y="1460" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Agent anatomy</text>
+<rect x="44" y="1486" width="440" height="66" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="264" y="1514" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الأدوات (tools)</text>
+<text x="264" y="1536" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Tools &amp; tool calling</text>
+<rect x="560" y="1712" width="410" height="70" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="765" y="1742" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">المرحلة ٥: RAG: تعليم الموديل معرفتك</text>
+<text x="765" y="1766" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">تبني خط استرجاع كامل من مستنداتك وتجاوب بمصادر.</text>
+<rect x="44" y="1562" width="440" height="66" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="264" y="1590" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">ليه RAG</text>
+<text x="264" y="1612" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Why RAG</text>
+<rect x="44" y="1638" width="440" height="66" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="264" y="1666" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">التضمينات</text>
+<text x="264" y="1688" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Embeddings</text>
+<rect x="44" y="1714" width="440" height="66" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="264" y="1742" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">التقطيع (chunking)</text>
+<text x="264" y="1764" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Chunking</text>
+<rect x="44" y="1790" width="440" height="66" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="264" y="1818" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">قواعد المتجهات</text>
+<text x="264" y="1840" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Vector databases</text>
+<rect x="44" y="1866" width="440" height="66" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="264" y="1894" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">خط RAG الكامل</text>
+<text x="264" y="1916" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">RAG pipeline</text>
+<rect x="560" y="1964" width="410" height="99" rx="14" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+<text x="765" y="1994" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">المرحلة ٦: الاسترجاع المتقدم</text>
+<text x="765" y="2022" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">وLlamaIndex</text>
+<text x="765" y="2047" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">تحسّن جودة اللي بيترجع، وتستخدم إطار متخصص في الفهرسة.</text>
+<rect x="44" y="1942" width="440" height="66" rx="14" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+<text x="264" y="1970" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الاسترجاع المتقدم</text>
+<text x="264" y="1992" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Advanced retrieval (MMR, decomposition)</text>
+<rect x="44" y="2018" width="440" height="66" rx="14" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+<text x="264" y="2046" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">LlamaIndex</text>
+<text x="264" y="2068" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">LlamaIndex</text>
+<rect x="560" y="2382" width="410" height="99" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="765" y="2412" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">المرحلة ٧: حلقة الوكيل والتحكم</text>
+<text x="765" y="2440" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">والأمان</text>
+<text x="765" y="2465" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">تشغّل الحلقة، وتحط حدود قبل الفعل، وتخلي الوكيل يفتكر.</text>
+<rect x="44" y="2094" width="440" height="66" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="264" y="2122" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الأخلاق والمسؤولية والخصوصية</text>
+<text x="264" y="2144" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Ethics, responsibility, privacy</text>
+<rect x="44" y="2170" width="440" height="66" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="264" y="2198" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">create_agent والـharness</text>
+<text x="264" y="2220" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Agent harness</text>
+<rect x="44" y="2246" width="440" height="66" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="264" y="2274" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">المخرجات المنظمة</text>
+<text x="264" y="2296" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Structured output</text>
+<rect x="44" y="2322" width="440" height="66" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="264" y="2350" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الـMiddleware</text>
+<text x="264" y="2372" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Middleware</text>
+<rect x="44" y="2398" width="440" height="66" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="264" y="2426" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الـGuardrails</text>
+<text x="264" y="2448" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Guardrails</text>
+<rect x="44" y="2474" width="440" height="66" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="264" y="2502" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">Human-in-the-loop</text>
+<text x="264" y="2524" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Human in the loop</text>
+<rect x="44" y="2550" width="440" height="66" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="264" y="2578" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الذاكرة في أنظمة الوكلاء</text>
+<text x="264" y="2600" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Agent memory (thread vs user)</text>
+<rect x="44" y="2626" width="440" height="66" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="264" y="2654" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الـRuntime وهندسة السياق في الوكيل</text>
+<text x="264" y="2676" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Runtime &amp; context in agents</text>
+<rect x="44" y="2702" width="440" height="66" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="264" y="2730" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الستريمنج ومعالجة الأخطاء</text>
+<text x="264" y="2752" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Streaming &amp; error handling</text>
+<rect x="560" y="2993" width="410" height="92" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="765" y="3024" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">المرحلة ٨: LangGraph: التحكم الكامل</text>
+<text x="765" y="3048" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">تبني تدفق بحالة وفروع واستئناف، وتفهم اللي بيحصل جوه</text>
+<text x="765" y="3069" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">الـgraph.</text>
+<rect x="44" y="2778" width="440" height="66" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="264" y="2806" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">ليه graph + state</text>
+<text x="264" y="2828" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">LangGraph: why graphs</text>
+<rect x="44" y="2854" width="440" height="66" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="264" y="2882" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الحالة والـreducers والتوجيه الشرطي</text>
+<text x="264" y="2904" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">State, reducers, conditional edges</text>
+<rect x="44" y="2930" width="440" height="66" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="264" y="2958" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">Tool calling وToolNode</text>
+<text x="264" y="2980" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">ToolNode</text>
+<rect x="44" y="3006" width="440" height="66" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="264" y="3034" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">التنفيذ المتوازي</text>
+<text x="264" y="3056" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Parallel execution</text>
+<rect x="44" y="3082" width="440" height="66" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="264" y="3110" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الـCheckpointing وtime travel</text>
+<text x="264" y="3132" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Checkpointing &amp; time travel</text>
+<rect x="44" y="3158" width="440" height="66" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="264" y="3186" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الـSubgraph</text>
+<text x="264" y="3208" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Subgraph</text>
+<rect x="44" y="3234" width="440" height="66" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="264" y="3262" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الـSend API وmap-reduce</text>
+<text x="264" y="3284" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Send API / map-reduce</text>
+<rect x="560" y="3677" width="410" height="92" rx="14" fill="#f7fee7" stroke="#a3e635" stroke-width="2"/>
+<text x="765" y="3708" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">المرحلة ٩: أنماط الوكلاء وتعددهم</text>
+<text x="765" y="3732" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">تختار النمط المناسب (ReAct، تخطيط، مشرف، فريق) وتوصّل</text>
+<text x="765" y="3753" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">أدوات بمعيار.</text>
+<rect x="44" y="3310" width="440" height="66" rx="14" fill="#f7fee7" stroke="#a3e635" stroke-width="2"/>
+<text x="264" y="3338" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">ReAct</text>
+<text x="264" y="3360" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">ReAct agent</text>
+<rect x="44" y="3386" width="440" height="66" rx="14" fill="#f7fee7" stroke="#a3e635" stroke-width="2"/>
+<text x="264" y="3414" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">Planner-Executor</text>
+<text x="264" y="3436" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Planner-Executor</text>
+<rect x="44" y="3462" width="440" height="66" rx="14" fill="#f7fee7" stroke="#a3e635" stroke-width="2"/>
+<text x="264" y="3490" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">Supervisor (تعدد وكلاء)</text>
+<text x="264" y="3512" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Supervisor multi-agent</text>
+<rect x="44" y="3538" width="440" height="66" rx="14" fill="#f7fee7" stroke="#a3e635" stroke-width="2"/>
+<text x="264" y="3566" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">Reflection وEvaluator-Optimizer</text>
+<text x="264" y="3588" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Reflection &amp; evaluator-optimizer</text>
+<rect x="44" y="3614" width="440" height="66" rx="14" fill="#f7fee7" stroke="#a3e635" stroke-width="2"/>
+<text x="264" y="3642" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">Handoffs</text>
+<text x="264" y="3664" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Agent handoffs</text>
+<rect x="44" y="3690" width="440" height="66" rx="14" fill="#f7fee7" stroke="#a3e635" stroke-width="2"/>
+<text x="264" y="3718" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">CrewAI</text>
+<text x="264" y="3740" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">CrewAI</text>
+<rect x="44" y="3766" width="440" height="66" rx="14" fill="#f7fee7" stroke="#a3e635" stroke-width="2"/>
+<text x="264" y="3794" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">مقارنة الأطر</text>
+<text x="264" y="3816" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Framework comparison</text>
+<rect x="44" y="3842" width="440" height="66" rx="14" fill="#f7fee7" stroke="#a3e635" stroke-width="2"/>
+<text x="264" y="3870" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">MCP</text>
+<text x="264" y="3892" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Model Context Protocol</text>
+<rect x="44" y="3918" width="440" height="66" rx="14" fill="#f7fee7" stroke="#a3e635" stroke-width="2"/>
+<text x="264" y="3946" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">Agentic RAG</text>
+<text x="264" y="3968" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Agentic RAG</text>
+<rect x="44" y="3994" width="440" height="66" rx="14" fill="#f7fee7" stroke="#a3e635" stroke-width="2"/>
+<text x="264" y="4022" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">وكلاء Amazon Bedrock</text>
+<text x="264" y="4044" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Bedrock agents</text>
+<rect x="44" y="4070" width="440" height="66" rx="14" fill="#f7fee7" stroke="#a3e635" stroke-width="2"/>
+<text x="264" y="4098" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">تحديات الأتمتة والمتصفح</text>
+<text x="264" y="4120" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Automation &amp; browser challenges</text>
+<rect x="560" y="4258" width="410" height="70" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+<text x="765" y="4288" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">المرحلة ١٠: التقييم والمراقبة</text>
+<text x="765" y="4312" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">تقيس الوكيل وتشوف كل خطوة، وتعرف امتى الجواب غلط.</text>
+<rect x="44" y="4146" width="440" height="66" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+<text x="264" y="4174" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">RSI والتقييم كسقف</text>
+<text x="264" y="4196" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Recursive self-improvement &amp; evals</text>
+<rect x="44" y="4222" width="440" height="66" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+<text x="264" y="4250" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">مقاييس التقييم (DeepEval)</text>
+<text x="264" y="4272" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Agent evaluation metrics</text>
+<rect x="44" y="4298" width="440" height="66" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+<text x="264" y="4326" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">المراقبة والتتبع</text>
+<text x="264" y="4348" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Monitoring &amp; tracing</text>
+<rect x="44" y="4374" width="440" height="66" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+<text x="264" y="4402" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">التنفيذ الآمن في البرودكشن</text>
+<text x="264" y="4424" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Safe production execution</text>
+<rect x="560" y="4676" width="410" height="70" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+<text x="765" y="4706" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">المرحلة ١١: من السكربت للمنتج</text>
+<text x="765" y="4730" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">تحوّل الوكيل لخدمة منشورة بواجهة ومصادقة وأتمتة.</text>
+<rect x="44" y="4450" width="440" height="66" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+<text x="264" y="4478" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">من السكربت للنشر</text>
+<text x="264" y="4500" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">FastAPI &amp; deployment</text>
+<rect x="44" y="4526" width="440" height="66" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+<text x="264" y="4554" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الميكروسيرفس والـGateway</text>
+<text x="264" y="4576" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Microservices &amp; gateway</text>
+<rect x="44" y="4602" width="440" height="66" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+<text x="264" y="4630" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">المصادقة والسيشن</text>
+<text x="264" y="4652" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Auth &amp; sessions</text>
+<rect x="44" y="4678" width="440" height="66" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+<text x="264" y="4706" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الشات والواجهة</text>
+<text x="264" y="4728" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Chat UI &amp; state</text>
+<rect x="44" y="4754" width="440" height="66" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+<text x="264" y="4782" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">n8n وZapier والربط بين الأدوات</text>
+<text x="264" y="4804" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">No-code automation</text>
+<rect x="44" y="4830" width="440" height="66" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+<text x="264" y="4858" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">منصات بناء الوكلاء</text>
+<text x="264" y="4880" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Agent platforms (Voiceflow/Retell/11Labs)</text>
+<rect x="44" y="4906" width="440" height="66" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+<text x="264" y="4934" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">LangGraph في خدمة إنتاجية</text>
+<text x="264" y="4956" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">LangGraph in a real service</text>
+<rect x="560" y="5056" width="410" height="70" rx="14" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="2"/>
+<text x="765" y="5086" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">المرحلة ١٢: البيع والتشغيل</text>
+<text x="765" y="5110" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">تسعّر على القيمة وتجيب عملاء وتكرر الشغل.</text>
+<rect x="44" y="4982" width="440" height="66" rx="14" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="2"/>
+<text x="264" y="5010" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">العرض والتسعير على القيمة</text>
+<text x="264" y="5032" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Offer &amp; value pricing</text>
+<rect x="44" y="5058" width="440" height="66" rx="14" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="2"/>
+<text x="264" y="5086" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">جلب العملاء</text>
+<text x="264" y="5108" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Client acquisition</text>
+<rect x="44" y="5134" width="440" height="66" rx="14" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="2"/>
+<text x="264" y="5162" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">التشغيل والتوسع وحسابات البيزنس</text>
+<text x="264" y="5184" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Operations &amp; unit economics</text>
+<rect x="560" y="5360" width="410" height="70" rx="14" fill="#fdf4ff" stroke="#e879f9" stroke-width="2"/>
+<text x="765" y="5390" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a" direction="rtl">المرحلة ١٣: اختياري — عمق تقليدي</text>
+<text x="765" y="5414" text-anchor="middle" font-size="14" fill="#64748b" direction="rtl">لو هتشتغل على الموديلات نفسها مش عليها بس.</text>
+<rect x="44" y="5210" width="440" height="66" rx="14" fill="#fdf4ff" stroke="#e879f9" stroke-width="2"/>
+<text x="264" y="5238" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">رياضيات وإحصاء وتحليل بيانات</text>
+<text x="264" y="5260" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Math, stats &amp; pandas</text>
+<rect x="44" y="5286" width="440" height="66" rx="14" fill="#fdf4ff" stroke="#e879f9" stroke-width="2"/>
+<text x="264" y="5314" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">تعلّم الآلة التقليدي وتقييمه</text>
+<text x="264" y="5336" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Classical ML &amp; evaluation</text>
+<rect x="44" y="5362" width="440" height="66" rx="14" fill="#fdf4ff" stroke="#e879f9" stroke-width="2"/>
+<text x="264" y="5390" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">التعلّم العميق وPyTorch</text>
+<text x="264" y="5412" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Deep learning &amp; PyTorch</text>
+<rect x="44" y="5438" width="440" height="66" rx="14" fill="#fdf4ff" stroke="#e879f9" stroke-width="2"/>
+<text x="264" y="5466" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">معالجة اللغة الطبيعية</text>
+<text x="264" y="5488" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">NLP</text>
+<rect x="44" y="5514" width="440" height="66" rx="14" fill="#fdf4ff" stroke="#e879f9" stroke-width="2"/>
+<text x="264" y="5542" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الوسائط المتعددة</text>
+<text x="264" y="5564" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Multimodal (image, audio)</text>
+<text x="730" y="5616" text-anchor="middle" font-size="16" fill="#64748b" direction="rtl">من إعداد أحمد عبدالله</text>
+</svg>

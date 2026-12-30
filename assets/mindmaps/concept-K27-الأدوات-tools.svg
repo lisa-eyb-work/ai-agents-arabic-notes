@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1111" viewBox="0 0 1640 1111" font-family="'Noto Sans Arabic','Segoe UI','Tahoma',sans-serif">
+<!-- مفهوم: الأدوات (tools) — من إعداد أحمد عبدالله — مولّدة بـ knowledge-map/mindmaps.py من map.json -->
+<rect width="1640" height="1111" fill="#ffffff"/>
+<text x="820" y="52" text-anchor="middle" font-size="30" font-weight="bold" fill="#0f172a" direction="rtl">مفهوم: الأدوات (tools)</text>
+<text x="820" y="86" text-anchor="middle" font-size="16" fill="#94a3b8" direction="rtl">مواضع ظهوره في الكورسات — ★ يعني الشرح الأساسي المعتمد</text>
+<path d="M 1156 586 C 1118 586, 1118 188, 1080 188" fill="none" stroke="#94a3b8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 586 C 1118 586, 1118 301, 1080 301" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 586 C 1118 586, 1118 414, 1080 414" fill="none" stroke="#4ade80" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 586 C 1118 586, 1118 563, 1080 563" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 586 C 1118 586, 1118 686, 1080 686" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 586 C 1118 586, 1118 809, 1080 809" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 586 C 1118 586, 1118 932, 1080 932" fill="none" stroke="#f87171" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 586 C 1118 586, 1118 1019, 1080 1019" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 188 C 642 188, 642 150, 604 150" fill="none" stroke="#94a3b8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 188 C 642 188, 642 225, 604 225" fill="none" stroke="#94a3b8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 301 C 642 301, 642 301, 604 301" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 414 C 642 414, 642 377, 604 377" fill="none" stroke="#4ade80" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 414 C 642 414, 642 451, 604 451" fill="none" stroke="#4ade80" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 563 C 642 563, 642 526, 604 526" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 563 C 642 563, 642 600, 604 600" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 686 C 642 686, 642 686, 604 686" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 809 C 642 809, 642 772, 604 772" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 809 C 642 809, 642 846, 604 846" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 932 C 642 932, 642 932, 604 932" fill="none" stroke="#f87171" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 1019 C 642 1019, 642 1019, 604 1019" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<rect x="1156" y="516" width="440" height="140" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+<text x="1376" y="551" text-anchor="middle" font-size="23" font-weight="bold" fill="#ffffff" direction="rtl">الأدوات (tools)</text>
+<text x="1376" y="579" text-anchor="middle" font-size="14" fill="#cbd5e1" direction="ltr">Tools &amp; tool calling</text>
+<text x="1376" y="600" text-anchor="middle" font-size="14" fill="#cbd5e1" direction="rtl">المجال: LangChain • ظهر في ٧ كورسات (١٠ موضع)</text>
+<text x="1376" y="621" text-anchor="middle" font-size="14" fill="#cbd5e1" direction="rtl">الأداة دالة بواجهة معروفة للموديل؛ الموديل بيطلب تنفيذها</text>
+<text x="1376" y="642" text-anchor="middle" font-size="14" fill="#cbd5e1" direction="rtl">وتطبيقك هو اللي بينفّذ.</text>
+<rect x="680" y="165" width="400" height="45" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="880" y="194" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">متطلبات قبلها</text>
+<rect x="44" y="118" width="560" height="64" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="324" y="145" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">LangChain: إيه وليه</text>
+<text x="324" y="166" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">LangChain overview</text>
+<rect x="44" y="192" width="560" height="64" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="324" y="219" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">الـLLM كتوقّع للكلمة وحدوده</text>
+<text x="324" y="240" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Next-token prediction &amp; limits</text>
+<rect x="680" y="267" width="400" height="68" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="880" y="296" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ١</text>
+<text x="880" y="319" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">AI Engineering كامل — neonlearn</text>
+<rect x="44" y="268" width="560" height="64" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="324" y="295" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</text>
+<text x="324" y="316" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C01-06 • 5:26:02 – 6:18:43</text>
+<rect x="680" y="380" width="400" height="68" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+<text x="880" y="409" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ٢</text>
+<text x="880" y="433" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">AI Agents من الصفر — سارة غانم</text>
+<rect x="44" y="344" width="560" height="64" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+<text x="324" y="371" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">إضافة أدوات للوكيل</text>
+<text x="324" y="392" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C02-07 • فيديو ٧</text>
+<rect x="44" y="419" width="560" height="64" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+<text x="324" y="446" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">أدوات في n8n (أسعار، بيانات، APIs)</text>
+<text x="324" y="467" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C02-14 • فيديو ١٤</text>
+<rect x="680" y="529" width="400" height="68" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="880" y="558" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ٣</text>
+<text x="880" y="582" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">Agentic AI 2027 — Mayank Aggarwal</text>
+<rect x="44" y="494" width="560" height="64" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="324" y="520" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">خريطة الأدوات وكلود</text>
+<text x="324" y="541" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-04 • 01:10:31</text>
+<rect x="44" y="568" width="560" height="64" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="324" y="595" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">صندوق عدّة كلود</text>
+<text x="324" y="616" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-07 • 02:54:44</text>
+<rect x="680" y="652" width="400" height="68" rx="14" fill="#faf5ff" stroke="#c084fc" stroke-width="2"/>
+<text x="880" y="681" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ٤</text>
+<text x="880" y="705" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">Agentic AI الكامل 2027 — Asadullah AI</text>
+<rect x="44" y="642" width="560" height="87" rx="14" fill="#faf5ff" stroke="#c084fc" stroke-width="2"/>
+<text x="324" y="669" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">الأدوات في LangChain وإيه هو RAG</text>
+<text x="324" y="690" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C04-03 • 01:15:57 + 01:27:57</text>
+<text x="324" y="710" text-anchor="middle" font-size="13" font-weight="bold" fill="#c084fc" direction="rtl">★ الشرح الأساسي</text>
+<rect x="680" y="775" width="400" height="68" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="880" y="804" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ٦</text>
+<text x="880" y="828" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">هندسة الـAI من الصفر — Tech With Mala</text>
+<rect x="44" y="740" width="560" height="64" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="324" y="766" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">سلاسل RAG وRouter وSQL</text>
+<text x="324" y="787" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C06-10 • 7:39 – 8:23</text>
+<rect x="44" y="814" width="560" height="64" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="324" y="841" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">أدوات الوكلاء: Apify وMath وSQL</text>
+<text x="324" y="862" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C06-12 • 10:04 – 10:58</text>
+<rect x="680" y="888" width="400" height="87" rx="14" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+<text x="880" y="918" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ٨</text>
+<text x="880" y="941" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">التقييم والتحسين الذاتي — Sean's AI Stories + AI</text>
+<text x="880" y="960" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">Career Lab</text>
+<rect x="44" y="900" width="560" height="64" rx="14" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+<text x="324" y="927" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">الأدوات والوكيل والذاكرة</text>
+<text x="324" y="948" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C08-07 • 00:24 – 01:09</text>
+<rect x="680" y="986" width="400" height="68" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="880" y="1015" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ٩</text>
+<text x="880" y="1038" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">منصة وكلاء MERN — VIRTUAL CODE</text>
+<rect x="44" y="987" width="560" height="64" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="324" y="1014" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">العنوان ووكيل البحث والعرض</text>
+<text x="324" y="1035" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C09-10 • 8:48</text>
+<text x="820" y="1089" text-anchor="middle" font-size="16" fill="#64748b" direction="rtl">من إعداد أحمد عبدالله</text>
+</svg>

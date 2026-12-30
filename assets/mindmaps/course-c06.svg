@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1408" viewBox="0 0 1254 1408" font-family="'Noto Sans Arabic','Segoe UI','Tahoma',sans-serif">
+<!-- خريطة كورس ٦: هندسة الـAI من الصفر — Tech With Mala — من إعداد أحمد عبدالله — مولّدة بـ knowledge-map/mindmaps.py من map.json -->
+<rect width="1254" height="1408" fill="#ffffff"/>
+<text x="627" y="52" text-anchor="middle" font-size="30" font-weight="bold" fill="#0f172a" direction="rtl">خريطة كورس ٦: هندسة الـAI من الصفر — Tech With Mala</text>
+<text x="627" y="86" text-anchor="middle" font-size="16" fill="#94a3b8" direction="rtl">المواضيع بالترتيب، وتحت كل موضوع توقيته والمفاهيم اللي بيغطيها</text>
+<path d="M 820 734 C 782 734, 782 161, 744 161" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 734 C 782 734, 782 256, 744 256" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 734 C 782 734, 782 352, 744 352" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 734 C 782 734, 782 447, 744 447" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 734 C 782 734, 782 543, 744 543" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 734 C 782 734, 782 638, 744 638" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 734 C 782 734, 782 734, 744 734" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 734 C 782 734, 782 829, 744 829" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 734 C 782 734, 782 925, 744 925" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 734 C 782 734, 782 1020, 744 1020" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 734 C 782 734, 782 1116, 744 1116" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 734 C 782 734, 782 1211, 744 1211" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 734 C 782 734, 782 1307, 744 1307" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<rect x="820" y="679" width="390" height="110" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+<text x="1015" y="713" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff" direction="rtl">هندسة الـAI من الصفر — Tech</text>
+<text x="1015" y="746" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff" direction="rtl">With Mala</text>
+<text x="1015" y="773" text-anchor="middle" font-size="15" fill="#cbd5e1" direction="rtl">كورس ٦ • ١٣ موضوع • فيديو واحد</text>
+<rect x="44" y="118" width="700" height="86" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="394" y="146" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">من AI للـGenerative AI</text>
+<text x="394" y="168" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C06-01 • 00:00</text>
+<text x="394" y="188" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">خريطة AI/ML/DL/GenAI</text>
+<rect x="44" y="214" width="700" height="86" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="394" y="242" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">جوه الـTransformer: التوكنة والإمبيدنج والـAttention</text>
+<text x="394" y="264" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C06-02 • 17:00</text>
+<text x="394" y="283" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الـTransformer والـAttention، التوكنة ونافذة السياق، التضمينات</text>
+<rect x="44" y="309" width="700" height="86" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="394" y="337" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الـDecoder: التوليد كلمة كلمة</text>
+<text x="394" y="359" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C06-03 • 44:00</text>
+<text x="394" y="379" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الـTransformer والـAttention، التوكنة ونافذة السياق</text>
+<rect x="44" y="404" width="700" height="86" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="394" y="433" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الـFoundation Models واختيار الموديل</text>
+<text x="394" y="455" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C06-04 • 69:00</text>
+<text x="394" y="474" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الـFoundation Models واختيار الموديل</text>
+<rect x="44" y="500" width="700" height="86" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="394" y="528" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">LangChain وRAG</text>
+<text x="394" y="550" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C06-05 • 1:56 – 3:19</text>
+<text x="394" y="570" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">ليه RAG، خط RAG الكامل، LangChain: إيه وليه، التوكنة ونافذة السياق</text>
+<rect x="44" y="596" width="700" height="86" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="394" y="624" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">قواعد المتجهات وطرق التقطيع</text>
+<text x="394" y="646" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C06-06 • 3:19 – 4:20</text>
+<text x="394" y="665" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">التقطيع (chunking)، قواعد المتجهات</text>
+<rect x="44" y="691" width="700" height="86" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="394" y="719" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">هندسة الـPrompt: خمس تقنيات</text>
+<text x="394" y="741" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C06-07 • 4:20 – 5:18</text>
+<text x="394" y="761" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">هندسة البرومبت، قوالب البرومبت</text>
+<rect x="44" y="786" width="700" height="86" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="394" y="815" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الذاكرة في LangChain</text>
+<text x="394" y="837" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C06-08 • 5:33 – 6:21</text>
+<text x="394" y="856" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">ذاكرة LangChain</text>
+<rect x="44" y="882" width="700" height="86" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="394" y="910" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">السلاسل (Chains)</text>
+<text x="394" y="932" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C06-09 • 6:21 – 7:39</text>
+<text x="394" y="952" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">السلاسل وLCEL</text>
+<rect x="44" y="978" width="700" height="86" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="394" y="1006" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">سلاسل RAG وRouter وSQL</text>
+<text x="394" y="1028" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C06-10 • 7:39 – 8:23</text>
+<text x="394" y="1047" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">السلاسل وLCEL، خط RAG الكامل، الأدوات (tools)</text>
+<rect x="44" y="1073" width="700" height="86" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="394" y="1101" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">CrewAI: فريق وكلاء</text>
+<text x="394" y="1123" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C06-11 • 8:23 – 10:04</text>
+<text x="394" y="1143" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">CrewAI، مقارنة الأطر</text>
+<rect x="44" y="1168" width="700" height="86" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="394" y="1197" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">أدوات الوكلاء: Apify وMath وSQL</text>
+<text x="394" y="1219" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C06-12 • 10:04 – 10:58</text>
+<text x="394" y="1238" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الأدوات (tools)، تشريح الوكيل</text>
+<rect x="44" y="1264" width="700" height="86" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="394" y="1292" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">Hugging Face</text>
+<text x="394" y="1314" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C06-13 • 10:58 – 11:43</text>
+<text x="394" y="1334" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الوسائط المتعددة</text>
+<text x="627" y="1386" text-anchor="middle" font-size="16" fill="#64748b" direction="rtl">من إعداد أحمد عبدالله</text>
+</svg>

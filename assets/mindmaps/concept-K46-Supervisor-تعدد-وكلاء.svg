@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="871" viewBox="0 0 1640 871" font-family="'Noto Sans Arabic','Segoe UI','Tahoma',sans-serif">
+<!-- مفهوم: Supervisor (تعدد وكلاء) — من إعداد أحمد عبدالله — مولّدة بـ knowledge-map/mindmaps.py من map.json -->
+<rect width="1640" height="871" fill="#ffffff"/>
+<text x="820" y="52" text-anchor="middle" font-size="30" font-weight="bold" fill="#0f172a" direction="rtl">مفهوم: Supervisor (تعدد وكلاء)</text>
+<text x="820" y="86" text-anchor="middle" font-size="16" fill="#94a3b8" direction="rtl">مواضع ظهوره في الكورسات — ★ يعني الشرح الأساسي المعتمد</text>
+<path d="M 1156 466 C 1118 466, 1118 188, 1080 188" fill="none" stroke="#94a3b8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 466 C 1118 466, 1118 301, 1080 301" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 466 C 1118 466, 1118 378, 1080 378" fill="none" stroke="#4ade80" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 466 C 1118 466, 1118 456, 1080 456" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 466 C 1118 466, 1118 543, 1080 543" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 466 C 1118 466, 1118 666, 1080 666" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 466 C 1118 466, 1118 779, 1080 779" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 188 C 642 188, 642 150, 604 150" fill="none" stroke="#94a3b8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 188 C 642 188, 642 225, 604 225" fill="none" stroke="#94a3b8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 301 C 642 301, 642 301, 604 301" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 378 C 642 378, 642 378, 604 378" fill="none" stroke="#4ade80" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 456 C 642 456, 642 456, 604 456" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 543 C 642 543, 642 543, 604 543" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 666 C 642 666, 642 629, 604 629" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 666 C 642 666, 642 703, 604 703" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 779 C 642 779, 642 779, 604 779" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<rect x="1156" y="396" width="440" height="140" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+<text x="1376" y="431" text-anchor="middle" font-size="23" font-weight="bold" fill="#ffffff" direction="rtl">Supervisor (تعدد وكلاء)</text>
+<text x="1376" y="459" text-anchor="middle" font-size="14" fill="#cbd5e1" direction="ltr">Supervisor multi-agent</text>
+<text x="1376" y="480" text-anchor="middle" font-size="14" fill="#cbd5e1" direction="rtl">المجال: أنماط الوكلاء • ظهر في ٦ كورسات (٧ موضع)</text>
+<text x="1376" y="501" text-anchor="middle" font-size="14" fill="#cbd5e1" direction="rtl">مشرف بيوزّع المهام على وكلاء متخصصين، ويقرر يكمل بأنهي</text>
+<text x="1376" y="522" text-anchor="middle" font-size="14" fill="#cbd5e1" direction="rtl">وكيل لحد ما المهمة تخلص.</text>
+<rect x="680" y="165" width="400" height="45" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="880" y="194" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">متطلبات قبلها</text>
+<rect x="44" y="118" width="560" height="64" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="324" y="145" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">الحالة والـreducers والتوجيه الشرطي</text>
+<text x="324" y="166" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">State, reducers, conditional edges</text>
+<rect x="44" y="192" width="560" height="64" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="324" y="219" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">ReAct</text>
+<text x="324" y="240" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">ReAct agent</text>
+<rect x="680" y="267" width="400" height="68" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="880" y="296" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ١</text>
+<text x="880" y="319" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">AI Engineering كامل — neonlearn</text>
+<rect x="44" y="268" width="560" height="64" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="324" y="295" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">الكوكب ١٠: الوكلاء المتعددين والمشرف</text>
+<text x="324" y="316" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C01-11 • 8:16:00 – النهاية</text>
+<rect x="680" y="344" width="400" height="68" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+<text x="880" y="374" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ٢</text>
+<text x="880" y="397" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">AI Agents من الصفر — سارة غانم</text>
+<rect x="44" y="346" width="560" height="64" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+<text x="324" y="373" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">وكلاء متعددين وتواصلهم</text>
+<text x="324" y="394" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C02-08 • فيديو ٨</text>
+<rect x="680" y="422" width="400" height="68" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="880" y="451" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ٣</text>
+<text x="880" y="474" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">Agentic AI 2027 — Mayank Aggarwal</text>
+<rect x="44" y="424" width="560" height="64" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="324" y="450" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">أنظمة متعددة الوكلاء</text>
+<text x="324" y="471" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-16 • 09:28:12</text>
+<rect x="680" y="509" width="400" height="68" rx="14" fill="#faf5ff" stroke="#c084fc" stroke-width="2"/>
+<text x="880" y="538" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ٤</text>
+<text x="880" y="562" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">Agentic AI الكامل 2027 — Asadullah AI</text>
+<rect x="44" y="500" width="560" height="87" rx="14" fill="#faf5ff" stroke="#c084fc" stroke-width="2"/>
+<text x="324" y="526" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">نظام دعم عملاء متعدد الوكلاء بمشرف</text>
+<text x="324" y="547" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C04-25 • 09:48:50</text>
+<text x="324" y="567" text-anchor="middle" font-size="13" font-weight="bold" fill="#c084fc" direction="rtl">★ الشرح الأساسي</text>
+<rect x="680" y="632" width="400" height="68" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="880" y="661" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ٧</text>
+<text x="880" y="685" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">Simplilearn — ٢١س٥١د + ٤٢س٤٢د</text>
+<rect x="44" y="596" width="560" height="64" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="324" y="623" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">الأطر وMCP والأنظمة متعددة الوكلاء</text>
+<text x="324" y="644" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-10 • 13:40 – 16:20</text>
+<rect x="44" y="671" width="560" height="64" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="324" y="698" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">الوسائط المتعددة والوكلاء وتعددهم</text>
+<text x="324" y="719" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-24 • 30:00 – 35:00 (فيديو ٢)</text>
+<rect x="680" y="746" width="400" height="68" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="880" y="775" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ١٠</text>
+<text x="880" y="798" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">بيع وبناء وكلاء الـAI — ٣ قنوات</text>
+<rect x="44" y="747" width="560" height="64" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="324" y="774" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">مساعد تنفيذي على Telegram</text>
+<text x="324" y="795" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-13 • 2:04 (فيديو ٢)</text>
+<text x="820" y="849" text-anchor="middle" font-size="16" fill="#64748b" direction="rtl">من إعداد أحمد عبدالله</text>
+</svg>

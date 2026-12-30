@@ -55,11 +55,15 @@
 | `topics-index.md` | ١٥٥ موضوع بموضعهم في الفيديو، والمفاهيم اللي بيغطوها، واللي قبله واللي بيفتحه | للتنقل |
 | `learning-path.md` | ١٤ مرحلة من الأساسيات للبيع، كل مرحلة بمفاهيمها ومصدر قراءتها | للتعلّم |
 | `build.py` | بيولّد الملفات التلاتة من `map.json`، وبيتحقق من الخريطة قبل ما يكتب | للصيانة |
+| `link_topics.py` | بيولّد فوتر الربط في آخر كل ملف موضوع (قبله/بيفتح/نفس المفاهيم في كورسات تانية) | للصيانة |
+| `mindmaps.py` | بيولّد الخرائط الذهنية الـSVG في [`assets/mindmaps/`](../assets/mindmaps/README.md) | للصيانة |
 
 **مهم:** `concepts.md` و`topics-index.md` و`learning-path.md` **مولّدين**، مش مكتوبين بإيد. أي تصحيح بيتعمل في `map.json` (أو في `_build/*.json`) وبعدين:
 
 ```
 python3 knowledge-map/build.py
+python3 knowledge-map/link_topics.py
+python3 knowledge-map/mindmaps.py
 ```
 
 ---

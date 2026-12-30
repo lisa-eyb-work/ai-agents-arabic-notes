@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="2362" viewBox="0 0 1254 2362" font-family="'Noto Sans Arabic','Segoe UI','Tahoma',sans-serif">
+<!-- خريطة كورس ١٠: بيع وبناء وكلاء الـAI — ٣ قنوات — من إعداد أحمد عبدالله — مولّدة بـ knowledge-map/mindmaps.py من map.json -->
+<rect width="1254" height="2362" fill="#ffffff"/>
+<text x="627" y="52" text-anchor="middle" font-size="30" font-weight="bold" fill="#0f172a" direction="rtl">خريطة كورس ١٠: بيع وبناء وكلاء الـAI — ٣ قنوات</text>
+<text x="627" y="86" text-anchor="middle" font-size="16" fill="#94a3b8" direction="rtl">المواضيع بالترتيب، وتحت كل موضوع توقيته والمفاهيم اللي بيغطيها</text>
+<path d="M 820 1211 C 782 1211, 782 161, 744 161" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 256, 744 256" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 352, 744 352" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 447, 744 447" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 543, 744 543" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 638, 744 638" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 734, 744 734" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 829, 744 829" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 925, 744 925" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 1020, 744 1020" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 1116, 744 1116" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 1211, 744 1211" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 1307, 744 1307" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 1402, 744 1402" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 1498, 744 1498" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 1593, 744 1593" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 1689, 744 1689" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 1784, 744 1784" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 1880, 744 1880" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 1975, 744 1975" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 2071, 744 2071" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 2166, 744 2166" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1211 C 782 1211, 782 2262, 744 2262" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.55"/>
+<rect x="820" y="1173" width="390" height="76" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+<text x="1015" y="1207" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff" direction="rtl">بيع وبناء وكلاء الـAI — ٣ قنوات</text>
+<text x="1015" y="1234" text-anchor="middle" font-size="15" fill="#cbd5e1" direction="rtl">كورس ١٠ • ٢٣ موضوع • ٣ فيديو</text>
+<rect x="44" y="118" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="146" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">المقدمة: التوقعات الصح</text>
+<text x="394" y="168" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-01 • 00:00 (فيديو ١)</text>
+<text x="394" y="188" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">جلب العملاء</text>
+<rect x="44" y="214" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="242" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">أول عميل والـDM</text>
+<text x="394" y="264" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-02 • 05:00 (فيديو ١)</text>
+<text x="394" y="283" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">جلب العملاء</text>
+<rect x="44" y="309" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="337" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">بناء الديمو وحضور المكالمة</text>
+<text x="394" y="359" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-03 • 46:00 (فيديو ١)</text>
+<text x="394" y="379" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">منصات بناء الوكلاء، جلب العملاء</text>
+<rect x="44" y="404" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="433" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">مكالمة البيع الحقيقية</text>
+<text x="394" y="455" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-04 • 1:42 (فيديو ١)</text>
+<text x="394" y="474" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">جلب العملاء، العرض والتسعير على القيمة</text>
+<rect x="44" y="500" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="528" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الـCold Outreach</text>
+<text x="394" y="550" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-05 • 3:24 (فيديو ١)</text>
+<text x="394" y="570" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">جلب العملاء</text>
+<rect x="44" y="596" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="624" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">البناء التقني الكامل</text>
+<text x="394" y="646" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-06 • 3:58 (فيديو ١)</text>
+<text x="394" y="665" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">منصات بناء الوكلاء، n8n وZapier والربط بين الأدوات</text>
+<rect x="44" y="691" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="719" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الأخطاء والنيش والتسعير</text>
+<text x="394" y="741" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-07 • 5:57 (فيديو ١)</text>
+<text x="394" y="761" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">العرض والتسعير على القيمة، جلب العملاء</text>
+<rect x="44" y="786" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="815" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">التشغيل والتوسع</text>
+<text x="394" y="837" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-08 • 6:28 (فيديو ١)</text>
+<text x="394" y="856" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">التشغيل والتوسع وحسابات البيزنس، جلب العملاء</text>
+<rect x="44" y="882" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="910" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الأساسيات: مكونات الوكيل</text>
+<text x="394" y="932" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-09 • 00:00 (فيديو ٢)</text>
+<text x="394" y="952" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">تشريح الوكيل، الـLLM كتوقّع للكلمة وحدوده، هندسة البرومبت</text>
+<rect x="44" y="978" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="1006" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">أول وكيل: Voiceflow</text>
+<text x="394" y="1028" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-10 • 30:00 (فيديو ٢)</text>
+<text x="394" y="1047" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">منصات بناء الوكلاء، الـGuardrails</text>
+<rect x="44" y="1073" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="1101" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">Voice Agent لمكتب محامين (Retell)</text>
+<text x="394" y="1123" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-11 • 59:00 (فيديو ٢)</text>
+<text x="394" y="1143" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">منصات بناء الوكلاء</text>
+<rect x="44" y="1168" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="1197" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">Speed-to-Lead</text>
+<text x="394" y="1219" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-12 • 1:33 (فيديو ٢)</text>
+<text x="394" y="1238" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">n8n وZapier والربط بين الأدوات، منصات بناء الوكلاء</text>
+<rect x="44" y="1264" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="1292" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">مساعد تنفيذي على Telegram</text>
+<text x="394" y="1314" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-13 • 2:04 (فيديو ٢)</text>
+<text x="394" y="1334" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">n8n وZapier والربط بين الأدوات، Supervisor (تعدد وكلاء)</text>
+<rect x="44" y="1360" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="1388" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">Sales Copilot بـClaude Code</text>
+<text x="394" y="1410" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-14 • 2:49 (فيديو ٢)</text>
+<text x="394" y="1429" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">n8n وZapier والربط بين الأدوات، تشريح الوكيل</text>
+<rect x="44" y="1455" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="1483" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">بيع الأنظمة والتسعير على القيمة</text>
+<text x="394" y="1505" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-15 • 3:26 (فيديو ٢)</text>
+<text x="394" y="1525" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">العرض والتسعير على القيمة</text>
+<rect x="44" y="1550" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="1579" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">حسابات البيزنس</text>
+<text x="394" y="1601" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-16 • 00:00 (فيديو ٣)</text>
+<text x="394" y="1620" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">التشغيل والتوسع وحسابات البيزنس، العرض والتسعير على القيمة</text>
+<rect x="44" y="1646" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="1674" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">بيع مهارتك والاحتفاظ</text>
+<text x="394" y="1696" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-17 • 24:00 (فيديو ٣)</text>
+<text x="394" y="1716" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">العرض والتسعير على القيمة، التشغيل والتوسع وحسابات البيزنس</text>
+<rect x="44" y="1742" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="1770" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">بناء العرض واختيار السوق</text>
+<text x="394" y="1792" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-18 • 57:00 (فيديو ٣)</text>
+<text x="394" y="1811" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">العرض والتسعير على القيمة</text>
+<rect x="44" y="1837" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="1865" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">التسعير وخطة الـ٧ أيام</text>
+<text x="394" y="1887" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-19 • 1:25 (فيديو ٣)</text>
+<text x="394" y="1907" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">العرض والتسعير على القيمة</text>
+<rect x="44" y="1932" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="1961" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">قنوات جلب العملاء</text>
+<text x="394" y="1983" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-20 • 2:00 (فيديو ٣)</text>
+<text x="394" y="2002" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">جلب العملاء</text>
+<rect x="44" y="2028" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="2056" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">المنتجة: ١٢ مرحلة</text>
+<text x="394" y="2078" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-21 • 2:29 (فيديو ٣)</text>
+<text x="394" y="2098" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">التشغيل والتوسع وحسابات البيزنس</text>
+<rect x="44" y="2124" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="2152" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">التوقيع بالمحتوى</text>
+<text x="394" y="2174" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-22 • 3:11 (فيديو ٣)</text>
+<text x="394" y="2193" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">جلب العملاء</text>
+<rect x="44" y="2219" width="700" height="86" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+<text x="394" y="2247" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">تجميع الخطة</text>
+<text x="394" y="2269" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C10-23 • 3:32 (فيديو ٣)</text>
+<text x="394" y="2289" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">التشغيل والتوسع وحسابات البيزنس، العرض والتسعير على القيمة</text>
+<text x="627" y="2340" text-anchor="middle" font-size="16" fill="#64748b" direction="rtl">من إعداد أحمد عبدالله</text>
+</svg>

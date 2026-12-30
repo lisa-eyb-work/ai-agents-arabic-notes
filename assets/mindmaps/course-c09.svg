@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1121" viewBox="0 0 1254 1121" font-family="'Noto Sans Arabic','Segoe UI','Tahoma',sans-serif">
+<!-- خريطة كورس ٩: منصة وكلاء MERN — VIRTUAL CODE — من إعداد أحمد عبدالله — مولّدة بـ knowledge-map/mindmaps.py من map.json -->
+<rect width="1254" height="1121" fill="#ffffff"/>
+<text x="627" y="52" text-anchor="middle" font-size="30" font-weight="bold" fill="#0f172a" direction="rtl">خريطة كورس ٩: منصة وكلاء MERN — VIRTUAL CODE</text>
+<text x="627" y="86" text-anchor="middle" font-size="16" fill="#94a3b8" direction="rtl">المواضيع بالترتيب، وتحت كل موضوع توقيته والمفاهيم اللي بيغطيها</text>
+<path d="M 820 590 C 782 590, 782 161, 744 161" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 590 C 782 590, 782 256, 744 256" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 590 C 782 590, 782 352, 744 352" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 590 C 782 590, 782 447, 744 447" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 590 C 782 590, 782 543, 744 543" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 590 C 782 590, 782 638, 744 638" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 590 C 782 590, 782 734, 744 734" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 590 C 782 590, 782 829, 744 829" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 590 C 782 590, 782 925, 744 925" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 590 C 782 590, 782 1020, 744 1020" fill="none" stroke="#f472b6" stroke-width="2.5" opacity="0.55"/>
+<rect x="820" y="536" width="390" height="110" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+<text x="1015" y="569" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff" direction="rtl">منصة وكلاء MERN — VIRTUAL</text>
+<text x="1015" y="602" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff" direction="rtl">CODE</text>
+<text x="1015" y="630" text-anchor="middle" font-size="15" fill="#cbd5e1" direction="rtl">كورس ٩ • ١٠ موضوع • فيديو واحد</text>
+<rect x="44" y="118" width="700" height="86" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="394" y="146" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">نظرة على المشروع: المعمارية والست خدمات</text>
+<text x="394" y="168" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C09-01 • 00:00</text>
+<text x="394" y="188" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الميكروسيرفس والـGateway، LangGraph في خدمة إنتاجية</text>
+<rect x="44" y="214" width="700" height="86" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="394" y="242" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الهيكل والميكروسيرفس والـGateway</text>
+<text x="394" y="264" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C09-02 • 16:29</text>
+<text x="394" y="283" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الميكروسيرفس والـGateway</text>
+<rect x="44" y="309" width="700" height="86" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="394" y="337" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">تسجيل الدخول بجوجل والسيشن</text>
+<text x="394" y="359" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C09-03 • 32:58</text>
+<text x="394" y="379" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">المصادقة والسيشن</text>
+<rect x="44" y="404" width="700" height="86" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="394" y="433" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">Redis والسيشن والحماية</text>
+<text x="394" y="455" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C09-04 • 1:46</text>
+<text x="394" y="474" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">المصادقة والسيشن</text>
+<rect x="44" y="500" width="700" height="86" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="394" y="528" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">خدمة الشات وRedux Toolkit</text>
+<text x="394" y="550" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C09-05 • 2:36</text>
+<text x="394" y="570" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الشات والواجهة</text>
+<rect x="44" y="596" width="700" height="86" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="394" y="624" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">خدمة الوكيل ومعمارية LangGraph</text>
+<text x="394" y="646" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C09-06 • 3:52</text>
+<text x="394" y="665" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">LangGraph في خدمة إنتاجية، ليه graph + state</text>
+<rect x="44" y="691" width="700" height="86" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="394" y="719" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">تنفيذ الـGraph والراوتر والموديلات</text>
+<text x="394" y="741" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C09-07 • 4:14</text>
+<text x="394" y="761" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الحالة والـreducers والتوجيه الشرطي، LangGraph في خدمة إنتاجية</text>
+<rect x="44" y="786" width="700" height="86" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="394" y="815" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الواجهة والسايدبار</text>
+<text x="394" y="837" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C09-08 • 5:16</text>
+<text x="394" y="856" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الشات والواجهة</text>
+<rect x="44" y="882" width="700" height="86" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="394" y="910" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الرسائل والإدخال وذاكرة Redis</text>
+<text x="394" y="932" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C09-09 • 6:53</text>
+<text x="394" y="952" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الذاكرة في أنظمة الوكلاء، الشات والواجهة</text>
+<rect x="44" y="978" width="700" height="86" rx="14" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+<text x="394" y="1006" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">العنوان ووكيل البحث والعرض</text>
+<text x="394" y="1028" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C09-10 • 8:48</text>
+<text x="394" y="1047" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الشات والواجهة، الأدوات (tools)</text>
+<text x="627" y="1099" text-anchor="middle" font-size="16" fill="#64748b" direction="rtl">من إعداد أحمد عبدالله</text>
+</svg>
