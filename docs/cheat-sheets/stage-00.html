@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرحلة ٠ — الأساسيات اللي كل حاجة بتفترضها — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">مرحلة ٠ — الأساسيات اللي كل حاجة بتفترضها</h1>
+<p><em>من إعداد أحمد عبدالله</em></p>
+<p><strong>الهدف:</strong> تفهم الموديل بيتعامل مع إيه، وتقدر تقرا كود بايثون.</p>
+<h2 id="page">أهم المفاهيم</h2>
+<div class="table-wrap"><table><thead><tr><th>المفهوم</th><th>يعني إيه</th></tr></thead><tbody><tr><td><a href="../knowledge-map/concepts.html#k01--خريطة-aimldlgenai">K01 — خريطة AI/ML/DL/GenAI</a></td><td>الترتيب اللي بيمنع اللخبطة: AI أوسع حاجة، جواه ML، جواه DL، وجواه GenAI.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k68--بيئة-العمل-والمفاتيح">K68 — بيئة العمل والمفاتيح</a></td><td>بايثون ومكتباته، وبيئة افتراضية، ومفتاح API محفوظ في .env مش في الكود.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k06--python-للـai">K06 — Python للـAI</a></td><td>أنواع البيانات والدوال والعودية والعمليات — الأساس اللي كل كود AI بعده بيفترضه.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k69--json">K69 — JSON</a></td><td>الشكل اللي البيانات بتمشي بيه بين الأدوات والـAPIs: مفاتيح وقيم متداخلة.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k03--التوكنة-ونافذة-السياق">K03 — التوكنة ونافذة السياق</a></td><td>الموديل بيشوف توكنز مش كلام، وليه حد أقصى — وده أصل الحاجة للتقطيع وللذاكرة.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k04--الـllm-كتوقع-للكلمة-وحدوده">K04 — الـLLM كتوقّع للكلمة وحدوده</a></td><td>الموديل بيتوقّع الكلمة اللي بعدها؛ الهلوسة والذاكرة والحدود كلها بتتفرّع من الحقيقة دي.</td></tr></tbody></table></div>
+<h2 id="page">قواعد عملية</h2>
+<ul>
+<li>رتّب المصطلحات قبل ما تبني: AI أوسع، جواه ML، جواه DL، وجواه GenAI — الخلط بينهم أصل أخطاء كتير.</li>
+<li>المفتاح في <code>.env</code> دايمًا، و<code>.env</code> في <code>.gitignore</code> قبل أول commit.</li>
+<li>احسب التوكنز قبل ما تبعت: السياق ليه حد، والتكلفة على قد اللي بيتبعت كل مرة.</li>
+<li>JSON هو لغة الكلام بين الأدوات والـAPIs؛ اتأكد من الشكل قبل ما تستخدم القيم.</li>
+</ul>
+<h2 id="page">أخطاء شائعة</h2>
+<ul>
+<li>اعتبار الشات بوت وكيلًا: الوكيل بينفّذ بأدوات، مش بيرد بس.</li>
+<li>حط مفتاح API في الكود «مؤقتًا» وبعدين يتنشر.</li>
+<li>افتراض إن الموديل فاكر المحادثة لوحده؛ اللي مش في السياق مش موجود بالنسبة له.</li>
+</ul>
+<h2 id="page">القراءة الأكمل</h2>
+<ul>
+<li><a href="../topics/c06-01.html">من AI للـGenerative AI</a></li>
+<li><a href="../topics/c02-03.html">تجهيز بيئة التطوير بـPython</a></li>
+<li><a href="../topics/c07-15.html">Python للـAI</a></li>
+<li><a href="../topics/c03-08.html">JSON</a></li>
+<li><a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a></li>
+<li><a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a> · <a href="../knowledge-map/learning-path.html">مسار التعلم</a> · <a href="../cheat-sheets/index.html">كل المراحل</a></li>
+</ul>
+<hr>
+<p><em>من إعداد أحمد عبدالله</em></p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

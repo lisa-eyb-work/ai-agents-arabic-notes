@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أمثلة كورس ٤ — Agentic AI الكامل (Asadullah AI) — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="agentic-ai-asadullah-ai">أمثلة كورس ٤ — Agentic AI الكامل (Asadullah AI)</h1>
+<p>أمثلة عملية من جزء LangGraph في <a href="../courses/c04.html">كورس ٤</a>: الحالة والتوجيه، الذاكرة بالـ checkpoint، والموافقة البشرية بالـ interrupt. كل مثال ملف بايثون واحد بيشتغل <strong>من غير مفتاح API ومن غير أي مكتبة خارجية</strong> (stdlib بس) — محاكاة صغيرة بنفس شكل LangGraph وأسمائه، عشان تشوف الهيكل شغال قبل ما تثبّت المكتبة.</p>
+<p>من إعداد أحمد عبدالله.</p>
+<h2 id="page">الأمثلة</h2>
+<div class="table-wrap"><table><thead><tr><th>المثال</th><th>الفكرة من الكورس</th><th>الشرح في الكورس</th><th>أمر التشغيل</th></tr></thead><tbody><tr><td><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/examples/course-04/01_graph_state_routing.py">01_graph_state_routing.py</a></td><td>أول graph: حالة مشتركة، نود بترجّع تحديث جزئي، وconditional edge بيوجّه حسب التصنيف (billing/general)</td><td><a href="../topics/c04-15.html">موضوع ١٥ — أول graph: الحالة والتوجيه</a> · <a href="../topics/c04-14.html">موضوع ١٤ — LangGraph مقدمة</a></td><td><code>python examples/course-04/01_graph_state_routing.py</code></td></tr><tr><td><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/examples/course-04/02_checkpoint_thread_memory.py">02_checkpoint_thread_memory.py</a></td><td>الذاكرة قصيرة المدى checkpointing لكل thread_id (حفظ اللعبة)، والطويلة store لكل user_id</td><td><a href="../topics/c04-18.html">موضوع ١٨ — الذاكرة في LangGraph</a></td><td><code>python examples/course-04/02_checkpoint_thread_memory.py</code></td></tr><tr><td><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/examples/course-04/03_interrupt_resume_refund.py">03_interrupt_resume_refund.py</a></td><td>Human in the Loop: interrupt قبل استرجاع فلوس، حفظ الحالة، واستئناف بقرار موافقة أو رفض من نفس الـ checkpoint</td><td><a href="../topics/c04-19.html">موضوع ١٩ — interrupt وresume</a> · <a href="../topics/c04-09.html">موضوع ٠٩ — human-in-the-loop</a></td><td><code>python examples/course-04/03_interrupt_resume_refund.py</code></td></tr></tbody></table></div>
+<h2 id="page">إزاي تشغّل؟</h2>
+<p>من <strong>جذر الريبو</strong>:</p>
+<pre dir="ltr"><code class="language-bash">python examples/course-04/01_graph_state_routing.py
+python examples/course-04/02_checkpoint_thread_memory.py
+python examples/course-04/03_interrupt_resume_refund.py</code></pre>
+<p>مفيش تثبيت ولا مفاتيح: المحاكاة بتقلّد واجهة LangGraph (<code>add_node</code> و<code>add_edge</code> و<code>add_conditional_edges</code> و<code>compile</code> و<code>invoke</code> و<code>thread_id</code> و<code>interrupt</code>/<code>resume</code>) بكود stdlib مقروء، فالانتقال للمكتبة الحقيقية بعدها بيبقى تغيير استيراد وتخزين إنتاجي (Postgres أو Redis بدل الرام)، مش تغيير مفاهيم.</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

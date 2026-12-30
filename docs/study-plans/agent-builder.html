@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسار باني الوكلاء (Agent Builder) — من أول سكربت لوكيل إنتاجي متقيّم ومنشور — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="agent-builder">مسار باني الوكلاء (Agent Builder) — من أول سكربت لوكيل إنتاجي متقيّم ومنشور</h1>
+<p>من إعداد أحمد عبدالله</p>
+<h2 id="page">لمين المسار ده؟</h2>
+<ul>
+<li>بيكتب بايثون براحة وعايز يبني أنظمة وكلاء حقيقية مش ديموهات.</li>
+<li>عايز يغطي العمق: LangChain وRAG وLangGraph وتعدد وكلاء وتقييم ونشر.</li>
+<li>هدفه شغل أو منتج، مش مجرد فهم عام.</li>
+</ul>
+<p><strong>المدة (تقدير مقترح مني):</strong> ١٢ أسبوع، من ٨ لـ١٠ ساعات أسبوعيًا. ده أتقل مسار في الأربعة؛ لو وقتك أقل مدّه على ١٨–٢٤ أسبوع بنفس الترتيب.</p>
+<p><strong>متطلبات قبل البدء:</strong> أساسيات بايثون وJSON وAPIs. لو مش واثق فيها، خلّص أول ٤ أسابيع من <a href="../study-plans/beginner.html">مسار المبتدئ</a> الأول. المسار ده ماشي على ترتيب <a href="../knowledge-map/learning-path.html">خريطة المعرفة</a> نفسه (المراحل ٠–١١)، و<a href="../learning-path.html">مسارات التعلّم السريعة</a> و<a href="../mindmaps.html">الخرائط الذهنية</a> مرجعك البصري طول الطريق. والمثال الحي اللي تقيس عليه شغلك: <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي — وكيل خدمة عملاء</a>، خصوصًا في أسابيع الـRAG والحماية والنشر.</p>
+<h2 id="page">الجدول الأسبوعي</h2>
+<div class="table-wrap"><table><thead><tr><th>الأسبوع</th><th>مراحل خريطة المعرفة</th><th>اقرأ من</th><th>طبّق</th><th>المخرج اللي يثبت إنك خلصت</th></tr></thead><tbody><tr><td>١</td><td>٠ (الأساسيات) + ١ (جوه الموديل)</td><td><a href="../topics/c07-15.html">Python للـAI</a> · <a href="../topics/c06-02.html">جوه الـTransformer</a> · <a href="../topics/c06-04.html">الـFoundation Models واختيار الموديل</a> · <a href="../topics/c03-17.html">موديلات مفتوحة vs مغلقة وOllama</a></td><td>اختار موديل لمشروع هتكمل بيه المسار كله ووثّق ليه (تكلفة/سرعة/جودة/خصوصية)، وشغّله من كودك</td><td>مستند قرار اختيار موديل + سكربت بيكلم الموديل المختار</td></tr><tr><td>٢</td><td>٢ (برومبت وسياق) + ٣ (LangChain)</td><td><a href="../topics/c07-03.html">هندسة البرومبت والسياق</a> · <a href="../topics/c04-02.html">البدء مع LangChain</a> · <a href="../topics/c06-09.html">السلاسل Chains</a> · <a href="../topics/c06-08.html">ذاكرة LangChain</a></td><td>ابنِ سلسلة LCEL بقالب برومبت وذاكرة محادثة ومخرجات منظمة (JSON متتحقق منه)</td><td>سلسلة شغالة بترجع مخرجات منظمة، واختبار بيتحقق من الحقول</td></tr><tr><td>٣</td><td>٤ (الوكيل إيه) + ٧ (حلقة الوكيل)</td><td><a href="../topics/c04-01.html">مقدمة وما هو Agentic AI</a> · <a href="../topics/c04-03.html">الأدوات وما هو RAG</a> · <a href="../topics/c04-06.html">الوكلاء في LangChain</a> · <a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/templates/tool-schema.json">قالب مخطط الأداة</a></td><td>حوّل سلسلة الأسبوع اللي فات لوكيل بأداتين أو تلاتة حقيقيين (بحث/حساب/قاعدة بيانات)</td><td>وكيل بيختار الأداة الصح لوحده في ١٠ طلبات اختبار موثقة</td></tr><tr><td>٤</td><td>٥ (RAG)</td><td><a href="../topics/c06-05.html">LangChain وRAG</a> · <a href="../topics/c06-06.html">قواعد المتجهات والتقطيع</a> · <a href="../topics/c04-04.html">تنفيذ RAG</a></td><td>ابنِ خط RAG كامل على مستندات حقيقية: تقطيع وتضمين وفهرسة واسترجاع وإجابة بمصادر</td><td>وكيل بيجاوب من مستنداتك وبيذكر المصدر، وبيعترف لما الإجابة مش موجودة</td></tr><tr><td>٥</td><td>٦ (استرجاع متقدم) + ٩ (Agentic RAG)</td><td><a href="../topics/c04-05.html">سلسلة RAG وLCEL</a> · <a href="../topics/c07-06.html">RAG وLlamaIndex</a> · <a href="../topics/c04-23.html">Agentic RAG</a></td><td>حسّن الاسترجاع (إعادة ترتيب/فلترة/تقطيع أحسن) وقارن قبل وبعد على نفس أسئلة الاختبار</td><td>جدول مقارنة قبل/بعد بأرقام، مش انطباع</td></tr><tr><td>٦</td><td>٧ (تحكم وأمان وذاكرة)</td><td><a href="../topics/c04-08.html">الـMiddleware</a> · <a href="../topics/c04-10.html">الـGuardrails</a> · <a href="../topics/c04-09.html">Human-in-the-loop</a> · <a href="../topics/c04-11.html">الذاكرة قصيرة وطويلة المدى</a> · <a href="../topics/04-الحماية-والتحكم.html">محور الحماية والتحكم</a></td><td>ضيف guardrails وموافقة بشرية قبل أي فعل حساس وذاكرة طويلة المدى، وجرّب كسرها</td><td>اختبارات كسر موثقة والوكيل بيوقف عند الأفعال الحساسة وبيطلب موافقة</td></tr><tr><td>٧</td><td>٨ (LangGraph)</td><td><a href="../topics/c04-14.html">LangGraph مقدمة</a> · <a href="../topics/c04-15.html">أول Graph والحالة والتوجيه</a> · <a href="../topics/c04-16.html">Tool Calling وToolNode</a></td><td>أعد بناء وكيلك كـgraph بحالة وفروع شرطية بدل حلقة جاهزة</td><td>graph شغال ومرسوم/موثق عقدُه وفروعه</td></tr><tr><td>٨</td><td>٨ (LangGraph متقدم)</td><td><a href="../topics/c04-17.html">التنفيذ المتوازي</a> · <a href="../topics/c04-18.html">الذاكرة في LangGraph</a> · <a href="../topics/c04-19.html">Interrupt وResume</a> · <a href="../topics/c04-21.html">الستريمنج والـSubgraph</a></td><td>ضيف checkpointing واستئناف بعد انقطاع وستريمنج للمخرجات</td><td>وكيل بيستأنف من مكان ما وقف بعد إعادة تشغيل، وده متجرّب وموثق</td></tr><tr><td>٩</td><td>٩ (أنماط وتعدد وكلاء + MCP)</td><td><a href="../topics/c04-24.html">ReAct وPlanner-Executor</a> · <a href="../topics/c04-25.html">نظام متعدد الوكلاء بمشرف</a> · <a href="../topics/c04-26.html">Reflection وHandoffs</a> · <a href="../topics/c04-13.html">MCP</a> · <a href="../topics/03-وكلاء-متعددين.html">محور وكلاء متعددين</a></td><td>ابنِ نظام مشرف + وكيلين متخصصين على الأقل، ووصّل أداة خارجية عبر MCP</td><td>نظام متعدد شغال بيوزع المهام، وتسجيل لمهمة كاملة من أولها لآخرها</td></tr><tr><td>١٠</td><td>١٠ (تقييم ومراقبة)</td><td><a href="../topics/c08-01.html">RSI والتلات أسئلة</a> · <a href="../topics/c08-03.html">حالات الفشل والتقييم</a> · <a href="../topics/c08-09.html">المقاييس السبعة</a> · <a href="../topics/c04-27.html">التنفيذ الآمن والمراقبة</a></td><td>ابنِ مجموعة اختبار ومقاييس تقييم لوكيلك، وشغّلها وسجّل خط الأساس</td><td>تقرير تقييم بأرقام وخط أساس تقدر تقارن بيه أي تحسين بعدين</td></tr><tr><td>١١</td><td>١١ (من السكربت للمنتج)</td><td><a href="../topics/c07-22.html">LLM APIs وFastAPI</a> · <a href="../topics/c09-02.html">الهيكل والميكروسيرفس والـGateway</a> · <a href="../topics/c09-06.html">خدمة الوكيل وLangGraph</a></td><td>انشر وكيلك كخدمة API بواجهة بسيطة ومصادقة وحدود استخدام، وقارن تجربته بـ<a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></td><td>رابط حي لوكيلك شغال من بره جهازك، وموثق إزاي يتشغّل ويتنشر</td></tr><tr><td>١٢</td><td>١٠ + ١١ (تثبيت) و١٣ اختياري</td><td><a href="../topics/c08-10.html">تجميع المقاييس والقرارات</a> · <a href="../topics/c03-18.html">جاهزية البرودكشن</a> · ولو عايز عمق تقليدي: <a href="../topics/c07-18.html">تعلّم الآلة</a></td><td>دورة تحسين كاملة: قيّم، صلّح أكبر فشل، أعد التقييم، ووثّق الفرق. واكتب README لمشروعك</td><td>نسخة محسّنة بأرقام قبل/بعد + README يخلي أي حد يشغّل المشروع</td></tr></tbody></table></div>
+<h2 id="checklist">Checklist التقدم</h2>
+<ul>
+<li>&lt;input type=&quot;checkbox&quot; class=&quot;progress-check&quot;&gt; الأسبوع ١: قرار اختيار الموديل موثق والموديل شغال من كودي</li>
+<li>&lt;input type=&quot;checkbox&quot; class=&quot;progress-check&quot;&gt; الأسبوع ٢: سلسلة LCEL بمخرجات منظمة وذاكرة</li>
+<li>&lt;input type=&quot;checkbox&quot; class=&quot;progress-check&quot;&gt; الأسبوع ٣: وكيل بأدوات حقيقية بيختار صح</li>
+<li>&lt;input type=&quot;checkbox&quot; class=&quot;progress-check&quot;&gt; الأسبوع ٤: خط RAG كامل بإجابات بمصادر</li>
+<li>&lt;input type=&quot;checkbox&quot; class=&quot;progress-check&quot;&gt; الأسبوع ٥: تحسين استرجاع مقاس بأرقام قبل/بعد</li>
+<li>&lt;input type=&quot;checkbox&quot; class=&quot;progress-check&quot;&gt; الأسبوع ٦: guardrails وموافقة بشرية وذاكرة طويلة متجرّبين</li>
+<li>&lt;input type=&quot;checkbox&quot; class=&quot;progress-check&quot;&gt; الأسبوع ٧: الوكيل معاد بناؤه كـLangGraph</li>
+<li>&lt;input type=&quot;checkbox&quot; class=&quot;progress-check&quot;&gt; الأسبوع ٨: checkpointing واستئناف وستريمنج شغالين</li>
+<li>&lt;input type=&quot;checkbox&quot; class=&quot;progress-check&quot;&gt; الأسبوع ٩: نظام متعدد الوكلاء بمشرف + أداة MCP</li>
+<li>&lt;input type=&quot;checkbox&quot; class=&quot;progress-check&quot;&gt; الأسبوع ١٠: تقرير تقييم وخط أساس بأرقام</li>
+<li>&lt;input type=&quot;checkbox&quot; class=&quot;progress-check&quot;&gt; الأسبوع ١١: الوكيل منشور كخدمة برابط حي</li>
+<li>&lt;input type=&quot;checkbox&quot; class=&quot;progress-check&quot;&gt; الأسبوع ١٢: دورة تحسين مقاسة وREADME كامل</li>
+</ul>
+<p>علّم على تقدمك العام في <a href="../study-plans/progress-checklist.html">قائمة التقدم الموحدة</a>. الخرائط الذهنية للمفاهيم المحورية (RAG، الأدوات، الذاكرة، Supervisor) في <a href="../mindmaps.html">assets/mindmaps</a>.</p>
+<p><strong>بعد ما تخلص:</strong> عندك منتج يتباع — روح <a href="../study-plans/selling.html">البيع</a>. ولو عايز تتوسع في منصات كاملة، كورس ٩ في <a href="../knowledge-map/learning-path.html">خريطة المعرفة</a> مرحلة ١١ هو خطوتك الجاية.</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كتالوج المفاهيم — ٧٢ مفهومًا في تسعة كورسات — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">كتالوج المفاهيم — ٧٢ مفهومًا في تسعة كورسات</h1>
+<p><strong>إيه ده:</strong> كل مفهوم اتشرح في الكورسات التسعة، وكل مكان ظهر فيه، وأنهي نسخة أعمق.</p>
+<p><strong>إزاي تقراه:</strong> لو بتدور على موضوع، اقرا صفه في الفهرس اللي تحت. لو بتخطط تتعلم، امشي على <code>learning-path.md</code> — ده مرتّب بالمتطلبات مش بالأبجدية.</p>
+<p><strong>مصدر الملف:</strong> مولّد من <code>map.json</code> بالسكريبت <code>build.py</code>. أي تصحيح يتعمل في البيانات هناك ويتولّد من جديد.</p>
+<h2 id="page">فهرس المجالات</h2>
+<div class="table-wrap"><table><thead><tr><th>المجال</th><th>المفاهيم</th></tr></thead><tbody><tr><td><strong>أساسيات</strong></td><td>K01 · K02 · K03 · K04 · K05 · K06 · K07 · K08 · K09 · K10 · K11 · K12 · K68 · K69 · K70 · K71</td></tr><tr><td><strong>برومبت وسياق</strong></td><td>K13 · K14 · K15 · K67</td></tr><tr><td><strong>استرجاع</strong></td><td>K16 · K17 · K18 · K19 · K20 · K21 · K22 · K23</td></tr><tr><td><strong>LangChain</strong></td><td>K24 · K25 · K26 · K27 · K28 · K29 · K72</td></tr><tr><td><strong>تحكم وأمان</strong></td><td>K30 · K31 · K32 · K33 · K34</td></tr><tr><td><strong>LangGraph</strong></td><td>K35 · K36 · K37 · K38 · K39 · K40 · K41 · K42</td></tr><tr><td><strong>أنماط الوكلاء</strong></td><td>K43 · K44 · K45 · K46 · K47 · K48 · K49 · K50 · K51 · K52 · K53</td></tr><tr><td><strong>تقييم ومراقبة</strong></td><td>K54 · K55 · K56 · K57</td></tr><tr><td><strong>هندسة ومنتج</strong></td><td>K58 · K59 · K60 · K61 · K62 · K63</td></tr><tr><td><strong>بيع</strong></td><td>K64 · K65 · K66</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">أساسيات</h2>
+<h3 id="k01-ai-ml-dl-genai">K01 — خريطة AI/ML/DL/GenAI</h3>
+<p><strong>AI vs ML vs DL vs GenAI</strong> · <code>K01</code></p>
+<p><strong>التعريف:</strong> الترتيب اللي بيمنع اللخبطة: AI أوسع حاجة، جواه ML، جواه DL، وجواه GenAI.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c02-18.html">C02-18</a></td><td>فيديو ١٨</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-01.html">C03-01</a></td><td>00:00:00</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-02.html">C03-02</a></td><td>00:04:32</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c06-01.html">C06-01</a></td><td>00:00</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-01.html">C07-01</a></td><td>00:00 – 02:00</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-14.html">C07-14</a></td><td>00:00 – 01:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c06-01.html">C06-01</a> — من AI للـGenerative AI (الموضع 00:00)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٦-٠١ أعمق شرحًا (تعريف كل طبقة وأمثلة). كورس ٧ بيدخل من زاوية القيمة (&#x27;يحوّل شغل فوضوي لشغل منظم&#x27;) في ٠١ وكرّرها في ١٤، وكورس ٧-١٨ و٧-١٩ بيكمّلوا الطبقات اللي تحت (ML وDL).</p>
+<p><strong>قبلها:</strong> مفيش</p>
+<p><strong>بتفتح:</strong> K02 الـTransformer والـAttention · K03 التوكنة ونافذة السياق · K05 الـFoundation Models واختيار الموديل</p>
+<p><strong>المرحلة:</strong> ٠</p>
+<h3 id="k02-transformer-attention">K02 — الـTransformer والـAttention</h3>
+<p><strong>Transformer &amp; attention</strong> · <code>K02</code></p>
+<p><strong>التعريف:</strong> الـtransformer بيحوّل الجملة لتوكنز، يدّي كل توكن embedding، يضيف مكانه، ويحسب علاقة كل كلمة بكل كلمة.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c06-02.html">C06-02</a></td><td>17:00</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c06-03.html">C06-03</a></td><td>44:00</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-19.html">C07-19</a></td><td>12:00 – 15:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c06-02.html">C06-02</a> — جوه الـTransformer: التوكنة والإمبيدنج والـAttention (الموضع 17:00)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٦ هو الوحيد اللي فكّك الـtransformer بالكامل في موضوعين (٠٢ و٠٣: tokenization، positional encoding، attention، encoder/decoder، masking). كورس ٧-١٩ بيشرح الشبكة العصبية والتدريب بس، مش الـtransformer نفسه.</p>
+<p><strong>قبلها:</strong> K01 خريطة AI/ML/DL/GenAI</p>
+<p><strong>بتفتح:</strong> K09 التعلّم العميق وPyTorch</p>
+<p><strong>المرحلة:</strong> ١</p>
+<h3 id="k03">K03 — التوكنة ونافذة السياق</h3>
+<p><strong>Tokens &amp; context window</strong> · <code>K03</code></p>
+<p><strong>التعريف:</strong> الموديل بيشوف توكنز مش كلام، وليه حد أقصى — وده أصل الحاجة للتقطيع وللذاكرة.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-02</a></td><td>13:35 – 2:55:53</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c06-02.html">C06-02</a></td><td>17:00</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c06-03.html">C06-03</a></td><td>44:00</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c06-05.html">C06-05</a></td><td>1:56 – 3:19</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-02.html">C07-02</a></td><td>02:00 – 02:40</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c07-02.html">C07-02</a> — الـLLM: توقّع الكلمة والتوكنز ونافذة السياق (الموضع 02:00 – 02:40)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٧-٠٢ أوضح شرح للفكرة في صفحة واحدة. كورس ٦-٠٢ فيه تفصيل التوكنة والإمبيدنج ميكانيكيًا، وكورس ٦-٠٥ بيربطها عمليًا بالـcontext window. التلاتة بيكمّلوا بعض.</p>
+<p><strong>قبلها:</strong> K01 خريطة AI/ML/DL/GenAI</p>
+<p><strong>بتفتح:</strong> K04 الـLLM كتوقّع للكلمة وحدوده · K16 ليه RAG · K17 التضمينات · K26 ذاكرة LangChain · K72 الشات بوت من الصفر</p>
+<p><strong>المرحلة:</strong> ٠</p>
+<h3 id="k04-llm">K04 — الـLLM كتوقّع للكلمة وحدوده</h3>
+<p><strong>Next-token prediction &amp; limits</strong> · <code>K04</code></p>
+<p><strong>التعريف:</strong> الموديل بيتوقّع الكلمة اللي بعدها؛ الهلوسة والذاكرة والحدود كلها بتتفرّع من الحقيقة دي.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-02</a></td><td>13:35 – 2:55:53</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-02.html">C07-02</a></td><td>02:00 – 02:40</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c10-09.html">C10-09</a></td><td>00:00 (فيديو ٢)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c07-02.html">C07-02</a> — الـLLM: توقّع الكلمة والتوكنز ونافذة السياق (الموضع 02:00 – 02:40)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٧-٠٢ الأساس النظري؛ كورس ٧-٠٨ بيحوّله لمشكلة حكم (&#x27;controlled autonomy&#x27; والهلوسة كخطر)؛ كورس ١٠-٠٩ بيشرحه للمبتدئ بتشبيه &#x27;المخ&#x27;. مفيش تعارض.</p>
+<p><strong>قبلها:</strong> K03 التوكنة ونافذة السياق</p>
+<p><strong>بتفتح:</strong> K13 هندسة البرومبت · K16 ليه RAG · K27 الأدوات (tools) · K43 تشريح الوكيل · K72 الشات بوت من الصفر</p>
+<p><strong>المرحلة:</strong> ٠</p>
+<h3 id="k05-foundation-models">K05 — الـFoundation Models واختيار الموديل</h3>
+<p><strong>Foundation models &amp; model choice</strong> · <code>K05</code></p>
+<p><strong>التعريف:</strong> موديل ضخم متدرّب على بيانات عامة تبنى عليه بدل ما تبني من الصفر، وليه معايير اختيار.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c04-02.html">C04-02</a></td><td>00:30:30</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c06-04.html">C06-04</a></td><td>69:00</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c06-04.html">C06-04</a> — الـFoundation Models واختيار الموديل (الموضع 69:00)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٦-٠٤ أوسع (أنواع، أرقام، معايير، أخلاق). كورس ٤-٠٢ بيدخل نفس الموضوع بزاوية &#x27;إزاي تختار الموديل قبل أي كود&#x27; وبيعدّد مزوّدين وحدود مجانية — أعملي وأقصر.</p>
+<p><strong>قبلها:</strong> K01 خريطة AI/ML/DL/GenAI</p>
+<p><strong>بتفتح:</strong> K24 LangChain: إيه وليه · K71 موديلات مفتوحة vs مغلقة</p>
+<p><strong>المرحلة:</strong> ١</p>
+<h3 id="k06-python-ai">K06 — Python للـAI</h3>
+<p><strong>Python for AI</strong> · <code>K06</code></p>
+<p><strong>التعريف:</strong> أنواع البيانات والدوال والعودية والعمليات — الأساس اللي كل كود AI بعده بيفترضه.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-01</a></td><td>00:00 – 13:35</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-03.html">C02-03</a></td><td>فيديو ٣</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-06.html">C02-06</a></td><td>فيديو ٦</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-15.html">C07-15</a></td><td>01:00 – 05:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c07-15.html">C07-15</a> — Python للـAI (الموضع 01:00 – 05:00 (فيديو ٢))</p>
+<p><strong>الفرق بين التغطيات:</strong> موضوع واحد بس في المجموعة كلها (كورس ٧-١٥، ٤ ساعات). كورسات ٤ و٦ و٩ كلها بتفترضه من غير ما تشرحه.</p>
+<p><strong>قبلها:</strong> مفيش</p>
+<p><strong>بتفتح:</strong> K07 رياضيات وإحصاء وتحليل بيانات · K10 معالجة اللغة الطبيعية · K58 من السكربت للنشر</p>
+<p><strong>المرحلة:</strong> ٠</p>
+<h3 id="k07">K07 — رياضيات وإحصاء وتحليل بيانات</h3>
+<p><strong>Math, stats &amp; pandas</strong> · <code>K07</code></p>
+<p><strong>التعريف:</strong> متجهات ومصفوفات للعمليات، احتمالات واختبار فرضيات، وPandas لتحليل البيانات.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c07-16.html">C07-16</a></td><td>05:00 – 07:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-17.html">C07-17</a></td><td>07:00 – 09:30 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c07-16.html">C07-16</a> — الرياضيات والإحصاء (الموضع 05:00 – 07:00 (فيديو ٢))</p>
+<p><strong>الفرق بين التغطيات:</strong> موضوعين في كورس ٧ (١٦ رياضيات/إحصاء، ١٧ Pandas). مفيش كورس تاني في المجموعة بيغطيهم، وأي شغل ML/DL بيفترضهم.</p>
+<p><strong>قبلها:</strong> K06 Python للـAI</p>
+<p><strong>بتفتح:</strong> K08 تعلّم الآلة التقليدي وتقييمه · K09 التعلّم العميق وPyTorch</p>
+<p><strong>المرحلة:</strong> ١٣</p>
+<h3 id="k08">K08 — تعلّم الآلة التقليدي وتقييمه</h3>
+<p><strong>Classical ML &amp; evaluation</strong> · <code>K08</code></p>
+<p><strong>التعريف:</strong> الفرق بين الإشراف وعدمه، وإزاي تعرف إن موديلك شغال بمصفوفة الالتباس مش بالإحساس.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c07-18.html">C07-18</a></td><td>09:30 – 12:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c07-18.html">C07-18</a> — تعلّم الآلة: المفاهيم والتقييم (الموضع 09:30 – 12:00 (فيديو ٢))</p>
+<p><strong>الفرق بين التغطيات:</strong> موجود في كورس ٧-١٨ بس. مهم كأصل فكرة &#x27;التقييم&#x27; اللي بترجع في كورس ٨ بشكل مختلف (تقييم وكلاء مش موديلات).</p>
+<p><strong>قبلها:</strong> K07 رياضيات وإحصاء وتحليل بيانات</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ١٣</p>
+<h3 id="k09-pytorch">K09 — التعلّم العميق وPyTorch</h3>
+<p><strong>Deep learning &amp; PyTorch</strong> · <code>K09</code></p>
+<p><strong>التعريف:</strong> شبكة عصبية بتتدرب بحلقة واضحة: forward → loss → backprop → تحديث الأوزان.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c07-19.html">C07-19</a></td><td>12:00 – 15:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c07-19.html">C07-19</a> — التعلّم العميق وPyTorch (الموضع 12:00 – 15:00 (فيديو ٢))</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٧-١٩ بس. حلقة التدريب دي بتفسّر ليه الموديلات بتتحسّن، وده اللي كورس ٨-٠٢ بيسميه &#x27;الموديل&#x27; كقناة تحسين ذاتي.</p>
+<p><strong>قبلها:</strong> K02 الـTransformer والـAttention · K07 رياضيات وإحصاء وتحليل بيانات</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ١٣</p>
+<h3 id="k10">K10 — معالجة اللغة الطبيعية</h3>
+<p><strong>NLP</strong> · <code>K10</code></p>
+<p><strong>التعريف:</strong> قبل أي موديل: نضّف النص، وبعدها استخدم خطوط جاهزة بدل ما تبني من الصفر.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-03</a></td><td>2:55:53 – 3:32:48</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-20.html">C07-20</a></td><td>15:00 – 17:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c07-20.html">C07-20</a> — معالجة اللغة الطبيعية (الموضع 15:00 – 17:00 (فيديو ٢))</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٧-٢٠ بس، ومستواه مقدمة (تنظيف نص + موديلات جاهزة). كورس ٦-٠٢/٠٣ بيغطي الجزء النظري الأعمق (tokenization/attention) من غير ما يسميه NLP.</p>
+<p><strong>قبلها:</strong> K06 Python للـAI</p>
+<p><strong>بتفتح:</strong> K11 الوسائط المتعددة</p>
+<p><strong>المرحلة:</strong> ١٣</p>
+<h3 id="k11">K11 — الوسائط المتعددة</h3>
+<p><strong>Multimodal (image, audio)</strong> · <code>K11</code></p>
+<p><strong>التعريف:</strong> الموديل بقى يشوف ويسمع: وصف صور، إجابة أسئلة عن صور، وتوليد/تحليل صوت.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c06-13.html">C06-13</a></td><td>10:58 – 11:43</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-24.html">C07-24</a></td><td>30:00 – 35:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c07-24.html">C07-24</a> — الوسائط المتعددة والوكلاء وتعددهم (الموضع 30:00 – 35:00 (فيديو ٢))</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٧-٢٤ أوسع مفهوميًا (صور وصوت وتوليد)، كورس ٦-١٣ الأنفع عمليًا (مهام Hugging Face بـpipeline)، وكورس ٧-٢٣ بيضيف chat completion للصور.</p>
+<p><strong>قبلها:</strong> K10 معالجة اللغة الطبيعية</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ١٣</p>
+<h3 id="k12">K12 — الأخلاق والمسؤولية والخصوصية</h3>
+<p><strong>Ethics, responsibility, privacy</strong> · <code>K12</code></p>
+<p><strong>التعريف:</strong> مبادئ واضحة + تنفيذ صارم: وصول على أساس الحاجة، موافقة مستنيرة، وامتثال.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c07-08.html">C07-08</a></td><td>09:40 – 12:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-11.html">C07-11</a></td><td>16:20 – 18:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-25.html">C07-25</a></td><td>35:00 – 42:52 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c07-11.html">C07-11</a> — التقييم والمسؤولية والخصوصية (الموضع 16:20 – 18:20)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٧-١١ أوسع (GDPR/PIPL، NIST، حالات)، كورس ٧-٢٥ بيحوّلها لقواعد نشر ومراجعة، وكورس ٧-٠٨ بيربطها بالاستقلالية (&#x27;مين بيراقب ومين بيوافق&#x27;). نفس الخط مش تكرار.</p>
+<p><strong>قبلها:</strong> مفيش</p>
+<p><strong>بتفتح:</strong> K30 الـGuardrails</p>
+<p><strong>المرحلة:</strong> ٧</p>
+<h3 id="k68">K68 — بيئة العمل والمفاتيح</h3>
+<p><strong>Dev setup &amp; API keys</strong> · <code>K68</code></p>
+<p><strong>التعريف:</strong> بايثون ومكتباته، وبيئة افتراضية، ومفتاح API محفوظ في .env مش في الكود.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-01</a></td><td>00:00 – 13:35</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-03.html">C02-03</a></td><td>فيديو ٣</td><td>AI Agents من الصفر — سارة غانم</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c02-04.html">C02-04</a></td><td>فيديو ٤</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-05.html">C02-05</a></td><td>فيديو ٥</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c02-03.html">C02-03</a> — تجهيز بيئة التطوير بـPython (الموضع فيديو ٣)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٢-٠٣/٠٤/٠٥ هو التغطية الكاملة (بيئة Python، المكتبات، مفتاح OpenAI وتخزينه). كورس ١-٠١ بيعمل نفس الحاجة في ١٣ دقيقة، وكورس ٧-٠٧ بيشرح ويندوز وPATH بالتفصيل — أنفع لو المشكلة في الجهاز مش في الكود.</p>
+<p><strong>قبلها:</strong> مفيش</p>
+<p><strong>بتفتح:</strong> K70 APIs وأكواد الحالة والتكلفة</p>
+<p><strong>المرحلة:</strong> ٠</p>
+<h3 id="k69-json">K69 — JSON</h3>
+<p><strong>JSON</strong> · <code>K69</code></p>
+<p><strong>التعريف:</strong> الشكل اللي البيانات بتمشي بيه بين الأدوات والـAPIs: مفاتيح وقيم متداخلة.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c03-08.html">C03-08</a></td><td>03:18:32</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c03-08.html">C03-08</a> — JSON (الموضع 03:18:32)</p>
+<p><strong>الفرق بين التغطيات:</strong> موضوع واحد في المجموعة كلها (كورس ٣-٠٨). مهم إنه موجود: كل الكورسات التانية بتستخدم JSON في الأدوات والـAPIs من غير ما تشرحه.</p>
+<p><strong>قبلها:</strong> مفيش</p>
+<p><strong>بتفتح:</strong> K70 APIs وأكواد الحالة والتكلفة</p>
+<p><strong>المرحلة:</strong> ٠</p>
+<h3 id="k70-apis">K70 — APIs وأكواد الحالة والتكلفة</h3>
+<p><strong>APIs, status codes, cost</strong> · <code>K70</code></p>
+<p><strong>التعريف:</strong> الطلب والرد بين الأنظمة: مفتاح، endpoint، كود حالة، وتكلفة كل نداء.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-02</a></td><td>13:35 – 2:55:53</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-05.html">C02-05</a></td><td>فيديو ٥</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-09.html">C03-09</a></td><td>~03:51</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c03-10.html">C03-10</a></td><td>04:24:37</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-11.html">C03-11</a></td><td>05:07:10 + 05:18:05</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c03-09.html">C03-09</a> — APIs: تشبيه المطعم (الموضع ~03:51)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٣-٠٩/١٠/١١ أوسع (تشبيه المطعم، المفاتيح، أكواد الحالة، التكلفة، curl وPostman). كورس ٢-٠٥ بيغطي المفتاح بس، وكورس ١-٠٢ بيستخدم API المزوّد عمليًا من غير ما يشرح الـHTTP.</p>
+<p><strong>قبلها:</strong> K68 بيئة العمل والمفاتيح · K69 JSON</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٣</p>
+<h3 id="k71-vs">K71 — موديلات مفتوحة vs مغلقة</h3>
+<p><strong>Open vs closed models (Ollama)</strong> · <code>K71</code></p>
+<p><strong>التعريف:</strong> موديل تجاري عبر API مقابل موديل مفتوح تشغّله عندك — والفرق في التكلفة والخصوصية والتحكم.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c03-17.html">C03-17</a></td><td>10:12:39 + 10:31:07</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c03-17.html">C03-17</a> — Open vs Closed وOllama (الموضع 10:12:39 + 10:31:07)</p>
+<p><strong>الفرق بين التغطيات:</strong> موضوع واحد (كورس ٣-١٧). كورس ٦-٠٤ بيقارن موديلات تجاريًا، وكورس ٤-٠٢ بيسمّي Hugging Face وGroq كخيارات، لكن مفيش شرح تاني لـopen vs closed ولا لتشغيل موديل محلي.</p>
+<p><strong>قبلها:</strong> K05 الـFoundation Models واختيار الموديل</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ١</p>
+<h2 id="page">برومبت وسياق</h2>
+<h3 id="k13">K13 — هندسة البرومبت</h3>
+<p><strong>Prompt engineering</strong> · <code>K13</code></p>
+<p><strong>التعريف:</strong> نفس الموديل بيدي نتايج مختلفة حسب طريقة السؤال: دور ومهمة وسياق وأمثلة وقيود على الشكل.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-03</a></td><td>2:55:53 – 3:32:48</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-12.html">C02-12</a></td><td>فيديو ١٢</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c06-07.html">C06-07</a></td><td>4:20 – 5:18</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-03.html">C07-03</a></td><td>02:40 – 03:40</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-21.html">C07-21</a></td><td>17:00 – 22:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-09.html">C10-09</a></td><td>00:00 (فيديو ٢)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c06-07.html">C06-07</a> — هندسة الـPrompt: خمس تقنيات (الموضع 4:20 – 5:18)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٦-٠٧ الوحيد اللي بيدي ٥ تقنيات بكودها (basic، role-task-context، few-shot، CoT، constrained output). كورس ٧-٠٣ أعمق في &#x27;ليه&#x27; والأخطاء الشائعة، ٧-٢١ نسخة موسّعة سطحيًا، و١٠-٠٩ بيقولها كقاعدة (&#x27;لو الوكيل مش بيعمل الصح، السبب تعليماتك&#x27;).</p>
+<p><strong>قبلها:</strong> K04 الـLLM كتوقّع للكلمة وحدوده</p>
+<p><strong>بتفتح:</strong> K14 هندسة السياق · K15 قوالب البرومبت · K63 منصات بناء الوكلاء</p>
+<p><strong>المرحلة:</strong> ٢</p>
+<h3 id="k14">K14 — هندسة السياق</h3>
+<p><strong>Context engineering</strong> · <code>K14</code></p>
+<p><strong>التعريف:</strong> الفرق مش في صياغة السؤال، الفرق في كل حاجة حواليه: بيانات وقواعد وأدوات وذاكرة وأمثلة.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c04-08.html">C04-08</a></td><td>03:10:58</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-12.html">C04-12</a></td><td>04:37:55 + 04:49:58</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-03.html">C07-03</a></td><td>02:40 – 03:40</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c07-03.html">C07-03</a> — هندسة البرومبت وهندسة السياق (الموضع 02:40 – 03:40)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٧-٠٣ فيه أنضف تفريق بين هندسة البرومبت وهندسة السياق (جدول + تشبيه الساندويتش). كورس ٤-١٢ هو التطبيق في الوكيل (ليه الوكلاء بتفشل بسبب السياق)، وكورس ٤-٠٨ بيوري الـmiddleware كأداة لإدارة السياق بالتلخيص.</p>
+<p><strong>قبلها:</strong> K13 هندسة البرومبت</p>
+<p><strong>بتفتح:</strong> K33 الـRuntime وهندسة السياق في الوكيل</p>
+<p><strong>المرحلة:</strong> ٢</p>
+<h3 id="k15">K15 — قوالب البرومبت</h3>
+<p><strong>PromptTemplate</strong> · <code>K15</code></p>
+<p><strong>التعريف:</strong> قالب بمتغيرات يتملى وقت التشغيل، بدل ما تلزق النص كل مرة.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-07</a></td><td>6:18:43 – 6:55:55</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-05.html">C04-05</a></td><td>02:05 – 02:39:31</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c06-07.html">C06-07</a></td><td>4:20 – 5:18</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-04.html">C07-04</a></td><td>03:40 – 04:40</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c06-07.html">C06-07</a> — هندسة الـPrompt: خمس تقنيات (الموضع 4:20 – 5:18)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٦-٠٧ (PromptTemplate + LLMChain في كل ديمو)، كورس ٧-٠٤ (قوالب كجزء من LangChain)، كورس ٤-٠٥ (قالب RAG بمتغيرين + تحذير من الاختراع). نفس الفكرة بمثال مختلف كل مرة.</p>
+<p><strong>قبلها:</strong> K13 هندسة البرومبت</p>
+<p><strong>بتفتح:</strong> K20 خط RAG الكامل · K25 السلاسل وLCEL · K67 المخرجات المنظمة</p>
+<p><strong>المرحلة:</strong> ٢</p>
+<h3 id="k67">K67 — المخرجات المنظمة</h3>
+<p><strong>Structured output</strong> · <code>K67</code></p>
+<p><strong>التعريف:</strong> تخلي الموديل يرجّع بيانات بشكل محدد (سكيما) بدل نص حر، فتتعامل معاها كود.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-07</a></td><td>6:18:43 – 6:55:55</td><td>AI Engineering كامل — neonlearn</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../courses/c01.html">C01-07</a> — الكوكب ٦: القوالب والمخرجات المنظمة (الموضع 6:18:43 – 6:55:55)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ١-٠٧ هو الشرح (PromptTemplate وChatPromptTemplate وMessagesPlaceholder، وبعدها استخراج معلومات بـstructured output). كورس ٨-٠٦ بيستخدم Pydantic في مشروعه (objects.py) من غير ما يشرح الفكرة.</p>
+<p><strong>قبلها:</strong> K15 قوالب البرومبت</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٧</p>
+<h2 id="page">استرجاع</h2>
+<h3 id="k16-rag">K16 — ليه RAG</h3>
+<p><strong>Why RAG</strong> · <code>K16</code></p>
+<p><strong>التعريف:</strong> الموديل عارف الإنترنت مش شركتك؛ RAG بيوفّرله المعلومة الملائمة وقت السؤال بدل إعادة تدريب.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-05</a></td><td>3:58:35 – 5:26:02</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-13.html">C02-13</a></td><td>فيديو ١٣</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-03.html">C04-03</a></td><td>01:15:57 + 01:27:57</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c06-05.html">C06-05</a></td><td>1:56 – 3:19</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-06.html">C07-06</a></td><td>06:20 – 08:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c06-05.html">C06-05</a> — LangChain وRAG (الموضع 1:56 – 3:19)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٦-٠٥ أوسع (٥ طرق تخلي الموديل يعرف بياناتك ومقارنة تكلفتها، وRAG وسطهم). كورس ٤-٠٣ بيبدأ من مشكلة الـLLM ويخلص للتعريف، وكورس ٧-٠٦ بيدي أسرع تشبيه (&#x27;امتحان كتاب مفتوح&#x27;).</p>
+<p><strong>قبلها:</strong> K03 التوكنة ونافذة السياق · K04 الـLLM كتوقّع للكلمة وحدوده</p>
+<p><strong>بتفتح:</strong> K18 التقطيع (chunking) · K20 خط RAG الكامل</p>
+<p><strong>المرحلة:</strong> ٥</p>
+<h3 id="k17">K17 — التضمينات</h3>
+<p><strong>Embeddings</strong> · <code>K17</code></p>
+<p><strong>التعريف:</strong> تحويل المعنى لأرقام؛ لما المعنى يتقارب الأرقام تتقارب، فيبقى البحث دلالي مش بالكلمات.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-04</a></td><td>3:32:48 – 3:58:35</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-04.html">C04-04</a></td><td>01:40:07</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c06-02.html">C06-02</a></td><td>17:00</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-05.html">C07-05</a></td><td>04:40 – 06:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-23.html">C07-23</a></td><td>25:00 – 30:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-04.html">C04-04</a> — تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور (الموضع 01:40:07)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٤-٠٤ الأدق (موديل HuggingFace محدد، ٣٨٤ بُعد، وقاعدة &#x27;نفس موديل الـembeddings في الفهرسة والاستعلام&#x27;). كورس ٧-٠٥ أنضف مفهوميًا، ٧-٢٣ بيوري الفرق عمليًا، و٦-٠٢ بيشرحها جوه الـtransformer.</p>
+<p><strong>قبلها:</strong> K03 التوكنة ونافذة السياق</p>
+<p><strong>بتفتح:</strong> K19 قواعد المتجهات · K20 خط RAG الكامل</p>
+<p><strong>المرحلة:</strong> ٥</p>
+<h3 id="k18-chunking">K18 — التقطيع (chunking)</h3>
+<p><strong>Chunking</strong> · <code>K18</code></p>
+<p><strong>التعريف:</strong> تقسيم المستند لأجزاء صغيرة مترابطة، والـoverlap بيحفظ السياق على الحدود.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-05</a></td><td>3:58:35 – 5:26:02</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-04.html">C04-04</a></td><td>01:40:07</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c06-06.html">C06-06</a></td><td>3:19 – 4:20</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-06.html">C07-06</a></td><td>06:20 – 08:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c06-06.html">C06-06</a> — قواعد المتجهات وطرق التقطيع (الموضع 3:19 – 4:20)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٦-٠٦ الأوسع (٦ طرق تقطيع + ٤ ديمو + semantic chunking + Docling). كورس ٤-٠٤ الأدق في الأرقام العملية (RecursiveCharacterTextSplitter، overlap، ٤٠٠–٨٠٠ حرف كبداية). كورس ٧-٠٦ بيدي القاعدة بس (&#x27;الكبير بيضيّع الدقة والصغير بيضيّع السياق&#x27;).</p>
+<p><strong>قبلها:</strong> K16 ليه RAG</p>
+<p><strong>بتفتح:</strong> K20 خط RAG الكامل</p>
+<p><strong>المرحلة:</strong> ٥</p>
+<h3 id="k19">K19 — قواعد المتجهات</h3>
+<p><strong>Vector databases</strong> · <code>K19</code></p>
+<p><strong>التعريف:</strong> مخزن للـembeddings بيدور بالتشابه الدلالي بدل مطابقة القيم.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-05</a></td><td>3:58:35 – 5:26:02</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-04.html">C04-04</a></td><td>01:40:07</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c06-06.html">C06-06</a></td><td>3:19 – 4:20</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-05.html">C07-05</a></td><td>04:40 – 06:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-23.html">C07-23</a></td><td>25:00 – 30:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c06-06.html">C06-06</a> — قواعد المتجهات وطرق التقطيع (الموضع 3:19 – 4:20)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٦-٠٦ بيقارن ٥ قواعد بعيوبها ومتى تختار كل واحدة. كورس ٤-٠٤ بيقارن ٤ ويركّز على استخدام Chroma عمليًا (collection، persist_directory). كورس ٧-٠٥ و٧-٢٣ مقدمة قصيرة.</p>
+<p><strong>قبلها:</strong> K17 التضمينات</p>
+<p><strong>بتفتح:</strong> K20 خط RAG الكامل</p>
+<p><strong>المرحلة:</strong> ٥</p>
+<h3 id="k20-rag">K20 — خط RAG الكامل</h3>
+<p><strong>RAG pipeline</strong> · <code>K20</code></p>
+<p><strong>التعريف:</strong> تحميل → تقطيع → تضمين → تخزين → استرجاع top-k → قالب فيه السياق → إجابة بمصادر.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-05</a></td><td>3:58:35 – 5:26:02</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-13.html">C02-13</a></td><td>فيديو ١٣</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-14.html">C03-14</a></td><td>07:57:07</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-04.html">C04-04</a></td><td>01:40:07</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c04-05.html">C04-05</a></td><td>02:05 – 02:39:31</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c06-05.html">C06-05</a></td><td>1:56 – 3:19</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c06-10.html">C06-10</a></td><td>7:39 – 8:23</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-23.html">C07-23</a></td><td>25:00 – 30:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-04.html">C04-04</a> — تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور (الموضع 01:40:07)</p>
+<p><strong>الفرق بين التغطيات:</strong> أطول تنفيذ كامل في كورس ٤ (٠٤+٠٥): كل خطوة بكودها وقاعدة &#x27;نفس موديل التضمين&#x27; وطباعة المصادر. كورس ٦-٠٥ نفس الخط بـRetrievalQA وبيقيس النتيجة (٧ chunks، k=2). كورس ٧-٢٣ نسخة أضيق. كورس ٦-١٠ بيضيف سلاسل router وSQL على نفس الخط.</p>
+<p><strong>قبلها:</strong> K16 ليه RAG · K17 التضمينات · K18 التقطيع (chunking) · K19 قواعد المتجهات · K15 قوالب البرومبت · K25 السلاسل وLCEL</p>
+<p><strong>بتفتح:</strong> K21 الاسترجاع المتقدم · K22 LlamaIndex · K23 Agentic RAG</p>
+<p><strong>المرحلة:</strong> ٥</p>
+<h3 id="k21">K21 — الاسترجاع المتقدم</h3>
+<p><strong>Advanced retrieval (MMR, decomposition)</strong> · <code>K21</code></p>
+<p><strong>التعريف:</strong> تحسين اللي بيترجع: تنويع النتائج (MMR)، تفكيك السؤال المركّب، وإعادة الترتيب.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c04-05.html">C04-05</a></td><td>02:05 – 02:39:31</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-06.html">C07-06</a></td><td>06:20 – 08:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-23.html">C07-23</a></td><td>25:00 – 30:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c07-23.html">C07-23</a> — LangChain وRAG وLlamaIndex (موسّعة) (الموضع 25:00 – 30:00 (فيديو ٢))</p>
+<p><strong>الفرق بين التغطيات:</strong> متفرّق: MMR بالكود في كورس ٧-٢٣ بس، تفكيك الأسئلة في كورس ٧-٠٦، وكورس ٤-٠٥ بيسمّي الفجوة صريح (re-ranking، query optimization، evaluation) ويقول إنه مش مغطّاها. مفيش كورس بيغطي الموضوع كامل.</p>
+<p><strong>قبلها:</strong> K20 خط RAG الكامل</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٦</p>
+<h3 id="k22-llamaindex">K22 — LlamaIndex</h3>
+<p><strong>LlamaIndex</strong> · <code>K22</code></p>
+<p><strong>التعريف:</strong> إطار متخصص في الفهرسة والاسترجاع: فهارس تتحول لـquery engines وأدوات للوكيل.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c07-06.html">C07-06</a></td><td>06:20 – 08:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-23.html">C07-23</a></td><td>25:00 – 30:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c07-06.html">C07-06</a> — RAG وLlamaIndex (الموضع 06:20 – 08:20)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٧-٠٦ أوسع (فهارس summary/vector، query engines، تحويلها لأدوات). كورس ٧-٢٣ بيضيف FunctionTool. كورس ٤-٠٢ بيذكر LlamaIndex في المقارنة بس.</p>
+<p><strong>قبلها:</strong> K20 خط RAG الكامل</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٦</p>
+<h3 id="k23-agentic-rag">K23 — Agentic RAG</h3>
+<p><strong>Agentic RAG</strong> · <code>K23</code></p>
+<p><strong>التعريف:</strong> الوكيل هو اللي يقرر يسترجع ولا لأ وبيستخدم أدوات، بدل خط استرجاع ثابت كل مرة.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c02-18.html">C02-18</a></td><td>فيديو ١٨</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-23.html">C04-23</a></td><td>08:57:08</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-06.html">C07-06</a></td><td>06:20 – 08:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-23.html">C04-23</a> — Agentic RAG (الموضع 08:57:08)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٤-٢٣ هو التنفيذ الوحيد (ChromaDB + قرار الاسترجاع عند الوكيل). كورس ٧-٠٦ بيدي التعريف بس ويسميه خطوة فوق RAG.</p>
+<p><strong>قبلها:</strong> K20 خط RAG الكامل · K27 الأدوات (tools) · K28 create_agent والـharness</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٩</p>
+<h2 id="langchain">LangChain</h2>
+<h3 id="k24-langchain">K24 — LangChain: إيه وليه</h3>
+<p><strong>LangChain overview</strong> · <code>K24</code></p>
+<p><strong>التعريف:</strong> طبقة توحّد التعامل مع الموديلات والأدوات والذاكرة، فتغيّر الموديل من غير ما تعيد كتابة التطبيق.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c04-02.html">C04-02</a></td><td>00:30:30</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c06-05.html">C06-05</a></td><td>1:56 – 3:19</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-04.html">C07-04</a></td><td>03:40 – 04:40</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c06-05.html">C06-05</a> — LangChain وRAG (الموضع 1:56 – 3:19)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٦-٠٥ أوضح &#x27;ليه&#x27; (توحيد واجهة الموديلات + منتجات LangChain). كورس ٤-٠٢ أعمق معماريًا (٣ طبقات والفرق عن LangGraph وLlamaIndex). كورس ٧-٠٤ مقدمة قصيرة.</p>
+<p><strong>قبلها:</strong> K05 الـFoundation Models واختيار الموديل</p>
+<p><strong>بتفتح:</strong> K25 السلاسل وLCEL · K27 الأدوات (tools)</p>
+<p><strong>المرحلة:</strong> ٣</p>
+<h3 id="k25-lcel">K25 — السلاسل وLCEL</h3>
+<p><strong>Chains &amp; LCEL</strong> · <code>K25</code></p>
+<p><strong>التعريف:</strong> توصيل خطوتين أو أكتر بحيث مخرج خطوة يبقى مدخل اللي بعدها، بـ| في LCEL.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c04-05.html">C04-05</a></td><td>02:05 – 02:39:31</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c06-09.html">C06-09</a></td><td>6:21 – 7:39</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c06-10.html">C06-10</a></td><td>7:39 – 8:23</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-04.html">C07-04</a></td><td>03:40 – 04:40</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c06-09.html">C06-09</a> — السلاسل (Chains) (الموضع 6:21 – 7:39)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٦-٠٩ الأوسع (٣ أنواع سلاسل + RunnablePassthrough + أمثلة). كورس ٤-٠٥ بيدي LCEL عمليًا (prompt | llm | StrOutputParser) مع غلطة حقيقية ودرسها. كورس ٧-٠٤ و٦-١٠ أمثلة إضافية.</p>
+<p><strong>قبلها:</strong> K24 LangChain: إيه وليه · K15 قوالب البرومبت</p>
+<p><strong>بتفتح:</strong> K20 خط RAG الكامل · K26 ذاكرة LangChain · K28 create_agent والـharness</p>
+<p><strong>المرحلة:</strong> ٣</p>
+<h3 id="k26-langchain">K26 — ذاكرة LangChain</h3>
+<p><strong>LangChain memory (buffer/window/summary)</strong> · <code>K26</code></p>
+<p><strong>التعريف:</strong> تلات استراتيجيات للتذكر: احفظ كل حاجة، احفظ آخر K، أو احفظ ملخص — وكل واحدة ليها عيب.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-02</a></td><td>13:35 – 2:55:53</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c06-08.html">C06-08</a></td><td>5:33 – 6:21</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-04.html">C07-04</a></td><td>03:40 – 04:40</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c06-08.html">C06-08</a> — الذاكرة في LangChain (الموضع 5:33 – 6:21)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٦-٠٨ الوحيد اللي بيقارن التلاتة بأرقام (K=1، max_token_limit=100) وبعيوب كل واحدة. كورس ٧-٠٤ بيذكرها كجزء من LangChain من غير مقارنة.</p>
+<p><strong>قبلها:</strong> K25 السلاسل وLCEL · K03 التوكنة ونافذة السياق</p>
+<p><strong>بتفتح:</strong> K32 الذاكرة في أنظمة الوكلاء</p>
+<p><strong>المرحلة:</strong> ٣</p>
+<h3 id="k27-tools">K27 — الأدوات (tools)</h3>
+<p><strong>Tools &amp; tool calling</strong> · <code>K27</code></p>
+<p><strong>التعريف:</strong> الأداة دالة بواجهة معروفة للموديل؛ الموديل بيطلب تنفيذها وتطبيقك هو اللي بينفّذ.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-06</a></td><td>5:26:02 – 6:18:43</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-07.html">C02-07</a></td><td>فيديو ٧</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-14.html">C02-14</a></td><td>فيديو ١٤</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-04.html">C03-04</a></td><td>01:10:31</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-07.html">C03-07</a></td><td>02:54:44</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-03.html">C04-03</a></td><td>01:15:57 + 01:27:57</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c06-10.html">C06-10</a></td><td>7:39 – 8:23</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c06-12.html">C06-12</a></td><td>10:04 – 10:58</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-07.html">C08-07</a></td><td>00:24 – 01:09</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c09-10.html">C09-10</a></td><td>8:48</td><td>منصة وكلاء MERN — VIRTUAL CODE</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-03.html">C04-03</a> — الأدوات في LangChain وإيه هو RAG (الموضع 01:15:57 + 01:27:57)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٤-٠٣ أدق تعريف وربط (tool call ≠ tool execution). كورس ٦-١٢ بيدي ٣ أدوات حقيقية (Apify/Math/SQL) ويقيس أثرها على نوع الإجابات. كورس ١٠-٠٩ بيربطها بالـAPIs للمبتدئ، وكورس ٧-٠٨ بيوري action groups في Bedrock.</p>
+<p><strong>قبلها:</strong> K24 LangChain: إيه وليه · K04 الـLLM كتوقّع للكلمة وحدوده</p>
+<p><strong>بتفتح:</strong> K23 Agentic RAG · K28 create_agent والـharness · K37 Tool calling وToolNode · K51 MCP · K52 وكلاء Amazon Bedrock</p>
+<p><strong>المرحلة:</strong> ٤</p>
+<h3 id="k28-create-agent-harness">K28 — create_agent والـharness</h3>
+<p><strong>Agent harness</strong> · <code>K28</code></p>
+<p><strong>التعريف:</strong> غلاف بيدير الحلقة: موديل + أدوات + حالة، مع توزيع الرسائل وتنفيذ الأدوات.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-06</a></td><td>5:26:02 – 6:18:43</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-06.html">C02-06</a></td><td>فيديو ٦</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-12.html">C03-12</a></td><td>06:07:05 + 06:39:07</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-15.html">C03-15</a></td><td>09:10:06</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-06.html">C04-06</a></td><td>02:39:31</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-06.html">C04-06</a> — الوكلاء في LangChain: create_agent (الموضع 02:39:31)</p>
+<p><strong>الفرق بين التغطيات:</strong> موضوع واحد بس (كورس ٤-٠٦): الـharness، create_agent في سطور، شكل الحالة، ونقطة التوزيع.</p>
+<p><strong>قبلها:</strong> K25 السلاسل وLCEL · K27 الأدوات (tools)</p>
+<p><strong>بتفتح:</strong> K23 Agentic RAG · K29 الـMiddleware · K30 الـGuardrails · K31 Human-in-the-loop · K32 الذاكرة في أنظمة الوكلاء · K33 الـRuntime وهندسة السياق في الوكيل · K34 الستريمنج ومعالجة الأخطاء · K35 ليه graph + state · K56 المراقبة والتتبع</p>
+<p><strong>المرحلة:</strong> ٧</p>
+<h3 id="k29-middleware">K29 — الـMiddleware</h3>
+<p><strong>Middleware</strong> · <code>K29</code></p>
+<p><strong>التعريف:</strong> طبقة بتتحقن حوالين الوكيل أو الموديل أو الـtool call لتغيير السلوك من غير لمس الكود الأساسي.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-09</a></td><td>7:22:32 – 7:35:03</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-08.html">C04-08</a></td><td>03:10:58</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-08.html">C04-08</a> — الـMiddleware (الموضع 03:10:58)</p>
+<p><strong>الفرق بين التغطيات:</strong> موضوع واحد (كورس ٤-٠٨): المشكلة اللي بيحلها، الـmiddlewares الجاهزة، وتطبيق summarization middleware.</p>
+<p><strong>قبلها:</strong> K28 create_agent والـharness</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٧</p>
+<h3 id="k72">K72 — الشات بوت من الصفر</h3>
+<p><strong>Chat from scratch (loop, history, cost)</strong> · <code>K72</code></p>
+<p><strong>التعريف:</strong> حلقة محادثة بتحفظ التاريخ وتبعته مع كل سؤال، مع عدّ توكنز وتكلفة وستريمنج.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-02</a></td><td>13:35 – 2:55:53</td><td>AI Engineering كامل — neonlearn</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../courses/c01.html">C01-02</a> — الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج) (الموضع 13:35 – 2:55:53)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ١-٠٢ هو التفصيل (حلقة، تاريخ، system role، عدّ توكنز، تكلفة، ستريمنج، sliding window، تلخيص). كورس ٦-٠٨ بيغطي استراتيجيات الذاكرة بعد كده، وكورس ٤-٠٧ بيعمل نفس الحاجة جوه إطار LangChain.</p>
+<p><strong>قبلها:</strong> K03 التوكنة ونافذة السياق · K04 الـLLM كتوقّع للكلمة وحدوده</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٤</p>
+<h2 id="page">تحكم وأمان</h2>
+<h3 id="k30-guardrails">K30 — الـGuardrails</h3>
+<p><strong>Guardrails</strong> · <code>K30</code></p>
+<p><strong>التعريف:</strong> تلات نقاط حماية (مدخل، فعل، مخرج) بنوعين: قواعد حتمية وموديل بيقيّم المعنى.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c02-09.html">C02-09</a></td><td>فيديو ٩</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-16.html">C02-16</a></td><td>فيديو ١٦</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-10.html">C04-10</a></td><td>03:33:44</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c04-27.html">C04-27</a></td><td>11:02:23 + 11:22:46</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-11.html">C07-11</a></td><td>16:20 – 18:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-13.html">C07-13</a></td><td>21:00 – 21:52</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-10.html">C10-10</a></td><td>30:00 (فيديو ٢)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-10.html">C04-10</a> — الـGuardrails (الموضع 03:33:44)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٤-١٠ هو المرجع (حتمي مقابل مبني على موديل، PIIDetectionMiddleware بأربع استراتيجيات، ومقارنة تطبيقية). كورس ١٠-١٠ بيوري نفس الفكرة على Voiceflow، وكورس ٧-١١/١٣ بيعاملوها كسياسة وأسئلة مقابلات، وكورس ٤-٢٧ بيربطها بالتنفيذ الآمن.</p>
+<p><strong>قبلها:</strong> K28 create_agent والـharness · K12 الأخلاق والمسؤولية والخصوصية</p>
+<p><strong>بتفتح:</strong> K57 التنفيذ الآمن في البرودكشن · K63 منصات بناء الوكلاء</p>
+<p><strong>المرحلة:</strong> ٧</p>
+<h3 id="k31-human-in-the-loop">K31 — Human-in-the-loop</h3>
+<p><strong>Human in the loop</strong> · <code>K31</code></p>
+<p><strong>التعريف:</strong> الوكيل بيقف عند نقطة حرجة ويستنى موافقة بشرية قبل ما ينفّذ فعل حسّاس.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c04-09.html">C04-09</a></td><td>03:25:50</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-19.html">C04-19</a></td><td>07:21:37</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-08.html">C07-08</a></td><td>09:40 – 12:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-19.html">C04-19</a> — interrupt وresume (الموضع 07:21:37)</p>
+<p><strong>الفرق بين التغطيات:</strong> نسختين في كورس ٤: ٠٩ على مستوى LangChain (تلات خيارات عند التوقف) و١٩ على مستوى LangGraph (interrupt/resume — الأدق تقنيًا). كورس ٧-٠٨ بيسأل السؤال التنظيمي (مين يوافق) من غير تنفيذ.</p>
+<p><strong>قبلها:</strong> K28 create_agent والـharness</p>
+<p><strong>بتفتح:</strong> K57 التنفيذ الآمن في البرودكشن</p>
+<p><strong>المرحلة:</strong> ٧</p>
+<h3 id="k32">K32 — الذاكرة في أنظمة الوكلاء</h3>
+<p><strong>Agent memory (thread vs user)</strong> · <code>K32</code></p>
+<p><strong>التعريف:</strong> ذاكرة قصيرة مربوطة بالـthread (المحادثة) وطويلة مربوطة بالمستخدم، ومحتاجة مخزن دائم مش الرام.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-08</a></td><td>6:55:55 – 7:22:32</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-10.html">C02-10</a></td><td>فيديو ١٠</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-07.html">C04-07</a></td><td>03:00 – 03:10:58</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-11.html">C04-11</a></td><td>04:08:08</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-18.html">C04-18</a></td><td>06:36:58 + 06:55:06</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-07.html">C07-07</a></td><td>08:20 – 09:40</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-02.html">C08-02</a></td><td>01:46 – 08:55</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-07.html">C08-07</a></td><td>00:24 – 01:09</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c09-09.html">C09-09</a></td><td>6:53</td><td>منصة وكلاء MERN — VIRTUAL CODE</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-18.html">C04-18</a> — الذاكرة في LangGraph: checkpointer وstore (الموضع 06:36:58 + 06:55:06)</p>
+<p><strong>الفرق بين التغطيات:</strong> أوسع معالجة في كورس ٤-١٨ (checkpointer + store، thread_id مقابل user_id، ونودز remember/classify). كورس ٤-١١ نفس الفكرة بمخزن إنتاجي (Postgres/Supabase). كورس ٦-٠٨ استراتيجيات LangChain. كورس ٧-٠٧ حل تعليمي بملف JSON. كورس ٩-٠٩ حل إنتاجي مبسّط (Redis، آخر ٢٠ رسالة). كورس ٨-٠٢ بيعدّد الذاكرة كقناة تحسين ذاتي.</p>
+<p><strong>قبلها:</strong> K26 ذاكرة LangChain · K28 create_agent والـharness</p>
+<p><strong>بتفتح:</strong> K39 الـCheckpointing وtime travel</p>
+<p><strong>المرحلة:</strong> ٧</p>
+<h3 id="k33-runtime">K33 — الـRuntime وهندسة السياق في الوكيل</h3>
+<p><strong>Runtime &amp; context in agents</strong> · <code>K33</code></p>
+<p><strong>التعريف:</strong> بيانات لازم تكون متاحة وقت التنفيذ (مستخدم، صلاحيات، سياق) وإدارة اللي بيدخل نافذة السياق.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c04-12.html">C04-12</a></td><td>04:37:55 + 04:49:58</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-12.html">C04-12</a> — الـRuntime وهندسة السياق (الموضع 04:37:55 + 04:49:58)</p>
+<p><strong>الفرق بين التغطيات:</strong> موضوع واحد (كورس ٤-١٢).</p>
+<p><strong>قبلها:</strong> K28 create_agent والـharness · K14 هندسة السياق</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٧</p>
+<h3 id="k34">K34 — الستريمنج ومعالجة الأخطاء</h3>
+<p><strong>Streaming &amp; error handling</strong> · <code>K34</code></p>
+<p><strong>التعريف:</strong> بث الأحداث للمستخدم أول بأول، ومعالجة فشل الأدوات والموديل من غير ما الحلقة تقع.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-02</a></td><td>13:35 – 2:55:53</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-17.html">C02-17</a></td><td>فيديو ١٧</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-07.html">C04-07</a></td><td>03:00 – 03:10:58</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-21.html">C04-21</a></td><td>07:57:23 + 08:11:53</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-21.html">C04-21</a> — الستريمنج والـSubgraph (الموضع 07:57:23 + 08:11:53)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٤-٠٧ أول ظهور (stream events + أخطاء)، وكورس ٤-٢١ الأوسع (الأوضاع الأربعة للستريمنج في LangGraph).</p>
+<p><strong>قبلها:</strong> K28 create_agent والـharness</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٧</p>
+<h2 id="langgraph">LangGraph</h2>
+<h3 id="k35-graph-state">K35 — ليه graph + state</h3>
+<p><strong>LangGraph: why graphs</strong> · <code>K35</code></p>
+<p><strong>التعريف:</strong> لما التدفق بيبقى فيه فروع ودورات وحالة مشتركة، الـgraph بيبقى أوضح من سلسلة خطية.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-10</a></td><td>7:35:03 – 8:16:00</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-14.html">C04-14</a></td><td>05:24:28</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c04-15.html">C04-15</a></td><td>05:25:28 + 05:48:46</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c09-06.html">C09-06</a></td><td>3:52</td><td>منصة وكلاء MERN — VIRTUAL CODE</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-14.html">C04-14</a> — LangGraph: إيه هو وليه (الموضع 05:24:28)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٤-١٤/١٥ الأساس النظري والعملي (graph + state مشترك، والفرق عن شات بوت). كورس ٩-٠٦ بيوريه في منتج حقيقي (راوتر + ٦ وكلاء) بس من غير شرح للمفاهيم.</p>
+<p><strong>قبلها:</strong> K28 create_agent والـharness</p>
+<p><strong>بتفتح:</strong> K36 الحالة والـreducers والتوجيه الشرطي · K42 LangGraph في خدمة إنتاجية · K50 مقارنة الأطر</p>
+<p><strong>المرحلة:</strong> ٨</p>
+<h3 id="k36-reducers">K36 — الحالة والـreducers والتوجيه الشرطي</h3>
+<p><strong>State, reducers, conditional edges</strong> · <code>K36</code></p>
+<p><strong>التعريف:</strong> state بيمشي بين الـnodes، والـreducer بيحدد الدمج، والـconditional edge بيوجّه حسب القيمة.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-10</a></td><td>7:35:03 – 8:16:00</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-15.html">C04-15</a></td><td>05:25:28 + 05:48:46</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c09-07.html">C09-07</a></td><td>4:14</td><td>منصة وكلاء MERN — VIRTUAL CODE</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-15.html">C04-15</a> — أول graph: الحالة والتوجيه الشرطي (الموضع 05:25:28 + 05:48:46)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٤-١٥ الأوسع (nodes/edges/conditional edges/reducer). كورس ٩-٠٧ بيوري نفس الميكانيكا في كود إنتاجي (addNode + addConditionalEdges + router بيرجّع اسم الوكيل) — أنفع كتطبيق بعد النظرية.</p>
+<p><strong>قبلها:</strong> K35 ليه graph + state</p>
+<p><strong>بتفتح:</strong> K37 Tool calling وToolNode · K38 التنفيذ المتوازي · K39 الـCheckpointing وtime travel · K40 الـSubgraph · K41 الـSend API وmap-reduce · K42 LangGraph في خدمة إنتاجية · K46 Supervisor (تعدد وكلاء)</p>
+<p><strong>المرحلة:</strong> ٨</p>
+<h3 id="k37-tool-calling-toolnode">K37 — Tool calling وToolNode</h3>
+<p><strong>ToolNode</strong> · <code>K37</code></p>
+<p><strong>التعريف:</strong> ربط الأدوات بالموديل بـbind_tools وتنفيذها في node مخصصة، مع مسار رجوع للنتيجة.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c04-16.html">C04-16</a></td><td>06:11:52</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-16.html">C04-16</a> — Tool Calling وToolNode (الموضع 06:11:52)</p>
+<p><strong>الفرق بين التغطيات:</strong> موضوع واحد (كورس ٤-١٦): bind_tools، ToolNode، المسار الكامل، والأدوات اللي بتتحكم في المسار.</p>
+<p><strong>قبلها:</strong> K36 الحالة والـreducers والتوجيه الشرطي · K27 الأدوات (tools)</p>
+<p><strong>بتفتح:</strong> K44 ReAct · K55 مقاييس التقييم (DeepEval)</p>
+<p><strong>المرحلة:</strong> ٨</p>
+<h3 id="k38">K38 — التنفيذ المتوازي</h3>
+<p><strong>Parallel execution</strong> · <code>K38</code></p>
+<p><strong>التعريف:</strong> أكتر من فرع بيشتغل في نفس الوقت على نفس الحالة، والنتايج بتتجمّع.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c04-17.html">C04-17</a></td><td>06:32:28</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-24.html">C07-24</a></td><td>30:00 – 35:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-17.html">C04-17</a> — التنفيذ المتوازي (الموضع 06:32:28)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٤-١٧ قصير ومباشر (٤ دقايق). كورس ٧-٢٤ بيذكر المهام المتوازية كفكرة وأثرها على الزمن من غير تنفيذ.</p>
+<p><strong>قبلها:</strong> K36 الحالة والـreducers والتوجيه الشرطي</p>
+<p><strong>بتفتح:</strong> K41 الـSend API وmap-reduce</p>
+<p><strong>المرحلة:</strong> ٨</p>
+<h3 id="k39-checkpointing-time-travel">K39 — الـCheckpointing وtime travel</h3>
+<p><strong>Checkpointing &amp; time travel</strong> · <code>K39</code></p>
+<p><strong>التعريف:</strong> حفظ الحالة عند كل خطوة عشان تقدر ترجع، تستأنف، وتفحص تاريخ التنفيذ.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-08</a></td><td>6:55:55 – 7:22:32</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-18.html">C04-18</a></td><td>06:36:58 + 06:55:06</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c04-19.html">C04-19</a></td><td>07:21:37</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-20.html">C04-20</a></td><td>07:38:04</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-18.html">C04-18</a> — الذاكرة في LangGraph: checkpointer وstore (الموضع 06:36:58 + 06:55:06)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٤-١٨ (checkpointer + thread_id)، ٤-٢٠ (get_state / get_state_history / time travel)، و٤-١٩ (interrupt بينهم). كورس ٤-١١ نفس الفكرة بمخزن Postgres.</p>
+<p><strong>قبلها:</strong> K36 الحالة والـreducers والتوجيه الشرطي · K32 الذاكرة في أنظمة الوكلاء</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٨</p>
+<h3 id="k40-subgraph">K40 — الـSubgraph</h3>
+<p><strong>Subgraph</strong> · <code>K40</code></p>
+<p><strong>التعريف:</strong> graph جوه graph: تقسيم النظام لوحدات ليها حالتها، بتتوصّل بالنظام الكبير.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c04-21.html">C04-21</a></td><td>07:57:23 + 08:11:53</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-21.html">C04-21</a> — الستريمنج والـSubgraph (الموضع 07:57:23 + 08:11:53)</p>
+<p><strong>الفرق بين التغطيات:</strong> موضوع واحد (كورس ٤-٢١).</p>
+<p><strong>قبلها:</strong> K36 الحالة والـreducers والتوجيه الشرطي</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٨</p>
+<h3 id="k41-send-api-map-reduce">K41 — الـSend API وmap-reduce</h3>
+<p><strong>Send API / map-reduce</strong> · <code>K41</code></p>
+<p><strong>التعريف:</strong> توزيع ديناميكي: عدد العمال بيتحدد وقت التشغيل، والنتايج بتتجمّع — أساس map-reduce.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c04-22.html">C04-22</a></td><td>08:35:48</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-22.html">C04-22</a> — Send API والتوجيه الديناميكي (الموضع 08:35:48)</p>
+<p><strong>الفرق بين التغطيات:</strong> موضوع واحد (كورس ٤-٢٢): الفرق عن التوازي العادي، والتطبيق على وكيل بحث.</p>
+<p><strong>قبلها:</strong> K36 الحالة والـreducers والتوجيه الشرطي · K38 التنفيذ المتوازي</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٨</p>
+<h3 id="k42-langgraph">K42 — LangGraph في خدمة إنتاجية</h3>
+<p><strong>LangGraph in a real service</strong> · <code>K42</code></p>
+<p><strong>التعريف:</strong> graph جوه ميكروسيرفس: راوتر بيوزّع على وكلاء متخصصين، وموديل لكل وكيل، وحفظ في قاعدة بيانات.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c09-01.html">C09-01</a></td><td>00:00</td><td>منصة وكلاء MERN — VIRTUAL CODE</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c09-06.html">C09-06</a></td><td>3:52</td><td>منصة وكلاء MERN — VIRTUAL CODE</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c09-07.html">C09-07</a></td><td>4:14</td><td>منصة وكلاء MERN — VIRTUAL CODE</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c09-07.html">C09-07</a> — تنفيذ الـGraph والراوتر والموديلات (الموضع 4:14)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٩-٠٦/٠٧ هو الوحيد اللي بيوري ده (راوتر + ٦ وكلاء + موديل لكل وكيل + MongoDB). مش بديل عن كورس ٤ — ده التطبيق وده الشرح.</p>
+<p><strong>قبلها:</strong> K35 ليه graph + state · K36 الحالة والـreducers والتوجيه الشرطي</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ١١</p>
+<h2 id="page">أنماط الوكلاء</h2>
+<h3 id="k43">K43 — تشريح الوكيل</h3>
+<p><strong>Agent anatomy</strong> · <code>K43</code></p>
+<p><strong>التعريف:</strong> الوكيل = موديل + تعليمات + أدوات + ذاكرة (+ معرفة)، وبيشتغل في دورة هدف→قرار→فعل→تقييم.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-06</a></td><td>5:26:02 – 6:18:43</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-01.html">C02-01</a></td><td>فيديو ١</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-02.html">C02-02</a></td><td>فيديو ٢</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-11.html">C02-11</a></td><td>فيديو ١١</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-02.html">C03-02</a></td><td>00:04:32</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-03.html">C03-03</a></td><td>00:39:33</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-01.html">C04-01</a></td><td>00:00:00 – 00:02:30</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c06-12.html">C06-12</a></td><td>10:04 – 10:58</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-08.html">C07-08</a></td><td>09:40 – 12:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-05.html">C08-05</a></td><td>00:00 (فيديو ٢)</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-06.html">C08-06</a></td><td>00:02:45</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-07.html">C08-07</a></td><td>00:24 – 01:09</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-09.html">C10-09</a></td><td>00:00 (فيديو ٢)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-14.html">C10-14</a></td><td>2:49 (فيديو ٢)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-01.html">C04-01</a> — مقدمة الكورس وما هو Agentic AI (الموضع 00:00:00 – 00:02:30)</p>
+<p><strong>الفرق بين التغطيات:</strong> تلات تقسيمات لنفس الحاجة: كورس ٤-٠١ ٦ مكونات + دورة sense→reason→act→adapt + ٤ أنماط تصميم؛ كورس ٧-٠٨ موديل+أدوات+ذاكرة+تخطيط؛ كورس ١٠-٠٩ ٥ أجزاء (مخ، تعليمات، ذاكرة، معرفة، أدوات) بأنسب لغة للمبتدئ. مفيش تعارض — نفس الوكيل بتفكيك مختلف.</p>
+<p><strong>قبلها:</strong> K04 الـLLM كتوقّع للكلمة وحدوده</p>
+<p><strong>بتفتح:</strong> K49 CrewAI · K52 وكلاء Amazon Bedrock · K53 تحديات الأتمتة والمتصفح · K54 RSI والتقييم كسقف · K62 n8n وZapier والربط بين الأدوات · K63 منصات بناء الوكلاء · K64 العرض والتسعير على القيمة</p>
+<p><strong>المرحلة:</strong> ٤</p>
+<h3 id="k44-react">K44 — ReAct</h3>
+<p><strong>ReAct agent</strong> · <code>K44</code></p>
+<p><strong>التعريف:</strong> الموديل بيفكر (reason) وبينفّذ (act) بالتبادل لحد ما يوصل للجواب.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c04-24.html">C04-24</a></td><td>09:15:45 + 09:22:44</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-24.html">C04-24</a> — ReAct وPlanner-Executor (الموضع 09:15:45 + 09:22:44)</p>
+<p><strong>الفرق بين التغطيات:</strong> موضوع واحد (كورس ٤-٢٤) بكود، ومقارن بـPlanner-Executor في نفس الملف.</p>
+<p><strong>قبلها:</strong> K37 Tool calling وToolNode</p>
+<p><strong>بتفتح:</strong> K45 Planner-Executor · K46 Supervisor (تعدد وكلاء) · K47 Reflection وEvaluator-Optimizer</p>
+<p><strong>المرحلة:</strong> ٩</p>
+<h3 id="k45-planner-executor">K45 — Planner-Executor</h3>
+<p><strong>Planner-Executor</strong> · <code>K45</code></p>
+<p><strong>التعريف:</strong> وكيل بيحط خطة الأول، ووكيل (أو نفس الوكيل) بينفّذ خطواتها بالترتيب.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c04-24.html">C04-24</a></td><td>09:15:45 + 09:22:44</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-24.html">C07-24</a></td><td>30:00 – 35:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-24.html">C04-24</a> — ReAct وPlanner-Executor (الموضع 09:15:45 + 09:22:44)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٤-٢٤ هو التنفيذ (وكيل بحث). كورس ٧-٢٤ بيذكر &#x27;وكيل تخطيط&#x27; كمبدأ في فريق الوكلاء من غير كود.</p>
+<p><strong>قبلها:</strong> K44 ReAct</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٩</p>
+<h3 id="k46-supervisor">K46 — Supervisor (تعدد وكلاء)</h3>
+<p><strong>Supervisor multi-agent</strong> · <code>K46</code></p>
+<p><strong>التعريف:</strong> مشرف بيوزّع المهام على وكلاء متخصصين، ويقرر يكمل بأنهي وكيل لحد ما المهمة تخلص.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-11</a></td><td>8:16:00 – النهاية</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-08.html">C02-08</a></td><td>فيديو ٨</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-16.html">C03-16</a></td><td>09:28:12</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-25.html">C04-25</a></td><td>09:48:50</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-10.html">C07-10</a></td><td>13:40 – 16:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-24.html">C07-24</a></td><td>30:00 – 35:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-13.html">C10-13</a></td><td>2:04 (فيديو ٢)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-25.html">C04-25</a> — نظام دعم عملاء متعدد الوكلاء بمشرف (الموضع 09:48:50)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٤-٢٥ هو التنفيذ الكامل (supervisor + ٣ وكلاء + HITL للاسترجاع + جدول مقارنة مع classifier routing). كورس ٧-١٠ نظري (دعم عملاء وتطوير برمجيات)، وكورس ١٠-١٣ بيبني نفس الفكرة على Telegram (main + sub-agents).</p>
+<p><strong>قبلها:</strong> K36 الحالة والـreducers والتوجيه الشرطي · K44 ReAct</p>
+<p><strong>بتفتح:</strong> K48 Handoffs</p>
+<p><strong>المرحلة:</strong> ٩</p>
+<h3 id="k47-reflection-evaluator-optimizer">K47 — Reflection وEvaluator-Optimizer</h3>
+<p><strong>Reflection &amp; evaluator-optimizer</strong> · <code>K47</code></p>
+<p><strong>التعريف:</strong> المخرج بيتقيّم ويترجع يتصلّح في دورة، بدل ما يتسلّم من أول مرة.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c04-26.html">C04-26</a></td><td>10:24:37 + 10:52:11</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-13.html">C07-13</a></td><td>21:00 – 21:52</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-03.html">C08-03</a></td><td>08:55 – 11:38</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-26.html">C04-26</a> — Reflection وHandoffs (الموضع 10:24:37 + 10:52:11)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٤-٢٦ هو التنفيذ (reflection + evaluator-optimizer). كورس ٨-٠٣ بيدي الأساس اللي بيبرّره (ليه التقييم سقف للتحسين الذاتي)، وكورس ٧-١٣ بيذكره كسؤال مقابلة.</p>
+<p><strong>قبلها:</strong> K44 ReAct</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٩</p>
+<h3 id="k48-handoffs">K48 — Handoffs</h3>
+<p><strong>Agent handoffs</strong> · <code>K48</code></p>
+<p><strong>التعريف:</strong> تسليم المهمة من وكيل لوكيل تاني مع السياق اللي محتاجه.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c04-26.html">C04-26</a></td><td>10:24:37 + 10:52:11</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-26.html">C04-26</a> — Reflection وHandoffs (الموضع 10:24:37 + 10:52:11)</p>
+<p><strong>الفرق بين التغطيات:</strong> موضوع واحد (كورس ٤-٢٦) — تسليم المهمة بين الوكلاء.</p>
+<p><strong>قبلها:</strong> K46 Supervisor (تعدد وكلاء)</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٩</p>
+<h3 id="k49-crewai">K49 — CrewAI</h3>
+<p><strong>CrewAI</strong> · <code>K49</code></p>
+<p><strong>التعريف:</strong> فريق وكلاء بأدوار وأهداف، ومهام بمخرجات متوقعة، وprocess تسلسلي أو هراركي بمدير.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c06-11.html">C06-11</a></td><td>8:23 – 10:04</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-10.html">C07-10</a></td><td>13:40 – 16:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-24.html">C07-24</a></td><td>30:00 – 35:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c06-11.html">C06-11</a> — CrewAI: فريق وكلاء (الموضع 8:23 – 10:04)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٦-١١ أوسع بفارق (٣ ديمو كاملة، process تسلسلي وهراركي، أدوات مخصصة). كورس ٧-١٠ مثال ٣ وكلاء مختصر، وكورس ٧-٢٤ بيذكره كمثال فريق.</p>
+<p><strong>قبلها:</strong> K43 تشريح الوكيل</p>
+<p><strong>بتفتح:</strong> K50 مقارنة الأطر</p>
+<p><strong>المرحلة:</strong> ٩</p>
+<h3 id="k50">K50 — مقارنة الأطر</h3>
+<p><strong>Framework comparison</strong> · <code>K50</code></p>
+<p><strong>التعريف:</strong> مفيش إطار أفضل: LangChain للتعلّم، AutoGen لتعدد الوكلاء، CrewAI لسير عمل الأعمال.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c06-11.html">C06-11</a></td><td>8:23 – 10:04</td><td>هندسة الـAI من الصفر — Tech With Mala</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-10.html">C07-10</a></td><td>13:40 – 16:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c07-10.html">C07-10</a> — الأطر وMCP والأنظمة متعددة الوكلاء (الموضع 13:40 – 16:20)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٧-١٠ هو الوحيد اللي بيعمل مقارنة صريحة (LangChain/AutoGen/CrewAI/AutoGPT). كورس ٦-١١ بيذكر نفس التلاتة كخيارات من غير مقارنة.</p>
+<p><strong>قبلها:</strong> K49 CrewAI · K35 ليه graph + state</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٩</p>
+<h3 id="k51-mcp">K51 — MCP</h3>
+<p><strong>Model Context Protocol</strong> · <code>K51</code></p>
+<p><strong>التعريف:</strong> معيار واحد لتوصيل الوكيل بأدوات ومصادر خارجية بدل تكامل منفصل لكل واحد.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-06</a></td><td>5:26:02 – 6:18:43</td><td>AI Engineering كامل — neonlearn</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-13.html">C03-13</a></td><td>07:02:07</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-13.html">C04-13</a></td><td>05:04:45</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-10.html">C07-10</a></td><td>13:40 – 16:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-13.html">C04-13</a> — MCP (الموضع 05:04:45)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٤-١٣ هو العملي (adapter، list_tools، تلات transports، ومثال سيرفر توثيق). كورس ٧-١٠ نظري وتشبيهات، وكورس ٧-٠٩ بيوريه كأداة بتطلب صلاحية صريحة.</p>
+<p><strong>قبلها:</strong> K27 الأدوات (tools)</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٩</p>
+<h3 id="k52-amazon-bedrock">K52 — وكلاء Amazon Bedrock</h3>
+<p><strong>Bedrock agents</strong> · <code>K52</code></p>
+<p><strong>التعريف:</strong> بناء وكيل مُدار على السحابة: instructions، action groups، knowledge base، وalias منشور.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c07-08.html">C07-08</a></td><td>09:40 – 12:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c07-08.html">C07-08</a> — مفاهيم الـagentic AI ووكلاء Bedrock (الموضع 09:40 – 12:20)</p>
+<p><strong>الفرق بين التغطيات:</strong> موضوع واحد (كورس ٧-٠٨): مفيش كورس تاني في المجموعة بيغطي منصة سحابية مُدارة للوكلاء.</p>
+<p><strong>قبلها:</strong> K43 تشريح الوكيل · K27 الأدوات (tools)</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٩</p>
+<h3 id="k53">K53 — تحديات الأتمتة والمتصفح</h3>
+<p><strong>Automation &amp; browser challenges</strong> · <code>K53</code></p>
+<p><strong>التعريف:</strong> الوكيل في العالم الحقيقي بيتعثر في حاجتين: يفضل فاكر هدفه، والويب بيتغير تحته.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c07-09.html">C07-09</a></td><td>12:20 – 13:40</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-12.html">C07-12</a></td><td>18:20 – 21:00</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c07-09.html">C07-09</a> — تحديات الأتمتة وأدوات المتصفح (الموضع 12:20 – 13:40)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٧-٠٩ (فقدان الهدف + تغيّر الويب). كورس ٧-١٢ بيوري أتمتة n8n/Zapier اللي بتتفادى جزء من المشكلة بخطوات ثابتة.</p>
+<p><strong>قبلها:</strong> K43 تشريح الوكيل</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ٩</p>
+<h2 id="page">تقييم ومراقبة</h2>
+<h3 id="k54-rsi">K54 — RSI والتقييم كسقف</h3>
+<p><strong>Recursive self-improvement &amp; evals</strong> · <code>K54</code></p>
+<p><strong>التعريف:</strong> التحسين الذاتي ليه أربع قنوات (ذاكرة، مهارات، كود، موديل)، والتقييم هو السقف اللي بيمنعهم من الانفلات.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c08-01.html">C08-01</a></td><td>00:00 (فيديو ١)</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c08-02.html">C08-02</a></td><td>01:46 – 08:55</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-03.html">C08-03</a></td><td>08:55 – 11:38</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-04.html">C08-04</a></td><td>11:38 – النهاية</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-10.html">C08-10</a></td><td>02:24 – النهاية</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c08-01.html">C08-01</a> — RSI والتلات أسئلة (الموضع 00:00 (فيديو ١))</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٨ هو الوحيد (٠١–٠٤): أربع قنوات، أربع حالات فشل، تلات معايير، وأربع مجالات. مهم: ده رأي مؤسس منتج، مش ورقة بحثية — وهو بيقول كده بنفسه.</p>
+<p><strong>قبلها:</strong> K43 تشريح الوكيل</p>
+<p><strong>بتفتح:</strong> K55 مقاييس التقييم (DeepEval)</p>
+<p><strong>المرحلة:</strong> ١٠</p>
+<h3 id="k55-deepeval">K55 — مقاييس التقييم (DeepEval)</h3>
+<p><strong>Agent evaluation metrics</strong> · <code>K55</code></p>
+<p><strong>التعريف:</strong> سبعة مقاييس في عائلتين: إتمام المهمة وجودة الخطة، وصحة الأدوات والمدخلات والإجابة.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c02-15.html">C02-15</a></td><td>فيديو ١٥</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-11.html">C07-11</a></td><td>16:20 – 18:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-05.html">C08-05</a></td><td>00:00 (فيديو ٢)</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-06.html">C08-06</a></td><td>00:02:45</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-08.html">C08-08</a></td><td>01:09 – 01:24</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-09.html">C08-09</a></td><td>01:24 – 02:36</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c08-10.html">C08-10</a></td><td>02:24 – النهاية</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c08-09.html">C08-09</a> — المقاييس السبعة (الموضع 01:24 – 02:36)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٨-٠٩ هو المرجع (٧ مقاييس بأسمائها). كورس ٨-٠٨ بيبني البيانات (٨ سيناريوهات)، و٨-١٠ بيجمّع ويستنتج قرارات. كورس ٧-١١ بيدي مقاييس استرجاع (precision/recall) — مكمّل مش مكرر.</p>
+<p><strong>قبلها:</strong> K54 RSI والتقييم كسقف · K37 Tool calling وToolNode</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ١٠</p>
+<h3 id="k56">K56 — المراقبة والتتبع</h3>
+<p><strong>Monitoring &amp; tracing</strong> · <code>K56</code></p>
+<p><strong>التعريف:</strong> تسجيل كل خطوة (موديل، أداة، مدخل، مخرج) عشان تعرف ليه الوكيل عمل اللي عمله.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c04-27.html">C04-27</a></td><td>11:02:23 + 11:22:46</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-08.html">C07-08</a></td><td>09:40 – 12:20</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-03.html">C08-03</a></td><td>08:55 – 11:38</td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-27.html">C04-27</a> — التنفيذ الآمن والمراقبة بـLangSmith (الموضع 11:02:23 + 11:22:46)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٤-٢٧ أوسع (LangSmith: tracing لكل خطوة، والفرق بين المراقبة والتقييم). كورس ٧-٠٨ بيوري trace في Bedrock، وكورس ٨-٠٣ بيسأل &#x27;إيه اللي الـharness بيعمله فعلًا&#x27;.</p>
+<p><strong>قبلها:</strong> K28 create_agent والـharness</p>
+<p><strong>بتفتح:</strong> K57 التنفيذ الآمن في البرودكشن</p>
+<p><strong>المرحلة:</strong> ١٠</p>
+<h3 id="k57">K57 — التنفيذ الآمن في البرودكشن</h3>
+<p><strong>Safe production execution</strong> · <code>K57</code></p>
+<p><strong>التعريف:</strong> الأمان بنية مش prompt: منع الفعل الحسّاس قبل ما يحصل، ومراقبة كل خطوة، وصلاحيات ضيقة.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c02-17.html">C02-17</a></td><td>فيديو ١٧</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-18.html">C03-18</a></td><td>10:59:09 + 11:54:07</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-27.html">C04-27</a></td><td>11:02:23 + 11:22:46</td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c04-27.html">C04-27</a> — التنفيذ الآمن والمراقبة بـLangSmith (الموضع 11:02:23 + 11:22:46)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٤-٢٧ هو اللي بيربط الأمان بالمراقبة. كورس ٤-١٠ بيدي الأدوات، وكورس ٩ (نقدي) بيوري غلطة أمنية حقيقية (gateway بيمرر x-user-id من غير توقيع).</p>
+<p><strong>قبلها:</strong> K30 الـGuardrails · K31 Human-in-the-loop · K56 المراقبة والتتبع</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ١٠</p>
+<h2 id="page">هندسة ومنتج</h2>
+<h3 id="k58">K58 — من السكربت للنشر</h3>
+<p><strong>FastAPI &amp; deployment</strong> · <code>K58</code></p>
+<p><strong>التعريف:</strong> الموديل في سكربت مش منتج؛ لما تحطه ورا API وتنشره في صورة، يبقى خدمة.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c07-12.html">C07-12</a></td><td>18:20 – 21:00</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-22.html">C07-22</a></td><td>22:00 – 25:00 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-25.html">C07-25</a></td><td>35:00 – 42:52 (فيديو ٢)</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c07-22.html">C07-22</a> — LLM APIs وFastAPI (الموضع 22:00 – 25:00 (فيديو ٢))</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٧-٢٢ (FastAPI + معاملات الموديل)، كورس ٧-٢٥ (Docker + مراجعة)، كورس ٧-١٢ (FastAPI جوه مشاريع). مفيش كورس تاني بيغطي النشر.</p>
+<p><strong>قبلها:</strong> K06 Python للـAI</p>
+<p><strong>بتفتح:</strong> K59 الميكروسيرفس والـGateway</p>
+<p><strong>المرحلة:</strong> ١١</p>
+<h3 id="k59-gateway">K59 — الميكروسيرفس والـGateway</h3>
+<p><strong>Microservices &amp; gateway</strong> · <code>K59</code></p>
+<p><strong>التعريف:</strong> خدمات منفصلة ورا بوابة واحدة بتوجّه الطلبات وتتحقق من الهوية قبل ما توصل.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c09-01.html">C09-01</a></td><td>00:00</td><td>منصة وكلاء MERN — VIRTUAL CODE</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c09-02.html">C09-02</a></td><td>16:29</td><td>منصة وكلاء MERN — VIRTUAL CODE</td><td><strong>النسخة الأكمل</strong></td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c09-02.html">C09-02</a> — الهيكل والميكروسيرفس والـGateway (الموضع 16:29)</p>
+<p><strong>الفرق بين التغطيات:</strong> موضوع واحد (كورس ٩-٠١/٠٢): monorepo، ست خدمات، gateway، والهيدر اللي بيمشي بينهم.</p>
+<p><strong>قبلها:</strong> K58 من السكربت للنشر</p>
+<p><strong>بتفتح:</strong> K60 المصادقة والسيشن · K61 الشات والواجهة</p>
+<p><strong>المرحلة:</strong> ١١</p>
+<h3 id="k60">K60 — المصادقة والسيشن</h3>
+<p><strong>Auth &amp; sessions</strong> · <code>K60</code></p>
+<p><strong>التعريف:</strong> تسجيل بجوجل، تحقق من التوكن في الباك إند، وسيشن في Redis مربوطة بكوكي httpOnly.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c09-03.html">C09-03</a></td><td>32:58</td><td>منصة وكلاء MERN — VIRTUAL CODE</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c09-04.html">C09-04</a></td><td>1:46</td><td>منصة وكلاء MERN — VIRTUAL CODE</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c09-03.html">C09-03</a> — تسجيل الدخول بجوجل والسيشن (الموضع 32:58)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٩-٠٣ (Google/Firebase + session cookie ٧ أيام) و٩-٠٤ (السيشن في Redis + middleware). موضوع واحد على جزئين.</p>
+<p><strong>قبلها:</strong> K59 الميكروسيرفس والـGateway</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ١١</p>
+<h3 id="k61">K61 — الشات والواجهة</h3>
+<p><strong>Chat UI &amp; state</strong> · <code>K61</code></p>
+<p><strong>التعريف:</strong> واجهة محادثة بحالة مركزية (Redux)، رسائل من الـAPI، وعرض ماركداون وكود.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c09-05.html">C09-05</a></td><td>2:36</td><td>منصة وكلاء MERN — VIRTUAL CODE</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c09-08.html">C09-08</a></td><td>5:16</td><td>منصة وكلاء MERN — VIRTUAL CODE</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c09-09.html">C09-09</a></td><td>6:53</td><td>منصة وكلاء MERN — VIRTUAL CODE</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c09-10.html">C09-10</a></td><td>8:48</td><td>منصة وكلاء MERN — VIRTUAL CODE</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c09-05.html">C09-05</a> — خدمة الشات وRedux Toolkit (الموضع 2:36)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٩-٠٥/٠٨/٠٩/١٠ — خدمة الشات، Redux، الرسائل، العنوان التلقائي، وعرض الماركداون. مفيش تغطية تانية للواجهة في المجموعة.</p>
+<p><strong>قبلها:</strong> K59 الميكروسيرفس والـGateway</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ١١</p>
+<h3 id="k62-n8n-zapier">K62 — n8n وZapier والربط بين الأدوات</h3>
+<p><strong>No-code automation</strong> · <code>K62</code></p>
+<p><strong>التعريف:</strong> ربط نموذج أو فورم أو أداة بغير كود: trigger → خطوات → فعل في نظام تاني.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c02-11.html">C02-11</a></td><td>فيديو ١١</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-12.html">C02-12</a></td><td>فيديو ١٢</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-13.html">C02-13</a></td><td>فيديو ١٣</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-14.html">C02-14</a></td><td>فيديو ١٤</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-16.html">C02-16</a></td><td>فيديو ١٦</td><td>AI Agents من الصفر — سارة غانم</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-05.html">C03-05</a></td><td>01:21:38</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-06.html">C03-06</a></td><td>02:03:36 + 02:21:32</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-11.html">C03-11</a></td><td>05:07:10 + 05:18:05</td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-12.html">C07-12</a></td><td>18:20 – 21:00</td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c10-06.html">C10-06</a></td><td>3:58 (فيديو ١)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-12.html">C10-12</a></td><td>1:33 (فيديو ٢)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-13.html">C10-13</a></td><td>2:04 (فيديو ٢)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-14.html">C10-14</a></td><td>2:49 (فيديو ٢)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c07-12.html">C07-12</a> — مشاريع: RAG وn8n/Zapier وFastAPI (الموضع 18:20 – 21:00)</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ٧-١٢ (أتمتة بلا كود)، كورس ١٠-١٢ (Typeform→n8n→Retell)، كورس ١٠-١٣ (Telegram + n8n)، وكورس ١٠-٠٦ (11Labs + Make + GoHighLevel).</p>
+<p><strong>قبلها:</strong> K43 تشريح الوكيل</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ١١</p>
+<h3 id="k63">K63 — منصات بناء الوكلاء</h3>
+<p><strong>Agent platforms (Voiceflow/Retell/11Labs)</strong> · <code>K63</code></p>
+<p><strong>التعريف:</strong> بناء وكيل شات أو فويس على منصة جاهزة: prompt، معرفة، أدوات، رقم تليفون، وتجربة حقيقية.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c10-03.html">C10-03</a></td><td>46:00 (فيديو ١)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-06.html">C10-06</a></td><td>3:58 (فيديو ١)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-10.html">C10-10</a></td><td>30:00 (فيديو ٢)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-11.html">C10-11</a></td><td>59:00 (فيديو ٢)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c10-12.html">C10-12</a></td><td>1:33 (فيديو ٢)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c10-11.html">C10-11</a> — Voice Agent لمكتب محامين (Retell) (الموضع 59:00 (فيديو ٢))</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ١٠-١١ أوسع بناء voice agent (Retell: دالتين، knowledge base من PDF، رقم حقيقي، ومشاكل حقيقية). كورس ١٠-١٠ (Voiceflow chat agent)، ١٠-٠٣ (ديمو 11Labs)، ١٠-٠٦ (11Labs كامل).</p>
+<p><strong>قبلها:</strong> K43 تشريح الوكيل · K13 هندسة البرومبت · K30 الـGuardrails</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ١١</p>
+<h2 id="page">بيع</h2>
+<h3 id="k64">K64 — العرض والتسعير على القيمة</h3>
+<p><strong>Offer &amp; value pricing</strong> · <code>K64</code></p>
+<p><strong>التعريف:</strong> تبيع نتيجة مش dashboard: عرض بمكونات واضحة، وسعر على القيمة اللي بتوفرها مش على ساعاتك.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c10-04.html">C10-04</a></td><td>1:42 (فيديو ١)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-07.html">C10-07</a></td><td>5:57 (فيديو ١)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-15.html">C10-15</a></td><td>3:26 (فيديو ٢)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c10-16.html">C10-16</a></td><td>00:00 (فيديو ٣)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-17.html">C10-17</a></td><td>24:00 (فيديو ٣)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-18.html">C10-18</a></td><td>57:00 (فيديو ٣)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-19.html">C10-19</a></td><td>1:25 (فيديو ٣)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-23.html">C10-23</a></td><td>3:32 (فيديو ٣)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c10-15.html">C10-15</a> — بيع الأنظمة والتسعير على القيمة (الموضع 3:26 (فيديو ٢))</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ١٠-١٥ هو الأنضف (٥ أنظمة تبيعها كنتيجة + تسعير على القيمة + مكالمة ٤ أجزاء). كورس ١٠-٠٧ و١٨ و١٩ و١٧ بيدّوا نفس المبدأ من زوايا مختلفة (نيش، ٨ مكونات العرض، خطة ٧ أيام، الاحتفاظ).</p>
+<p><strong>قبلها:</strong> K43 تشريح الوكيل</p>
+<p><strong>بتفتح:</strong> K65 جلب العملاء</p>
+<p><strong>المرحلة:</strong> ١٢</p>
+<h3 id="k65">K65 — جلب العملاء</h3>
+<p><strong>Client acquisition</strong> · <code>K65</code></p>
+<p><strong>التعريف:</strong> الوصول لناس صح برسالة صح: DM، إيميل بارد، Upwork، محتوى، وقنوات بأرقام متوقعة.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c10-01.html">C10-01</a></td><td>00:00 (فيديو ١)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-02.html">C10-02</a></td><td>05:00 (فيديو ١)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c10-03.html">C10-03</a></td><td>46:00 (فيديو ١)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-04.html">C10-04</a></td><td>1:42 (فيديو ١)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-05.html">C10-05</a></td><td>3:24 (فيديو ١)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-07.html">C10-07</a></td><td>5:57 (فيديو ١)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-08.html">C10-08</a></td><td>6:28 (فيديو ١)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-20.html">C10-20</a></td><td>2:00 (فيديو ٣)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-22.html">C10-22</a></td><td>3:11 (فيديو ٣)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c10-02.html">C10-02</a> — أول عميل والـDM (الموضع 05:00 (فيديو ١))</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ١٠-٠٢ هو الأدق (رسالة DM حقيقية وردود حقيقية). كورس ١٠-٠٥ (Upwork/إيميل بارد)، ١٠-٢٠ (٦ قنوات بأرقام)، ١٠-٢٢ (محتوى)، ١٠-٠١ (تصحيح التوقعات)، ١٠-٠٤ (مكالمة مسجّلة).</p>
+<p><strong>قبلها:</strong> K64 العرض والتسعير على القيمة</p>
+<p><strong>بتفتح:</strong> K66 التشغيل والتوسع وحسابات البيزنس</p>
+<p><strong>المرحلة:</strong> ١٢</p>
+<h3 id="k66">K66 — التشغيل والتوسع وحسابات البيزنس</h3>
+<p><strong>Operations &amp; unit economics</strong> · <code>K66</code></p>
+<p><strong>التعريف:</strong> من أول عميل لبيزنس بيكرر نفسه: منتجة الخدمة، أرقام واضحة، وتشغيل بعد التسليم.</p>
+<p><strong>فين بيتغطى:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الموضع في الفيديو</th><th>الكورس</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../topics/c10-08.html">C10-08</a></td><td>6:28 (فيديو ١)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-16.html">C10-16</a></td><td>00:00 (فيديو ٣)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-17.html">C10-17</a></td><td>24:00 (فيديو ٣)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-21.html">C10-21</a></td><td>2:29 (فيديو ٣)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c10-23.html">C10-23</a></td><td>3:32 (فيديو ٣)</td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<p><strong>النسخة الأكمل:</strong> <a href="../topics/c10-21.html">C10-21</a> — المنتجة: ١٢ مرحلة (الموضع 2:29 (فيديو ٣))</p>
+<p><strong>الفرق بين التغطيات:</strong> كورس ١٠-٢١ (المنتجة ١٢ مرحلة) و١٠-١٦ (حسبة ٣×١٠ آلاف) و١٠-٢٣ (تجميع الخطة) و١٠-٠٨ (تشغيل وأرقام حقيقية).</p>
+<p><strong>قبلها:</strong> K65 جلب العملاء</p>
+<p><strong>بتفتح:</strong> مفيش</p>
+<p><strong>المرحلة:</strong> ١٢</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

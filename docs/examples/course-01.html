@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أمثلة كورس ١ — AI Engineering (neonlearn) — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="ai-engineering-neonlearn">أمثلة كورس ١ — AI Engineering (neonlearn)</h1>
+<p>أمثلة عملية من صلب <a href="../courses/c01.html">كورس ١</a>: الكورس ده شرحه كله في README واحد متقسم «كواكب»، فكل مثال مربوط بالكوكب بتاعه هناك. كل مثال ملف بايثون واحد بيشتغل <strong>من غير مفتاح API ومن غير أي مكتبة خارجية</strong> (stdlib بس) في وضع ديمو بمحاكاة مقروءة، وبيطبع مخرجاته وبيشرح الفكرة اللي بيطبقها.</p>
+<p>من إعداد أحمد عبدالله.</p>
+<h2 id="page">الأمثلة</h2>
+<div class="table-wrap"><table><thead><tr><th>المثال</th><th>الفكرة من الكورس</th><th>الشرح في الكورس</th><th>أمر التشغيل</th></tr></thead><tbody><tr><td><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/examples/course-01/01_embeddings_cosine.py">01_embeddings_cosine.py</a></td><td>الـ embeddings والبحث الدلالي بـ cosine similarity: النص ڤيكتور، والمعنى مسافة (الكوكب ٣)</td><td><a href="../courses/c01.html">README الكورس — الكوكب ٣: الـ Embeddings والبحث الدلالي</a></td><td><code>python examples/course-01/01_embeddings_cosine.py</code></td></tr><tr><td><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/examples/course-01/02_rag_pipeline.py">02_rag_pipeline.py</a></td><td>خط RAG كامل: تقطيع بـ overlap، ڤيكتورز بـ IDs ثابتة ضد التكرار، استرجاع top-k، prompt بالسياق، و«مش موجودة» لما مفيش قرب كفاية (الكوكب ٤)</td><td><a href="../courses/c01.html">README الكورس — الكوكب ٤: RAG</a></td><td><code>python examples/course-01/02_rag_pipeline.py</code></td></tr><tr><td><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/examples/course-01/03_tokens_temperature_cost.py">03_tokens_temperature_cost.py</a></td><td>التوكنز وعدّ الدخل والخرج منفصلين، حساب التكلفة، وtemperature وتوزيع احتمالات التوكن الجاي (الكوكب ١)</td><td><a href="../courses/c01.html">README الكورس — الكوكب ١: الشات بوت من الصفر</a></td><td><code>python examples/course-01/03_tokens_temperature_cost.py</code></td></tr></tbody></table></div>
+<h2 id="page">إزاي تشغّل؟</h2>
+<p>من <strong>جذر الريبو</strong>:</p>
+<pre dir="ltr"><code class="language-bash">python examples/course-01/01_embeddings_cosine.py
+python examples/course-01/02_rag_pipeline.py
+python examples/course-01/03_tokens_temperature_cost.py</code></pre>
+<p>مفيش تثبيت ولا مفاتيح: الأمثلة بتحاكي الموديل (MiniLM للـ embeddings، والموديل اللغوي للتوليد) بكود stdlib مقروء، فاللي بتشوفه هو هيكل الفكرة وخطواتها بالظبط، والأرقام محسوبة فعليًا من الكود. الفرق عن الحقيقي مكتوب في كل ملف: المحاكاة بتطابق الكلمات مش المعنى العميق، وأسعار التوكنز افتراضية للتوضيح — راجع صفحة أسعار المزوّد الحالية قبل أي حساب حقيقي.</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

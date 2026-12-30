@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrewAI vs Supervisor يدوي — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="crewai-vs-supervisor">CrewAI vs Supervisor يدوي</h1>
+<p><em>من إعداد أحمد عبدالله</em></p>
+<p><strong>القرار في سطر:</strong> لو الشغل فريق بأدوار واضحة ومهام متسلسلة أو مدير بيوزّع، وسرعة الإنجاز أهم من التحكم الدقيق، CrewAI بيجهّز لك الهيكل. لو منطق التوجيه نفسه هو قلب المنتج، أو محتاج حالة وفحص واستئناف، اكتب Supervisor بنفسك (غالبًا على LangGraph).</p>
+<h2 id="page">جدول المقارنة</h2>
+<div class="table-wrap"><table><thead><tr><th>وجه المقارنة</th><th>CrewAI</th><th>Supervisor يدوي</th></tr></thead><tbody><tr><td>نموذج الشغل</td><td>وكلاء بأدوار وأهداف، ومهام بمخرجات متوقعة، وprocess تسلسلي أو هرمي بمدير</td><td>مشرف إنت كاتبه: بيقرر مين يشتغل، إمتى، وبأنهي مدخلات</td></tr><tr><td>سرعة البداية</td><td>عالية: تعريف أدوار ومهام وتشغيل</td><td>أبطأ: تصميم حالة وتوجيه وشروط إنهاء بنفسك</td></tr><tr><td>التحكم في التوجيه</td><td>داخل حدود الـprocess الجاهز</td><td>كامل: قواعد حتمية، فروع، إعادة محاولة، موافقة بشرية</td></tr><tr><td>إدارة الحالة</td><td>سياق بيتنقل بين المهام بشكل الإطار</td><td>state صريح تقدر تفحصه وتحفظه وتستأنف منه</td></tr><tr><td>قابلية الفحص</td><td>سجلات الإطار</td><td>كل قرار توجيه في كودك وتقدر تختبره لوحده</td></tr><tr><td>التكلفة الخفية</td><td>نداءات موديل إضافية من المدير والتنسيق ممكن ما تبانش من الأول</td><td>تكلفة واضحة لأن كل نداء إنت كاتبه</td></tr><tr><td>منحنى التعلم</td><td>مفاهيم الإطار نفسه</td><td>مفاهيم graph وحالة، لكنها تنفعك في أي نظام بعد كده</td></tr><tr><td>أنسب لـ</td><td>تقارير وأبحاث ومحتوى بفريق أدوار، نماذج أولية سريعة</td><td>منتج إنتاجي، دعم عملاء بتوجيه حساس، منطق عمل خاص</td></tr></tbody></table></div>
+<h2 id="crewai">إمتى تختار CrewAI</h2>
+<ul>
+<li>المهمة بتتفكك طبيعيًا لأدوار (باحث، كاتب، مراجع) ومهام بمخرجات واضحة.</li>
+<li>عايز نموذج شغال بسرعة تتحقق بيه من الفكرة قبل استثمار أكبر.</li>
+<li>التوجيه بسيط: تسلسل ثابت أو مدير بيوزّع وخلاص.</li>
+</ul>
+<h2 id="supervisor">إمتى تختار Supervisor يدوي</h2>
+<ul>
+<li>قرار «مين يشتغل دلوقتي» مبني على قواعد عمل أو حالة معقدة، مش تقدير موديل.</li>
+<li>محتاج checkpointing وموافقة بشرية وفحص تاريخ التنفيذ.</li>
+<li>عايز تختبر منطق التوجيه لوحده وتتحكم في تكلفة كل نداء.</li>
+</ul>
+<h2 id="page">أخطاء شائعة</h2>
+<ul>
+<li><strong>أدوار كتير من غير حاجة:</strong> كل وكيل إضافي نداءات وتكلفة ووقت؛ ابدأ بأقل عدد بيخلّص الشغل.</li>
+<li><strong>مخرجات متوقعة غامضة لكل مهمة:</strong> لو «المخرج المتوقع» مش محدد الشكل، المهمة اللي بعدها بتستلم كلام ما ينفعش يتبني عليه.</li>
+<li><strong>كتابة Supervisor يدوي لشغل تسلسلي بسيط:</strong> بتعيد اختراع هيكل جاهز من غير مكسب.</li>
+<li><strong>ترك شرط الإنهاء لتقدير الموديل:</strong> في الحالتين، حدد سقف خطوات/نداءات عشان الحلقة ما تلفش وتاكل ميزانية.</li>
+</ul>
+<h2 id="page">اقرا أكتر</h2>
+<ul>
+<li>مواضيع الكورسات: <a href="../topics/c06-11.html">CrewAI: فريق وكلاء</a> · <a href="../topics/c04-25.html">نظام دعم عملاء متعدد الوكلاء بمشرف</a> · <a href="../topics/c07-10.html">الأطر وMCP والأنظمة متعددة الوكلاء</a> · <a href="../topics/c03-16.html">أنظمة متعددة الوكلاء</a></li>
+<li>المفاهيم: <a href="../knowledge-map/concepts.html#k49--crewai">K49 — CrewAI</a> · <a href="../knowledge-map/concepts.html#k46--supervisor-تعدد-وكلاء">K46 — Supervisor (تعدد وكلاء)</a> · <a href="../knowledge-map/concepts.html#k50--مقارنة-الأطر">K50 — مقارنة الأطر</a></li>
+<li>المحاور: <a href="../topics/03-وكلاء-متعددين.html">وكلاء متعددين</a></li>
+</ul>
+<hr>
+<p><em>من إعداد أحمد عبدالله — <a href="../comparisons/index.html">كل المقارنات</a></em></p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

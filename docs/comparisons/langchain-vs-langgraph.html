@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LangChain vs LangGraph — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="langchain-vs-langgraph">LangChain vs LangGraph</h1>
+<p><em>من إعداد أحمد عبدالله</em></p>
+<p><strong>القرار في سطر:</strong> لو التدفق خط مستقيم (مدخل → خطوات → مخرج) ابدأ بـLangChain، ولو فيه فروع ودورات وحالة مشتركة وانتظار موافقة بشرية، روح لـLangGraph. الاتنين مش بديلين متنافسين: LangGraph مبني فوق منظومة LangChain وبيستخدم أدواتها وموديلاتها.</p>
+<h2 id="page">جدول المقارنة</h2>
+<div class="table-wrap"><table><thead><tr><th>وجه المقارنة</th><th>LangChain</th><th>LangGraph</th></tr></thead><tbody><tr><td>الفكرة الأساسية</td><td>سلاسل (chains) ومكونات جاهزة: قوالب، أدوات، ذاكرة، استرجاع</td><td>graph من عقد (nodes) وحواف (edges) وحالة (state) مشتركة بتمشي بينهم</td></tr><tr><td>شكل التدفق</td><td>خطي غالبًا: مخرج خطوة هو مدخل اللي بعدها (LCEL بـ`\</td><td>`)</td><td>فروع شرطية ودورات ورجوع لخطوة سابقة</td></tr><tr><td>إدارة الحالة</td><td>ذاكرة محادثة باستراتيجيات (buffer / window / summary)</td><td>state صريح بـreducers بتحدد إزاي القيم تتدمج</td></tr><tr><td>التحكم في التنفيذ</td><td>الحلقة جاهزة في <code>create_agent</code>، تعديلها محدود</td><td>إنت اللي بترسم الحلقة: مين يشتغل إمتى وليه</td></tr><tr><td>الإيقاف والاستئناف</td><td>مش صميم التصميم</td><td>checkpointing عند كل خطوة: إيقاف لموافقة بشرية واستئناف من نفس النقطة، وفحص تاريخ التنفيذ (time travel)</td></tr><tr><td>التنفيذ المتوازي</td><td>محدود بطبيعة السلسلة</td><td>فروع متوازية على نفس الحالة، وتوزيع ديناميكي بـSend API</td></tr><tr><td>سرعة البداية</td><td>أسرع: مكونات جاهزة وكود أقل</td><td>أبطأ في الأول: لازم تصمّم الحالة والعقد والتوجيه</td></tr><tr><td>قابلية الفحص</td><td>تتبّع السلسلة خطوة خطوة</td><td>كل انتقال بين عقد مسجّل في الحالة، فالفحص أدق</td></tr><tr><td>أنسب لـ</td><td>RAG بسيط، شات بوت، وكيل بأدوات من غير منطق توجيه معقد</td><td>وكلاء بفروع قرار، موافقات بشرية، أنظمة متعددة الوكلاء بمشرف</td></tr></tbody></table></div>
+<h2 id="langchain">إمتى تختار LangChain</h2>
+<ul>
+<li>لسه بتتعلم أو بتعمل نموذج أولي سريع وعايز نتيجة النهاردة.</li>
+<li>التدفق معروف ومستقيم: استرجاع → قالب → إجابة، أو وكيل بينادي أدوات ويرجع.</li>
+<li>محتاج تبدّل الموديل أو مزوّد الأدوات من غير ما تعيد كتابة التطبيق.</li>
+</ul>
+<h2 id="langgraph">إمتى تختار LangGraph</h2>
+<ul>
+<li>فيه قرارات في النص: «لو النتيجة ضعيفة ارجع ابحث تاني»، «لو الطلب حساس وقّف واستنى موافقة».</li>
+<li>الحالة لازم تعيش وتتفحص: جلسات طويلة، استئناف بعد انقطاع، مراجعة ما حصل خطوة خطوة.</li>
+<li>أكتر من وكيل متخصص ومشرف بيوزّع الشغل بينهم.</li>
+</ul>
+<h2 id="page">أخطاء شائعة</h2>
+<ul>
+<li><strong>البدء بـLangGraph لمهمة خطية:</strong> بتدفع تكلفة تصميم الحالة والعقد من غير ما تستفيد منها، وبيبقى الكود أصعب في القراءة.</li>
+<li><strong>حشر منطق فروع معقد جوه سلسلة LangChain:</strong> شروط متداخلة وحلقات يدوية حوالين السلسلة — دي علامة إنك محتاج graph.</li>
+<li><strong>اعتبارهم بديلين:</strong> الاختيار مش «واحد منهم»، LangGraph بيستخدم موديلات وأدوات LangChain؛ القرار الحقيقي هو مستوى التحكم اللي محتاجه.</li>
+<li><strong>نسيان الـreducers:</strong> في LangGraph، لو ما حددتش إزاي قيمة الحالة تتدمج لما عقدتين يكتبوا فيها، النتايج هتتكتب فوق بعض أو هتتلخبط بصمت.</li>
+</ul>
+<h2 id="page">اقرا أكتر</h2>
+<ul>
+<li>مواضيع الكورسات: <a href="../topics/c04-02.html">البدء مع LangChain واختيار الموديل</a> · <a href="../topics/c04-05.html">سلسلة RAG وretriever وLCEL</a> · <a href="../topics/c04-14.html">LangGraph: إيه هو وليه</a> · <a href="../topics/c04-15.html">أول graph: الحالة والتوجيه الشرطي</a> · <a href="../topics/c04-18.html">الذاكرة في LangGraph: checkpointer وstore</a></li>
+<li>المفاهيم: <a href="../knowledge-map/concepts.html#k24--langchain-إيه-وليه">K24 — LangChain: إيه وليه</a> · <a href="../knowledge-map/concepts.html#k25--السلاسل-وlcel">K25 — السلاسل وLCEL</a> · <a href="../knowledge-map/concepts.html#k35--ليه-graph--state">K35 — ليه graph + state</a> · <a href="../knowledge-map/concepts.html#k36--الحالة-والـreducers-والتوجيه-الشرطي">K36 — الحالة والـreducers والتوجيه الشرطي</a> · <a href="../knowledge-map/concepts.html#k39--الـcheckpointing-وtime-travel">K39 — الـCheckpointing وtime travel</a></li>
+</ul>
+<hr>
+<p><em>من إعداد أحمد عبدالله — <a href="../comparisons/index.html">كل المقارنات</a></em></p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

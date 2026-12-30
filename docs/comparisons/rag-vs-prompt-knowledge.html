@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG vs معرفة في البرومبت — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="rag-vs">RAG vs معرفة في البرومبت</h1>
+<p><em>من إعداد أحمد عبدالله</em></p>
+<p><strong>القرار في سطر:</strong> لو المعرفة صغيرة وثابتة وبتتستخدم كلها في كل مرة (تعليمات، قواعد، أمثلة)، حطها في البرومبت. لو كبيرة أو بتتغير أو كل سؤال محتاج جزء مختلف منها، استخدم RAG واسترجع على قد السؤال.</p>
+<h2 id="page">جدول المقارنة</h2>
+<div class="table-wrap"><table><thead><tr><th>وجه المقارنة</th><th>معرفة في البرومبت</th><th>RAG</th></tr></thead><tbody><tr><td>حجم المعرفة المناسب</td><td>صفحات قليلة: تعليمات وأمثلة وقواعد ثابتة</td><td>مستندات كتير أو قاعدة معرفة كاملة</td></tr><tr><td>التكلفة لكل سؤال</td><td>بتدفع توكنز المعرفة كلها في كل نداء، حتى لو السؤال عن سطر واحد</td><td>بتدفع توكنز المقاطع المسترجعة بس، زائد تكلفة الاسترجاع</td></tr><tr><td>حد نافذة السياق</td><td>المعرفة + المحادثة لازم يدخلوا في النافذة، وكل ما تكبر تزحم</td><td>النافذة فيها المقاطع الملائمة بس</td></tr><tr><td>التحديث</td><td>تعديل نص البرومبت ونشره من جديد</td><td>إضافة/حذف مستند في القاعدة، من غير لمس الكود</td></tr><tr><td>دقة الاسترجاع</td><td>الموديل شايف كل حاجة، فمفيش خطأ استرجاع</td><td>ممكن يسترجع مقطع غلط أو يفوّت المقطع الصح</td></tr><tr><td>تعقيد البناء</td><td>صفر بنية: نص مكتوب كويس</td><td>خط كامل: تقطيع، تضمينات، قاعدة متجهات، ضبط top-k</td></tr><tr><td>المصادر</td><td>مفيش مصدر منفصل تعرضه</td><td>كل إجابة مربوطة بمقاطع تقدر تعرضها</td></tr><tr><td>أنسب لـ</td><td>شخصية الوكيل وقواعده وأمثلته، معرفة صغيرة ثابتة</td><td>أسئلة على مستندات كتير، معرفة بتتحدث، صلاحيات مختلفة لكل مستخدم</td></tr></tbody></table></div>
+<h2 id="page">إمتى تختار المعرفة في البرومبت</h2>
+<ul>
+<li>المعرفة كلها مطلوبة في كل رد تقريبًا، وحجمها صغير.</li>
+<li>عايز أبسط حاجة تشتغل النهاردة من غير بنية استرجاع.</li>
+<li>القواعد لازم تكون قدام الموديل دايمًا ومينفعش «تتفوّت» باسترجاع غلط.</li>
+</ul>
+<h2 id="rag">إمتى تختار RAG</h2>
+<ul>
+<li>المستندات أكبر من إنها تدخل النافذة، أو تكلفة إرسالها كل مرة بقت محسوسة.</li>
+<li>المعرفة بتتحدث باستمرار أو كل مستخدم ليه مستنداته وصلاحياته.</li>
+<li>محتاج تعرض مصادر الإجابة.</li>
+</ul>
+<h2 id="page">أخطاء شائعة</h2>
+<ul>
+<li><strong>حشر قاعدة معرفة كاملة في البرومبت:</strong> تكلفة توكنز في كل نداء، وزحمة سياق بتضعف الانتباه للتعليمات نفسها.</li>
+<li><strong>بناء RAG لمعرفة من صفحتين:</strong> بنية كاملة وتقطيع واسترجاع لحاجة كانت تدخل في البرومبت مباشرة.</li>
+<li><strong>الخلط بين التعليمات والمعرفة:</strong> التعليمات والقواعد مكانها البرومبت دايمًا، حتى لو المعرفة في RAG — الاتنين بيكملوا بعض مش بيتنافسوا.</li>
+<li><strong>إهمال جودة الاسترجاع:</strong> RAG وحش التقطيع أو الـtop-k بيجاوب من مقاطع غلط بثقة، وده أسوأ من مفيش RAG.</li>
+</ul>
+<h2 id="page">اقرا أكتر</h2>
+<ul>
+<li>مواضيع الكورسات: <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> · <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> · <a href="../topics/c06-06.html">قواعد المتجهات وطرق التقطيع</a></li>
+<li>المفاهيم: <a href="../knowledge-map/concepts.html#k13--هندسة-البرومبت">K13 — هندسة البرومبت</a> · <a href="../knowledge-map/concepts.html#k14--هندسة-السياق">K14 — هندسة السياق</a> · <a href="../knowledge-map/concepts.html#k03--التوكنة-ونافذة-السياق">K03 — التوكنة ونافذة السياق</a> · <a href="../knowledge-map/concepts.html#k16--ليه-rag">K16 — ليه RAG</a> · <a href="../knowledge-map/concepts.html#k20--خط-rag-الكامل">K20 — خط RAG الكامل</a></li>
+</ul>
+<hr>
+<p><em>من إعداد أحمد عبدالله — <a href="../comparisons/index.html">كل المقارنات</a></em></p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

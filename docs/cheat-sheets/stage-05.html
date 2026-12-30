@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرحلة ٥ — RAG: تعليم الموديل معرفتك — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="rag">مرحلة ٥ — RAG: تعليم الموديل معرفتك</h1>
+<p><em>من إعداد أحمد عبدالله</em></p>
+<p><strong>الهدف:</strong> تبني خط استرجاع كامل من مستنداتك وتجاوب بمصادر.</p>
+<h2 id="page">أهم المفاهيم</h2>
+<div class="table-wrap"><table><thead><tr><th>المفهوم</th><th>يعني إيه</th></tr></thead><tbody><tr><td><a href="../knowledge-map/concepts.html#k16--ليه-rag">K16 — ليه RAG</a></td><td>الموديل عارف الإنترنت مش شركتك؛ RAG بيوفّرله المعلومة الملائمة وقت السؤال بدل إعادة تدريب.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k17--التضمينات">K17 — التضمينات</a></td><td>تحويل المعنى لأرقام؛ لما المعنى يتقارب الأرقام تتقارب، فيبقى البحث دلالي مش بالكلمات.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k18--التقطيع-chunking">K18 — التقطيع (chunking)</a></td><td>تقسيم المستند لأجزاء صغيرة مترابطة، والـoverlap بيحفظ السياق على الحدود.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k19--قواعد-المتجهات">K19 — قواعد المتجهات</a></td><td>مخزن للـembeddings بيدور بالتشابه الدلالي بدل مطابقة القيم.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k20--خط-rag-الكامل">K20 — خط RAG الكامل</a></td><td>تحميل → تقطيع → تضمين → تخزين → استرجاع top-k → قالب فيه السياق → إجابة بمصادر.</td></tr></tbody></table></div>
+<h2 id="page">قواعد عملية</h2>
+<ul>
+<li>RAG بيوفّر المعلومة وقت السؤال بدل إعادة تدريب: تحميل → تقطيع → تضمين → تخزين → استرجاع top-k → إجابة بمصادر.</li>
+<li>حجم القطعة والـoverlap بيحددوا جودة الاسترجاع أكتر من اختيار قاعدة المتجهات.</li>
+<li>اعرض المصادر مع الإجابة عشان المستخدم يقدر يتحقق.</li>
+<li>لو المعرفة صغيرة وثابتة، البرومبت أبسط من بناء خط RAG كامل.</li>
+</ul>
+<h2 id="page">أخطاء شائعة</h2>
+<ul>
+<li>قطع كبيرة بترجع سياق زحمة، أو صغيرة بتقطع المعنى على الحدود.</li>
+<li>الحكم على RAG من الإجابة بس من غير فحص المقاطع المسترجعة نفسها.</li>
+<li>توقّع إن RAG يصلّح أسلوب الصياغة؛ هو بيجيب معلومة بس.</li>
+</ul>
+<h2 id="page">القراءة الأكمل</h2>
+<ul>
+<li><a href="../topics/c06-05.html">LangChain وRAG</a></li>
+<li><a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a></li>
+<li><a href="../topics/c06-06.html">قواعد المتجهات وطرق التقطيع</a></li>
+<li><a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a> · <a href="../knowledge-map/learning-path.html">مسار التعلم</a> · <a href="../cheat-sheets/index.html">كل المراحل</a></li>
+</ul>
+<hr>
+<p><em>من إعداد أحمد عبدالله</em></p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

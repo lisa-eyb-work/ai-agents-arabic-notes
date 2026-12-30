@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرحلة ٩ — أنماط الوكلاء وتعددهم — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">مرحلة ٩ — أنماط الوكلاء وتعددهم</h1>
+<p><em>من إعداد أحمد عبدالله</em></p>
+<p><strong>الهدف:</strong> تختار النمط المناسب (ReAct، تخطيط، مشرف، فريق) وتوصّل أدوات بمعيار.</p>
+<h2 id="page">أهم المفاهيم</h2>
+<div class="table-wrap"><table><thead><tr><th>المفهوم</th><th>يعني إيه</th></tr></thead><tbody><tr><td><a href="../knowledge-map/concepts.html#k44--react">K44 — ReAct</a></td><td>الموديل بيفكر (reason) وبينفّذ (act) بالتبادل لحد ما يوصل للجواب.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k45--planner-executor">K45 — Planner-Executor</a></td><td>وكيل بيحط خطة الأول، ووكيل (أو نفس الوكيل) بينفّذ خطواتها بالترتيب.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k46--supervisor-تعدد-وكلاء">K46 — Supervisor (تعدد وكلاء)</a></td><td>مشرف بيوزّع المهام على وكلاء متخصصين، ويقرر يكمل بأنهي وكيل لحد ما المهمة تخلص.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k47--reflection-وevaluator-optimizer">K47 — Reflection وEvaluator-Optimizer</a></td><td>المخرج بيتقيّم ويترجع يتصلّح في دورة، بدل ما يتسلّم من أول مرة.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k48--handoffs">K48 — Handoffs</a></td><td>تسليم المهمة من وكيل لوكيل تاني مع السياق اللي محتاجه.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k49--crewai">K49 — CrewAI</a></td><td>فريق وكلاء بأدوار وأهداف، ومهام بمخرجات متوقعة، وprocess تسلسلي أو هراركي بمدير.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k50--مقارنة-الأطر">K50 — مقارنة الأطر</a></td><td>مفيش إطار أفضل: LangChain للتعلّم، AutoGen لتعدد الوكلاء، CrewAI لسير عمل الأعمال.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k51--mcp">K51 — MCP</a></td><td>معيار واحد لتوصيل الوكيل بأدوات ومصادر خارجية بدل تكامل منفصل لكل واحد.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k23--agentic-rag">K23 — Agentic RAG</a></td><td>الوكيل هو اللي يقرر يسترجع ولا لأ وبيستخدم أدوات، بدل خط استرجاع ثابت كل مرة.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k52--وكلاء-amazon-bedrock">K52 — وكلاء Amazon Bedrock</a></td><td>بناء وكيل مُدار على السحابة: instructions، action groups، knowledge base، وalias منشور.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k53--تحديات-الأتمتة-والمتصفح">K53 — تحديات الأتمتة والمتصفح</a></td><td>الوكيل في العالم الحقيقي بيتعثر في حاجتين: يفضل فاكر هدفه، والويب بيتغير تحته.</td></tr></tbody></table></div>
+<h2 id="page">قواعد عملية</h2>
+<ul>
+<li>اختار النمط على قد المهمة: ReAct للاستكشاف، Planner-Executor لخطة واضحة، Supervisor لتخصصات متعددة.</li>
+<li>Handoff لما الوكيل التاني هيملك المحادثة؛ agents-as-tools لما النتيجة بترجع للرئيسي.</li>
+<li>Reflection بيقيّم المخرج ويصلّحه في دورة بدل التسليم من أول مرة.</li>
+<li>MCP معيار واحد لتوصيل الأدوات بدل تكامل منفصل لكل أداة.</li>
+<li>مفيش إطار أفضل مطلقًا: LangChain للتعلّم، CrewAI لفريق أدوار، ومشرف يدوي لتحكم كامل.</li>
+</ul>
+<h2 id="page">أخطاء شائعة</h2>
+<ul>
+<li>وكلاء كتير من غير حاجة، وكل وكيل نداءات وتكلفة ووقت.</li>
+<li>تسليم بين وكيلين رايح جاي من غير قاعدة حسم مين صاحب القرار.</li>
+<li>ترك شرط الإنهاء لتقدير الموديل من غير سقف خطوات.</li>
+</ul>
+<h2 id="page">القراءة الأكمل</h2>
+<ul>
+<li><a href="../topics/c04-24.html">ReAct وPlanner-Executor</a></li>
+<li><a href="../topics/c04-25.html">نظام دعم عملاء متعدد الوكلاء بمشرف</a></li>
+<li><a href="../topics/c04-26.html">Reflection وHandoffs</a></li>
+<li><a href="../topics/c06-11.html">CrewAI: فريق وكلاء</a></li>
+<li><a href="../topics/c07-10.html">الأطر وMCP والأنظمة متعددة الوكلاء</a></li>
+<li><a href="../topics/c04-13.html">MCP</a></li>
+<li><a href="../topics/c04-23.html">Agentic RAG</a></li>
+<li><a href="../topics/c07-08.html">مفاهيم الـagentic AI ووكلاء Bedrock</a></li>
+<li><a href="../topics/c07-09.html">تحديات الأتمتة وأدوات المتصفح</a></li>
+<li><a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a> · <a href="../knowledge-map/learning-path.html">مسار التعلم</a> · <a href="../cheat-sheets/index.html">كل المراحل</a></li>
+</ul>
+<hr>
+<p><em>من إعداد أحمد عبدالله</em></p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

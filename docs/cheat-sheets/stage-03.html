@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرحلة ٣ — LangChain: أدوات البناء الأساسية — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="langchain">مرحلة ٣ — LangChain: أدوات البناء الأساسية</h1>
+<p><em>من إعداد أحمد عبدالله</em></p>
+<p><strong>الهدف:</strong> توصّل الخطوات وتدير القوالب والذاكرة.</p>
+<h2 id="page">أهم المفاهيم</h2>
+<div class="table-wrap"><table><thead><tr><th>المفهوم</th><th>يعني إيه</th></tr></thead><tbody><tr><td><a href="../knowledge-map/concepts.html#k24--langchain-إيه-وليه">K24 — LangChain: إيه وليه</a></td><td>طبقة توحّد التعامل مع الموديلات والأدوات والذاكرة، فتغيّر الموديل من غير ما تعيد كتابة التطبيق.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k25--السلاسل-وlcel">K25 — السلاسل وLCEL</a></td><td>توصيل خطوتين أو أكتر بحيث مخرج خطوة يبقى مدخل اللي بعدها، بـ</td><td>في LCEL.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k26--ذاكرة-langchain">K26 — ذاكرة LangChain</a></td><td>تلات استراتيجيات للتذكر: احفظ كل حاجة، احفظ آخر K، أو احفظ ملخص — وكل واحدة ليها عيب.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k70--apis-وأكواد-الحالة-والتكلفة">K70 — APIs وأكواد الحالة والتكلفة</a></td><td>الطلب والرد بين الأنظمة: مفتاح، endpoint، كود حالة، وتكلفة كل نداء.</td></tr></tbody></table></div>
+<h2 id="page">قواعد عملية</h2>
+<ul>
+<li>LangChain طبقة توحيد: بدّل الموديل أو الأداة من غير ما تعيد كتابة التطبيق.</li>
+<li>السلسلة (LCEL) للتدفق الخطي: مخرج خطوة مدخل اللي بعدها.</li>
+<li>استراتيجية الذاكرة قرار: كل حاجة (buffer)، آخر K (window)، أو ملخص (summary) — وكل واحدة ليها عيب.</li>
+<li>كل نداء API ليه كود حالة وتكلفة؛ سجّلهم من أول يوم.</li>
+</ul>
+<h2 id="page">أخطاء شائعة</h2>
+<ul>
+<li>حشر فروع ودورات معقدة جوه سلسلة خطية بدل الانتقال لـgraph.</li>
+<li>ذاكرة buffer بتكبر لحد ما تزحم نافذة السياق وتغلّي كل نداء.</li>
+<li>تجاهل أكواد الحالة والتكلفة لحد ما الفاتورة أو الأعطال تفاجئك.</li>
+</ul>
+<h2 id="page">القراءة الأكمل</h2>
+<ul>
+<li><a href="../topics/c06-05.html">LangChain وRAG</a></li>
+<li><a href="../topics/c06-09.html">السلاسل (Chains)</a></li>
+<li><a href="../topics/c06-08.html">الذاكرة في LangChain</a></li>
+<li><a href="../topics/c03-09.html">APIs: تشبيه المطعم</a></li>
+<li><a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a> · <a href="../knowledge-map/learning-path.html">مسار التعلم</a> · <a href="../cheat-sheets/index.html">كل المراحل</a></li>
+</ul>
+<hr>
+<p><em>من إعداد أحمد عبدالله</em></p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كروت الحفظ (Flashcards) — Anki — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="flashcards-anki">كروت الحفظ (Flashcards) — Anki</h1>
+<p><em>من إعداد أحمد عبدالله</em></p>
+<p>ملف <a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/flashcards/anki.csv">anki.csv</a> فيه <strong>١٤٠ كارت</strong> جاهز للاستيراد في Anki: ٦٨ كارت من <a href="../glossary.html">المصطلحات</a> و٧٢ كارت من مفاهيم <a href="../knowledge-map/concepts.html">خريطة المعرفة</a> (مفهوم لكل كارت، بتعريفه وأعمق موضع شرح ليه).</p>
+<p>كل كارت ٣ أعمدة: <code>Front</code> (السؤال) و<code>Back</code> (الإجابة) و<code>Tags</code> (وسوم). الملف UTF-8، والفواصل جوّه النص متعالجة بصيغة CSV القياسية فمفيش صفوف مكسورة.</p>
+<h2 id="page">الوسوم</h2>
+<div class="table-wrap"><table><thead><tr><th>الوسم</th><th>معناه</th></tr></thead><tbody><tr><td><code>ai-agents::glossary</code></td><td>كروت المصطلحات</td></tr><tr><td><code>ai-agents::concept</code></td><td>كروت المفاهيم الـ٧٢</td></tr><tr><td><code>ai-agents::stage-00</code> … <code>ai-agents::stage-13</code></td><td>مرحلة المفهوم في مسار التعلم، عشان تراجع مرحلة مرحلة</td></tr><tr><td><code>ai-agents::&lt;المجال&gt;</code></td><td>مجال المفهوم (أساسيات، استرجاع، LangGraph، …)</td></tr></tbody></table></div>
+<h2 id="anki">الاستيراد في Anki خطوة بخطوة</h2>
+<ol>
+<li>نزّل Anki من موقعه الرسمي وثبّته، وافتحه.</li>
+<li>اعمل Deck جديد (اختياري بس مستحسن): من الشاشة الرئيسية اضغط <strong>Create Deck</strong> وسمّيه مثلًا <code>AI Agents بالعربي</code>.</li>
+<li>من قائمة <strong>File</strong> اختار <strong>Import</strong>، واختار ملف <code>anki.csv</code> من فولدر <code>flashcards/</code>.</li>
+<li>في شاشة الاستيراد:</li>
+</ol>
+<ul>
+<li><strong>Type:</strong> اختار <code>Basic</code>.</li>
+<li><strong>Deck:</strong> اختار الـdeck اللي عملته.</li>
+<li><strong>Field separator:</strong> اتأكد إنه <code>Comma</code> (Anki بيكتشفه لوحده غالبًا).</li>
+<li><strong>Allow HTML in fields:</strong> سيبه مقفول — الكروت نص عادي.</li>
+</ul>
+<ol>
+<li>طابِق الأعمدة مع الحقول: العمود الأول <code>Front</code> → حقل <strong>Front</strong>، والعمود التاني <code>Back</code> → حقل <strong>Back</strong>، والعمود التالت <code>Tags</code> → <strong>Tags</strong>.</li>
+<li>لو دي أول مرة، سيب خيار التعامل مع المكرر على الافتراضي. لو بتحدّث كروت موجودة، اختار <strong>Update existing notes when first field matches</strong> عشان ما تتكررش الكروت.</li>
+<li>اضغط <strong>Import</strong>، وهيظهر لك تأكيد بعدد الكروت المستوردة (١٤٠).</li>
+<li>للمراجعة حسب المرحلة: افتح <strong>Browse</strong>، ودور بوسم زي <code>tag:ai-agents::stage-05</code>، أو اعمل Filtered Deck بنفس البحث.</li>
+</ol>
+<blockquote><p>ملحوظة: اتجاه النص العربي بيظهر صح في Anki من غير إعدادات إضافية. لو عايز الكروت باتجاه معكوس (الإجابة سؤالًا)، اعمل Note Type من نوع <code>Basic (and reversed card)</code> قبل الاستيراد واختاره في خطوة ٤.</p></blockquote>
+<h2 id="page">إعادة التوليد</h2>
+<p>الكروت مولّدة بسكريبت من المصطلحات وخريطة المعرفة، فأي تعديل فيهم بينعكس بإعادة التشغيل:</p>
+<pre dir="ltr"><code class="language-">python3 flashcards/build_flashcards.py</code></pre>
+<p>السكريبت بيطبع عدد كروت كل مصدر والإجمالي، وبيتحقق قبل الكتابة إن مفيش صف فاضي وإن كل صف بيتقرا ٣ أعمدة بالظبط. إعادة تشغيله على نفس المدخلات بتطلع نفس الملف حرفيًا.</p>
+<hr>
+<p><em>من إعداد أحمد عبدالله — جزء من ملاحظات وكلاء الذكاء الاصطناعي بالعربي.</em></p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

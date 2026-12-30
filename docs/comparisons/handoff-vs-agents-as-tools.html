@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handoff vs Agents-as-Tools — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="handoff-vs-agents-as-tools">Handoff vs Agents-as-Tools</h1>
+<p><em>من إعداد أحمد عبدالله</em></p>
+<p><strong>القرار في سطر:</strong> لو الوكيل التاني هيكمّل المحادثة مع المستخدم للآخر، اعمل handoff وسلّمه المسؤولية. لو محتاج منه نتيجة وترجع تكمّل إنت، ناديه كأداة (agents-as-tools) وافضل إنت المسؤول عن الرد النهائي.</p>
+<h2 id="page">جدول المقارنة</h2>
+<div class="table-wrap"><table><thead><tr><th>وجه المقارنة</th><th>Handoff (تسليم)</th><th>Agents-as-Tools (وكلاء كأدوات)</th></tr></thead><tbody><tr><td>مين المسؤول عن الرد للمستخدم</td><td>الوكيل اللي استلم، من لحظة التسليم</td><td>الوكيل الرئيسي (المنسّق) طول الوقت</td></tr><tr><td>اتجاه الكلام</td><td>المحادثة بتنتقل، ومفيش رجوع تلقائي للوكيل الأول</td><td>نداء ورجوع: الرئيسي يبعت مهمة ويستلم نتيجة</td></tr><tr><td>السياق اللي بيتنقل</td><td>السياق كامل أو الجزء اللي الوكيل الجديد محتاجه عشان يكمّل</td><td>مدخل محدد للمهمة، والنتيجة بس هي اللي بترجع</td></tr><tr><td>شكل التجربة للمستخدم</td><td>بيحس إنه اتحوّل لقسم تاني (زي خدمة العملاء)</td><td>بيكلم جهة واحدة، والشغل الفرعي مش ظاهر له</td></tr><tr><td>التحكم في الجودة</td><td>الوكيل المستلم مسؤول عن جودة رده</td><td>الرئيسي يقدر يراجع النتيجة ويدمجها أو يعيد النداء</td></tr><tr><td>التعقيد</td><td>أبسط في التنفيذ، أصعب في تتبّع «مين قال إيه»</td><td>محتاج تصميم واجهات مهام واضحة لكل وكيل فرعي</td></tr><tr><td>أنسب لـ</td><td>تحويل بين تخصصات: مبيعات → دعم فني → فوترة</td><td>مهام فرعية محددة: بحث، تلخيص، حساب، صياغة</td></tr></tbody></table></div>
+<h2 id="handoff">إمتى تختار Handoff</h2>
+<ul>
+<li>التخصص التاني هيملك المحادثة فعلًا: تعليمات مختلفة، أدوات مختلفة، وأسلوب مختلف.</li>
+<li>عايز تقلل حجم تعليمات كل وكيل، فكل واحد شايف دوره بس.</li>
+<li>التحويل نفسه جزء من تجربة المستخدم ومفهوم له.</li>
+</ul>
+<h2 id="agents-as-tools">إمتى تختار Agents-as-Tools</h2>
+<ul>
+<li>النتيجة الفرعية جزء من رد أكبر إنت بتجمّعه ومسؤول عنه.</li>
+<li>محتاج تنادي أكتر من وكيل فرعي وتدمج نتايجهم أو تقارن بينهم.</li>
+<li>عايز نقطة تحكم واحدة: guardrails ومراجعة وقياس جودة عند الرئيسي.</li>
+</ul>
+<h2 id="page">أخطاء شائعة</h2>
+<ul>
+<li><strong>تسليم من غير سياق كافي:</strong> الوكيل الجديد يبدأ من الصفر ويسأل المستخدم عن حاجات قالها قبل كده.</li>
+<li><strong>تسليم رايح جاي (ping-pong):</strong> وكيلين بيحوّلوا لبعض من غير شرط حسم — حط قاعدة مين صاحب القرار الأخير.</li>
+<li><strong>استخدام agents-as-tools لمحادثة طويلة:</strong> الرئيسي بيبقى مجرد وسيط بينقل الرسايل وبيضيف تكلفة ووقت من غير قيمة.</li>
+<li><strong>واجهة مهمة غامضة للوكيل الفرعي:</strong> لو المدخل والمخرج المتوقع مش محددين، النتيجة هتيجي بشكل ما ينفعش يندمج.</li>
+</ul>
+<h2 id="page">اقرا أكتر</h2>
+<ul>
+<li>مواضيع الكورسات: <a href="../topics/c02-08.html">وكلاء متعددين وتواصلهم</a> · <a href="../topics/c04-26.html">Reflection وHandoffs</a> · <a href="../topics/c04-25.html">نظام دعم عملاء متعدد الوكلاء بمشرف</a> · <a href="../topics/c03-16.html">أنظمة متعددة الوكلاء</a></li>
+<li>المفاهيم: <a href="../knowledge-map/concepts.html#k48--handoffs">K48 — Handoffs</a> · <a href="../knowledge-map/concepts.html#k46--supervisor-تعدد-وكلاء">K46 — Supervisor (تعدد وكلاء)</a> · <a href="../knowledge-map/concepts.html#k27--الأدوات-tools">K27 — الأدوات (tools)</a></li>
+<li>المصطلحات: <a href="../glossary.html">Handoff وAgents as Tools في المصطلحات</a></li>
+</ul>
+<hr>
+<p><em>من إعداد أحمد عبدالله — <a href="../comparisons/index.html">كل المقارنات</a></em></p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أمثلة كورس ٦ — هندسة الـ AI من الصفر (Tech With Mala) — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="ai-tech-with-mala">أمثلة كورس ٦ — هندسة الـ AI من الصفر (Tech With Mala)</h1>
+<p>أمثلة عملية من <a href="../courses/c06.html">كورس ٦</a>: طرق التقطيع، السلاسل Chains، وفريق الوكلاء CrewAI. كل مثال ملف بايثون واحد بيشتغل <strong>من غير مفتاح API ومن غير أي مكتبة خارجية</strong> (stdlib بس) في وضع ديمو بمحاكاة بنفس شكل LangChain وCrewAI وأسمائهم.</p>
+<p>من إعداد أحمد عبدالله.</p>
+<h2 id="page">الأمثلة</h2>
+<div class="table-wrap"><table><thead><tr><th>المثال</th><th>الفكرة من الكورس</th><th>الشرح في الكورس</th><th>أمر التشغيل</th></tr></thead><tbody><tr><td><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/examples/course-06/01_chunking_methods.py">01_chunking_methods.py</a></td><td>طرق التقطيع على نفس النص ومقارنتها: character وword وsentence وparagraph والـ overlapping فوق أي طريقة</td><td><a href="../topics/c06-06.html">موضوع ٠٦ — قواعد المتجهات وطرق التقطيع</a> · <a href="../topics/c06-05.html">موضوع ٠٥ — LangChain وRAG</a></td><td><code>python examples/course-06/01_chunking_methods.py</code></td></tr><tr><td><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/examples/course-06/02_chains_sequential_router.py">02_chains_sequential_router.py</a></td><td>السلاسل: Single Chain بـ `prompt \</td><td>llm`، وSequential outline ثم بوست بنداء واحد، وRouter بيوجّه السؤال الحسابي لسلسلة الحساب</td><td><a href="../topics/c06-09.html">موضوع ٠٩ — السلاسل Chains</a> · <a href="../topics/c06-10.html">موضوع ١٠ — سلاسل RAG وRouter وSQL</a></td><td><code>python examples/course-06/02_chains_sequential_router.py</code></td></tr><tr><td><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/examples/course-06/03_crew_sequential.py">03_crew_sequential.py</a></td><td>فريق وكلاء: كل وكيل role وgoal وbackstory، وكل مهمة وصف ومخرج متوقع ومسؤول، وعملية sequential بتعدّي السياق</td><td><a href="../topics/c06-11.html">موضوع ١١ — CrewAI: فريق وكلاء</a></td><td><code>python examples/course-06/03_crew_sequential.py</code></td></tr></tbody></table></div>
+<h2 id="page">إزاي تشغّل؟</h2>
+<p>من <strong>جذر الريبو</strong>:</p>
+<pre dir="ltr"><code class="language-bash">python examples/course-06/01_chunking_methods.py
+python examples/course-06/02_chains_sequential_router.py
+python examples/course-06/03_crew_sequential.py</code></pre>
+<p>مفيش تثبيت ولا مفاتيح: «الموديل» قواعد ديمو مقروءة، لكن المكونات هي مكونات الكورس نفسها — قالب prompt بيتصل بالـ pipe، سلسلة مخرجها مدخل اللي بعدها، راوتر بيختار، وفريق مهامه بتتسلسل بالسياق. لما تنقل للحقيقي بيتبدّل الموديل وبتتضاف الأدوات، والهيكل بيفضل زي ما هو.</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأمثلة العملية — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">الأمثلة العملية</h1>
+<p>كل مثال <strong>ملف واحد يقف على رجليه</strong>: تعليقات عربية، إعدادات من <code>os.environ</code>، ومفيش أي كود منسوخ من ريبو صاحب البلاي ليست.</p>
+<p><strong>وأهم حاجة: كل مثال بيشتغل من غير مفتاح API.</strong> لو مفيش مفتاح، بيدخل وضع الديمو، بيطبع النتيجة كاملة، وبيقول في أول سطر إنه ديمو. المفتاح بيفتح موديل حقيقي بس — مش شرط عشان تشوف الشغل شغال.</p>
+<h2 id="page">التنظيم</h2>
+<pre dir="ltr"><code class="language-">examples/
+├── sales/                          ← مجال المبيعات وخدمة العملاء (الدفعة الأولى)
+│   ├── 01_lead_qualification.py    تأهيل lead → JSON منظم + تحقق من الحقول
+│   ├── 02_order_status.py          وكيل بأدوات على بيانات أوردرات حقيقية
+│   ├── 03_guardrails.py            حارس إنبوت/أوت بوت — من غير موديل خالص
+│   ├── 04_customer_reply.py        رد من ملف معرفة، و«مش موجودة» لما مش مغطى
+│   ├── 05_quotation.py             كوتيشن: الموديل بيقرر والأداة بتحسب
+│   └── data/                       orders.csv + knowledge.md
+└── requirements.txt</code></pre>
+<p>كل مجال في فولدر لوحده، عشان إضافة مجال جديد ما تلمسش اللي قبله.</p>
+<h2 id="page">أمثلة كل كورس</h2>
+<p>جنب أمثلة المبيعات، فيه ٣ أمثلة لكل كورس من التسعة (٢٧ مثال)، كلهم stdlib بس وبيشتغلوا بوضع ديمو من غير مفتاح، وكل مجلد فيه README بيربط كل مثال بمواضيع كورسه وأمر تشغيله:</p>
+<div class="table-wrap"><table><thead><tr><th>الكورس</th><th>الأمثلة</th></tr></thead><tbody><tr><td>١ — neonlearn</td><td><a href="../examples/course-01.html">course-01/</a> — embeddings وكوساين، خط RAG، توكنز وtemperature وتكلفة</td></tr><tr><td>٢ — سارة غانم</td><td><a href="../examples/course-02.html">course-02/</a> — وكيل سفر JSON، حلقة أدوات، حارس وTripwire</td></tr><tr><td>٣ — Mayank</td><td><a href="../examples/course-03.html">course-03/</a> — JSON متداخل، عميل API وهمي وأكواد حالة، workflow بـtrigger ونود</td></tr><tr><td>٤ — Asadullah</td><td><a href="../examples/course-04.html">course-04/</a> — graph بحالة وتوجيه، checkpoint وذاكرة thread، interrupt واستئناف</td></tr><tr><td>٦ — Tech With Mala</td><td><a href="../examples/course-06.html">course-06/</a> — خمس طرق تقطيع، سلاسل وrouter، فريق CrewAI بمحاكاة</td></tr><tr><td>٧ — Simplilearn</td><td><a href="../examples/course-07.html">course-07/</a> — تنقيح خصوصية وتقييمه، خدمة FastAPI بمحاكاة، RAG بمحاكاة تضمينات</td></tr><tr><td>٨ — التقييم</td><td><a href="../examples/course-08.html">course-08/</a> — وكيل استرجاع بأدوات، المقاييس السبعة، تجميع وقرارات</td></tr><tr><td>٩ — MERN</td><td><a href="../examples/course-09.html">course-09/</a> — سيشن Redis بمحاكاة، توجيه gateway، ذاكرة شات وراوتر وكلاء</td></tr><tr><td>١٠ — البيع</td><td><a href="../examples/course-10.html">course-10/</a> — تسعير على القيمة، speed-to-lead، حسابات بيزنس</td></tr></tbody></table></div>
+<p>والمثال التطبيقي المنشور كامل — مش محاكاة — هو <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي: وكيل خدمة عملاء شغال</a>، وازاي اتبنى في <a href="../case-study.html">دراسة حالة الكونسول</a>.</p>
+<h2 id="page">الأمثلة</h2>
+<div class="table-wrap"><table><thead><tr><th>المثال</th><th>بيعلّم إيه</th><th>الفيديو</th><th>محتاج مفتاح؟</th></tr></thead><tbody><tr><td><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/examples/sales/01_lead_qualification.py">01 — تأهيل lead</a></td><td>تعرّف شكل الـ output الأول، وتتحقق من الحقول قبل ما تستخدمها</td><td><a href="../topics/c02-06.html">٦</a> · <a href="../topics/c02-02.html">٢</a></td><td>لأ — ديمو</td></tr><tr><td><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/examples/sales/02_order_status.py">02 — حالة أوردر</a></td><td>أدوات + loop + خطأ بيرجع للموديل بدل ما يوقف البرنامج</td><td><a href="../topics/c02-07.html">٧</a> · <a href="../topics/c02-17.html">١٧</a></td><td>لأ — ديمو</td></tr><tr><td><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/examples/sales/03_guardrails.py">03 — الحماية</a></td><td>حارس على الإنبوت قبل الموديل والأوت بوت بعده</td><td><a href="../topics/c02-09.html">٩</a> · <a href="../topics/c02-16.html">١٦</a></td><td>لأ خالص</td></tr><tr><td><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/examples/sales/04_customer_reply.py">04 — رد بمعرفة</a></td><td>الإجابة من ملف معرفة بس، و«مش موجودة» بدل التخمين</td><td><a href="../topics/c02-13.html">١٣</a></td><td>لأ — ديمو</td></tr><tr><td><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/examples/sales/05_quotation.py">05 — كوتيشن</a></td><td>الموديل بيقرر، الأداة بتحسب، ونتحقق إن الرقم جاي من الأداة</td><td><a href="../topics/c02-02.html">٢</a> · <a href="../topics/c02-14.html">١٤</a></td><td>لأ — ديمو</td></tr></tbody></table></div>
+<h2 id="page">إزاي تشغّل؟</h2>
+<p>من <strong>جذر الريبو</strong> — مش من جوه فولدر المثال:</p>
+<pre dir="ltr"><code class="language-bash">python -m venv .venv
+source .venv/bin/activate              # لينكس / ماك
+.\.venv\Scripts\Activate.ps1           # ويندوز PowerShell
+.venv\Scripts\activate.bat             # ويندوز CMD
+pip install -r examples/requirements.txt
+python examples/sales/01_lead_qualification.py</code></pre>
+<p>على ويندوز ومحتاج التفاصيل (سياسة التنفيذ، العربي في التيرمنال، أخطاء شائعة)؟ <a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/setup/windows.md">setup/windows.md</a>.</p>
+<h2 id="page">وضع الديمو، ومتى تحتاج مفتاح</h2>
+<div class="table-wrap"><table><thead><tr><th>الوضع</th><th>إمتى</th><th>بيحصل إيه</th></tr></thead><tbody><tr><td>ديمو</td><td>مفيش مفتاح في البيئة، أو <code>--demo</code></td><td>نفس شكل النتيجة بالظبط، بس القرار/السيناريو من كود مقروء جوه الملف. مكتوب في الأول إنه ديمو</td></tr><tr><td>موديل</td><td>فيه مفتاح</td><td>نفس الكود بينادي مزوّد حقيقي</td></tr></tbody></table></div>
+<p>مثال ٢ في وضع الديمو <strong>بينفّذ الأدوات فعليًا</strong> على <code>data/orders.csv</code> — يعني الأرقام اللي بتشوفها محسوبة من الملف، اللي هو سيناريو جاهز بس: اختيار الأداة والخطوة الجاية.</p>
+<p>عايز تجبر الديمو حتى لو عندك مفتاح (عشان تقارن)؟ <code>python examples/sales/01_lead_qualification.py --demo</code>.</p>
+<p>مثال ١ بيطلع JSON نضيف كمان لو حبيت توصّله لأي حاجة تانية: <code>--json</code>.</p>
+<h2 id="page">عايز موديل حقيقي؟</h2>
+<ol>
+<li>انسخ <code>.env.example</code> لـ <code>.env</code> في جذر الريبو:</li>
+</ol>
+<pre dir="ltr"><code class="language-bash">   cp .env.example .env          # لينكس / ماك
+   copy .env.example .env        # ويندوز CMD
+   Copy-Item .env.example .env   # ويندوز PowerShell</code></pre>
+<ol>
+<li>حط مفتاح واحد بس، من <a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/setup/providers.md">setup/providers.md</a> (Groq أو Gemini أو OpenRouter).</li>
+<li>شغّل نفس الأمر. الأمثلة بتقرا <code>.env</code> لوحدها، من غير أي مكتبة زيادة.</li>
+</ol>
+<p>لو المفتاح مش موجود أو ناقص، الأمثلة بتقول بالحرف إيه المتغير المطلوب وفين تجيبه — مش بترمي traceback غامض.</p>
+<h2 id="page">إزاي تشغّل بمزوّد تاني؟</h2>
+<p>الكود OpenAI-compatible، فالتغيير في مكان واحد: الـ <code>base_url</code> والمفتاح والموديل. مثال:</p>
+<pre dir="ltr"><code class="language-python">import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ[&quot;GROQ_API_KEY&quot;],          # أو GEMINI_API_KEY / OPENROUTER_API_KEY
+    base_url=os.environ.get(&quot;GROQ_BASE_URL&quot;, &quot;https://api.groq.com/openai/v1&quot;),
+)
+model = os.environ.get(&quot;GROQ_MODEL&quot;, &quot;openai/gpt-oss-120b&quot;)</code></pre>
+<p>كل مثال بيقرأ إعداداته من البيئة، فمش محتاج تعدّل أي سطر كود. لو حاطط أكتر من مفتاح، <code>LLM_PROVIDER=gemini</code> (مثلاً) بتحدد مين فيهم.</p>
+<h2 id="page">لو حاجة فشلت</h2>
+<div class="table-wrap"><table><thead><tr><th>العَرَض</th><th>السبب والحل</th></tr></thead><tbody><tr><td><code>ModuleNotFoundError: openai</code></td><td>ثبّت المكتبة: <code>pip install -r examples/requirements.txt</code></td></tr><tr><td><code>401</code> أو <code>invalid api key</code></td><td>المفتاح غلط أو فيه مسافة زيادة في <code>.env</code>. شيل التنصيص والمسافات</td></tr><tr><td><code>404 model not found</code></td><td>اسم الموديل اتغيّر عند المزوّد. حط الاسم الصح في <code>GROQ_MODEL</code> / <code>GEMINI_MODEL</code></td></tr><tr><td><code>openrouter: المفتاح موجود بس مفيش موديل</code></td><td>حط <code>OPENROUTER_MODEL</code> بأي موديل آخره <code>:free</code></td></tr><tr><td>المثال بيرد من غير ما يستخدم أدوات</td><td>مش كل الموديلات المجانية بتدعم tool calling. جرّب <code>openai/gpt-oss-120b</code></td></tr><tr><td>العربي بيطلع معكوس أو <code>????</code></td><td>شوف <a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/setup/windows.md">setup/windows.md</a></td></tr></tbody></table></div>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

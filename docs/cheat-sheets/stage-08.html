@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرحلة ٨ — LangGraph: التحكم الكامل — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="langgraph">مرحلة ٨ — LangGraph: التحكم الكامل</h1>
+<p><em>من إعداد أحمد عبدالله</em></p>
+<p><strong>الهدف:</strong> تبني تدفق بحالة وفروع واستئناف، وتفهم اللي بيحصل جوه الـgraph.</p>
+<h2 id="page">أهم المفاهيم</h2>
+<div class="table-wrap"><table><thead><tr><th>المفهوم</th><th>يعني إيه</th></tr></thead><tbody><tr><td><a href="../knowledge-map/concepts.html#k35--ليه-graph--state">K35 — ليه graph + state</a></td><td>لما التدفق بيبقى فيه فروع ودورات وحالة مشتركة، الـgraph بيبقى أوضح من سلسلة خطية.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k36--الحالة-والـreducers-والتوجيه-الشرطي">K36 — الحالة والـreducers والتوجيه الشرطي</a></td><td>state بيمشي بين الـnodes، والـreducer بيحدد الدمج، والـconditional edge بيوجّه حسب القيمة.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k37--tool-calling-وtoolnode">K37 — Tool calling وToolNode</a></td><td>ربط الأدوات بالموديل بـbind_tools وتنفيذها في node مخصصة، مع مسار رجوع للنتيجة.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k38--التنفيذ-المتوازي">K38 — التنفيذ المتوازي</a></td><td>أكتر من فرع بيشتغل في نفس الوقت على نفس الحالة، والنتايج بتتجمّع.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k39--الـcheckpointing-وtime-travel">K39 — الـCheckpointing وtime travel</a></td><td>حفظ الحالة عند كل خطوة عشان تقدر ترجع، تستأنف، وتفحص تاريخ التنفيذ.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k40--الـsubgraph">K40 — الـSubgraph</a></td><td>graph جوه graph: تقسيم النظام لوحدات ليها حالتها، بتتوصّل بالنظام الكبير.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k41--الـsend-api-وmap-reduce">K41 — الـSend API وmap-reduce</a></td><td>توزيع ديناميكي: عدد العمال بيتحدد وقت التشغيل، والنتايج بتتجمّع — أساس map-reduce.</td></tr></tbody></table></div>
+<h2 id="page">قواعد عملية</h2>
+<ul>
+<li>الـgraph لما فيه فروع ودورات وحالة مشتركة؛ غير كده السلسلة أبسط.</li>
+<li>الـstate صريح والـreducer بيحدد الدمج — حدّده قبل ما عقدتين يكتبوا في نفس المفتاح.</li>
+<li>الأدوات بتتنفذ في ToolNode وترجع نتيجتها للحالة، والموديل يقرر الخطوة الجاية.</li>
+<li>الـcheckpointing بيخليك توقف لموافقة، تستأنف، وتفحص تاريخ التنفيذ.</li>
+<li>Send API للتوزيع الديناميكي لما عدد العمال بيتحدد وقت التشغيل.</li>
+</ul>
+<h2 id="page">أخطاء شائعة</h2>
+<ul>
+<li>بناء graph لمهمة خطية ودفع تكلفة التصميم من غير مكسب.</li>
+<li>حالة ضخمة فيها كل حاجة، فكل عقدة تقرا وتكتب في كل حاجة.</li>
+<li>حلقة من غير شرط إنهاء أو سقف خطوات فتلف وتاكل ميزانية.</li>
+</ul>
+<h2 id="page">القراءة الأكمل</h2>
+<ul>
+<li><a href="../topics/c04-14.html">LangGraph: إيه هو وليه</a></li>
+<li><a href="../topics/c04-15.html">أول graph: الحالة والتوجيه الشرطي</a></li>
+<li><a href="../topics/c04-16.html">Tool Calling وToolNode</a></li>
+<li><a href="../topics/c04-17.html">التنفيذ المتوازي</a></li>
+<li><a href="../topics/c04-18.html">الذاكرة في LangGraph: checkpointer وstore</a></li>
+<li><a href="../topics/c04-21.html">الستريمنج والـSubgraph</a></li>
+<li><a href="../topics/c04-22.html">Send API والتوجيه الديناميكي</a></li>
+<li><a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a> · <a href="../knowledge-map/learning-path.html">مسار التعلم</a> · <a href="../cheat-sheets/index.html">كل المراحل</a></li>
+</ul>
+<hr>
+<p><em>من إعداد أحمد عبدالله</em></p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

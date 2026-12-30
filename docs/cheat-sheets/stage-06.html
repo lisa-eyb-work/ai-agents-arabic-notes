@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرحلة ٦ — الاسترجاع المتقدم وLlamaIndex — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="llamaindex">مرحلة ٦ — الاسترجاع المتقدم وLlamaIndex</h1>
+<p><em>من إعداد أحمد عبدالله</em></p>
+<p><strong>الهدف:</strong> تحسّن جودة اللي بيترجع، وتستخدم إطار متخصص في الفهرسة.</p>
+<h2 id="page">أهم المفاهيم</h2>
+<div class="table-wrap"><table><thead><tr><th>المفهوم</th><th>يعني إيه</th></tr></thead><tbody><tr><td><a href="../knowledge-map/concepts.html#k21--الاسترجاع-المتقدم">K21 — الاسترجاع المتقدم</a></td><td>تحسين اللي بيترجع: تنويع النتائج (MMR)، تفكيك السؤال المركّب، وإعادة الترتيب.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k22--llamaindex">K22 — LlamaIndex</a></td><td>إطار متخصص في الفهرسة والاسترجاع: فهارس تتحول لـquery engines وأدوات للوكيل.</td></tr></tbody></table></div>
+<h2 id="page">قواعد عملية</h2>
+<ul>
+<li>قيس جودة الاسترجاع لوحدها قبل ما تحكم على الإجابة النهائية.</li>
+<li>MMR بينوّع النتايج بدل تكرار نفس المقطع بصيغ مختلفة.</li>
+<li>السؤال المركّب فكّكه لأسئلة فرعية واسترجع لكل واحد.</li>
+<li>LlamaIndex متخصص فهرسة واسترجاع؛ الفهرس بيتحول لـquery engine أو أداة للوكيل.</li>
+</ul>
+<h2 id="page">أخطاء شائعة</h2>
+<ul>
+<li>رفع top-k على طول فالسياق يزحم والموديل يتشتت.</li>
+<li>إضافة طبقات تحسين قبل قياس الخط الأساسي البسيط.</li>
+<li>استرجاع من غير إعادة ترتيب لما النتايج الأولى ضعيفة الصلة.</li>
+</ul>
+<h2 id="page">القراءة الأكمل</h2>
+<ul>
+<li><a href="../topics/c07-23.html">LangChain وRAG وLlamaIndex (موسّعة)</a></li>
+<li><a href="../topics/c07-06.html">RAG وLlamaIndex</a></li>
+<li><a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a> · <a href="../knowledge-map/learning-path.html">مسار التعلم</a> · <a href="../cheat-sheets/index.html">كل المراحل</a></li>
+</ul>
+<hr>
+<p><em>من إعداد أحمد عبدالله</em></p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

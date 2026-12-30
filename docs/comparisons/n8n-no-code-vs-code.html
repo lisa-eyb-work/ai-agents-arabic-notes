@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n / No-code vs كود — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="n8n-no-code-vs">n8n / No-code vs كود</h1>
+<p><em>من إعداد أحمد عبدالله</em></p>
+<p><strong>القرار في سطر:</strong> لو الشغل ربط خدمات جاهزة ببعض (فورم → جدول → إيميل → وكيل) وسرعة التسليم أهم حاجة، ابدأ بـn8n أو منصة no-code. لو المنطق معقد، أو المنتج نفسه هو الوكيل، أو محتاج تحكم واختبار ونسخ (versioning) حقيقي، اكتب كود.</p>
+<h2 id="page">جدول المقارنة</h2>
+<div class="table-wrap"><table><thead><tr><th>وجه المقارنة</th><th>n8n / No-code</th><th>كود (Python مثلًا)</th></tr></thead><tbody><tr><td>سرعة أول نسخة</td><td>ساعات: عقد جاهزة وربط بصري</td><td>أيام: بيئة ومكتبات ونشر</td></tr><tr><td>ربط الخدمات</td><td>تكاملات جاهزة لخدمات كتير، وcredentials بتتدار من المنصة</td><td>كل تكامل بتكتبه أو بتركّب مكتبته بنفسك</td></tr><tr><td>المنطق المعقد</td><td>بيبقى صعب القراءة لما الفروع والشروط تكتر</td><td>طبيعي: دوال وشروط واختبارات</td></tr><tr><td>الاختبار والتتبّع</td><td>تنفيذات مسجلة في المنصة، اختبار آلي محدود</td><td>اختبارات وحدات وتكامل، وgit ومراجعة كود</td></tr><tr><td>التكلفة</td><td>اشتراك منصة أو استضافة ذاتية، وحدود تنفيذ</td><td>تكلفة خادم وموديل بس، من غير حدود منصة</td></tr><tr><td>قابلية النقل</td><td>مربوط بالمنصة؛ نقل المنطق لمنصة تانية إعادة بناء</td><td>الكود بتاعك، ينقل لأي مكان</td></tr><tr><td>مين يقدر يعدّل</td><td>حد غير مبرمج يقدر يفهم الورك فلو ويعدّل فيه</td><td>مبرمج بس</td></tr><tr><td>الأمان والبيانات</td><td>بياناتك بتمر على المنصة (أو خادمك لو استضافة ذاتية)</td><td>تحكم كامل في مكان البيانات والصلاحيات</td></tr><tr><td>أنسب لـ</td><td>أتمتة داخلية، وكيل مبيعات/دعم سريع، ربط أدوات فريق</td><td>منتج بيتباع، منطق خاص، حجم تنفيذ كبير</td></tr></tbody></table></div>
+<h2 id="n8n-no-code">إمتى تختار n8n / No-code</h2>
+<ul>
+<li>الهدف أتمتة عملية موجودة أصلًا بين أدوات الفريق، والمطلوب يشتغل بسرعة.</li>
+<li>العميل أو الفريق محتاج يشوف الورك فلو ويعدّل عليه من غير مبرمج.</li>
+<li>لسه بتتحقق من الفكرة قبل ما تستثمر في بناء منتج.</li>
+</ul>
+<h2 id="page">إمتى تختار كود</h2>
+<ul>
+<li>الوكيل هو المنتج نفسه، أو هيتباع لعملاء بمتطلبات أمان وصلاحيات.</li>
+<li>المنطق فيه حسابات وقواعد عمل كتير، أو محتاج اختبارات قبل كل نشر.</li>
+<li>حجم التنفيذ كبير وتكلفة المنصة لكل تنفيذ بقت عبء.</li>
+</ul>
+<h2 id="page">أخطاء شائعة</h2>
+<ul>
+<li><strong>بناء منتج كامل على no-code وبعدين الاصطدام بسقف المنصة:</strong> حدود تنفيذ أو تكامل ناقص، وإعادة البناء أغلى من البدء بكود.</li>
+<li><strong>كتابة كود لأتمتة بسيطة:</strong> أسبوع شغل لحاجة كانت تخلص في ساعة على n8n.</li>
+<li><strong>نسيان معالجة الأخطاء في الورك فلو:</strong> عقدة بتفشل بصمت ومحدش يعرف — فعّل تنبيهات الفشل وإعادة المحاولة.</li>
+<li><strong>مفاتيح وcredentials متناثرة:</strong> في المنصة أو الكود، المفاتيح مكانها مخزن أسرار، مش نص صريح في عقدة أو ملف.</li>
+</ul>
+<h2 id="page">اقرا أكتر</h2>
+<ul>
+<li>مواضيع الكورسات: <a href="../topics/c02-11.html">وكيل مبيعات على n8n من الصفر</a> · <a href="../topics/c03-05.html">أساسيات n8n</a> · <a href="../topics/c07-12.html">مشاريع: RAG وn8n/Zapier وFastAPI</a> · <a href="../topics/c03-12.html">من API call لوكيل</a></li>
+<li>المفاهيم: <a href="../knowledge-map/concepts.html#k62--n8n-وzapier-والربط-بين-الأدوات">K62 — n8n وZapier والربط بين الأدوات</a> · <a href="../knowledge-map/concepts.html#k58--من-السكربت-للنشر">K58 — من السكربت للنشر</a> · <a href="../knowledge-map/concepts.html#k63--منصات-بناء-الوكلاء">K63 — منصات بناء الوكلاء</a></li>
+<li>المحاور: <a href="../topics/06-البناء-بـn8n.html">البناء بـn8n</a> · <a href="../topics/02-بناء-وكيل-بالبايثون.html">بناء وكيل بالبايثون</a></li>
+</ul>
+<hr>
+<p><em>من إعداد أحمد عبدالله — <a href="../comparisons/index.html">كل المقارنات</a></em></p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

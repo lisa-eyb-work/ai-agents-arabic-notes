@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرحلة ١١ — من السكربت للمنتج — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">مرحلة ١١ — من السكربت للمنتج</h1>
+<p><em>من إعداد أحمد عبدالله</em></p>
+<p><strong>الهدف:</strong> تحوّل الوكيل لخدمة منشورة بواجهة ومصادقة وأتمتة.</p>
+<h2 id="page">أهم المفاهيم</h2>
+<div class="table-wrap"><table><thead><tr><th>المفهوم</th><th>يعني إيه</th></tr></thead><tbody><tr><td><a href="../knowledge-map/concepts.html#k58--من-السكربت-للنشر">K58 — من السكربت للنشر</a></td><td>الموديل في سكربت مش منتج؛ لما تحطه ورا API وتنشره في صورة، يبقى خدمة.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k59--الميكروسيرفس-والـgateway">K59 — الميكروسيرفس والـGateway</a></td><td>خدمات منفصلة ورا بوابة واحدة بتوجّه الطلبات وتتحقق من الهوية قبل ما توصل.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k60--المصادقة-والسيشن">K60 — المصادقة والسيشن</a></td><td>تسجيل بجوجل، تحقق من التوكن في الباك إند، وسيشن في Redis مربوطة بكوكي httpOnly.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k61--الشات-والواجهة">K61 — الشات والواجهة</a></td><td>واجهة محادثة بحالة مركزية (Redux)، رسائل من الـAPI، وعرض ماركداون وكود.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k62--n8n-وzapier-والربط-بين-الأدوات">K62 — n8n وZapier والربط بين الأدوات</a></td><td>ربط نموذج أو فورم أو أداة بغير كود: trigger → خطوات → فعل في نظام تاني.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k63--منصات-بناء-الوكلاء">K63 — منصات بناء الوكلاء</a></td><td>بناء وكيل شات أو فويس على منصة جاهزة: prompt، معرفة، أدوات، رقم تليفون، وتجربة حقيقية.</td></tr><tr><td><a href="../knowledge-map/concepts.html#k42--langgraph-في-خدمة-إنتاجية">K42 — LangGraph في خدمة إنتاجية</a></td><td>graph جوه ميكروسيرفس: راوتر بيوزّع على وكلاء متخصصين، وموديل لكل وكيل، وحفظ في قاعدة بيانات.</td></tr></tbody></table></div>
+<h2 id="page">قواعد عملية</h2>
+<ul>
+<li>الموديل في سكربت مش منتج؛ ورا API منشور بصورة يبقى خدمة.</li>
+<li>خدمات منفصلة ورا Gateway واحد بيوجّه ويتحقق من الهوية قبل ما الطلب يوصل.</li>
+<li>التحقق من التوكن في الباك إند، والسيشن في Redis مربوطة بكوكي httpOnly.</li>
+<li>n8n والمنصات الجاهزة للأتمتة السريعة وربط الأدوات؛ الكود لما المنطق أو الأمان يطلب.</li>
+<li>الـgraph في خدمة حقيقية: راوتر بيوزّع على متخصصين وحفظ في قاعدة بيانات.</li>
+</ul>
+<h2 id="page">أخطاء شائعة</h2>
+<ul>
+<li>نشر من غير مصادقة أو بصلاحيات مفتوحة «لحد ما نخلص».</li>
+<li>بناء منتج كامل على no-code وبعدين الاصطدام بسقف المنصة.</li>
+<li>واجهة شات من غير إدارة حالة واضحة فالرسايل تتلخبط مع الـAPI.</li>
+</ul>
+<h2 id="page">القراءة الأكمل</h2>
+<ul>
+<li><a href="../topics/c07-22.html">LLM APIs وFastAPI</a></li>
+<li><a href="../topics/c09-02.html">الهيكل والميكروسيرفس والـGateway</a></li>
+<li><a href="../topics/c09-03.html">تسجيل الدخول بجوجل والسيشن</a></li>
+<li><a href="../topics/c09-05.html">خدمة الشات وRedux Toolkit</a></li>
+<li><a href="../topics/c07-12.html">مشاريع: RAG وn8n/Zapier وFastAPI</a></li>
+<li><a href="../topics/c10-11.html">Voice Agent لمكتب محامين (Retell)</a></li>
+<li><a href="../topics/c09-07.html">تنفيذ الـGraph والراوتر والموديلات</a></li>
+<li><a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a> · <a href="../knowledge-map/learning-path.html">مسار التعلم</a> · <a href="../cheat-sheets/index.html">كل المراحل</a></li>
+</ul>
+<hr>
+<p><em>من إعداد أحمد عبدالله</em></p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

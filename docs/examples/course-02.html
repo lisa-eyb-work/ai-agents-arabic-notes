@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أمثلة كورس ٢ — AI Agents من الصفر (Sarah Ghanem) — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="ai-agents-sarah-ghanem">أمثلة كورس ٢ — AI Agents من الصفر (Sarah Ghanem)</h1>
+<p>أمثلة عملية من مرحلة بايثون في <a href="../courses/c02.html">كورس ٢</a>: أول وكيل، إضافة الأدوات، والحماية — بنفس وكيل السفر اللي الكورس بيبنيه. كل مثال ملف بايثون واحد بيشتغل <strong>من غير مفتاح API ومن غير أي مكتبة خارجية</strong> (stdlib بس) في وضع ديمو، وبيطبع مخرجاته وبيشرح الفكرة اللي بيطبقها.</p>
+<p>من إعداد أحمد عبدالله.</p>
+<h2 id="page">الأمثلة</h2>
+<div class="table-wrap"><table><thead><tr><th>المثال</th><th>الفكرة من الكورس</th><th>الشرح في الكورس</th><th>أمر التشغيل</th></tr></thead><tbody><tr><td><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/examples/course-02/01_travel_agent_json.py">01_travel_agent_json.py</a></td><td>أول وكيل تخطيط: عرّف شكل الـ output JSON الأول، وبعدها ابني الوكيل واتحقق من الحقول والميزانية قبل الاستخدام</td><td><a href="../topics/c02-06.html">فيديو ٦ — بناء أول AI Agent بـ Python</a> · <a href="../topics/c02-02.html">فيديو ٢ — سبع مكونات أساسية</a></td><td><code>python examples/course-02/01_travel_agent_json.py</code></td></tr><tr><td><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/examples/course-02/02_agent_tools_loop.py">02_agent_tools_loop.py</a></td><td>إضافة أدوات للوكيل: الأدوات لازم تتسمى في الـ instructions، حلقة تنفيذ بحد خطوات، وخطأ الأداة بيرجع للوكيل بدل ما يوقع البرنامج</td><td><a href="../topics/c02-07.html">فيديو ٧ — إضافة Tools للـ AI Agent</a> · <a href="../topics/c02-12.html">فيديو ١٢ — التحكم في التصرف بالـ instructions</a></td><td><code>python examples/course-02/02_agent_tools_loop.py</code></td></tr><tr><td><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/examples/course-02/03_guardrail_tripwire.py">03_guardrail_tripwire.py</a></td><td>الـ Guardrails: حارس إنبوت قبل الموديل وTripwire بيوقف العملية، وحارس أوت بوت بيخفي البيانات الحساسة من الرد</td><td><a href="../topics/c02-09.html">فيديو ٩ — Guardrails وحماية الوكيل</a></td><td><code>python examples/course-02/03_guardrail_tripwire.py</code></td></tr></tbody></table></div>
+<h2 id="page">إزاي تشغّل؟</h2>
+<p>من <strong>جذر الريبو</strong>:</p>
+<pre dir="ltr"><code class="language-bash">python examples/course-02/01_travel_agent_json.py
+python examples/course-02/02_agent_tools_loop.py
+python examples/course-02/03_guardrail_tripwire.py</code></pre>
+<p>مفيش تثبيت ولا مفاتيح: «الموديل» في الديمو قواعد وسيناريوهات مقروءة جوه كل ملف، لكن الهيكل هو هيكل الكورس نفسه — instructions، شكل output معرّف، تحقق، أدوات بتنفّذ فعليًا، وحرّاس قبل الموديل وبعده. الخطوة اللي بعد الأمثلة دي في الكورس هي الذاكرة: <a href="../topics/c02-10.html">فيديو ١٠ — الذاكرة والوكيل النهائي</a>.</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

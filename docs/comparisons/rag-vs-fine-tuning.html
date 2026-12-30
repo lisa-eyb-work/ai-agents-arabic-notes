@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG vs Fine-tuning — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="rag-vs-fine-tuning">RAG vs Fine-tuning</h1>
+<p><em>من إعداد أحمد عبدالله</em></p>
+<p><strong>القرار في سطر:</strong> لو المشكلة إن الموديل مش عارف معلومة (بيانات شركتك، مستندات بتتغير) الحل RAG. لو المشكلة في الأسلوب أو المهارة أو شكل المخرجات بشكل ثابت ومتكرر، ساعتها بس فكّر في fine-tuning — وابدأ دايمًا بالأرخص: برومبت كويس، بعدين RAG، وfine-tuning آخر حل.</p>
+<blockquote><p><strong>تنبيه صريح عن تغطية الكورسات:</strong> الـfine-tuning في كورسات الريبو <strong>مذكور ومش مشروح بعمق</strong>. خريطة المعرفة نفسها بتسجّله ضمن «مفاهيم مذكورة ومش مشروحة» (انظر <a href="../knowledge-map/index.html">حدود الخريطة</a>)، والموضع الأساسي لذكره هو <a href="../topics/c06-05.html">LangChain وRAG في كورس ٦</a> كخيار أغلى في قائمة طرق توصيل المعرفة للموديل، مع إشارة مقارنة في <a href="../topics/c06-01.html">من AI للـGenerative AI</a>. مفيش في الكورسات شرح تنفيذي لتدريب fine-tuning (بيانات تدريب، إعدادات، تقييم قبل/بعد)، فالصفحة دي بتقارن على مستوى القرار بس، ومش بديل عن مصدر متخصص لو قررت تنفّذه فعلًا.</p></blockquote>
+<h2 id="page">جدول المقارنة</h2>
+<div class="table-wrap"><table><thead><tr><th>وجه المقارنة</th><th>RAG</th><th>Fine-tuning</th></tr></thead><tbody><tr><td>بيغيّر إيه</td><td>المعلومة اللي بتوصل للموديل وقت السؤال (استرجاع من مستنداتك)</td><td>أوزان الموديل نفسها بإعادة تدريب جزئي على بياناتك</td></tr><tr><td>نوع المشكلة اللي بيحلها</td><td>«الموديل مش عارف» — معرفة خاصة أو حديثة</td><td>«الموديل مش بيتصرف زي ما عايز» — أسلوب، صيغة، مهارة ضيقة متكررة</td></tr><tr><td>تحديث المعرفة</td><td>تضيف أو تعدّل مستند، ويظهر في الإجابة فورًا</td><td>كل تحديث محتاج إعادة تدريب ونشر نسخة جديدة</td></tr><tr><td>تتبّع المصدر</td><td>الإجابة مربوطة بمقاطع مسترجعة تقدر تعرضها كمصادر</td><td>مفيش مصدر؛ المعرفة ذابت في الأوزان</td></tr><tr><td>التكلفة والوقت</td><td>بناء خط استرجاع (تقطيع، تضمين، قاعدة متجهات) وتكلفة تشغيل لكل سؤال</td><td>تجهيز بيانات تدريب نظيفة + تدريب + تقييم، وهي الأغلى والأبطأ بين الطرق</td></tr><tr><td>خطر الهلوسة</td><td>أقل لما الاسترجاع صح، لكنه موجود لو المقاطع غلط</td><td>ممكن يهلوس بثقة أعلى لأنه «اتعلم» من بيانات محدودة</td></tr><tr><td>الخصوصية</td><td>بياناتك في قاعدة عندك، وبتتبعت منها مقاطع بس وقت السؤال</td><td>بيانات التدريب بتروح لجهة التدريب أو محتاجة بنية عندك</td></tr><tr><td>أنسب لـ</td><td>أسئلة على مستندات، دعم عملاء من قاعدة معرفة، أي معرفة بتتغير</td><td>تصنيف أو صياغة ثابتة الشكل بحجم كبير، أسلوب كتابة محدد</td></tr></tbody></table></div>
+<h2 id="rag">إمتى تختار RAG</h2>
+<ul>
+<li>المعرفة خاصة بيك أو بتتغير: أسعار، سياسات، مستندات منتج.</li>
+<li>محتاج تقول للمستخدم «الإجابة جاية منين».</li>
+<li>عايز تبدأ بسرعة وتحدّث من غير إعادة تدريب.</li>
+</ul>
+<h2 id="fine-tuning">إمتى تفكّر في Fine-tuning</h2>
+<ul>
+<li>جرّبت البرومبت والأمثلة وRAG، ولسه شكل المخرجات أو الأسلوب مش ثابت.</li>
+<li>المهمة ضيقة ومتكررة بحجم كبير، وعندك بيانات أمثلة نظيفة كفاية للتدريب والتقييم.</li>
+<li>فاهم إنك هتحتاج مصدر تعلّم متخصص بره كورسات الريبو، لأنها مش بتشرح التنفيذ.</li>
+</ul>
+<h2 id="page">أخطاء شائعة</h2>
+<ul>
+<li><strong>البدء بـfine-tuning عشان «يعلّم الموديل بيانات الشركة»:</strong> أغلى طريق لأبسط مشكلة، وكل تحديث بيانات هيبقى مشروع إعادة تدريب.</li>
+<li><strong>توقّع إن RAG يصلّح أسلوب الكتابة:</strong> RAG بيجيب معلومة، مش بيغيّر طريقة صياغة الموديل؛ الأسلوب مكانه البرومبت والأمثلة.</li>
+<li><strong>الحكم من غير تقييم:</strong> سواء RAG أو fine-tuning، من غير مجموعة أسئلة اختبار ثابتة مش هتعرف التحسين حقيقي ولا انطباع.</li>
+<li><strong>اعتبار ذكر الـfine-tuning في الكورسات تغطية كافية للتنفيذ:</strong> هو مذكور كخيار في المقارنة، مش مشروح كخطوات — ما تبنيش خطة تنفيذ عليه من الريبو ده.</li>
+</ul>
+<h2 id="page">اقرا أكتر</h2>
+<ul>
+<li>مواضيع الكورسات: <a href="../topics/c06-05.html">LangChain وRAG (كورس ٦ — موضع ذكر fine-tuning)</a> · <a href="../topics/c06-01.html">من AI للـGenerative AI</a> · <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> · <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> · <a href="../topics/c03-14.html">RAG (كورس ٣)</a></li>
+<li>المفاهيم: <a href="../knowledge-map/concepts.html#k16--ليه-rag">K16 — ليه RAG</a> · <a href="../knowledge-map/concepts.html#k20--خط-rag-الكامل">K20 — خط RAG الكامل</a> · <a href="../knowledge-map/concepts.html#k05--الـfoundation-models-واختيار-الموديل">K05 — الـFoundation Models واختيار الموديل</a></li>
+<li>حدود التغطية: <a href="../knowledge-map/index.html">خريطة المعرفة — حدود الخريطة</a></li>
+</ul>
+<hr>
+<p><em>من إعداد أحمد عبدالله — <a href="../comparisons/index.html">كل المقارنات</a></em></p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

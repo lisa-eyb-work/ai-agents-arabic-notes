@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقييم يدوي vs DeepEval — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="vs-deepeval">تقييم يدوي vs DeepEval</h1>
+<p><em>من إعداد أحمد عبدالله</em></p>
+<p><strong>القرار في سطر:</strong> التجربة اليدوية كفاية وانت لسه بتستكشف وبتشوف الوكيل بيتصرف إزاي. أول ما يبقى عندك مستخدمين أو تعديلات متكررة على البرومبت والأدوات، التقييم اليدوي بيبقى انطباع مش قياس — وساعتها مجموعة اختبار بمقاييس زي DeepEval هي اللي بتقولك اتحسنت ولا بوّظت.</p>
+<h2 id="page">جدول المقارنة</h2>
+<div class="table-wrap"><table><thead><tr><th>وجه المقارنة</th><th>تقييم يدوي</th><th>DeepEval (مقاييس ومجموعة اختبار)</th></tr></thead><tbody><tr><td>الشكل</td><td>تجرّب سيناريوهات بإيدك وتقرا الردود</td><td>حالات اختبار ثابتة بتتشغّل كل مرة، ومقاييس بتطلع درجات</td></tr><tr><td>اكتشاف المشاكل الجديدة</td><td>ممتاز: عينك بتلقط حاجات ما كنتش متوقعها</td><td>بيقيس اللي عرّفته بس؛ المشكلة الجديدة بره الحالات مش هتظهر</td></tr><tr><td>المقارنة قبل/بعد تعديل</td><td>انطباع: «حاسس إنه أحسن»</td><td>أرقام على نفس الحالات: إتمام مهمة، جودة خطة، صحة أدوات ومدخلات وإجابة</td></tr><tr><td>التكرار والانحدار</td><td>كل مرة من الصفر، وسهل تنسى سيناريو كان بيقع</td><td>نفس المجموعة بتتكرر آليًا، والانحدار بيبان فورًا</td></tr><tr><td>التكلفة</td><td>وقتك بس</td><td>بناء حالات ومقاييس في الأول، ونداءات موديل للتقييم نفسه</td></tr><tr><td>التغطية</td><td>عينة صغيرة على قد وقتك</td><td>عشرات/مئات الحالات، منها حالات فشل معروفة</td></tr><tr><td>أنسب لـ</td><td>استكشاف، نموذج أولي، فهم سلوك الوكيل</td><td>قبل كل نشر، بعد كل تعديل برومبت/أداة، منتج له مستخدمين</td></tr></tbody></table></div>
+<h2 id="page">إمتى تكتفي بالتقييم اليدوي</h2>
+<ul>
+<li>لسه في مرحلة «هو بيشتغل أصلًا؟» وبتغيّر التصميم كل يوم.</li>
+<li>عايز تفهم أنماط الفشل قبل ما تحوّلها لحالات اختبار.</li>
+</ul>
+<h2 id="deepeval">إمتى تنقل لـDeepEval</h2>
+<ul>
+<li>كل تعديل بقى سؤال «ده أحسن ولا أسوأ؟» ومفيش إجابة موثوقة.</li>
+<li>ظهرت حالات فشل متكررة عايز تضمن إنها ما ترجعش.</li>
+<li>الوكيل قرب من مستخدمين حقيقيين أو عميل بيدفع.</li>
+</ul>
+<h2 id="page">أخطاء شائعة</h2>
+<ul>
+<li><strong>الاعتماد على «جرّبت كام سؤال وكان كويس»:</strong> عينة صغيرة ومتحيزة لأسئلتك إنت، مش أسئلة المستخدمين.</li>
+<li><strong>بناء مقاييس قبل فهم الفشل:</strong> ابدأ يدوي، اجمع حالات الفشل الحقيقية، وبعدين حوّلها لمجموعة اختبار — مش العكس.</li>
+<li><strong>مقاييس من غير قرار:</strong> درجة من غير حد قبول («أقل من كده ما ننشرش») مجرد رقم للزينة.</li>
+<li><strong>نسيان تقييم الأدوات والخطة:</strong> الإجابة النهائية ممكن تبان صح رغم أدوات غلط أو خطوات مهدرة؛ المقاييس السبعة في كورس ٨ بتفصل العائلتين دول.</li>
+</ul>
+<h2 id="page">اقرا أكتر</h2>
+<ul>
+<li>مواضيع الكورسات: <a href="../topics/c02-15.html">اختبار الوكيل بسيناريوهات حقيقية</a> · <a href="../topics/c08-03.html">حالات الفشل والتقييم كسقف</a> · <a href="../topics/c08-08.html">مجموعة الاختبار والسيناريوهات</a> · <a href="../topics/c08-09.html">المقاييس السبعة</a> · <a href="../topics/c08-10.html">تجميع المقاييس والقرارات</a></li>
+<li>المفاهيم: <a href="../knowledge-map/concepts.html#k55--مقاييس-التقييم-deepeval">K55 — مقاييس التقييم (DeepEval)</a> · <a href="../knowledge-map/concepts.html#k54--rsi-والتقييم-كسقف">K54 — RSI والتقييم كسقف</a> · <a href="../knowledge-map/concepts.html#k56--المراقبة-والتتبع">K56 — المراقبة والتتبع</a></li>
+<li>المصطلحات: <a href="../glossary.html">DeepEval وEvals في المصطلحات</a></li>
+</ul>
+<hr>
+<p><em>من إعداد أحمد عبدالله — <a href="../comparisons/index.html">كل المقارنات</a></em></p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>
