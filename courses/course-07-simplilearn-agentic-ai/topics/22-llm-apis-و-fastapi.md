@@ -45,4 +45,17 @@
 
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Simplilearn في كورس ٧ — https://youtu.be/xl4dvczQWOA*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [Python للـAI](15-python-لل-ai.md) (كورس ٧)
+- **بعده — الموضوع ده بيفتح:** [نظرة على المشروع: المعمارية والست خدمات](../../course-09-multi-agent-platform-mern/topics/01-نظرة-على-المشروع.md) (كورس ٩) · [الهيكل والميكروسيرفس والـGateway](../../course-09-multi-agent-platform-mern/topics/02-الهيكل-والميكروسيرفس-والgateway.md) (كورس ٩)
+
+<!-- link-topics:end -->
+
 </div>

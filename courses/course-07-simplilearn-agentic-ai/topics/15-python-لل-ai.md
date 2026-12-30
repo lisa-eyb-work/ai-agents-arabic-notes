@@ -44,4 +44,18 @@
 
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Simplilearn في كورس ٧ — https://youtu.be/xl4dvczQWOA*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **بعده — الموضوع ده بيفتح:** [الكوكب ٢: التصنيف (تحليل المشاعر، هندسة البرومبت، NLI، BERT، pipeline)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 2:55:53 – 3:32:48) · [الأخلاق والنشر بـDocker والمسار الوظيفي](25-الأخلاق-والنشر-والمسار-الوظيفي.md) (كورس ٧) · [مشاريع: RAG وn8n/Zapier وFastAPI](12-مشاريع-وأتمتة-و-fastapi.md) (كورس ٧) · [LLM APIs وFastAPI](22-llm-apis-و-fastapi.md) (كورس ٧) · [الرياضيات والإحصاء](16-رياضيات-وإحصاء.md) (كورس ٧) · [Pandas وتحليل البيانات](17-pandas-وتحليل-البيانات.md) (كورس ٧) · [معالجة اللغة الطبيعية](20-معالجة-اللغة-الطبيعية.md) (كورس ٧)
+- **نفس المفاهيم في كورسات تانية:**
+  - **Python للـAI:** [الكوكب ٠: البداية وبيئة العمل](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 00:00 – 13:35) · [تجهيز بيئة التطوير بـPython](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/03-تجهيز-بيئة-التطوير.md) (كورس ٢) · [بناء أول وكيل بـPython وOpenAI](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/06-اول-وكيل-بالبايثون.md) (كورس ٢)
+
+<!-- link-topics:end -->
+
 </div>

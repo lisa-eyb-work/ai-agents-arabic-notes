@@ -90,4 +90,20 @@ PE(pos, 2i+1) = cos(pos / 10000^(2i/d))
 
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Tech With Mala في كورس ٦ — https://youtu.be/QPMqFh-kn3g*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [من AI للـGenerative AI](01-من-ai-لل-generative-ai.md) (كورس ٦)
+- **نفس المفاهيم في كورسات تانية:**
+  - **الـTransformer والـAttention:** [التعلّم العميق وPyTorch](../../course-07-simplilearn-agentic-ai/topics/19-التعلّم-العميق-و-pytorch.md) (كورس ٧)
+  - **التوكنة ونافذة السياق:** [الـLLM: توقّع الكلمة والتوكنز ونافذة السياق](../../course-07-simplilearn-agentic-ai/topics/02-الـllm-وحدود-السياق.md) (كورس ٧) · [الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 13:35 – 2:55:53)
+  - **التضمينات:** [تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور](../../course-04-asadullah-agentic-ai-12h/topics/04-تنفيذ-rag.md) (كورس ٤) · [الكوكب ٣: الـEmbeddings والبحث الدلالي](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 3:32:48 – 3:58:35) · [التضمينات وقواعد المتجهات](../../course-07-simplilearn-agentic-ai/topics/05-التضمينات-وقواعد-المتجهات.md) (كورس ٧) · [LangChain وRAG وLlamaIndex (موسّعة)](../../course-07-simplilearn-agentic-ai/topics/23-langchain-و-rag-و-llamaindex.md) (كورس ٧)
+
+<!-- link-topics:end -->
+
 </div>

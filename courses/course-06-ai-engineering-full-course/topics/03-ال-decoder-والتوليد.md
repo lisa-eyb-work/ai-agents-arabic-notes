@@ -80,4 +80,19 @@ start token → embedding + positional
 
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Tech With Mala في كورس ٦ — https://youtu.be/QPMqFh-kn3g*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [من AI للـGenerative AI](01-من-ai-لل-generative-ai.md) (كورس ٦)
+- **نفس المفاهيم في كورسات تانية:**
+  - **الـTransformer والـAttention:** [التعلّم العميق وPyTorch](../../course-07-simplilearn-agentic-ai/topics/19-التعلّم-العميق-و-pytorch.md) (كورس ٧)
+  - **التوكنة ونافذة السياق:** [الـLLM: توقّع الكلمة والتوكنز ونافذة السياق](../../course-07-simplilearn-agentic-ai/topics/02-الـllm-وحدود-السياق.md) (كورس ٧) · [الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 13:35 – 2:55:53)
+
+<!-- link-topics:end -->
+
 </div>

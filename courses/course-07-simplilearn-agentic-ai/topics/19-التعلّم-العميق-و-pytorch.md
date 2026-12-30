@@ -48,4 +48,18 @@
 
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Simplilearn في كورس ٧ — https://youtu.be/xl4dvczQWOA*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [من AI للـGenerative AI](../../course-06-ai-engineering-full-course/topics/01-من-ai-لل-generative-ai.md) (كورس ٦) · [الرياضيات والإحصاء](16-رياضيات-وإحصاء.md) (كورس ٧)
+- **نفس المفاهيم في كورسات تانية:**
+  - **الـTransformer والـAttention:** [جوه الـTransformer: التوكنة والإمبيدنج والـAttention](../../course-06-ai-engineering-full-course/topics/02-جوه-الtransformer.md) (كورس ٦) · [الـDecoder: التوليد كلمة كلمة](../../course-06-ai-engineering-full-course/topics/03-ال-decoder-والتوليد.md) (كورس ٦)
+
+<!-- link-topics:end -->
+
 </div>

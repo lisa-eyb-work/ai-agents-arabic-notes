@@ -57,4 +57,21 @@
 
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Simplilearn في كورس ٧ — https://youtu.be/CW01eBY9rGk*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [مقدمة الكورس وما هو Agentic AI](../../course-04-asadullah-agentic-ai-12h/topics/01-مقدمة-وما-هو-agentic-ai.md) (كورس ٤) · [الأدوات في LangChain وإيه هو RAG](../../course-04-asadullah-agentic-ai-12h/topics/03-الأدوات-وما-هو-rag.md) (كورس ٤) · [LangGraph: إيه هو وليه](../../course-04-asadullah-agentic-ai-12h/topics/14-langgraph-مقدمة.md) (كورس ٤) · [أول graph: الحالة والتوجيه الشرطي](../../course-04-asadullah-agentic-ai-12h/topics/15-أول-graph-والحالة-والتوجيه.md) (كورس ٤) · [ReAct وPlanner-Executor](../../course-04-asadullah-agentic-ai-12h/topics/24-react-و-planner-executor.md) (كورس ٤)
+- **نفس المفاهيم في كورسات تانية:**
+  - **مقارنة الأطر:** [CrewAI: فريق وكلاء](../../course-06-ai-engineering-full-course/topics/11-crewai-فريق-وكلاء.md) (كورس ٦)
+  - **MCP:** [MCP](../../course-04-asadullah-agentic-ai-12h/topics/13-mcp.md) (كورس ٤) · [الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 5:26:02 – 6:18:43) · [MCP](../../course-03-mayank-agentic-ai-2027/topics/13-mcp.md) (كورس ٣)
+  - **CrewAI:** [CrewAI: فريق وكلاء](../../course-06-ai-engineering-full-course/topics/11-crewai-فريق-وكلاء.md) (كورس ٦)
+  - **Supervisor (تعدد وكلاء):** [نظام دعم عملاء متعدد الوكلاء بمشرف](../../course-04-asadullah-agentic-ai-12h/topics/25-نظام-متعدد-الوكلاء-بمشرف.md) (كورس ٤) · [الكوكب ١٠: الوكلاء المتعددين والمشرف](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 8:16:00 – النهاية) · [وكلاء متعددين وتواصلهم](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/08-وكلاء-متعددين.md) (كورس ٢) · [أنظمة متعددة الوكلاء](../../course-03-mayank-agentic-ai-2027/topics/16-أنظمة-متعددة-الوكلاء.md) (كورس ٣) · و١ تانيين في [كتالوج المفاهيم](../../../knowledge-map/concepts.md)
+
+<!-- link-topics:end -->
+
 </div>

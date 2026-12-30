@@ -117,4 +117,22 @@
 
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Tech With Mala في كورس ٦ — https://youtu.be/QPMqFh-kn3g*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [من AI للـGenerative AI](01-من-ai-لل-generative-ai.md) (كورس ٦) · [الـLLM: توقّع الكلمة والتوكنز ونافذة السياق](../../course-07-simplilearn-agentic-ai/topics/02-الـllm-وحدود-السياق.md) (كورس ٧) · [الـFoundation Models واختيار الموديل](04-ال-foundation-models-واختيار-الموديل.md) (كورس ٦) · [هندسة الـPrompt: خمس تقنيات](07-هندسة-ال-prompt.md) (كورس ٦) · [السلاسل (Chains)](09-السلاسل-chains.md) (كورس ٦) · [تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور](../../course-04-asadullah-agentic-ai-12h/topics/04-تنفيذ-rag.md) (كورس ٤) · [قواعد المتجهات وطرق التقطيع](06-قواعد-المتجهات-والتقطيع.md) (كورس ٦)
+- **بعده — الموضوع ده بيفتح:** [سلسلة RAG وretriever وLCEL](../../course-04-asadullah-agentic-ai-12h/topics/05-سلسلة-rag-و-lcel.md) (كورس ٤) · [السلاسل (Chains)](09-السلاسل-chains.md) (كورس ٦) · [سلاسل RAG وRouter وSQL](10-سلاسل-rag-و-router-و-sql.md) (كورس ٦) · [الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 5:26:02 – 6:18:43) · [أدوات الوكلاء: Apify وMath وSQL](12-أدوات-الوكلاء-apify-و-math-و-sql.md) (كورس ٦) · [الأدوات والوكيل والذاكرة](../../course-08-eval-self-improvement/topics/07-الأدوات-والوكيل-والذاكرة.md) (كورس ٨) · [إضافة أدوات للوكيل](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/07-اضافة-ادوات-لوكيل-البايثون.md) (كورس ٢) · [أدوات في n8n (أسعار، بيانات، APIs)](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/14-ادوات-في-n8n.md) (كورس ٢) · [خريطة الأدوات وكلود](../../course-03-mayank-agentic-ai-2027/topics/04-خريطة-الأدوات-وكلود.md) (كورس ٣) · [صندوق عدّة كلود](../../course-03-mayank-agentic-ai-2027/topics/07-صندوق-عدة-كلود.md) (كورس ٣) · [الأدوات في LangChain وإيه هو RAG](../../course-04-asadullah-agentic-ai-12h/topics/03-الأدوات-وما-هو-rag.md) (كورس ٤) · [العنوان ووكيل البحث والعرض](../../course-09-multi-agent-platform-mern/topics/10-العنوان-ووكيل-البحث-والعرض.md) (كورس ٩) · [تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور](../../course-04-asadullah-agentic-ai-12h/topics/04-تنفيذ-rag.md) (كورس ٤) · [LangChain وRAG وLlamaIndex (موسّعة)](../../course-07-simplilearn-agentic-ai/topics/23-langchain-و-rag-و-llamaindex.md) (كورس ٧) · [قواعد المتجهات وطرق التقطيع](06-قواعد-المتجهات-والتقطيع.md) (كورس ٦) · [RAG](../../course-03-mayank-agentic-ai-2027/topics/14-rag.md) (كورس ٣)
+- **نفس المفاهيم في كورسات تانية:**
+  - **ليه RAG:** [الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 3:58:35 – 5:26:02) · [إضافة قاعدة معرفة للوكيل](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/13-قاعدة-معرفة.md) (كورس ٢) · [الأدوات في LangChain وإيه هو RAG](../../course-04-asadullah-agentic-ai-12h/topics/03-الأدوات-وما-هو-rag.md) (كورس ٤) · [RAG وLlamaIndex](../../course-07-simplilearn-agentic-ai/topics/06-rag-و-llamaindex.md) (كورس ٧)
+  - **خط RAG الكامل:** [تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور](../../course-04-asadullah-agentic-ai-12h/topics/04-تنفيذ-rag.md) (كورس ٤) · [الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 3:58:35 – 5:26:02) · [إضافة قاعدة معرفة للوكيل](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/13-قاعدة-معرفة.md) (كورس ٢) · [RAG](../../course-03-mayank-agentic-ai-2027/topics/14-rag.md) (كورس ٣) · و٢ تانيين في [كتالوج المفاهيم](../../../knowledge-map/concepts.md)
+  - **LangChain: إيه وليه:** [البدء مع LangChain واختيار الموديل](../../course-04-asadullah-agentic-ai-12h/topics/02-البدء-مع-langchain.md) (كورس ٤) · [LangChain: القوالب والسلاسل والذاكرة](../../course-07-simplilearn-agentic-ai/topics/04-langchain-والسلاسل.md) (كورس ٧)
+  - **التوكنة ونافذة السياق:** [الـLLM: توقّع الكلمة والتوكنز ونافذة السياق](../../course-07-simplilearn-agentic-ai/topics/02-الـllm-وحدود-السياق.md) (كورس ٧) · [الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 13:35 – 2:55:53)
+
+<!-- link-topics:end -->
+
 </div>

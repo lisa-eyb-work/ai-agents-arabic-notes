@@ -90,4 +90,19 @@
 
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Tech With Mala في كورس ٦ — https://youtu.be/QPMqFh-kn3g*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [من AI للـGenerative AI](01-من-ai-لل-generative-ai.md) (كورس ٦)
+- **بعده — الموضوع ده بيفتح:** [LangChain وRAG](05-langchain-و-rag.md) (كورس ٦) · [Open vs Closed وOllama](../../course-03-mayank-agentic-ai-2027/topics/17-open-vs-closed-وollama.md) (كورس ٣) · [LangChain: القوالب والسلاسل والذاكرة](../../course-07-simplilearn-agentic-ai/topics/04-langchain-والسلاسل.md) (كورس ٧)
+- **نفس المفاهيم في كورسات تانية:**
+  - **الـFoundation Models واختيار الموديل:** [البدء مع LangChain واختيار الموديل](../../course-04-asadullah-agentic-ai-12h/topics/02-البدء-مع-langchain.md) (كورس ٤)
+
+<!-- link-topics:end -->
+
 </div>

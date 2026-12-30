@@ -79,4 +79,19 @@
 
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Tech With Mala في كورس ٦ — https://youtu.be/QPMqFh-kn3g*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [الـLLM: توقّع الكلمة والتوكنز ونافذة السياق](../../course-07-simplilearn-agentic-ai/topics/02-الـllm-وحدود-السياق.md) (كورس ٧) · [السلاسل (Chains)](09-السلاسل-chains.md) (كورس ٦)
+- **بعده — الموضوع ده بيفتح:** [الأدوات والوكيل والذاكرة](../../course-08-eval-self-improvement/topics/07-الأدوات-والوكيل-والذاكرة.md) (كورس ٨) · [الكوكب ٧: الذاكرة (checkpointers وPostgresSaver)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 6:55:55 – 7:22:32) · [الذاكرة والوكيل النهائي](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/10-الذاكرة-والوكيل-النهائي.md) (كورس ٢) · [الستريمنج والذاكرة والأخطاء](../../course-04-asadullah-agentic-ai-12h/topics/07-الستريمنج-والذاكرة-والأخطاء.md) (كورس ٤) · [الذاكرة قصيرة وطويلة المدى (Postgres/Supabase)](../../course-04-asadullah-agentic-ai-12h/topics/11-الذاكرة-قصيرة-وطويلة-المدى.md) (كورس ٤) · [الذاكرة في LangGraph: checkpointer وstore](../../course-04-asadullah-agentic-ai-12h/topics/18-الذاكرة-في-langgraph.md) (كورس ٤) · [وكيل بذاكرة وتجهيز بيئة العمل](../../course-07-simplilearn-agentic-ai/topics/07-الوكيل-بذاكرة-وبيئة-العمل.md) (كورس ٧) · [الأربع حاجات اللي بتتغيّر](../../course-08-eval-self-improvement/topics/02-الأربع-حاجات-اللي-بتتغير.md) (كورس ٨) · [الرسائل والإدخال وذاكرة Redis](../../course-09-multi-agent-platform-mern/topics/09-الرسائل-والإدخال-وذاكرة-redis.md) (كورس ٩)
+- **نفس المفاهيم في كورسات تانية:**
+  - **ذاكرة LangChain:** [الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 13:35 – 2:55:53) · [LangChain: القوالب والسلاسل والذاكرة](../../course-07-simplilearn-agentic-ai/topics/04-langchain-والسلاسل.md) (كورس ٧)
+
+<!-- link-topics:end -->
+
 </div>

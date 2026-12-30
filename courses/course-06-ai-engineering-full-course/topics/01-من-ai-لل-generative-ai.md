@@ -87,4 +87,18 @@
 
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Tech With Mala في كورس ٦ — https://youtu.be/QPMqFh-kn3g*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **بعده — الموضوع ده بيفتح:** [الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 13:35 – 2:55:53) · [جوه الـTransformer: التوكنة والإمبيدنج والـAttention](02-جوه-الtransformer.md) (كورس ٦) · [الـDecoder: التوليد كلمة كلمة](03-ال-decoder-والتوليد.md) (كورس ٦) · [LangChain وRAG](05-langchain-و-rag.md) (كورس ٦) · [الـLLM: توقّع الكلمة والتوكنز ونافذة السياق](../../course-07-simplilearn-agentic-ai/topics/02-الـllm-وحدود-السياق.md) (كورس ٧) · [التعلّم العميق وPyTorch](../../course-07-simplilearn-agentic-ai/topics/19-التعلّم-العميق-و-pytorch.md) (كورس ٧) · [البدء مع LangChain واختيار الموديل](../../course-04-asadullah-agentic-ai-12h/topics/02-البدء-مع-langchain.md) (كورس ٤) · [الـFoundation Models واختيار الموديل](04-ال-foundation-models-واختيار-الموديل.md) (كورس ٦)
+- **نفس المفاهيم في كورسات تانية:**
+  - **خريطة AI/ML/DL/GenAI:** [GenAI وAgentic وRAG: المصطلحات والفرق](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/18-genai-agentic-rag.md) (كورس ٢) · [مقدمة الكورس](../../course-03-mayank-agentic-ai-2027/topics/01-مقدمة-الكورس.md) (كورس ٣) · [الأتمتة وAI automation وagents](../../course-03-mayank-agentic-ai-2027/topics/02-الأتمتة-وAI-automation-وagents.md) (كورس ٣) · [المقدمة وأساسيات الـAI التوليدي](../../course-07-simplilearn-agentic-ai/topics/01-المقدمة-وأساسيات-ai.md) (كورس ٧) · و١ تانيين في [كتالوج المفاهيم](../../../knowledge-map/concepts.md)
+
+<!-- link-topics:end -->
+
 </div>

@@ -113,4 +113,20 @@
 
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Tech With Mala في كورس ٦ — https://youtu.be/QPMqFh-kn3g*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [الـLLM: توقّع الكلمة والتوكنز ونافذة السياق](../../course-07-simplilearn-agentic-ai/topics/02-الـllm-وحدود-السياق.md) (كورس ٧)
+- **بعده — الموضوع ده بيفتح:** [LangChain وRAG](05-langchain-و-rag.md) (كورس ٦) · [الـMiddleware](../../course-04-asadullah-agentic-ai-12h/topics/08-الـmiddleware.md) (كورس ٤) · [الـRuntime وهندسة السياق](../../course-04-asadullah-agentic-ai-12h/topics/12-الـruntime-وهندسة-السياق.md) (كورس ٤) · [الكوكب ٦: القوالب والمخرجات المنظمة](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 6:18:43 – 6:55:55) · [سلسلة RAG وretriever وLCEL](../../course-04-asadullah-agentic-ai-12h/topics/05-سلسلة-rag-و-lcel.md) (كورس ٤) · [LangChain: القوالب والسلاسل والذاكرة](../../course-07-simplilearn-agentic-ai/topics/04-langchain-والسلاسل.md) (كورس ٧) · [السلاسل (Chains)](09-السلاسل-chains.md) (كورس ٦) · [سلاسل RAG وRouter وSQL](10-سلاسل-rag-و-router-و-sql.md) (كورس ٦) · [الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 3:58:35 – 5:26:02) · [إضافة قاعدة معرفة للوكيل](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/13-قاعدة-معرفة.md) (كورس ٢) · [تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور](../../course-04-asadullah-agentic-ai-12h/topics/04-تنفيذ-rag.md) (كورس ٤) · [LangChain وRAG وLlamaIndex (موسّعة)](../../course-07-simplilearn-agentic-ai/topics/23-langchain-و-rag-و-llamaindex.md) (كورس ٧) · [RAG](../../course-03-mayank-agentic-ai-2027/topics/14-rag.md) (كورس ٣) · [أول وكيل: Voiceflow](../../course-10-selling-ai-agents/topics/10-أول-وكيل-voiceflow.md) (كورس ١٠) · [البناء التقني الكامل](../../course-10-selling-ai-agents/topics/06-البناء-التقني-الكامل.md) (كورس ١٠) · [Speed-to-Lead](../../course-10-selling-ai-agents/topics/12-speed-to-lead.md) (كورس ١٠) · [بناء الديمو وحضور المكالمة](../../course-10-selling-ai-agents/topics/03-بناء-الديمو-وحضور-المكالمة.md) (كورس ١٠) · [Voice Agent لمكتب محامين (Retell)](../../course-10-selling-ai-agents/topics/11-voice-agent-لمكتب-محامين.md) (كورس ١٠)
+- **نفس المفاهيم في كورسات تانية:**
+  - **هندسة البرومبت:** [الكوكب ٢: التصنيف (تحليل المشاعر، هندسة البرومبت، NLI، BERT، pipeline)](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 2:55:53 – 3:32:48) · [التحكم في التصرف بالـinstructions](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/12-التحكم-في-التصرف-instructions.md) (كورس ٢) · [هندسة البرومبت وهندسة السياق](../../course-07-simplilearn-agentic-ai/topics/03-هندسة-البرومبت-والسياق.md) (كورس ٧) · [الذكاء التوليدي وهندسة البرومبت (موسّعة)](../../course-07-simplilearn-agentic-ai/topics/21-الذكاء-التوليدي-وهندسة-البرومبت.md) (كورس ٧) · و١ تانيين في [كتالوج المفاهيم](../../../knowledge-map/concepts.md)
+  - **قوالب البرومبت:** [الكوكب ٦: القوالب والمخرجات المنظمة](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 6:18:43 – 6:55:55) · [سلسلة RAG وretriever وLCEL](../../course-04-asadullah-agentic-ai-12h/topics/05-سلسلة-rag-و-lcel.md) (كورس ٤) · [LangChain: القوالب والسلاسل والذاكرة](../../course-07-simplilearn-agentic-ai/topics/04-langchain-والسلاسل.md) (كورس ٧)
+
+<!-- link-topics:end -->
+
 </div>

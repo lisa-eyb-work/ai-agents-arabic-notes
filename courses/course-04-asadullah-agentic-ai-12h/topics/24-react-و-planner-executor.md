@@ -53,4 +53,19 @@
 
 *الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U*
 
+<!-- link-topics:start -->
+
+---
+
+## ربط الموضوع ده بباقي الخريطة
+
+*قسم مولّد آليًا من [خريطة المعرفة](../../../knowledge-map/README.md) بـ`knowledge-map/link_topics.py` — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه `map.json` وبعدين إعادة تشغيل السكريبت.*
+
+- **قبله — راجع/اقرا الأول:** [Tool Calling وToolNode](16-tool-calling-و-toolnode.md) (كورس ٤)
+- **بعده — الموضوع ده بيفتح:** [أسئلة المقابلات والمسار الوظيفي](../../course-07-simplilearn-agentic-ai/topics/13-أسئلة-المقابلات.md) (كورس ٧) · [الوسائط المتعددة والوكلاء وتعددهم](../../course-07-simplilearn-agentic-ai/topics/24-الوسائط-المتعددة-والوكلاء.md) (كورس ٧) · [الكوكب ١٠: الوكلاء المتعددين والمشرف](../../course-01-neonlearn-ai-engineering/README.md) (كورس ١ — 8:16:00 – النهاية) · [وكلاء متعددين وتواصلهم](../../course-02-sarah-ghanem-ai-agents-from-scratch/videos/08-وكلاء-متعددين.md) (كورس ٢) · [أنظمة متعددة الوكلاء](../../course-03-mayank-agentic-ai-2027/topics/16-أنظمة-متعددة-الوكلاء.md) (كورس ٣) · [نظام دعم عملاء متعدد الوكلاء بمشرف](25-نظام-متعدد-الوكلاء-بمشرف.md) (كورس ٤) · [الأطر وMCP والأنظمة متعددة الوكلاء](../../course-07-simplilearn-agentic-ai/topics/10-الأطر-و-mcp-والأنظمة-متعددة-الوكلاء.md) (كورس ٧) · [مساعد تنفيذي على Telegram](../../course-10-selling-ai-agents/topics/13-مساعد-تنفيذي-على-telegram.md) (كورس ١٠) · [Reflection وHandoffs](26-reflection-و-handoffs.md) (كورس ٤) · [حالات الفشل والتقييم كسقف](../../course-08-eval-self-improvement/topics/03-حالات-الفشل-والتقييم.md) (كورس ٨)
+- **نفس المفاهيم في كورسات تانية:**
+  - **Planner-Executor:** [الوسائط المتعددة والوكلاء وتعددهم](../../course-07-simplilearn-agentic-ai/topics/24-الوسائط-المتعددة-والوكلاء.md) (كورس ٧)
+
+<!-- link-topics:end -->
+
 </div>
