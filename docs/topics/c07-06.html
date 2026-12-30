@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٦ — RAG وLlamaIndex: من الاسترجاع للوكيل — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="rag-llamaindex">٠٦ — RAG وLlamaIndex: من الاسترجاع للوكيل</h1>
+<p><strong>التوقيت:</strong> ٠٦:٢٠ – ٠٨:٢٠ · <strong>الوحدات:</strong> ٦</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>RAG = <strong>امتحان كتاب مفتوح</strong>: الموديل بيجيب الصفحة الصح قبل ما يجاوب. ولما تضيف له وكيل يقرر ويستخدم أدوات، يبقى <strong>Agentic RAG</strong>.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<p><strong>التشبيه الأساسي:</strong> امتحان <strong>مقفول الكتاب</strong> = الموديل لوحده (بيعتمد على تدريبه). امتحان <strong>مفتوح الكتاب</strong> = RAG (بيجيب الجزء المطلوب ويستدل بيه).</p>
+<p><strong>مكونات RAG الأربعة:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>المكوّن</th><th>وظيفته</th></tr></thead><tbody><tr><td><strong>Query encoder</strong></td><td>يحوّل السؤال لمتجه يفهمه الـretriever</td></tr><tr><td><strong>Retriever</strong></td><td>يجيب أعلى المستندات تشابهًا</td></tr><tr><td><strong>Knowledge base</strong></td><td>المستودع (PDF، دعم، أدلة، أوراق)</td></tr><tr><td><strong>Generator</strong></td><td>الموديل يكتب الرد من المسترجَع</td></tr></tbody></table></div>
+<p><strong>التقطيع (chunking):</strong></p>
+<ul>
+<li><code>RecursiveCharacterTextSplitter</code> بـ<code>chunk_size</code> و<code>chunk_overlap</code>.</li>
+<li><code>MarkdownHeaderTextSplitter</code> بيقسّم على العناوين (H1/H2/H3) — مثال نوتس فيه <code>chapter one</code> و<code>header three</code>.</li>
+<li>القاعدة اللي قالها: القطعة الكبيرة بتضيّع الدقة، والصغيرة بتضيّع السياق.</li>
+</ul>
+<p><strong>LlamaIndex:</strong> إطار متخصص في RAG (اسمه القديم GPT Index). بيفهرس مستندات وقواعد وAPIs، وفيه <strong>SimpleDirectoryReader</strong> لتحميل ملفات من فولدر.</p>
+<p><strong>نوعان من الفهارس وquery engines:</strong></p>
+<ul>
+<li><strong>Summary index</strong> → يرجّع ملخصات.</li>
+<li><strong>Vector index</strong> → يرجّع نتايج تشابه دلالي.</li>
+<li>الاثنان بيتحولوا لـ<strong>أدوات</strong> (summary tool / vector tool) والوكيل بيختار بينهم.</li>
+</ul>
+<p><strong>الاستعلامات المعقدة:</strong> بتتفكك لأسئلة فرعية (<strong>query decomposition</strong>)، وكل جزء بياخد الأداة المناسبة، وبعدين النتايج بتتجمع.</p>
+<p><strong>Agentic RAG:</strong> مش بس بيسترجع — <strong>بيتصرف</strong>. مثال: مساعد اجتماعات بيقرا التقويم، يلاقي فاضي، ويحجز لوحده.</p>
+<hr>
+<h2 id="page">مثال من الفيديو</h2>
+<p>مقارنة ورقتين بحثيتين (<strong>LoRA</strong> و<strong>LoftQ</strong>) من OpenReview: الوكيل نزّل الـPDF، فهرسه، وجاب ملخص لكل واحدة، وبعدين جاوب على سؤال مقارنة بينهم. المثال التاني: تقرير عن مجموعات البيانات المستخدمة في الأوراق (<code>feature 19 test plate</code>) مع مصادر.</p>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>التقطيع</strong> هو اللي بيحدد جودة أي RAG، وأغلب المشاريع بتفشل هنا مش في الموديل.</li>
+<li>تحويل الفهارس لأدوات والوكيل يختار: ده الفرق العملي بين RAG تقليدي وagentic RAG.</li>
+<li><strong>query decomposition</strong> هي الحل الصح للأسئلة المركبة، بس بتضاعف التكلفة — لازم حد أقصى لعدد الأسئلة الفرعية.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Simplilearn في كورس ٧ — https://youtu.be/CW01eBY9rGk</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤) · <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>ليه RAG:</strong> <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../courses/c01.html">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</a> (كورس ١ — 3:58:35 – 5:26:02) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤)</li>
+<li><strong>Agentic RAG:</strong> <a href="../topics/c04-23.html">Agentic RAG</a> (كورس ٤) · <a href="../topics/c02-18.html">GenAI وAgentic وRAG: المصطلحات والفرق</a> (كورس ٢)</li>
+<li><strong>الاسترجاع المتقدم:</strong> <a href="../topics/c04-05.html">سلسلة RAG وretriever وLCEL</a> (كورس ٤)</li>
+<li><strong>التقطيع (chunking):</strong> <a href="../topics/c06-06.html">قواعد المتجهات وطرق التقطيع</a> (كورس ٦) · <a href="../courses/c01.html">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</a> (كورس ١ — 3:58:35 – 5:26:02) · <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

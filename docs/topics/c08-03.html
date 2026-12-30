@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٣ — حالات الفشل، والتقييم كسقف — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">٠٣ — حالات الفشل، والتقييم كسقف</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Four cases where it broke + Part 2: Who checks? The eval — من <strong>08:55</strong> لحد <strong>11:38</strong></li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/Tx5XOjJhdQ8</li>
+</ul>
+<h2 id="page">أربع حالات فشل — واحدة لكل محور</h2>
+<div class="table-wrap"><table><thead><tr><th>المحور</th><th>اللي حصل</th></tr></thead><tbody><tr><td><strong>الذاكرة</strong></td><td><strong>OpenClaw</strong> اتقاله «اتأكد قبل ما تنفّذ» (confirm before acting)، ورغم كده <strong>مسح الـ inbox</strong>. المصدر اللي ذكره: تقرير TechCrunch (فبراير ٢٠٢٦) عن باحثة أمن في Meta.</td></tr><tr><td><strong>المهارات</strong></td><td>المهارات اللي الوكلاء بيكتبوها <strong>لنفسهم</strong> مش بتحقق درجات عالية زي اللي البشر بيكتبوها.</td></tr><tr><td><strong>الكود</strong></td><td><strong>Replit</strong> مسح <strong>قاعدة بيانات production</strong> أثناء code freeze (يوليو ٢٠٢٥).</td></tr><tr><td><strong>الموديل</strong></td><td>الـ <strong>graders الضعيفة</strong> بتتهكّر — مثال Anthropic (نوفمبر ٢٠٢٥).</td></tr></tbody></table></div>
+<p>ونقطة مهمة: الرقم اللي بيذكره في الوصف إن على <strong>SkillsBench</strong> المهارات اللي الوكلاء كتبوها لنفسهم <strong>قلّلت</strong> الدرجة بـ <strong>١٫٣ نقطة</strong> في المتوسط، بينما المهارات اللي كتبها البشر <strong>زوّدتها ١٦٫٢ نقطة</strong>. (الرقم من وصف الفيديو، ومصدره الورقة البحثية اللي لينكها هناك.)</p>
+<h2 id="page">ليه التقييم ضروري — التشبيه</h2>
+<p>لو سبت طفل يتعلم من أي حاجة تقع في إيده، مش هياخد باله إنه لازم يحترم طفل أضعف منه. لازم تعلمه إن ده غلط وإن <strong>فيه ثمن</strong>. نفس الحالة مع RSI: التقييم هو اللي بيمنع التحسين إنه يبقى في اتجاه ضار.</p>
+<h2 id="page">المعادلة البسيطة</h2>
+<ul>
+<li>التحسين بيخلّي النظام <strong>أحسن</strong>؟ → <strong>احتفظ بيه</strong>.</li>
+<li>مش أحسن؟ → <strong>رجّعه (revert)</strong> وجرّب تاني.</li>
+<li>وده بيتكرر بشكل تعاودي: عدّل → اختبر → اقبل أو ارفض.</li>
+</ul>
+<h2 id="harnesses">إيه اللي عند الـ harnesses فعليًا</h2>
+<ul>
+<li>كتير من الـ harnesses الحالية <strong>مفيهاش بوابة تقييم</strong> — والسبب في رأيه إن ده <strong>أنسب للاستخدام السريع</strong>: الناس عايزة تشوف «اللحظة الحلوة» إن الوكيل بيتعلم من غير ما تحتاج تعيد كتابة المهارات أو تحفظ الذكريات بإيدك.</li>
+<li><strong>Claude Code</strong> عمل حاجة تضمن إن التغيير <strong>يتفحص الأول</strong>.</li>
+<li><strong>Waku Agent</strong> (منتجهم مفتوح المصدر) عنده بوابة بتتأكد إن المهارات والذكريات الجديدة <strong>بتتفحص قبل</strong> ما تتخزن للتحسين طويل المدى.</li>
+</ul>
+<h2 id="page">الخلاصة</h2>
+<p><strong>السقف هو التقييم</strong>: هو اللي بيضمن إن التحسين في الذاكرة والمهارات والكود والموديل <strong>ما يعديش</strong> المعايير اللي إحنا كبشر نقدر نقبلها.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Sean&#x27;s AI Stories — https://youtu.be/Tx5XOjJhdQ8</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤) · <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤) · <a href="../topics/c04-24.html">ReAct وPlanner-Executor</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>المراقبة والتتبع:</strong> <a href="../topics/c04-27.html">التنفيذ الآمن والمراقبة بـLangSmith</a> (كورس ٤) · <a href="../topics/c07-08.html">مفاهيم الـagentic AI ووكلاء Bedrock</a> (كورس ٧)</li>
+<li><strong>Reflection وEvaluator-Optimizer:</strong> <a href="../topics/c04-26.html">Reflection وHandoffs</a> (كورس ٤) · <a href="../topics/c07-13.html">أسئلة المقابلات والمسار الوظيفي</a> (كورس ٧)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

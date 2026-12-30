@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٣ — هندسة البرومبت وهندسة السياق — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">٠٣ — هندسة البرومبت وهندسة السياق</h1>
+<p><strong>التوقيت:</strong> ٠٢:٤٠ – ٠٣:٤٠ · <strong>الوحدات:</strong> ٣</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>البرومبت بيسأل سؤالًا، والسياق <strong>بيبني نظامًا</strong>. الفرق مش في الصياغة، الفرق في كل حاجة حوالين السؤال: بيانات، قواعد، أدوات، ذاكرة، أمثلة.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<p><strong>أجزاء البرومبت:</strong> التعليم (إيه اللي عايزه) · السياق (خلفية) · بيانات الإدخال · <strong>شكل المخرجات</strong>.</p>
+<p><strong>أربع تقنيات بيشدّد عليها:</strong> الدقة (accuracy) · التحديد (specificity) · القيود (constraints) · الأمثلة (examples).</p>
+<p><strong>أنواع البرومبت:</strong></p>
+<ul>
+<li><strong>Zero-shot:</strong> من غير مثال.</li>
+<li><strong>Few-shot:</strong> مع ٢–٣ أمثلة.</li>
+<li><strong>Chain-of-thought:</strong> تطلب منه يفكر خطوة خطوة.</li>
+</ul>
+<p><strong>أخطاء شائعة عرضها:</strong> برومبت عام زي «اعمل بيتش» → نتيجة عامة لأن الموديل مش عارف المنتج ولا الجمهور ولا النبرة. البديل: «اكتب بيتش ١٠٠ كلمة لتطبيق لياقة بالـAI، يركّز على التخصيص والكفاءة».</p>
+<p><strong>الفرق بين prompt engineering وcontext engineering</strong> (أهم جزء في الوحدة):</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>هندسة البرومبت</th><th>هندسة السياق</th></tr></thead><tbody><tr><td>التركيز</td><td>السؤال نفسه</td><td>كل حاجة حوالين السؤال: بيانات، قواعد، أدوات، ذاكرة</td></tr><tr><td>الحجم</td><td>١–٣ أسطر</td><td>ملفات وإعدادات وأمثلة وتعليمات</td></tr><tr><td>الهدف</td><td>رد واحد كويس</td><td><strong>نظام موثوق</strong> بيشتغل عبر خطوات ومهام</td></tr><tr><td>الاستخدام</td><td>شات يومي</td><td>تطبيقات وأتمتة ووكلاء</td></tr><tr><td>الموثوقية</td><td>hit or miss</td><td>منظّم وقابل للتوسع</td></tr></tbody></table></div>
+<p><strong>تشبيه الساندويتش اللي استخدمه:</strong> برومبت = «اعملي ساندويتش». سياق = «أنا نباتي، بدون بصل، حمّص العيش، الصوص من الرف العلوي، وقطّعه كده» — نفس الطلب، نتيجة مختلفة تمامًا.</p>
+<p><strong>مكونات السياق الجيد:</strong> تعليمات نظام (system instructions) · أدوات · ذاكرة · أمثلة · تنسيق مخرجات.</p>
+<hr>
+<h2 id="page">مثال من الفيديو</h2>
+<p>برومبت ترجمة بسيط: «Translate the following: hello how are you to Spanish» — ووراه نسخة محددة بتقول اللغة الهدف والشكل، والفرق في الالتزام بالتنسيق.</p>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li>جدول المقارنة ده أحسن تفسير سمعته ليه ليه «البرومبت الحلو» بيفشل في التطبيقات: لأنه بيجاوب على سؤال، مش بيبني نظام.</li>
+<li>تشبيه الساندويتش بسيط لدرجة إنه بيتفضل في الدماغ — وده بالظبط اللي محتاجه شرح لمبتدئ.</li>
+<li>أهم نصيحة عملية: <strong>حدّد شكل المخرجات</strong> من الأول (JSON، جدول، عدد كلمات)، وإلا هتعدّل في النص كل مرة.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Simplilearn في كورس ٧ — https://youtu.be/CW01eBY9rGk</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>هندسة البرومبت:</strong> <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../courses/c01.html">الكوكب ٢: التصنيف (تحليل المشاعر، هندسة البرومبت، NLI، BERT، pipeline)</a> (كورس ١ — 2:55:53 – 3:32:48) · <a href="../topics/c02-12.html">التحكم في التصرف بالـinstructions</a> (كورس ٢) · <a href="../topics/c10-09.html">الأساسيات: مكونات الوكيل</a> (كورس ١٠)</li>
+<li><strong>هندسة السياق:</strong> <a href="../topics/c04-08.html">الـMiddleware</a> (كورس ٤) · <a href="../topics/c04-12.html">الـRuntime وهندسة السياق</a> (كورس ٤)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

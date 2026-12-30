@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1244" viewBox="0 0 1640 1244" font-family="'Noto Sans Arabic','Segoe UI','Tahoma',sans-serif">
+<!-- مفهوم: خط RAG الكامل — من إعداد أحمد عبدالله — مولّدة بـ knowledge-map/mindmaps.py من map.json -->
+<rect width="1640" height="1244" fill="#ffffff"/>
+<text x="820" y="52" text-anchor="middle" font-size="30" font-weight="bold" fill="#0f172a" direction="rtl">مفهوم: خط RAG الكامل</text>
+<text x="820" y="86" text-anchor="middle" font-size="16" fill="#94a3b8" direction="rtl">مواضع ظهوره في الكورسات — ★ يعني الشرح الأساسي المعتمد</text>
+<path d="M 1156 652 C 1118 652, 1118 336, 1080 336" fill="none" stroke="#94a3b8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 652 C 1118 652, 1118 599, 1080 599" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 652 C 1118 652, 1118 676, 1080 676" fill="none" stroke="#4ade80" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 652 C 1118 652, 1118 754, 1080 754" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 652 C 1118 652, 1118 878, 1080 878" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 652 C 1118 652, 1118 1038, 1080 1038" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 1156 652 C 1118 652, 1118 1152, 1080 1152" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 336 C 642 336, 642 150, 604 150" fill="none" stroke="#94a3b8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 336 C 642 336, 642 225, 604 225" fill="none" stroke="#94a3b8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 336 C 642 336, 642 299, 604 299" fill="none" stroke="#94a3b8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 336 C 642 336, 642 374, 604 374" fill="none" stroke="#94a3b8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 336 C 642 336, 642 448, 604 448" fill="none" stroke="#94a3b8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 336 C 642 336, 642 523, 604 523" fill="none" stroke="#94a3b8" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 599 C 642 599, 642 599, 604 599" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 676 C 642 676, 642 676, 604 676" fill="none" stroke="#4ade80" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 754 C 642 754, 642 754, 604 754" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 878 C 642 878, 642 841, 604 841" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 878 C 642 878, 642 927, 604 927" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 1038 C 642 1038, 642 1001, 604 1001" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 1038 C 642 1038, 642 1076, 604 1076" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.55"/>
+<path d="M 680 1152 C 642 1152, 642 1152, 604 1152" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<rect x="1156" y="582" width="440" height="140" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+<text x="1376" y="617" text-anchor="middle" font-size="23" font-weight="bold" fill="#ffffff" direction="rtl">خط RAG الكامل</text>
+<text x="1376" y="646" text-anchor="middle" font-size="14" fill="#cbd5e1" direction="ltr">RAG pipeline</text>
+<text x="1376" y="667" text-anchor="middle" font-size="14" fill="#cbd5e1" direction="rtl">المجال: استرجاع • ظهر في ٦ كورسات (٨ موضع)</text>
+<text x="1376" y="688" text-anchor="middle" font-size="14" fill="#cbd5e1" direction="rtl">تحميل ← تقطيع ← تضمين ← تخزين ← استرجاع top-k ← قالب فيه</text>
+<text x="1376" y="709" text-anchor="middle" font-size="14" fill="#cbd5e1" direction="rtl">السياق ← إجابة بمصادر.</text>
+<rect x="680" y="314" width="400" height="45" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="880" y="343" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">متطلبات قبلها</text>
+<rect x="44" y="118" width="560" height="64" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="324" y="145" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">ليه RAG</text>
+<text x="324" y="166" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Why RAG</text>
+<rect x="44" y="192" width="560" height="64" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="324" y="219" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">التضمينات</text>
+<text x="324" y="240" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Embeddings</text>
+<rect x="44" y="267" width="560" height="64" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="324" y="294" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">التقطيع (chunking)</text>
+<text x="324" y="315" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Chunking</text>
+<rect x="44" y="342" width="560" height="64" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="324" y="368" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">قواعد المتجهات</text>
+<text x="324" y="389" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Vector databases</text>
+<rect x="44" y="416" width="560" height="64" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="324" y="443" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">قوالب البرومبت</text>
+<text x="324" y="464" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">PromptTemplate</text>
+<rect x="44" y="490" width="560" height="64" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="324" y="517" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">السلاسل وLCEL</text>
+<text x="324" y="538" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">Chains &amp; LCEL</text>
+<rect x="680" y="565" width="400" height="68" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="880" y="594" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ١</text>
+<text x="880" y="617" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">AI Engineering كامل — neonlearn</text>
+<rect x="44" y="566" width="560" height="64" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="324" y="593" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</text>
+<text x="324" y="614" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C01-05 • 3:58:35 – 5:26:02</text>
+<rect x="680" y="642" width="400" height="68" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+<text x="880" y="672" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ٢</text>
+<text x="880" y="695" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">AI Agents من الصفر — سارة غانم</text>
+<rect x="44" y="644" width="560" height="64" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+<text x="324" y="671" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">إضافة قاعدة معرفة للوكيل</text>
+<text x="324" y="692" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C02-13 • فيديو ١٣</text>
+<rect x="680" y="720" width="400" height="68" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="880" y="749" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ٣</text>
+<text x="880" y="772" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">Agentic AI 2027 — Mayank Aggarwal</text>
+<rect x="44" y="722" width="560" height="64" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="324" y="748" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">RAG</text>
+<text x="324" y="769" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-14 • 07:57:07</text>
+<rect x="680" y="844" width="400" height="68" rx="14" fill="#faf5ff" stroke="#c084fc" stroke-width="2"/>
+<text x="880" y="874" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ٤</text>
+<text x="880" y="897" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">Agentic AI الكامل 2027 — Asadullah AI</text>
+<rect x="44" y="798" width="560" height="87" rx="14" fill="#faf5ff" stroke="#c084fc" stroke-width="2"/>
+<text x="324" y="824" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</text>
+<text x="324" y="845" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C04-04 • 01:40:07</text>
+<text x="324" y="865" text-anchor="middle" font-size="13" font-weight="bold" fill="#c084fc" direction="rtl">★ الشرح الأساسي</text>
+<rect x="44" y="894" width="560" height="64" rx="14" fill="#faf5ff" stroke="#c084fc" stroke-width="2"/>
+<text x="324" y="921" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">سلسلة RAG وretriever وLCEL</text>
+<text x="324" y="942" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C04-05 • 02:05 – 02:39:31</text>
+<rect x="680" y="1005" width="400" height="68" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="880" y="1034" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ٦</text>
+<text x="880" y="1057" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">هندسة الـAI من الصفر — Tech With Mala</text>
+<rect x="44" y="969" width="560" height="64" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="324" y="996" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">LangChain وRAG</text>
+<text x="324" y="1017" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C06-05 • 1:56 – 3:19</text>
+<rect x="44" y="1044" width="560" height="64" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="324" y="1070" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">سلاسل RAG وRouter وSQL</text>
+<text x="324" y="1091" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C06-10 • 7:39 – 8:23</text>
+<rect x="680" y="1118" width="400" height="68" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="880" y="1147" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a" direction="rtl">كورس ٧</text>
+<text x="880" y="1170" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">Simplilearn — ٢١س٥١د + ٤٢س٤٢د</text>
+<rect x="44" y="1120" width="560" height="64" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="324" y="1146" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a" direction="rtl">LangChain وRAG وLlamaIndex (موسّعة)</text>
+<text x="324" y="1167" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-23 • 25:00 – 30:00 (فيديو ٢)</text>
+<text x="820" y="1222" text-anchor="middle" font-size="16" fill="#64748b" direction="rtl">من إعداد أحمد عبدالله</text>
+</svg>

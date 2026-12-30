@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٨ — Gen AI؟ Agentic؟ RAG؟ (المصطلحات والفرق بينها) — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="gen-ai-agentic-rag">١٨ — Gen AI؟ Agentic؟ RAG؟ (المصطلحات والفرق بينها)</h1>
+<ul>
+<li><strong>العنوان الأصلي:</strong> Gen AI؟ Agentic؟ RAG؟</li>
+<li><strong>لينك الفيديو:</strong> https://www.youtube.com/watch?v=c2b1YyUQuVI</li>
+<li><strong>رقم الفيديو في البلاي ليست:</strong> ١٨ · <strong>المدة:</strong> ١٥:١٨</li>
+</ul>
+<hr>
+<h2 id="page">الفكرة في سطرين</h2>
+<p>فيديو مصطلحات: إيه الفرق بين الذكاء الاصطناعي، والـ Generative AI، والـ Agentic AI، والـ RAG، والـ LLM — وامتى تستخدم كل واحد فيهم. وبعدها بيمشي على أفكار مشاريع حقيقية ويصنّف كل واحدة: محتاجة generative بس، ولا محتاجة وكيل بينفّذ.</p>
+<hr>
+<h2 id="page">الشرح</h2>
+<h3 id="ai">١. الذكاء الاصطناعي (AI) — الأصل</h3>
+<p>المصطلح قديم، بدأ من الخمسينات والسبعينات، والفكرة: إن الجهاز يقدر «يفكر» زي البني آدم، بس تفكير صناعي — عشان كده اسمه ذكاء اصطناعي.</p>
+<p>وإيه معنى التفكير ده عمليًا؟ إنه ياخد قرارات بناءً على معطيات، يفهم الكلام اللي بيطلع منك، يرد عليه، يقرا المستند اللي بتديه له ويفهمه. الفيديو بيشبّهه إن عنده عين وأذن ومخ.</p>
+<p>والتشبيه اللي بيمشي عليه باقي الفيديو: <strong>الـ AI شجرة</strong>، وتحتها فروع كتير — وكل المصطلحات الجاية دي فروع جواها.</p>
+<h3 id="generative-ai">٢. Generative AI — المحتوى</h3>
+<p>مصطلح جديد نسبيًا، ومرتبط بـ<strong>إنشاء المحتوى</strong>: نص، صورة، أو كود. الموديل بيتدرب على آلاف وملايين المقالات والصور، فلما تطلب منه حاجة، بيطلّع حاجة <strong>شبهها</strong>.</p>
+<p>يعني الجينيراتيف شغله: «اعمل لي حاجة زي دي». مش بياخد أكشن في العالم، بيطلّع محتوى.</p>
+<h3 id="agentic-ai">٣. Agentic AI — الموظف</h3>
+<p>التعريف اللي بيمشي عليه: الـ Agent عامل زي <strong>موظف</strong> بياخد وظيفة. لما تعيّن موظف بتقوله: «إنت مسؤول إنك كل يوم تعمل بوست على السوشيال ميديا»، فبيفتح الأكونتات، يعمل المحتوى، ويسجل اللي عمله في إكسل.</p>
+<p>إنت إدّيته إيه؟ تعليمات مباشرة، وصلاحيات (لاب توب، أكسس على السوشيال ميديا)، وهدف. وهو بيخطط، بياخد قرارات، وبيستخدم الأدوات.</p>
+<p>الفرق في جملة: <strong>الـ Agentic للـ action والتخطيط والتنفيذ</strong>، والـ Generative للمحتوى والتفكير المشترك.</p>
+<h3 id="rag">٤. RAG — لما الموديل لوحده مش كفاية</h3>
+<p>RAG = <strong>Retrieval Augmented Generation</strong>. الفكرة: لو الموديل لوحده مش كفاية، وإنت عندك مستندات أو داتا معينة عايز الإجابات تيجي منها <strong>بس</strong> — مش من مصادر خارجية ولا من تأليف.</p>
+<p>الطريقة: الداتا (اللي ممكن تكون بالملايين) بتتخزن في <strong>vector databases</strong>، وبتتعمل لها <strong>embeddings</strong> — يعني النص بيتحول لأرقام. فلما يجي سؤال، الموديل بيدور على الحاجات المشابهة، ويرجّع المعلومة بصيغة جديدة. عشان كده اسمها «retrieval» — بيرجع المعلومة من اللي عنده.</p>
+<p>الاستخدام الأشهر: knowledge base بسؤال وجواب — بوليسيز، كتالوجات، دوكمنتس داخلية.</p>
+<h3 id="llm">٥. LLM — المحرك</h3>
+<p>الـ LLM = Large Language Model. وده الموديل الخاص بالـ Generative AI.</p>
+<p>التشبيه: الـ Generative AI هي العربية، والـ LLM هو الموتور اللي بيشغّلها. موديل متدرب على ملايين المستندات، بيفهم المطلوب منه ويرجّع إجابات مشابهة للي اتعلمه. أمثلة: GPT من OpenAI، Claude، وGemini من جوجل.</p>
+<h3 id="page">٦. القرار قبل المشروع: إيه نوع الحاجة اللي محتاجها؟</h3>
+<p>قبل أي مشروع، فيه سؤال لازم تجاوبه: <strong>إنت محتاج AI أصلاً؟</strong></p>
+<p>مش كل المشاريع محتاجة وكيل، وفيه مشاريع step-by-step مش محتاجة AI خالص. وبعدها: محتاج <strong>Agentic</strong> (فيه أكشنز وتنفيذ) ولا <strong>Generative</strong> (سؤال وجواب ومحتوى)؟ والإجابة دي هي اللي تحدد الأدوات والتكلفة.</p>
+<h3 id="page">٧. خمس أفكار مشاريع بتصنيفها</h3>
+<p><strong>١) Customer Support Chatbot</strong> — Generative + RAG. شات بيجاوب من بوليسيز وكتالوجات الشركة. مفيش أكشنز. مزاياه: خفض التكاليف، متاح ٢٤/٧، تنفيذه سهل، وبيرجّع تكلفته في ٣–٤ شهور. مناسب لأي شركة أسئلتها متكررة.</p>
+<p><strong>٢) Knowledge Base Q&amp;A للموظفين</strong> — Generative + RAG. شركة كبيرة فيها دوكمنتس كتير: بدل ما الموظف يدور في البوليسيز والـ SOP، بيسأل البوت. النتيجة: أسئلة داخلية أقل، إنتاجية أعلى، وأونبوردينج أسرع (بدل أسبوع أو أسبوعين تدريب).</p>
+<p><strong>٣) Document Drafting</strong> — Generative + RAG. يكتب ريبورتات، مذكرات تفاهم، يصمم SOP، أو RFP. تنفيذه بسيط: تديله معطيات وهو بيكتب. والفيديو بيحكي تجربة حقيقية: حد كان المفروض يسلّم دوكمنت SOP، فخد سكرين شوتس من فيديو بيشرح البروسيس، ودّاها لـ Claude، فرجع له دوكمنت «بيرفكت» في ثواني، بداجرامز كمان.</p>
+<p><strong>٤) Invoice Processing &amp; Validation</strong> — <strong>Agentic</strong>. هنا بعدنا عن الجينيراتيف: وكيل بياخد وظيفة، بيستقبل الفواتير، يقراها، يستخرج الداتا، ويتحقق صح ولا غلط. التنفيذ medium، والتوفير كبير جدًا للشركات اللي بتستقبل مئات أو آلاف الفواتير شهريًا، وبيقلل الخطأ البشري لحد ما يقرب من الصفر.</p>
+<p><strong>٥) Employee Onboarding Agent</strong> — <strong>Agentic</strong>. مش شات بوت بيجاوب، ده وكيل بيعمل جزء من شغل الـ HR: يمشي على الخطوات، يدّي الفورمز، يعمل ريكوستات الأكسس (لاب توب، أكسس على أنظمة)، ويجمع المستندات (شهادة ميلاد، شهادة تخرج، باسبور، فيزا). التنفيذ medium، ومفيد جدًا للشركات اللي بتوظّف عشرات كل شهر.</p>
+<hr>
+<h2 id="page">مثال عملي متسلسل</h2>
+<p><strong>السيناريو:</strong> شركة بتشتكي إن فريق الدعم مشغول بأسئلة متكررة، وعايزة تعرف تبدأ منين.</p>
+<ol>
+<li><strong>السؤال الأول:</strong> محتاجين AI أصلاً؟ أيوه، لأن الأسئلة نصية ومتكررة.</li>
+<li><strong>السؤال التاني:</strong> محتاجين وكيل ولا generative؟ الأسئلة سؤال وجواب، مفيش أكشنز → <strong>Generative + RAG</strong>.</li>
+<li><strong>الداتا:</strong> بوليسيز الشركة والكتالوج — بتتحول لـ embeddings وتتخزن في vector database.</li>
+<li><strong>البناء:</strong> شات مربوط بالداتا، بيجاوب من المستندات بس.</li>
+<li><strong>القياس:</strong> الأسئلة المتكررة اللي كان بترد عليها بشر بقت بترد أوتوماتيك، والموظفين اتحولوا للحالات الصعبة.</li>
+<li><strong>لو الطلب اتغير</strong> لاحقًا (عايزينه يعمل استرجاع أو يفتح تذكرة)، هنا بننتقل لـ <strong>Agentic</strong>، وده مشروع تاني بمخاطر وتكلفة تانية.</li>
+</ol>
+<hr>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>مش كل مشكلة محتاجة وكيل.</strong> فيه مشاريع خطية مش محتاجة AI خالص، وفيه مشاريع محتاجة generative بس.</li>
+<li><strong>الوكيل بيكلّف أكتر.</strong> كل أكشن وتخطيط = استدعاءات إضافية ومخاطر إضافية.</li>
+<li><strong>RAG مش سحر.</strong> جودة الإجابة متعلقة بجودة الداتا اللي بتخزنها.</li>
+<li><strong>الـ LLM هو الموتور مش المنتج.</strong> اختيار الموديل جزء من التصميم، مش هو التصميم.</li>
+</ul>
+<hr>
+<h2 id="page">أهم حاجة تاخدها من الفيديو</h2>
+<p>اسأل نفسك سؤالين قبل أي مشروع: <strong>محتاج AI أصلاً؟</strong> و<strong>محتاج أكشن ولا محتاج محتوى؟</strong> الإجابة بتحدد إذا كنت هتبني Generative + RAG، ولا وكيل بينفّذ — والفرق بينهم في التكلفة والمخاطر مش صغير.</p>
+<hr>
+<p><em>المصدر: التفريغ التلقائي (عربي) لفيديو «Gen AI؟ Agentic؟ RAG؟» من بلاي ليست AI Agents من الصفر للاحتراف. الشرح والصياغة من إعداد أحمد عبدالله.</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤) · <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>خريطة AI/ML/DL/GenAI:</strong> <a href="../topics/c06-01.html">من AI للـGenerative AI</a> (كورس ٦) · <a href="../topics/c03-01.html">مقدمة الكورس</a> (كورس ٣) · <a href="../topics/c03-02.html">الأتمتة وAI automation وagents</a> (كورس ٣) · <a href="../topics/c07-01.html">المقدمة وأساسيات الـAI التوليدي</a> (كورس ٧) · و١ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+<li><strong>Agentic RAG:</strong> <a href="../topics/c04-23.html">Agentic RAG</a> (كورس ٤) · <a href="../topics/c07-06.html">RAG وLlamaIndex</a> (كورس ٧)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

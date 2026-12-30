@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٠ — مفاتيح API، أكواد الحالة، وتكلفة الـtokens — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="api-tokens">١٠ — مفاتيح API، أكواد الحالة، وتكلفة الـtokens</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> API keys, status codes and AI token costs — يبدأ عند <strong>04:24:37</strong> (~٤٣ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/rSD2smHw_R8</li>
+</ul>
+<h2 id="page">الفكرة</h2>
+<p>تلات حاجات بتوقف أي حد بيبني أول تطبيق: <strong>إزاي الخدمة تعرف مين إنت</strong>، <strong>إزاي تعرف إن الطلب نجح ولا فشل</strong>، و<strong>إزاي تحسب فلوسك</strong>. الفصل ده بيعالج التلاتة.</p>
+<h2 id="authentication">١) المصادقة (Authentication)</h2>
+<ul>
+<li><strong>API key:</strong> مفتاح بتبعته مع كل طلب. الخدمة بتشوفه وتعرف مين بيطلب.</li>
+<li><strong>OAuth:</strong> بدل ما تدّي مفتاح، بتسجّل دخول بحسابك والخدمة بتحتفظ بتصريح — «زي ما Claude عمل».</li>
+<li><strong>JWT وغيرة:</strong> برضه «زي كلمة سر» بتقول للـAPI إن الشخص الصح هو اللي جاي.</li>
+<li><strong>APIs مفتوحة:</strong> فيه خدمات شغالة من غير مفتاح، «API بسيط مفتوح لأي حد».</li>
+</ul>
+<p><strong>السؤال اللي بيطرحه:</strong> لو مفيش مصادقة، Tavily هيعرف إزاي مين بيستخدم؟ — المصادقة مش رفاهية، هي اللي بتخلي الخدمة تعرف حساب مين تخصم منه.</p>
+<h2 id="status-codes">٢) أكواد الحالة (Status codes)</h2>
+<div class="table-wrap"><table><thead><tr><th>الكود</th><th>معناه</th><th>اللي قاله</th></tr></thead><tbody><tr><td><strong>200</strong></td><td>نجح</td><td>«الكود بيقول إن الاستدعاء نجح»</td></tr><tr><td><strong>4XX</strong></td><td>مشكلة في الطلب (منك إنت)</td><td>«4 إلى 9» زي ما قال</td></tr><tr><td><strong>404</strong></td><td>العنوان مش موجود</td><td>«السيرفر مش لاقي الصفحة» — بيجربه بنفسه على <code>claude.ai/anything</code> فيطلع page not found</td></tr></tbody></table></div>
+<p><strong>التطبيق العملي:</strong> لو ناديت endpoint مش موجود في Tavily (زي <code>extract five</code>) هتاخد 404. يعني 404 = <strong>راجع اسم العنوان</strong> مش «السيرفر واقع».</p>
+<h2 id="ai-api">٣) تكلفة الـAI: اشتراك ≠ API</h2>
+<p>ده أهم جزء في الفصل، والسبب اللي قاله من أول الكورس: «٩٠٪ مش فاهمين الفرق».</p>
+<ul>
+<li><strong>الاشتراك الشهري</strong> (زي Claude Pro) = مبلغ ثابت، وحدود استخدام، <strong>للاستخدام الشخصي في الواجهة</strong>.</li>
+<li><strong>الـAPI</strong> = بتدفع <strong>حسب الاستهلاك</strong>: سعر لكل مليون توكن دخل، وسعر لكل مليون توكن خرج.</li>
+<li><strong>الأرقام اللي ذكرها وقت الفيديو</strong> (وقال إنها بتتغير):</li>
+<li>خطط Claude: <strong>مجاني $0</strong> بحدود قليلة، <strong>Pro بـ$17</strong>، <strong>Max بـ$100</strong>.</li>
+<li>تسعير موديل Sonnet في كلامه: <strong>$2 لكل مليون توكن دخل</strong>، و<strong>$10 لكل مليون توكن خرج</strong>.</li>
+<li><strong>التوكن مش كلمة بالظبط:</strong> «توكن = كلمة تقريبًا» للتبسيط، والعدّ الدقيق بيختلف من موديل لموديل.</li>
+</ul>
+<h2 id="page">الفرق العملي بمثال</h2>
+<p>لو عندك موقع وبتستخدم Claude في الواجهة، ده مش معناه إن زوار موقعك هيستخدموا اشتراكك. لو عايز Claude يشتغل جوه موقعك، ده <strong>API</strong>: كل رسالة بتتحسب بالتوكنز، والتكلفة بتزيد مع عدد الزوار وطول المحادثات.</p>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>الأسعار بتتغير.</strong> الأرقام فوق هي اللي اتقالت وقت تصوير الفيديو — راجع صفحة التسعير قبل أي حساب جدّي.</li>
+<li><strong>مفتاح الـAPI سر.</strong> مينفعش يتحط في كود الواجهة (frontend) ولا في GitHub؛ بيتحط في متغير بيئة على السيرفر.</li>
+<li><strong>الخرج أغلى من الدخل</strong> في الغالب — عشان كده طول الردود بيكلف أكتر من طول السؤال.</li>
+</ul>
+<h2 id="page">أهم حاجة تاخدها</h2>
+<p>قبل ما تحسب أي مشروع: <strong>الاشتراك للاستخدام الشخصي، والـAPI للتطبيقات</strong> — والتكلفة الحقيقية بتتحسب بالتوكنز × عدد الاستدعاءات، مش بعدد المستخدمين.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Mayank Aggarwal — https://youtu.be/rSD2smHw_R8</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c02-03.html">تجهيز بيئة التطوير بـPython</a> (كورس ٢) · <a href="../topics/c03-08.html">JSON</a> (كورس ٣)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>APIs وأكواد الحالة والتكلفة:</strong> <a href="../courses/c01.html">الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)</a> (كورس ١ — 13:35 – 2:55:53) · <a href="../topics/c02-05.html">مفتاح OpenAI API وتخزينه بأمان</a> (كورس ٢)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

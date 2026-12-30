@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٩ — الرسائل والإدخال والذاكرة في Redis — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="redis">٠٩ — الرسائل والإدخال والذاكرة في Redis</h1>
+<p><strong>الفيديو:</strong> VIRTUAL CODE · <strong>التوقيت:</strong> ٧:٠٠ – ٨:٤٠ · <strong>الفصول:</strong> Creating Chat Area (تكملة) · Creating Memory with Redis</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>الرسائل بتتعرض من الـ DB، والإدخال بيبعت للـ agent API، و<strong>الذاكرة</strong> بتتحفظ في <strong>Redis</strong> كـJSON لكل محادثة (آخر ٢٠ رسالة) عشان الـ LLM يفتكر السياق.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="page">١. كومبوننت الرسائل</h3>
+<ul>
+<li><code>useEffect</code> على <code>selectedConversation?._id</code> → <code>getMessages(id)</code> → <code>dispatch(setMessages(data))</code>.</li>
+<li><strong>شريحة جديدة للرسائل</strong> (<code>messageSlice</code>) بدل ما تتحط في شريحة المحادثات.</li>
+<li><strong>الشكل البصري:</strong></li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>الدور</th><th>الاتجاه</th><th>اللون</th></tr></thead><tbody><tr><td><strong>user</strong></td><td><code>justify-end</code> (يمين)</td><td>فقاعة بلون مميز</td></tr><tr><td><strong>assistant</strong></td><td><code>justify-start</code> (شمال)</td><td>فقاعة رمادية</td></tr></tbody></table></div>
+<ul>
+<li><strong>الحالة الفاضية:</strong> «How can I help you?» + «Ask me anything — code, ideas, explanations» + اقتراحات جاهزة (زي «Write a Netflix clone» / «Explain Redis» / «Build a dashboard»).</li>
+<li><strong>الرسائل</strong> فيها <code>role</code> جاية من الـ DB، والكود بيتعرض في <strong>code block</strong> بفضل <code>react-markdown</code>.</li>
+</ul>
+<h3 id="page">٢. مربع الإدخال</h3>
+<ul>
+<li><strong><code>textarea</code></strong> (مش input) عشان الأسطر المتعددة، مع أيقونتين: <strong>attach</strong> (ملف/صورة) و<strong>send</strong>.</li>
+<li><strong><code>useState</code> للنص</strong>، وزرار الإرسال <strong>disabled</strong> لو النص فاضي.</li>
+<li><strong>الإرسال:</strong></li>
+</ul>
+<ol>
+<li><code>dispatch(addMessage({ role: &#x27;user&#x27;, content }))</code> <strong>قبل</strong> الرد (تحديث فوري).</li>
+<li><code>sendMessage(prompt, conversationId)</code> → الـ agent API.</li>
+<li>الرد بيرجع → <code>dispatch(addMessage({ role: &#x27;assistant&#x27;, content }))</code>.</li>
+<li>تفريغ الـ textarea.</li>
+</ol>
+<ul>
+<li><strong>الـ conversationId</strong> بييجي من <code>selectedConversation</code>؛ لو مفيش محادثة مختارة → لازم تنشئ واحدة الأول.</li>
+</ul>
+<h3 id="page">٣. مشكلة الذاكرة (أهم جزء)</h3>
+<ul>
+<li><strong>الأعراض:</strong> سأل «What is my name?» بعد ما قال اسمه → الوكيل مردّش صح.</li>
+<li><strong>السبب:</strong> كل request بيروح للـ LLM <strong>من غير أي تاريخ</strong>، فالوكيل بيبدأ من الصفر كل مرة.</li>
+<li><strong><code>BufferMemory</code></strong> من LangChain مش كفاية لوحدها لأنها في الذاكرة المؤقتة للعملية وبتضيع.</li>
+</ul>
+<h3 id="redis-memory">٤. الحل: Redis Memory</h3>
+<pre dir="ltr"><code class="language-">services/agent/memory/
+   redis.js       → الاتصال (بيطبع &quot;Redis connected&quot;)
+   memory.js      → getMemory / addMessage</code></pre>
+<p><strong><code>addMessage(conversationId, role, content)</code>:</strong></p>
+<ol>
+<li><code>getMemory(conversationId)</code> → array الرسائل.</li>
+<li><code>push</code> الرسالة الجديدة.</li>
+<li>لو الطول &gt; <strong>٢٠</strong> → <code>shift()</code> (يحذف الأقدم).</li>
+<li><code>redis.set(key, JSON.stringify(messages))</code> + <strong><code>expire</code></strong> (وقت صلاحية).</li>
+<li>الـ <strong>key</strong> = <code>conversationId</code>.</li>
+</ol>
+<p><strong><code>getMemory(conversationId)</code>:</strong></p>
+<ul>
+<li><code>redis.get</code> → <code>JSON.parse</code> → لو فاضي يرجّع <code>[]</code>.</li>
+</ul>
+<p><strong>في الـ chat node:</strong></p>
+<ul>
+<li><code>const history = await getMemory(state.conversationId)</code>.</li>
+<li>الرسائل بتتحول لصيغة LangChain: <code>{ role: &#x27;human&#x27;|&#x27;ai&#x27;, content }</code> حسب الـ role.</li>
+<li>الـ array النهائي: <strong>system prompt</strong> + التاريخ + رسالة المستخدم الجديدة.</li>
+</ul>
+<h3 id="redis">٥. ليه Redis؟</h3>
+<ul>
+<li><strong>سريع جدًا</strong> (in-memory) مقارنة بقراءة MongoDB كل مرة.</li>
+<li><strong>TTL</strong> بيخلي الذاكرة تتنضف لوحدها.</li>
+<li><strong>مشترك</strong> بين الخدمات (أي instance يقرا نفس الذاكرة).</li>
+</ul>
+<h3 id="page">٦. عرض الماركداون</h3>
+<ul>
+<li><code>react-markdown</code> + <code>remark-gfm</code> → جداول، قوايل، <strong>code blocks</strong> بلون.</li>
+<li>تحديث الـ system prompt: «استخدم قوايم مرقّمة للخطوات، وcode blocks مع اسم اللغة».</li>
+</ul>
+<hr>
+<h2 id="page">أمثلة من الفيديو نفسه</h2>
+<div class="table-wrap"><table><thead><tr><th>العنصر</th><th>القيمة</th></tr></thead><tbody><tr><td>حد الرسائل في الذاكرة</td><td>٢٠ رسالة</td></tr><tr><td>مفتاح Redis</td><td><code>conversationId</code></td></tr><tr><td>مكتبة الماركداون</td><td>react-markdown + remark-gfm</td></tr><tr><td>سؤال الاختبار</td><td>«What is my name?»</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>حد الـ ٢٠ رسالة</strong> حل وسط بين السياق والتكلفة، بس بيضيّع الأسماء القديمة؛ الأنسب <strong>تلخيص</strong> بدل الحذف.</li>
+<li><strong>الذاكرة في Redis مش في الـ DB</strong> قرار سرعة، بس معناها إن المحادثة «بتنسى» لو الـ TTL خلص.</li>
+<li><strong>التحديث الفوري للرسالة</strong> قبل رد السيرفر بيخلي الإحساس أسرع بكتير.</li>
+<li><strong>تحديث الـ system prompt</strong> بتحسين صيغة الرد هو أرخص تحسين جودة في المنصة.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو VIRTUAL CODE في كورس ٩ — https://youtu.be/HqXltXGn16E</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-08.html">الذاكرة في LangChain</a> (كورس ٦) · <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤) · <a href="../topics/c09-02.html">الهيكل والميكروسيرفس والـGateway</a> (كورس ٩)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>الذاكرة في أنظمة الوكلاء:</strong> <a href="../topics/c04-18.html">الذاكرة في LangGraph: checkpointer وstore</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٧: الذاكرة (checkpointers وPostgresSaver)</a> (كورس ١ — 6:55:55 – 7:22:32) · <a href="../topics/c02-10.html">الذاكرة والوكيل النهائي</a> (كورس ٢) · <a href="../topics/c04-07.html">الستريمنج والذاكرة والأخطاء</a> (كورس ٤) · و٤ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

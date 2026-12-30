@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٧ — صندوق عدة Claude: شات، مشاريع، connectors، skills — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="claude-connectors-skills">٠٧ — صندوق عدة Claude: شات، مشاريع، connectors، skills</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Claude toolkit — يبدأ عند <strong>02:54:44</strong> (~٢٤ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/rSD2smHw_R8</li>
+</ul>
+<h2 id="page">الفكرة</h2>
+<p>مراجعة سريعة لأجزاء Claude اللي هتستخدمها في الكورس، مع مقارنة مستمرة بـn8n: إيه اللي Claude بيعمله أحسن، وفين بيتوه.</p>
+<h2 id="page">الأجزاء اللي بيشرحها</h2>
+<p><strong>١. الشات — «الريسبشن» بتاع المكتب</strong></p>
+<ul>
+<li>الشات هو المدخل، وفيه تختار <strong>أنهي موديل</strong> يرد عليك.</li>
+<li>الفرق عن n8n: في n8n إنت بتبني المسار بنفسك؛ في Claude إنت بتتكلم، وهو بيقرر. <strong>ميزة</strong> (سرعة) و<strong>عيب</strong> (مش شايف اللي بيحصل جوا).</li>
+</ul>
+<p><strong>٢. المشاريع (Projects)</strong></p>
+<ul>
+<li>«زي فولدر جوه Claude»: الشات اللي في نفس المشروع بيتكلموا مع بعض ويشاركوا <strong>تعليمات وملفات</strong>.</li>
+<li>مثال عملي عمله: مشروع اسمه <strong>AI agents mastery</strong>، وحط فيه الهدف، وطلب بحث ومقارنة بين n8n وClaude ومعاهم أدواتهم المنافسة.</li>
+</ul>
+<p><strong>٣. الـConnectors</strong></p>
+<ul>
+<li>Claude بيتوصل بأدوات من خلال connectors (وبيذكر إن <strong>MCP</strong> و<strong>API</strong> هما الطريقين).</li>
+<li>مثال عملي: <strong>Slack</strong> — قال إن Claude عنده <strong>١١ حاجة</strong> يعملها في Slack (يبعت رسالة، يقرا قناة، يقرا/يعمل canvas، يبحث عن مستخدمين)، بينما n8n بيعمل شغل على القنوات والملفات والرسايل.</li>
+<li>وفي أداة تانية عدّها بـ<strong>~٤٨ action</strong>. الخلاصة: <strong>مش كل أداة عندها نفس الصلاحيات</strong> — قارن قبل ما تختار.</li>
+</ul>
+<p><strong>٤. الـSkills</strong></p>
+<ul>
+<li>الـskill ملف تعليمات (MD) بيتحمّل وقت الحاجة، وبيغيّر طريقة الشغل.</li>
+<li>جرّب: طلب <strong>frontend design skill</strong> → النتيجة كانت <strong>موقع</strong>، مش نص.</li>
+<li>وبعدها نادى <strong>skill creator</strong> وسأله يعمل skill للبحث ده: «إيه مدى اتساع الـskill؟»، «أعمل test case أتحقق بيه إنه شغال ولا أحفظه زي ما هو؟».</li>
+<li><strong>الدرس:</strong> الـskill هو اللي بيحوّل «رد» لـ«مخرج متسق» — نفس الطلب كل مرة بنفس الشكل.</li>
+</ul>
+<p><strong>٥. المهام المجدولة (Scheduled tasks)</strong> — اتكلم عنها في الفصل اللي قبله: مهمة يومية بميعاد.</p>
+<h2 id="page">المقارنة اللي بيلخصها</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Claude</th><th>n8n</th></tr></thead><tbody><tr><td>الطبقة</td><td><strong>ذكاء</strong> (intelligence layer)</td><td><strong>تنسيق</strong> (orchestration layer)</td></tr><tr><td>الشغل</td><td>بتطلب بالكلام</td><td>بتبني المسار بنفسك</td></tr><tr><td>الميزة</td><td>سريع، بيفهم</td><td>شايف كل خطوة وكل بيانات</td></tr><tr><td>العيب</td><td>بيخفي التفاصيل</td><td>محتاج تعرف الأدوات</td></tr></tbody></table></div>
+<h2 id="page">نقد في الفصل نفسه (مهم)</h2>
+<ul>
+<li><strong>التجريد الزيادة عيب:</strong> بيقول إن Claude «بيجرّد حاجات كتير» وده مش دايماً في صالحك — لأنك مش شايف اللي بيحصل.</li>
+<li><strong>استخدام AI في كل حاجة:</strong> في نود صغيرة ممكن تتعمل بكود بسيط، Claude بيميل يستخدم AI — وده <strong>تكلفة وتأخير</strong> من غير داعي.</li>
+</ul>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>الصلاحيات مش متساوية.</strong> الـ١١ action في Slack مش زي ~٤٨ في أداة تانية؛ لو محتاج عملية معينة، اتأكد إنها موجودة.</li>
+<li><strong>الـskill مش prompt.</strong> الـprompt بيخص طلب واحد؛ الـskill بيعرّف طريقة شغل بتتكرر.</li>
+<li><strong>المشروع مش فولدر تخزين.</strong> فايدته إن الشات بتاعته بتشارك نفس التعليمات والملفات.</li>
+</ul>
+<h2 id="page">أهم حاجة تاخدها</h2>
+<p>Claude طبقة ذكاء، وn8n طبقة تنسيق. استخدم الأول للفهم والاختيار، والتاني للتحكم والمراقبة — ومعظم الشغل الحقيقي محتاج الاتنين.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Mayank Aggarwal — https://youtu.be/rSD2smHw_R8</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>الأدوات (tools):</strong> <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c02-07.html">إضافة أدوات للوكيل</a> (كورس ٢) · <a href="../topics/c02-14.html">أدوات في n8n (أسعار، بيانات، APIs)</a> (كورس ٢) · و٤ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

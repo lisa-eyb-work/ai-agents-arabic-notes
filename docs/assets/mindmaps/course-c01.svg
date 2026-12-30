@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1262" viewBox="0 0 1254 1262" font-family="'Noto Sans Arabic','Segoe UI','Tahoma',sans-serif">
+<!-- خريطة كورس ١: AI Engineering كامل — neonlearn — من إعداد أحمد عبدالله — مولّدة بـ knowledge-map/mindmaps.py من map.json -->
+<rect width="1254" height="1262" fill="#ffffff"/>
+<text x="627" y="52" text-anchor="middle" font-size="30" font-weight="bold" fill="#0f172a" direction="rtl">خريطة كورس ١: AI Engineering كامل — neonlearn</text>
+<text x="627" y="86" text-anchor="middle" font-size="16" fill="#94a3b8" direction="rtl">المواضيع بالترتيب، وتحت كل موضوع توقيته والمفاهيم اللي بيغطيها</text>
+<path d="M 820 661 C 782 661, 782 161, 744 161" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 661 C 782 661, 782 279, 744 279" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 661 C 782 661, 782 397, 744 397" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 661 C 782 661, 782 492, 744 492" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 661 C 782 661, 782 588, 744 588" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 661 C 782 661, 782 683, 744 683" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 661 C 782 661, 782 779, 744 779" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 661 C 782 661, 782 874, 744 874" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 661 C 782 661, 782 970, 744 970" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 661 C 782 661, 782 1065, 744 1065" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 661 C 782 661, 782 1161, 744 1161" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.55"/>
+<rect x="820" y="606" width="390" height="110" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+<text x="1015" y="640" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff" direction="rtl">AI Engineering كامل —</text>
+<text x="1015" y="673" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff" direction="rtl">neonlearn</text>
+<text x="1015" y="700" text-anchor="middle" font-size="15" fill="#cbd5e1" direction="rtl">كورس ١ • ١١ موضوع • فيديو واحد</text>
+<rect x="44" y="118" width="700" height="86" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="394" y="146" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الكوكب ٠: البداية وبيئة العمل</text>
+<text x="394" y="168" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C01-01 • 00:00 – 13:35</text>
+<text x="394" y="188" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">بيئة العمل والمفاتيح، Python للـAI</text>
+<rect x="44" y="214" width="700" height="130" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="394" y="242" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة،</text>
+<text x="394" y="267" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الستريمنج)</text>
+<text x="394" y="289" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C01-02 • 13:35 – 2:55:53</text>
+<text x="394" y="309" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الشات بوت من الصفر، التوكنة ونافذة السياق، الـLLM كتوقّع للكلمة وحدوده، ذاكرة LangChain، الستريمنج</text>
+<text x="394" y="328" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">ومعالجة الأخطاء، APIs وأكواد الحالة والتكلفة</text>
+<rect x="44" y="354" width="700" height="86" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="394" y="382" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الكوكب ٢: التصنيف (تحليل المشاعر، هندسة البرومبت، NLI، BERT، pipeline)</text>
+<text x="394" y="404" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C01-03 • 2:55:53 – 3:32:48</text>
+<text x="394" y="424" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">معالجة اللغة الطبيعية، هندسة البرومبت</text>
+<rect x="44" y="450" width="700" height="86" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="394" y="478" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الكوكب ٣: الـEmbeddings والبحث الدلالي</text>
+<text x="394" y="500" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C01-04 • 3:32:48 – 3:58:35</text>
+<text x="394" y="519" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">التضمينات</text>
+<rect x="44" y="545" width="700" height="86" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="394" y="573" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</text>
+<text x="394" y="595" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C01-05 • 3:58:35 – 5:26:02</text>
+<text x="394" y="615" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">ليه RAG، التقطيع (chunking)، قواعد المتجهات، خط RAG الكامل</text>
+<rect x="44" y="640" width="700" height="86" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="394" y="669" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</text>
+<text x="394" y="691" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C01-06 • 5:26:02 – 6:18:43</text>
+<text x="394" y="710" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">تشريح الوكيل، create_agent والـharness، الأدوات (tools)، MCP</text>
+<rect x="44" y="736" width="700" height="86" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="394" y="764" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الكوكب ٦: القوالب والمخرجات المنظمة</text>
+<text x="394" y="786" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C01-07 • 6:18:43 – 6:55:55</text>
+<text x="394" y="806" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">قوالب البرومبت، المخرجات المنظمة</text>
+<rect x="44" y="832" width="700" height="86" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="394" y="860" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الكوكب ٧: الذاكرة (checkpointers وPostgresSaver)</text>
+<text x="394" y="882" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C01-08 • 6:55:55 – 7:22:32</text>
+<text x="394" y="901" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الذاكرة في أنظمة الوكلاء، الـCheckpointing وtime travel</text>
+<rect x="44" y="927" width="700" height="86" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="394" y="955" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الكوكب ٨: الـMiddleware</text>
+<text x="394" y="977" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C01-09 • 7:22:32 – 7:35:03</text>
+<text x="394" y="997" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الـMiddleware</text>
+<rect x="44" y="1022" width="700" height="86" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="394" y="1051" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الكوكب ٩: LangGraph (الحالة والتوجيه الشرطي)</text>
+<text x="394" y="1073" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C01-10 • 7:35:03 – 8:16:00</text>
+<text x="394" y="1092" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">ليه graph + state، الحالة والـreducers والتوجيه الشرطي</text>
+<rect x="44" y="1118" width="700" height="86" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="394" y="1146" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الكوكب ١٠: الوكلاء المتعددين والمشرف</text>
+<text x="394" y="1168" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C01-11 • 8:16:00 – النهاية</text>
+<text x="394" y="1188" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">Supervisor (تعدد وكلاء)</text>
+<text x="627" y="1240" text-anchor="middle" font-size="16" fill="#64748b" direction="rtl">من إعداد أحمد عبدالله</text>
+</svg>

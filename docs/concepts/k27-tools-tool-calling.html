@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K27 — الأدوات (tools) — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="k27-tools">K27 — الأدوات (tools)</h1>
+<p><strong>Tools &amp; tool calling</strong> · المجال: LangChain · المرحلة ٤ — الوكيل إيه</p>
+<blockquote><p>من إعداد أحمد عبدالله</p></blockquote>
+<h2 id="page">التعريف الموحد</h2>
+<p>الأداة دالة بواجهة معروفة للموديل؛ الموديل بيطلب تنفيذها وتطبيقك هو اللي بينفّذ.</p>
+<h2 id="page">ليه مهم</h2>
+<p>الأدوات هي اللحظة اللي الموديل بيبطل فيها يكون بيتنبأ بكلام وبيبدأ يعمل حاجة في العالم: يجيب سعر حقيقي، يكتب في قاعدة بيانات، يبعت رسالة. من غير أدوات، كل إجابة محكومة بذاكرة التدريب وبتاريخ قطعها. وبأدوات مصممة غلط، الوكيل يبقى خطر: ينادي الدالة الغلط، أو يبعت معاملات ناقصة، أو ينفذ فعل مش المفروض يتنفذ من غير تأكيد. عشان كده فهم الأدوات هو بوابة الأمان والفايدة معًا.</p>
+<h2 id="page">التفكيك والخطوات</h2>
+<ul>
+<li><strong>تعريف الأداة:</strong> اسم واضح، وصف بيقول للموديل إمتى يستخدمها، ومخطط معاملات بأنواعها. الوصف ده برومبت في حد ذاته، مش توثيق جانبي.</li>
+<li><strong>طلب التنفيذ (tool call):</strong> الموديل ما بينفذش حاجة بنفسه؛ هو بيطلع طلب منظم فيه اسم الأداة والمعاملات اللي اختارها.</li>
+<li><strong>التنفيذ الفعلي:</strong> الكود بتاعك هو اللي بيستلم الطلب، يتحقق منه، وينادي الدالة الحقيقية. هنا مكان الصلاحيات والتحقق والحدود.</li>
+<li><strong>رجوع النتيجة:</strong> نتيجة الأداة بترجع للموديل كملاحظة، فيقرر: يكمل بأداة تانية، ولا يجاوب، ولا يطلب توضيح.</li>
+<li><strong>التكرار أو الوقوف:</strong> الدورة بتتكرر لحد ما المهمة تخلص، ولازم يبقى فيه سقف لعدد الخطوات عشان ما تلفش للأبد.</li>
+</ul>
+<h2 id="page">موضعه في المراحل</h2>
+<p>المفهوم ده في <strong>المرحلة ٤ — الوكيل إيه</strong> من خطة التعلم، وهدف المرحلة: تفكيك الوكيل لمكوناته وتشوف أول أداة بتخلّيه يعمل حاجة. ومجاله في خريطة المعرفة: <strong>LangChain</strong>.</p>
+<h2 id="page">متطلبات قبله</h2>
+<p><a href="../concepts/k24-langchain-overview.html">K24 — LangChain: إيه وليه</a> · <a href="../concepts/k04-next-token-prediction-limits.html">K04 — الـLLM كتوقّع للكلمة وحدوده</a></p>
+<h2 id="page">بيفتح إيه بعده</h2>
+<p><a href="../concepts/k23-agentic-rag.html">K23 — Agentic RAG</a> · <a href="../concepts/k28-agent-harness.html">K28 — create_agent والـharness</a> · <a href="../concepts/k37-toolnode.html">K37 — Tool calling وToolNode</a> · <a href="../concepts/k51-model-context-protocol.html">K51 — MCP</a> · <a href="../concepts/k52-bedrock-agents.html">K52 — وكلاء Amazon Bedrock</a></p>
+<h2 id="page">النسخة الأكمل</h2>
+<p><a href="../topics/c04-03.html">C04-03 — الأدوات في LangChain وإيه هو RAG</a> — Agentic AI الكامل 2027 — Asadullah AI (الموضع 01:15:57 + 01:27:57). دي أعمق تغطية للمفهوم في الكورسات، ابدأ بيها لو وقتك ضيق.</p>
+<h2 id="page">كل مواضع ظهوره</h2>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الكورس</th><th>الموضع في الفيديو</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-06 — الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a></td><td>AI Engineering كامل — neonlearn</td><td>5:26:02 – 6:18:43</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-07.html">C02-07 — إضافة أدوات للوكيل</a></td><td>AI Agents من الصفر — سارة غانم</td><td>فيديو ٧</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-14.html">C02-14 — أدوات في n8n (أسعار، بيانات، APIs)</a></td><td>AI Agents من الصفر — سارة غانم</td><td>فيديو ١٤</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-04.html">C03-04 — خريطة الأدوات وكلود</a></td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>01:10:31</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-07.html">C03-07 — صندوق عدّة كلود</a></td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>02:54:44</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-03.html">C04-03 — الأدوات في LangChain وإيه هو RAG</a></td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>01:15:57 + 01:27:57</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c06-10.html">C06-10 — سلاسل RAG وRouter وSQL</a></td><td>هندسة الـAI من الصفر — Tech With Mala</td><td>7:39 – 8:23</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c06-12.html">C06-12 — أدوات الوكلاء: Apify وMath وSQL</a></td><td>هندسة الـAI من الصفر — Tech With Mala</td><td>10:04 – 10:58</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-07.html">C08-07 — الأدوات والوكيل والذاكرة</a></td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>00:24 – 01:09</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c09-10.html">C09-10 — العنوان ووكيل البحث والعرض</a></td><td>منصة وكلاء MERN — VIRTUAL CODE</td><td>8:48</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<h2 id="page">الفرق بين التغطيات</h2>
+<p>كورس ٤-٠٣ أدق تعريف وربط (tool call ≠ tool execution). كورس ٦-١٢ بيدي ٣ أدوات حقيقية (Apify/Math/SQL) ويقيس أثرها على نوع الإجابات. كورس ١٠-٠٩ بيربطها بالـAPIs للمبتدئ، وكورس ٧-٠٨ بيوري action groups في Bedrock.</p>
+<h2 id="page">أخطاء شائعة</h2>
+<ul>
+<li>الخلط بين طلب التنفيذ والتنفيذ نفسه: الموديل بيطلب، وتطبيقك بينفذ ومسؤول عن التحقق.</li>
+<li>وصف أداة غامض أو اسم مضلل، فالموديل يناديها في مواقف مش بتاعتها أو ما يناديهاش أصلًا.</li>
+<li>أدوات واسعة الصلاحية زيادة عن اللزوم (مثلًا «نفّذ أي SQL») بدل أدوات ضيقة بمهمة واحدة واضحة.</li>
+<li>تنفيذ أفعال لا رجعة فيها (حذف، دفع، إرسال) من غير خطوة تأكيد أو موافقة بشرية.</li>
+<li>نسيان معالجة فشل الأداة: لو رجعت خطأ، الموديل محتاج رسالة مفهومة يقدر يتصرف على أساسها، مش استثناء يوقع الدورة كلها.</li>
+</ul>
+<h2 id="page">مثال صغير</h2>
+<p>أداة «حالة الطقس في مدينة» بمعامل واحد اسمه city. المستخدم يسأل: «ألبس تقيل بكرة في أسوان؟» الموديل يطلع طلب تنفيذ للأداة بمعامل أسوان، الكود ينادي خدمة الطقس ويرجع «٣٨ درجة، مشمس»، والموديل يبني إجابته على الرقم الحقيقي ده بدل ما يخمن من ذاكرته. لو الأداة وقعت، النتيجة الراجعة تقول كده صراحة، فالموديل يعتذر أو يجرب تاني بدل ما يخترع درجة حرارة.</p>
+<h2 id="page">تمرين / سؤال تحقق</h2>
+<p>صمم أداة واحدة لمشروع من عندك: اكتب اسمها ووصفها ومخطط معاملاتها، وبعدين اسأل نفسك: إيه أسوأ طلب تنفيذ ممكن الموديل يطلعه للأداة دي؟ وإيه التحقق اللي الكود بتاعك هيعمله قبل التنفيذ؟</p>
+<hr>
+<p><a href="../concepts/index.html">رجوع لفهرس المفاهيم</a> · الصفحة دي مولّدة من <code>knowledge-map/map.json</code> بالسكريبت <code>concepts/build_pages.py</code> — أي تصحيح يتعمل في البيانات هناك أو في المحتوى التحريري جوه السكريبت، وبعدين تتولد من جديد.</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

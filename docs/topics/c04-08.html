@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٨ — الـ Middleware في LangChain — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="middleware-langchain">٠٨ — الـ Middleware في LangChain</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Middleware in LangChain — يبدأ عند <strong>03:10:58</strong> (~١٥ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/pKgWFAaS28U</li>
+</ul>
+<h2 id="page">المشكلة اللي بيحلها</h2>
+<p>الـ agent loop العادي: المستخدم يطلب → الموديل يقرر يستخدم أداة → إحنا ننفّذها → النتيجة ترجع للموديل → يكمّل. المشكلة إنك مش قادر تتحكم في اللي بيحصل <strong>بين</strong> الخطوات دي.</p>
+<h2 id="middleware">الـ Middleware إيه هو</h2>
+<p>طبقة بتدّيك <strong>hooks قبل وبعد كل خطوة</strong> جوه الوكيل:</p>
+<ul>
+<li>قبل الـ agent نفسه.</li>
+<li>قبل الموديل.</li>
+<li>بعد الموديل (وفيها بيتحقن <strong>tool call</strong> — تقدر تلفّه، تغيّر البارامترات، وتتحقق منها).</li>
+<li>بعد الـ agent.</li>
+</ul>
+<p>ونقطة مهمة: الـ middleware <strong>مش runtime منفصل</strong> — الـ hooks دي بتشتغل <strong>جوه</strong> الـ agent المُجمَّع اللي <code>create_agent</code> بيرجّعه.</p>
+<h2 id="page">حالات الاستخدام اللي عددها</h2>
+<div class="table-wrap"><table><thead><tr><th>الاستخدام</th><th>التفصيل</th></tr></thead><tbody><tr><td>تتبع سلوك الوكيل</td><td>لوجينج، تحليلات، تصحيح</td></tr><tr><td>تحويل الـ prompt</td><td>تعديل رسالة المستخدم قبل ما الموديل يقراها</td></tr><tr><td>التحكم في اختيار الأداة</td><td>تغيير/التحقق من الـ arguments اللي الموديل اختارها</td></tr><tr><td>تحويل شكل المخرجات</td><td>إعادة صياغة الـ output</td></tr><tr><td>Retry وfallback</td><td>لو مزوّد واقع، حوّل الطلب لمزوّد تاني (مثاله: OpenAI واقع → وجّه لـ Gemini)</td></tr><tr><td>Rate limiting</td><td>تحديد معدل الطلبات</td></tr><tr><td>Guardrails وأمان</td><td>منع إساءة استخدام الوكيل أو توجيهه لأعمال مخالفة</td></tr></tbody></table></div>
+<h2 id="middlewares">الـ Middlewares الجاهزة</h2>
+<p>بيذكر إن فيه مكتبة جاهزة: <strong>human-in-the-loop interrupt</strong>، <strong>summarization</strong>، <strong>PII reduction</strong> (إخفاء البيانات الشخصية)، <strong>retries</strong>، وغيرها. وقال إنه مش هيعملهم كلهم، هيكتفي بالأهم ويشرح الباقي بالرجوع للتوثيق.</p>
+<h2 id="summarization-middleware">التطبيق: Summarization middleware</h2>
+<p>الوظيفة: لما المحادثة تطول وتقرب تملأ الـ context window، بيلخّص <strong>الرسائل القديمة</strong> ويحتفظ بالرسائل الحديثة.</p>
+<p>الطريقة:</p>
+<ul>
+<li><code>from langchain.agents.middleware import SummarizationMiddleware</code> (built-in).</li>
+<li>بتمرّره في <code>create_agent(..., middleware=[...])</code> — قائمة، عشان تقدر تضيف أكتر من middleware.</li>
+<li>بتحدد له <strong>الموديل</strong> اللي هيلخّص بيه، و<strong>شرط التفعيل</strong> (trigger) و<strong>عدد الرسائل اللي تتحفظ</strong>.</li>
+</ul>
+<p>الإعداد اللي استخدمه: يشتغل لما عدد الرسائل يوصل <strong>١٠</strong>، ويسيب <strong>٤</strong> بس ويشيل ٦ بالتليخص.</p>
+<h2 id="page">التجربة</h2>
+<p>٦ أسئلة على نفس الـ <code>thread_id</code>: بعد السؤال الخامس بقى عندنا ١٠ رسائل (٥ سؤال + ٥ رد) → اشتغل الـ middleware، لخّص وشال ٦ رسائل، وكمل. والردود فضلت شغالة بعد التقليص.</p>
+<h2 id="page">ملاحظة عملية</h2>
+<p>الـ middleware بيعمل <strong>تلخيص</strong> للسياق مش حذف أعمى — يعني بيحافظ على المعنى القديم في صورة مختصرة، وده اللي بيفرق عن إنك تقطع المحادثة.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>الـMiddleware:</strong> <a href="../courses/c01.html">الكوكب ٨: الـMiddleware</a> (كورس ١ — 7:22:32 – 7:35:03)</li>
+<li><strong>هندسة السياق:</strong> <a href="../topics/c07-03.html">هندسة البرومبت وهندسة السياق</a> (كورس ٧)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

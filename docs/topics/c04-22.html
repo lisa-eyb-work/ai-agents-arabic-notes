@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٢٢ — Send API: map-reduce وتوجيه ديناميكي — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="send-api-map-reduce">٢٢ — Send API: map-reduce وتوجيه ديناميكي</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Send API (Map-Reduce) &amp; Dynamic Routing in LangGraph — يبدأ عند <strong>08:35:48</strong> (~٢٠ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/pKgWFAaS28U</li>
+</ul>
+<h2 id="page">المشكلة</h2>
+<p>كل اللي بنيناه لحد هنا <strong>تسلسلي</strong>: node بعد node. لكن فيه حالات محتاجة <strong>تشغيل نفس الـ node كذا مرة بالتوازي</strong> بعدد مش معروف قبل التشغيل. مثاله: مدير بياخد خطة ويوزّعها على فريقه بالتوازي، وكل واحد يشتغل على جزء.</p>
+<h2 id="send">الـ Send إيه هو</h2>
+<p><strong>Send</strong> رسالة/حزمة بتتبعت لـ node معيّن في الـ graph، ومعاها <strong>حالة مخصصة</strong> (state خاص بكل نسخة). لو بعتت ٥ رسائل → ٥ نسخ من الـ node بتشتغل <strong>بالتوازي</strong>، كل واحدة بحالتها.</p>
+<p>الفايدة الأساسية: <strong>توجيه ديناميكي</strong> — عدد الـ workers بيتحدد <strong>وقت التشغيل</strong> على حسب الخطة، مش ثابت في الـ graph.</p>
+<h2 id="map-reduce">نمط map-reduce</h2>
+<ol>
+<li><strong>planner node:</strong> بيحوّل سؤال بحث عام لـ <strong>قوايم بحث مركّزة</strong> (sub-queries).</li>
+<li><strong>workers (بالتوازي):</strong> كل worker بياخد استعلام ويدوّر على النت (أدوات بحث) ويجيب نتايج.</li>
+<li><strong>report node:</strong> بيجمع نتايج كل الـ workers (reduce) ويصيغ <strong>تقرير واحد</strong>.</li>
+</ol>
+<p>بيقول إن ده نمط map-reduce: <strong>map</strong> على الاستعلامات، و<strong>reduce</strong> على النتائج، وبيستخدم reducer لتجميع النتائج في الحالة زي ما بنستخدمه في تجميع الرسائل.</p>
+<h2 id="page">التطبيق: وكيل بحث</h2>
+<ul>
+<li><strong>أداة البحث: Tavily</strong> (Tavily Search API) — بيقول إنه أداة بحث مخصصة للوكلاء، وفيه حساب مجاني بـ <strong>١٠٠٠ credit في الشهر</strong>، والمفتاح بيتحفظ في <code>.env</code> وبيستخدم بـ <code>TavilySearch(...)</code> من <code>langchain_tavily</code> مع <code>topic</code> و<code>max_results</code>.</li>
+<li><strong>planner</strong> بيقسّم السؤال لأجزاء: مقدمة عن Agentic AI، مميزاته، عيوبه، تطبيقاته، استخداماته، تاريخه… وكل جزء بيتبعت لـ worker.</li>
+<li><strong>worker</strong> بيدوّر بـ Tavily ويرجّع ملخص لنتايج بحثه.</li>
+<li><strong>report node</strong> بيدمج كل الأبحاث في تقرير نهائي.</li>
+</ul>
+<h2 id="page">الفرق عن التنفيذ المتوازي العادي</h2>
+<p>في التنفيذ المتوازي (topic ١٧) عدد الفروع <strong>ثابت</strong> ومحدد في الـ graph. في Send، العدد <strong>بيتولد من الخطة وقت التشغيل</strong> — لو الخطة فيها ٧ استعلامات، هيبقى فيه ٧ workers.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-15.html">أول graph: الحالة والتوجيه الشرطي</a> (كورس ٤) · <a href="../topics/c04-17.html">التنفيذ المتوازي</a> (كورس ٤)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

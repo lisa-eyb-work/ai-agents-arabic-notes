@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٩ — الأساسيات: الوكيل بيتكوّن من إيه — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">٠٩ — الأساسيات: الوكيل بيتكوّن من إيه</h1>
+<p><strong>الفيديو:</strong> التاني (Michele Torti) · <strong>التوقيت:</strong> ٠٠:٠٠ – ٣٠:٠٠ · <strong>الفصل الرسمي:</strong> Introduction + Foundations</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>قبل أي بناء، الفصل ده بيفكّك الوكيل لـ <strong>٥ أجزاء</strong> (المخ، التعليمات، الذاكرة، المعرفة، الأدوات)، ويفرّق بين <strong>workflow</strong> ثابت و<strong>agent</strong> بيقرر، ويشرح <strong>API</strong> لأنها هي اللي بتخلي الوكيل يقدر يعمل حاجة في الدنيا الحقيقية.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="page">١. حجم السوق والفرصة</h3>
+<ul>
+<li>سوق الـ AI agents سنة <strong>٢٠٢٥</strong> = <strong>٧٫٨ مليار دولار</strong>، والتوقّع <strong>٢٠٣٠</strong> = <strong>٥٠ مليار</strong>.</li>
+<li>المقارنة اللي بيعملها: الوكيل <strong>بيشتغل أسرع</strong>، <strong>مش بياخد أجازات</strong>، <strong>مش بيشتكي</strong>، و<strong>٢٤/٧</strong>.</li>
+<li>وبيقول صريح إن الكورس ده <strong>مش لمن يبحث عن زر بيطبع فلوس</strong> ولا للتعلم بغرض التسلية.</li>
+</ul>
+<h3 id="page">٢. تطور السوق في تلات مراحل</h3>
+<div class="table-wrap"><table><thead><tr><th>المرحلة</th><th>الوصف</th></tr></thead><tbody><tr><td><strong>قبل ٢٠٢٤</strong></td><td>كود يدوي بالكامل</td></tr><tr><td><strong>من ٢٠٢٤</strong></td><td>أدوات <strong>workflow automation</strong>: <strong>Zapier، Make.com، n8n</strong> — «وما زلنا نستخدمها»</td></tr><tr><td><strong>دلوقتي</strong></td><td><strong>AI agents</strong> — بتقول المطلوب بالكلام وهو يبني</td></tr></tbody></table></div>
+<h3 id="page">٣. الأجزاء الخمسة لأي وكيل</h3>
+<div class="table-wrap"><table><thead><tr><th>الجزء</th><th>إيه هو</th><th>تشبيه من الفيديو</th></tr></thead><tbody><tr><td><strong>المخ (LLM)</strong></td><td>محرك التفكير</td><td>«موتور عربية من سنتين وموتور فيراري النهاردة» — الموديلات بتتحسن بسرعة</td></tr><tr><td><strong>التعليمات (Instructions / Prompt)</strong></td><td>اللي بيقول للوكيل هو مين وعايز إيه</td><td>«لو الوكيل مش بيعمل الصح، السبب في الغالب تعليماتك»</td></tr><tr><td><strong>الذاكرة (Memory)</strong></td><td>قصيرة المدى (المحادثة الحالية) وطويلة المدى (معلومات محفوظة)</td><td>المحادثة الحالية بتتنسى لما تبدأ محادثة جديدة</td></tr><tr><td><strong>المعرفة (Knowledge)</strong></td><td>مستندات، Google Sheets، صور، فيديو — بيرجع لها وقت الحاجة</td><td>«مصدر بيانات بيرجع له وقت الإجابة»</td></tr><tr><td><strong>الأدوات (Tools)</strong></td><td>اللي بتخليه <strong>يعمل</strong> حاجة</td><td>voice agents، lead generation agents، customer support agents</td></tr></tbody></table></div>
+<h3 id="chatbot-agent-workflow">٤. الفرق بين chatbot و agent و workflow</h3>
+<ul>
+<li><strong>Chatbot:</strong> بيقولك تعمل إيه.</li>
+<li><strong>Agent:</strong> <strong>بيعملها</strong> بنفسه.</li>
+<li><strong>Workflow:</strong> خطوات <strong>ثابتة</strong> (step 1 → 2 → 3) كل مرة.</li>
+<li><strong>Agent:</strong> مش مربوط بخطوات؛ نفس البداية ممكن توصل لنتيجة مختلفة لأنه <strong>بيقرر</strong>. ولو أعطيته خطوات، بيستخدمها كـ <strong>guardrails</strong> ويقرر جواها.</li>
+</ul>
+<h3 id="logs">٥. الـ Logs</h3>
+<p>كل خطوة بيعملها الوكيل بتتسجل (message → tool call → response)، وده اللي بيخليك تعرف <strong>فين المشكلة</strong> بالظبط لو النتيجة غلط.</p>
+<h3 id="api">٦. الـ API: الباب اللي بيخلي الوكيل يأثر</h3>
+<p>شرح مبسّط: الـ API هي الطريقة اللي برنامج بيكلم بيها برنامج تاني، من غير ما تدخل على الواجهة.</p>
+<p><strong>الأفعال الأساسية:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الفعل</th><th>معناه</th></tr></thead><tbody><tr><td><strong>GET</strong></td><td>اقرا/هات بيانات</td></tr><tr><td><strong>POST</strong></td><td>ابعت/اعمل حاجة جديدة</td></tr><tr><td><strong>PUT / PATCH</strong></td><td>عدّل سجل موجود</td></tr><tr><td><strong>DELETE</strong></td><td>امسح</td></tr></tbody></table></div>
+<p>أمثلة من الفيديو: لما تبعت رسالة على LinkedIn، اللي بيحصل في الخلفية <strong>POST</strong> لـ LinkedIn.</p>
+<h3 id="api-api">٧. توثيق الـ API: إزاي تعرف إن فيه API</h3>
+<ul>
+<li>بيدخل على <strong>API documentation</strong> لأدوات حقيقية: <strong>Instantly</strong> (cold email)، <strong>Apollo</strong> (lead enrichment)، <strong>ClickUp</strong> (project management).</li>
+<li>الشكل متشابه: <strong>Actions</strong> على الشمال، <strong>Description</strong> في النص، <strong>Request/Response</strong> على اليمين، ولكل endpoint الـ URL والـ parameters.</li>
+<li>لو الأداة <strong>مفيهاش API</strong>، يبقى صعب أتمتتها (أو محتاجة طريقة تانية زي browser automation).</li>
+</ul>
+<h3 id="ai">٨. الطريقة الأذكى: تسأل الـ AI عن التوثيق</h3>
+<p>بيدخل على مساعد الـ AI في <strong>Instantly</strong> ويكتب: «عايز أعمل API request يبعت إيميل تجريبي — بص على التوثيق وقولّي لو ممكن، ولو ممكن علّمني الخطوات». والـ AI بيرجعله الـ endpoint الصح والخطوات. ونفس الحاجة عملها مع Apollo.</p>
+<p><strong>فايدته:</strong> لو فاهم الأساسيات، هتعرف تشخّص الغلط؛ ولو مش فاهم، هتكون أعمى قدام أي مشكلة.</p>
+<h3 id="page">٩. أنواع الوكلاء اللي الكورس هيبنيها (خمسة)</h3>
+<ol>
+<li><strong>Chat agent على موقع</strong> (Voiceflow) — بيرد ويجمع leads.</li>
+<li><strong>Follow-up agent</strong> — بيكلم leads الإعلانات <strong>في خلال ٥ دقايق</strong> من التسجيل.</li>
+<li><strong>Voice agent</strong> — بيرد على المكالمات ويحجز.</li>
+<li><strong>Executive assistant agent</strong> — مساعد شخصي.</li>
+<li><em>(وخامس في الفصول الجاية).</em></li>
+</ol>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>ترتيب الأجزاء الخمسة</strong> هو أهم حاجة في الفصل: معظم مشاكل الوكلاء بتيجي من <strong>التعليمات</strong> أو <strong>الأدوات</strong>، مش من الموديل. تغيير الموديل غالبًا مش الحل.</li>
+<li><strong>الفرق بين workflow و agent</strong> عملي أكتر من كونه نظري: أي حاجة ليها خطوات ثابتة (زي «ابعت إيميل، استنى ٣ أيام، ابعت تاني») أعملها <strong>workflow</strong>؛ وأي حاجة محتاجة <strong>قرار</strong> (زي «رد على العميل ده») أعملها <strong>agent</strong>. الكورس نفسه بيعمل الاتنين مع بعض.</li>
+<li><strong>فكرة «اسأل الـ AI على التوثيق»</strong> بتوفر وقت كبير، لكن لازم تتحقق من النتيجة بنفسك، لأن التوثيق بيتغير.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل للفيديو التاني في كورس ١٠ — https://youtu.be/0C6xYvQhjwQ</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>تشريح الوكيل:</strong> <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c02-01.html">يعني إيه AI Agent؟</a> (كورس ٢) · <a href="../topics/c02-02.html">٧ مكونات أساسية لتصميم AI Agent</a> (كورس ٢) · و٨ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+<li><strong>الـLLM كتوقّع للكلمة وحدوده:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../courses/c01.html">الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)</a> (كورس ١ — 13:35 – 2:55:53)</li>
+<li><strong>هندسة البرومبت:</strong> <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../courses/c01.html">الكوكب ٢: التصنيف (تحليل المشاعر، هندسة البرومبت، NLI، BERT، pipeline)</a> (كورس ١ — 2:55:53 – 3:32:48) · <a href="../topics/c02-12.html">التحكم في التصرف بالـinstructions</a> (كورس ٢) · <a href="../topics/c07-03.html">هندسة البرومبت وهندسة السياق</a> (كورس ٧) · و١ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

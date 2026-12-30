@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٨ — الذاكرة في LangChain: تلات طرق للتذكر — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="langchain">٠٨ — الذاكرة في LangChain: تلات طرق للتذكر</h1>
+<p><strong>الفيديو:</strong> Tech With Mala · <strong>التوقيت:</strong> ٥:٣٣ – ٦:٢١ · <strong>الفصول:</strong> LangChain Memory · Conversation Buffer · Buffer Window · Summary</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>الموديل <strong>بينسى</strong> بعد كل استدعاء، والذاكرة هي اللي بتخليه يفتكر. عندك تلات طرق: <strong>تحفظ كل حاجة</strong> (غالي)، <strong>تحفظ آخر K</strong> (منضبط)، أو <strong>تحفظ ملخص</strong> (موفّر) — وكل واحدة ليها عيب.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="page">١. المشكلة</h3>
+<ul>
+<li>المحادثة عند الإنسان بتتبني على اللي فات؛ الموديل <strong>مش كده</strong> افتراضيًا.</li>
+<li>والذاكرة الكاملة بتصطدم بـ <strong>context window</strong>: التوكنز بتزيد كل سؤال، وفي الآخر الموديل مش هيقدر يكمّل.</li>
+</ul>
+<h3 id="conversation-buffer-memory">٢. Conversation Buffer Memory (كل الحاجة)</h3>
+<ul>
+<li>بيحفظ <strong>كل المحادثة</strong> ويبعتها مع كل سؤال.</li>
+<li><strong>الديمو:</strong> «Hi, my name is Mala» → كام سؤال بعده → «What is my name?» → <strong>افتكر الاسم</strong>.</li>
+<li><strong>العيوب:</strong></li>
+<li>التوكنز بتزيد مع كل رسالة → <strong>تكلفة أعلى</strong> ومعالجة GPU أكتر.</li>
+<li>في الآخر بيوصل للحد الأقصى → الموديل ممكن يطلب <strong>جلسة جديدة</strong>، ووقتها <strong>يضيع السياق</strong>.</li>
+</ul>
+<h3 id="conversation-buffer-window-memory-k">٣. Conversation Buffer Window Memory (آخر K)</h3>
+<ul>
+<li>بتحدد <strong>K</strong> = عدد المحادثات الأخيرة اللي يفتكرها.</li>
+<li><strong>الديمو:</strong> بعد محادثة فيها الاسم، بقت <code>K=1</code> → سأل «What is my name?» → <strong>ما افتكرش</strong>، لأنه حفظ آخر محادثة بس.</li>
+<li><strong>العيب:</strong> لو المعلومة المهمة قديمة، بتضيع.</li>
+</ul>
+<h3 id="conversation-summary-memory">٤. Conversation Summary Memory (ملخص)</h3>
+<ul>
+<li>بيعمل <strong>ملخص</strong> للمحادثة ويمشي بيه بدل النص الكامل → <strong>توكنز أقل</strong>.</li>
+<li><strong>الإعداد:</strong> <code>max_token_limit = 100</code> في المثال.</li>
+<li><strong><code>save_context(inputs, outputs)</code></strong>: بتستخدمها تحفظ حقائق ثابتة (زي <strong>رابط مستند onboarding</strong> أو <strong>الجدول</strong>)، مش كل رسالة.</li>
+<li><strong>الديمو:</strong> حط جدول اليوم (اجتماع ٨ص مع فريق المنتج، شغل LangChain من ٩ لـ ١٢…) → سأل «9 to 12 what will you do؟» → رد <strong>من الملخص</strong> صح.</li>
+<li><strong>العيب:</strong> التلخيص نفسه ممكن <strong>يفقد تفاصيل</strong>، ولسه فيه حد أقصى.</li>
+</ul>
+<h3 id="page">٥. المقارنة</h3>
+<div class="table-wrap"><table><thead><tr><th>النوع</th><th>التكلفة</th><th>دقة التذكر</th><th>الخطر</th></tr></thead><tbody><tr><td><strong>Buffer</strong></td><td>عالية (بتزيد)</td><td>عالية</td><td>الوصول للحد الأقصى</td></tr><tr><td><strong>Window (K)</strong></td><td>منخفضة</td><td>محدودة بآخر K</td><td>نسيان المهم القديم</td></tr><tr><td><strong>Summary</strong></td><td>منخفضة</td><td>متوسطة</td><td>فقدان تفاصيل في التلخيص</td></tr></tbody></table></div>
+<h3 id="page">٦. الأدوات المستخدمة في الديمو</h3>
+<ul>
+<li><code>ConversationChain</code> + <code>ConversationBufferMemory</code> / <code>ConversationBufferWindowMemory</code> / <code>ConversationSummaryMemory</code>.</li>
+<li>الموديل: <strong>Claude 3.5 Sonnet</strong> (<code>ChatAnthropic</code>)، وممكن <strong>Ollama</strong> (موديل مفتوح) أو <strong>ChatOpenAI</strong> — نفس الكود.</li>
+<li><code>verbose=True</code> بيوريك الـ prompt الكامل اللي بيتبعت للموديل.</li>
+</ul>
+<hr>
+<h2 id="page">أمثلة من الفيديو نفسه</h2>
+<div class="table-wrap"><table><thead><tr><th>العنصر</th><th>القيمة</th></tr></thead><tbody><tr><td>سؤال الاختبار</td><td>«What is my name?»</td></tr><tr><td>K في الـ window</td><td>١</td></tr><tr><td>حد التوكنز في الـ summary</td><td>١٠٠</td></tr><tr><td>الموديل</td><td>Claude 3.5 Sonnet</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>Window memory</strong> هي الأنسب لأغلب الشات بوتس: توكنز محدودة وسلوك متوقع.</li>
+<li><strong>Summary memory</strong> مفيدة للمحادثات الطويلة، بس لازم تتأكد إن الملخص <strong>مش بيضيّع أرقام أو أسماء</strong>.</li>
+<li><strong><code>save_context</code></strong> هي المفتاح العملي: تخزّن <strong>الحقائق الثابتة</strong> (روابط، جداول، تفضيلات) مرة واحدة، وتسيبه يتصرف في الباقي.</li>
+<li><strong>الاختبار بـ«اسمي إيه؟»</strong> اختبار بسيط وفعّال لأي ذاكرة بتنفذها.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Tech With Mala في كورس ٦ — https://youtu.be/QPMqFh-kn3g</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../topics/c06-09.html">السلاسل (Chains)</a> (كورس ٦)</li>
+<li><strong>بعده — الموضوع ده بيفتح:</strong> <a href="../topics/c08-07.html">الأدوات والوكيل والذاكرة</a> (كورس ٨) · <a href="../courses/c01.html">الكوكب ٧: الذاكرة (checkpointers وPostgresSaver)</a> (كورس ١ — 6:55:55 – 7:22:32) · <a href="../topics/c02-10.html">الذاكرة والوكيل النهائي</a> (كورس ٢) · <a href="../topics/c04-07.html">الستريمنج والذاكرة والأخطاء</a> (كورس ٤) · <a href="../topics/c04-11.html">الذاكرة قصيرة وطويلة المدى (Postgres/Supabase)</a> (كورس ٤) · <a href="../topics/c04-18.html">الذاكرة في LangGraph: checkpointer وstore</a> (كورس ٤) · <a href="../topics/c07-07.html">وكيل بذاكرة وتجهيز بيئة العمل</a> (كورس ٧) · <a href="../topics/c08-02.html">الأربع حاجات اللي بتتغيّر</a> (كورس ٨) · <a href="../topics/c09-09.html">الرسائل والإدخال وذاكرة Redis</a> (كورس ٩)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>ذاكرة LangChain:</strong> <a href="../courses/c01.html">الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)</a> (كورس ١ — 13:35 – 2:55:53) · <a href="../topics/c07-04.html">LangChain: القوالب والسلاسل والذاكرة</a> (كورس ٧)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

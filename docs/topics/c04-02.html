@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٢ — البدء مع LangChain: اختيار الموديل والإعداد — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="langchain">٠٢ — البدء مع LangChain: اختيار الموديل والإعداد</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Getting Started with LangChain — يبدأ عند <strong>00:30:30</strong> (~٤٥ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/pKgWFAaS28U</li>
+<li><strong>كود الكورس:</strong> https://github.com/AsadullahShehbaz/advance-AI-Engineering-Course</li>
+</ul>
+<h2 id="llm">الجزء الأول: إزاي تختار الـ LLM (قبل أي كود)</h2>
+<p>بيقول جملة مهمة: «بناء تطبيق LLM مش كل حاجة، لازم كمان تعرف تختار موديل كويس». ومعايير الاختيار عنده:</p>
+<div class="table-wrap"><table><thead><tr><th>المعيار</th><th>السؤال اللي بتسأله</th></tr></thead><tbody><tr><td>Multimodality</td><td>الموديل بيفهم صور وصوت وفيديو ولا نص بس؟</td></tr><tr><td>Cost</td><td>تكلفة الـ API على حجم استخدامك</td></tr><tr><td>Latency</td><td>بيرد بسرعة قد إيه</td></tr><tr><td>Privacy</td><td>بياناتك بتتعالج وتتخزن فين</td></tr><tr><td>Integration</td><td>بيدعم الـ APIs والأدوات اللي تطبيقك محتاجها؟</td></tr><tr><td>Deployment</td><td>محتاج API مُدار ولا موديل مستضاف عندك؟</td></tr></tbody></table></div>
+<p>والخطوات اللي بيمشي بيها بالترتيب:</p>
+<ol>
+<li><strong>حدّد حالة الاستخدام:</strong> شات؟ كودنج؟ تحليل مستندات؟ تلخيص؟ معالجة متعددة الوسائط؟</li>
+<li><strong>حدّد أولوياتك:</strong> دقة ولا تكلفة أقل؟ سرعة ولا خصوصية؟</li>
+<li><strong>قارن القدرات:</strong> حجم الـ context window، دعم tool calling، والـ structured output.</li>
+<li><strong>متطلبات النشر:</strong> خيارات الاستضافة، سياسات البيانات، والامتثال (compliance).</li>
+<li><strong>اعمل prototype بموديلين</strong> بنفس المدخلات، وشغّلهم بالتوازي.</li>
+<li><strong>قِس النتائج:</strong> الدقة، الهلوسة، زمن الرد، استهلاك التوكنز، وتكلفة الـ workflow كله.</li>
+<li><strong>كرّر:</strong> اختار اللي بيحقق أفضل نتيجة على متطلباتك الفعلية.</li>
+</ol>
+<p>ونصيحته الصريحة: ما تختارش موديل لأنه مشهور أو لأن أرقامه حلوة في الـ benchmarks؛ «الأداء في التطبيق الحقيقي أهم من الضجة».</p>
+<h2 id="langchain">الجزء التاني: LangChain إيه هو ولزمته إيه</h2>
+<p>إطار عمل <strong>مفتوح المصدر</strong> لبناء تطبيقات مدعومة بـ LLM. الفوايد اللي بيعددها:</p>
+<ul>
+<li>إعداد وإدارة مزوّدين مختلفين للموديلات بسهولة.</li>
+<li>التعامل مع الرسائل والـ prompts بفاعلية: system message، user message، AI message، tool message.</li>
+<li>دعم <strong>tool calling</strong> واستدعاء الـ APIs.</li>
+<li>توليد <strong>structured output</strong> حسب schema تحددها، بدل نص حر.</li>
+<li>بناء تطبيقات agentic، ودعم <strong>streaming</strong> (عرض الرد وهو بيتولّد).</li>
+</ul>
+<h2 id="langchain-langgraph-llamaindex">الفرق بين LangChain وLangGraph وLlamaIndex</h2>
+<div class="table-wrap"><table><thead><tr><th>الأداة</th><th>تستخدمها امتى</th></tr></thead><tbody><tr><td>LangChain</td><td>تطبيقات LLM ووكلاء بيستخدموا أدوات (tool-using agents)</td></tr><tr><td>LangGraph</td><td>وكلاء <strong>stateful</strong> وworkflows متعددة الخطوات، ولما تحتاج <strong>تحكم</strong> في التنفيذ (human in the loop قبل تنفيذ أداة مثلًا)</td></tr><tr><td>LlamaIndex</td><td>لما تركيزك الأساسي على ربط الـ LLM <strong>ببياناتك</strong> وبناء data retrieval workflows</td></tr></tbody></table></div>
+<p>وفرقه العملي بين الاتنين: في LangChain الوكيل هو اللي بينفّذ الأدوات؛ في LangGraph إنت اللي بتحكم، والـ LLM مش قادر ينفّذ أداة من غير إذن المستخدم لأن فيه خطوة تحقق.</p>
+<h2 id="langchain">معمارية LangChain (ثلاث طبقات)</h2>
+<ol>
+<li><strong>LangChain</strong> — الواجهة عالية المستوى لبناء الوكلاء والتطبيقات.</li>
+<li><strong>LangChain Core</strong> — اللبنات الأساسية والواجهات (abstractions).</li>
+<li><strong>Integrations</strong> — اللي بتربط تطبيقك بمزوّدي الموديلات والخدمات الخارجية.</li>
+</ol>
+<p>وفوقهم: <strong>LangGraph</strong> لتنسيق الوكلاء والـ stateful workflows، و<strong>LangSmith</strong> للتصحيح والاختبار والتقييم والمراقبة في البرودكشن. وملاحظة على الترخيص: LangChain مفتوح المصدر، LangGraph له استخدام تجاري، وLangSmith تجاري (بفلوس).</p>
+<h2 id="page">الإعداد العملي (خطوة بخطوة زي ما عملها)</h2>
+<ol>
+<li>بيئة افتراضية: <code>python -m venv venv</code> (أو أي اسم).</li>
+<li>تثبيت الحزم: <code>pip install langchain langchain-groq langchain-core</code>.</li>
+<li>مفتاح API من <strong>Groq</strong> (بيقوله إنه مزوّد بيدّي وصول مجاني للموديلات للتعلم والبناء). الخطوات: الموقع → Start Building → تسجيل بجوجل → صفحة API Keys → إنشاء مفتاح باسم المشروع → مدة الصلاحية → Submit. وبيحذّر: <strong>المفتاح ده سر، ما ينشرش أبدًا</strong>، ويتحفظ في <code>.env</code>.</li>
+<li>تحميل المتغيرات في الكود بـ <code>load_dotenv()</code> من <code>dotenv</code>.</li>
+</ol>
+<h2 id="page">مثالين للكود</h2>
+<p><strong>الأول — بالـ OpenAI SDK على Groq:</strong> بيعمل <code>OpenAI(api_key=..., base_url=&lt;Groq URL&gt;)</code>، وينادي <code>client.responses.create</code> بموديل <strong>gpt-oss-20b</strong> (موديل مفتوح المصدر من OpenAI بـ ٢٠ مليار بارامتر)، ويطبع <code>response.output_text</code>. الهدف من المثال: يوضّح إن الـ SDK نفسه مش حكر على مزوّد واحد.</p>
+<p><strong>التاني — الطريقة الموصى بها:</strong> <code>ChatGroq(model=&quot;...&quot;, temperature=...)</code> من <code>langchain_groq</code>. وبيشرح <strong>temperature</strong>: صفر = ردود ثابتة بدون عشوائية، ٠٫٧ = إبداع وتنويع، ١ = عشوائية أعلى؛ بتختار حسب نوع المهمة.</p>
+<h2 id="page">أهم حاجة تاخدها</h2>
+<p>اختيار الموديل <strong>قرار قياس</strong> مش انطباع، وLangChain قيمته إنه بيوحّد التعامل مع المزوّدين والأدوات، لكن التحكم الحقيقي في التنفيذ هيجي مع LangGraph بعد كده.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-01.html">من AI للـGenerative AI</a> (كورس ٦)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>LangChain: إيه وليه:</strong> <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../topics/c07-04.html">LangChain: القوالب والسلاسل والذاكرة</a> (كورس ٧)</li>
+<li><strong>الـFoundation Models واختيار الموديل:</strong> <a href="../topics/c06-04.html">الـFoundation Models واختيار الموديل</a> (كورس ٦)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

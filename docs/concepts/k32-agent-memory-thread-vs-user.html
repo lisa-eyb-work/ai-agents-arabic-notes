@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K32 — الذاكرة في أنظمة الوكلاء — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="k32">K32 — الذاكرة في أنظمة الوكلاء</h1>
+<p><strong>Agent memory (thread vs user)</strong> · المجال: تحكم وأمان · المرحلة ٧ — حلقة الوكيل والتحكم والأمان</p>
+<blockquote><p>من إعداد أحمد عبدالله</p></blockquote>
+<h2 id="page">التعريف الموحد</h2>
+<p>ذاكرة قصيرة مربوطة بالـthread (المحادثة) وطويلة مربوطة بالمستخدم، ومحتاجة مخزن دائم مش الرام.</p>
+<h2 id="page">ليه مهم</h2>
+<p>من غير ذاكرة، كل رسالة بداية من الصفر: المستخدم يعيد تعريف نفسه كل مرة، والوكيل ينسى اللي اتفقوا عليه من دقيقتين. ومن غير فصل أنواع الذاكرة، بتحصل كوارث صامتة: معلومة خاصة بمحادثة تتسرب لمحادثة تانية، أو تفضيل مؤقت يتلزق في ملف المستخدم للأبد. الذاكرة كمان هي اللي بتخلي الوكيل يتحسن مع الوقت بدل ما يفضل غريب كل مرة، فهي قرار تصميم وأمان قبل ما تكون ميزة.</p>
+<h2 id="page">التفكيك والخطوات</h2>
+<ul>
+<li><strong>ذاكرة قصيرة (المحادثة / thread):</strong> تاريخ الرسائل والحالة جوه جلسة واحدة، مربوطة بمعرّف المحادثة. دي اللي بتخلي «احجزلي اللي قلت عليه» مفهومة.</li>
+<li><strong>ذاكرة طويلة (المستخدم / user):</strong> حقائق وتفضيلات بتفضل بعد ما المحادثة تخلص، مربوطة بمعرّف المستخدم مش بالجلسة.</li>
+<li><strong>المخزن الدائم:</strong> الذاكرة اللي في الرام بتموت مع إعادة تشغيل الخدمة. الإنتاج محتاج مخزن ثابت (قاعدة بيانات أو ما شابه) للاتنين.</li>
+<li><strong>الكتابة الانتقائية:</strong> مش كل اللي يتقال يتحفظ. لازم قاعدة: إيه يستاهل يبقى حقيقة دائمة، وإيه مجرد كلام عابر؟</li>
+<li><strong>الاسترجاع وقت الحاجة:</strong> الذاكرة الطويلة ما بتتحطش كلها في كل برومبت؛ بتتسترجع الأجزاء اللي ليها علاقة بالموقف الحالي عشان السياق ما يغرقش.</li>
+<li><strong>النسيان والتحديث:</strong> المعلومة القديمة الغلط أخطر من غيابها. لازم آلية تصحيح وحذف، خصوصًا للبيانات الشخصية.</li>
+</ul>
+<h2 id="page">موضعه في المراحل</h2>
+<p>المفهوم ده في <strong>المرحلة ٧ — حلقة الوكيل والتحكم والأمان</strong> من خطة التعلم، وهدف المرحلة: تشغّل الحلقة، وتحط حدود قبل الفعل، وتخلي الوكيل يفتكر. ومجاله في خريطة المعرفة: <strong>تحكم وأمان</strong>.</p>
+<h2 id="page">متطلبات قبله</h2>
+<p><a href="../concepts/k26-langchain-memory-buffer-window-summary.html">K26 — ذاكرة LangChain</a> · <a href="../concepts/k28-agent-harness.html">K28 — create_agent والـharness</a></p>
+<h2 id="page">بيفتح إيه بعده</h2>
+<p><a href="../concepts/k39-checkpointing-time-travel.html">K39 — الـCheckpointing وtime travel</a></p>
+<h2 id="page">النسخة الأكمل</h2>
+<p><a href="../topics/c04-18.html">C04-18 — الذاكرة في LangGraph: checkpointer وstore</a> — Agentic AI الكامل 2027 — Asadullah AI (الموضع 06:36:58 + 06:55:06). دي أعمق تغطية للمفهوم في الكورسات، ابدأ بيها لو وقتك ضيق.</p>
+<h2 id="page">كل مواضع ظهوره</h2>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الكورس</th><th>الموضع في الفيديو</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-08 — الكوكب ٧: الذاكرة (checkpointers وPostgresSaver)</a></td><td>AI Engineering كامل — neonlearn</td><td>6:55:55 – 7:22:32</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-10.html">C02-10 — الذاكرة والوكيل النهائي</a></td><td>AI Agents من الصفر — سارة غانم</td><td>فيديو ١٠</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-07.html">C04-07 — الستريمنج والذاكرة والأخطاء</a></td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>03:00 – 03:10:58</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-11.html">C04-11 — الذاكرة قصيرة وطويلة المدى (Postgres/Supabase)</a></td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>04:08:08</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-18.html">C04-18 — الذاكرة في LangGraph: checkpointer وstore</a></td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>06:36:58 + 06:55:06</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c07-07.html">C07-07 — وكيل بذاكرة وتجهيز بيئة العمل</a></td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>08:20 – 09:40</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-02.html">C08-02 — الأربع حاجات اللي بتتغيّر</a></td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>01:46 – 08:55</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-07.html">C08-07 — الأدوات والوكيل والذاكرة</a></td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>00:24 – 01:09</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c09-09.html">C09-09 — الرسائل والإدخال وذاكرة Redis</a></td><td>منصة وكلاء MERN — VIRTUAL CODE</td><td>6:53</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<h2 id="page">الفرق بين التغطيات</h2>
+<p>أوسع معالجة في كورس ٤-١٨ (checkpointer + store، thread_id مقابل user_id، ونودز remember/classify). كورس ٤-١١ نفس الفكرة بمخزن إنتاجي (Postgres/Supabase). كورس ٦-٠٨ استراتيجيات LangChain. كورس ٧-٠٧ حل تعليمي بملف JSON. كورس ٩-٠٩ حل إنتاجي مبسّط (Redis، آخر ٢٠ رسالة). كورس ٨-٠٢ بيعدّد الذاكرة كقناة تحسين ذاتي.</p>
+<h2 id="page">أخطاء شائعة</h2>
+<ul>
+<li>الاعتماد على ذاكرة الرام في الإنتاج، فكل نشر جديد يمسح ذاكرة كل المستخدمين.</li>
+<li>خلط معرّف المحادثة بمعرّف المستخدم، فيتسرب كلام جلسة لجلسة تانية أو لشخص تاني.</li>
+<li>حفظ كل حاجة بلا تمييز، فالذاكرة تتملي ضوضاء وتفضيلات متناقضة وترجع في غير محلها.</li>
+<li>حقن الذاكرة الطويلة كلها في كل طلب: تكلفة وسياق مهدور وإجابات مشوشة.</li>
+<li>غياب الحذف والتصحيح: المستخدم يقول «أنا نقلت» والوكيل يفضل يتعامل مع العنوان القديم.</li>
+</ul>
+<h2 id="page">مثال صغير</h2>
+<p>وكيل دعم لمتجر: في نفس المحادثة يفتكر إن العميل بيتكلم عن طلب رقم كذا (ذاكرة قصيرة مربوطة بالمحادثة). وبعد أسبوع، في محادثة جديدة، يفتكر إن العميل بيفضل التواصل بالعربي وإن عنوانه في أسوان (ذاكرة طويلة مربوطة بالمستخدم). لو الخادم اتعاد تشغيله بين المحادثتين، الاتنين لازم يفضلوا موجودين لأنهم في مخزن دائم مش في الرام.</p>
+<h2 id="page">تمرين / سؤال تحقق</h2>
+<p>لأي وكيل بتفكر فيه، اكتب قائمتين: ٣ حاجات لازم يفتكرها جوه المحادثة بس وتموت معاها، و٣ حاجات تستاهل تعيش بعده. وبعدين حدد: كل واحدة مربوطة بمعرّف إيه؟ وتتخزن فين؟ وتتمسح إمتى؟</p>
+<hr>
+<p><a href="../concepts/index.html">رجوع لفهرس المفاهيم</a> · الصفحة دي مولّدة من <code>knowledge-map/map.json</code> بالسكريبت <code>concepts/build_pages.py</code> — أي تصحيح يتعمل في البيانات هناك أو في المحتوى التحريري جوه السكريبت، وبعدين تتولد من جديد.</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

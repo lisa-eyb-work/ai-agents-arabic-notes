@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٣ — الأدوات في LangChain، وإيه هو RAG — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="langchain-rag">٠٣ — الأدوات في LangChain، وإيه هو RAG</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Tools in LangChain + What is RAG — يبدأ عند <strong>01:15:57</strong></li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/pKgWFAaS28U</li>
+</ul>
+<h2 id="page">ليه محتاجين أدوات أصلًا</h2>
+<p>الموديل اتدرب على بيانات لحد تاريخ معين (ضرب مثل: بيانات لحد ٢٠ نوفمبر). أي حاجة بعد التاريخ ده أو أي بيانات خاصة بشركتك أو قواعد بياناتك، الموديل <strong>مش عارفها</strong>. فلما تحتاج تجيب معلومة حديثة أو معلومة من عندك، لازم تعرّف للموديل <strong>أدوات</strong> يستخدمها.</p>
+<p>الفرق في التدفق: من غير أدوات، إنت بتبعت input والموديل بيرجّع output. مع الأدوات، إنت بتدّي الموديل قائمة أدوات، وهو بيقرر يستخدم إيه عشان يبني الرد.</p>
+<h2 id="langchain">تعريف الأداة في LangChain</h2>
+<p>الأداة ببساطة <strong>دالة بايثون</strong> عليها decorator اسمه <code>@tool</code>:</p>
+<ul>
+<li>اسم الدالة = <strong>اسم الأداة</strong> اللي الموديل هيشوفه.</li>
+<li>الـ parameters = <strong>input schema</strong> بتاع الأداة.</li>
+<li>الـ <strong>docstring</strong> = وصف الأداة، والموديل بيقراه عشان يفهم الأداة بتعمل إيه.</li>
+</ul>
+<p>المثال اللي بناه: دالة <code>get_weather(location)</code> بترجّع نص ثابت (مش API حقيقي، للتبسيط).</p>
+<h2 id="page">ربط الأداة بالموديل وتنفيذها</h2>
+<ol>
+<li><code>bind_tools([get_weather])</code> — بيربط قائمة الأدوات بالموديل (قائمة عشان ممكن يكون عندك أدوات كتير: قاعدة بيانات، بحث ويب…).</li>
+<li>لما تسأله «الجو عامل إيه في بوستون؟»، بيرجّع <strong>content فاضي</strong> و<code>tool_calls</code> فيها اسم الأداة والـ arguments، و<code>reasoning_content</code> بيقول إنه قرر ينادي أداة الطقس.</li>
+<li><strong>الموديل مش بينفّذ الأداة</strong>، هو بس بيقرر إنها تتنده. التنفيذ بيتم بكودك: <code>get_weather.invoke(tool_call)</code>.</li>
+<li>النتيجة بتتضاف للـ messages، وبتبعت المحادثة كاملة للموديل تاني عشان يجاوب بالكلام.</li>
+</ol>
+<p>ونقطة مهمة بيقولها: الأدوات <strong>مش بتحتفظ بحالة</strong> — مفيش conversation history جوه الأداة، عشان كده إنت اللي بتبني قائمة الرسائل وتبعت التاريخ كامل كل مرة. ولما نوصل للوكلاء (agents)، الوكيل هو اللي هينفّذ الأداة أوتوماتيك بدل ما تنفّذها بإيدك.</p>
+<h2 id="llm-rag">مشكلة الـ LLM اللي بتودّينا لـ RAG</h2>
+<p>الموديل قوي بس عنده حدود: مش بيوصل لبياناتك الخاصة أوتوماتيك، ومعرفته بتقدم، ولما معلومة مش موجودة عنده بيخترع رد — وده اسمه <strong>hallucination</strong>.</p>
+<h2 id="rag">RAG إيه هو</h2>
+<p><strong>Retrieval Augmented Generation</strong>: بتدّي الموديل القدرة يجيب المعلومة من مصدر خارجي <strong>قبل</strong> ما يجاوب. مكوّنين أساسيين: <strong>retrieval</strong> (تلاقي المعلومة الملائمة) + <strong>generation</strong> (الموديل يكتب الجواب بناءً عليها).</p>
+<p>المثال اللي بيستخدمه: «إيه سياسة الإجازات في شركتي؟» — من غير RAG الموديل مش عارف؛ وبعد ما ترفع مستند السياسة، بيستخدم القسم الخاص بيها ويجاوب على أساسه.</p>
+<h2 id="two-pipelines">خطوتين (two pipelines)</h2>
+<p><strong>١. Indexing pipeline</strong> (تجهيز المستندات وتخزينها):</p>
+<ol>
+<li>تحميل المستندات (PDF، صفحات ويب، ملفات نص، مصادر تانية).</li>
+<li>تقسيمها لـ <strong>chunks</strong> (مثاله: PDF ٣ صفحات × ٣ فقرات = ٩ chunks).</li>
+<li>تحويل كل chunk لـ <strong>vector</strong> بموديل embeddings (الموديل بيفهم أرقام مش نص).</li>
+<li>تخزين الـ vectors + النص + الـ metadata في <strong>vector database</strong>.</li>
+</ol>
+<p><strong>٢. Retrieval &amp; generation pipeline</strong> (وقت السؤال):</p>
+<ol>
+<li>استقبال سؤال المستخدم.</li>
+<li>تحويله لـ embedding.</li>
+<li>بحث في الـ vector database عن أقرب chunks (مثاله: أعلى ٣ أو ٤ نتائج بالـ similarity score).</li>
+<li>بناء prompt فيه السؤال + الـ context المسترجع.</li>
+<li>إرساله للموديل، ويرجّع <strong>إجابة grounded</strong> (مبنية على مستنداتك).</li>
+</ol>
+<p>ونقطة بيكررها: <strong>RAG مش بيعيد تدريب الموديل ولا بيعمل fine-tuning</strong> — هو بس بيوفّر معلومة ملائمة وقت الاستدلال (inference time).</p>
+<h2 id="rag">مكونات بناء RAG</h2>
+<div class="table-wrap"><table><thead><tr><th>المكوّن</th><th>وظيفته</th></tr></thead><tbody><tr><td>Document loader</td><td>تحميل المستندات الخارجية</td></tr><tr><td>Text splitter</td><td>تقسيمها لـ chunks مع <strong>metadata</strong> (رقم الصفحة، رقم الفقرة)</td></tr><tr><td>Embedding model</td><td>تحويل النص لفيكتور</td></tr><tr><td>Vector store</td><td>قاعدة فيكتور زي <strong>ChromaDB</strong> أو <strong>Pinecone</strong>، بتخزن وتبحث</td></tr><tr><td>Retriever</td><td>زي أداة بترجّع المستندات الملائمة من المخزن</td></tr><tr><td>Prompt template</td><td>قالب بيركّب السؤال + الـ context في prompt واحد</td></tr><tr><td>LLM</td><td>يولّد الجواب النهائي</td></tr></tbody></table></div>
+<p>النتيجة في نظره: نظام <strong>أكتر موثوقية وأمانًا</strong> وبيقلل الهلوسة.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧)</li>
+<li><strong>بعده — الموضوع ده بيفتح:</strong> <a href="../topics/c02-18.html">GenAI وAgentic وRAG: المصطلحات والفرق</a> (كورس ٢) · <a href="../topics/c02-06.html">بناء أول وكيل بـPython وOpenAI</a> (كورس ٢) · <a href="../topics/c07-08.html">مفاهيم الـagentic AI ووكلاء Bedrock</a> (كورس ٧) · <a href="../topics/c07-06.html">RAG وLlamaIndex</a> (كورس ٧) · <a href="../topics/c03-12.html">من API call لوكيل</a> (كورس ٣) · <a href="../topics/c03-15.html">Skills وأول وكيل</a> (كورس ٣) · <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤) · <a href="../topics/c04-16.html">Tool Calling وToolNode</a> (كورس ٤) · <a href="../topics/c07-10.html">الأطر وMCP والأنظمة متعددة الوكلاء</a> (كورس ٧) · <a href="../topics/c03-13.html">MCP</a> (كورس ٣) · <a href="../topics/c04-13.html">MCP</a> (كورس ٤) · <a href="../topics/c04-23.html">Agentic RAG</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>الأدوات (tools):</strong> <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c02-07.html">إضافة أدوات للوكيل</a> (كورس ٢) · <a href="../topics/c02-14.html">أدوات في n8n (أسعار، بيانات، APIs)</a> (كورس ٢) · <a href="../topics/c03-04.html">خريطة الأدوات وكلود</a> (كورس ٣) · و٥ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+<li><strong>ليه RAG:</strong> <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../courses/c01.html">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</a> (كورس ١ — 3:58:35 – 5:26:02) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · <a href="../topics/c07-06.html">RAG وLlamaIndex</a> (كورس ٧)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

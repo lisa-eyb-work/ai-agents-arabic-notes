@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحور الرابع — الحماية والتحكم — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">المحور الرابع — الحماية والتحكم</h1>
+<p><strong>الفيديوهات:</strong> <a href="../topics/c02-09.html">٩ — Guardrails في Python</a> · <a href="../topics/c02-16.html">١٦ — Guardrails في n8n</a></p>
+<hr>
+<h2 id="page">المحور ده بيتكلم في إيه؟</h2>
+<p>الوكيل من غير فلتر بياخد أي إنبوت: محاولة استخراج بيانات، برومبت انجكشن، أو مجرد طلب مستحيل بيحرق فلوس ووقت. الفيديوهين بيعملوا نفس الفكرة بأداتين مختلفتين.</p>
+<hr>
+<h2 id="page">الخلاصة</h2>
+<p><strong>١. الفلتر قبل الموديل، مش جواه.</strong> التحقق من الإنبوت هو «الحارس الأول» — بيشتغل قبل أي instructions وقبل أي استهلاك للموديل الأساسي.</p>
+<p><strong>٢. الـ Guardrail بترجّع حكم، مش مجرد رفض.</strong> في Python: وكيل صغير بيرجّع <code>is_valid</code> و<code>reasoning</code>. والـ reasoning مش رفاهية — هو سبب الرفض، للمستخدم وللتشخيص.</p>
+<p><strong>٣. الـ Tripwire هي آلية الإيقاف.</strong> لو التحقق طلع مش سليم، الـ exception بيترمي والعملية تتوقف. النتيجة في الفيديو: رفض في ثواني بدل استهلاك طويل على طلب مستحيل.</p>
+<p><strong>٤. في n8n نفس المنطق بنود جاهزة.</strong> فلتر <strong>keywords</strong> بسيط (password، source code)، وفلتر <strong>jailbreak</strong> بيحتاج موديل لأنه بيفهم المحاولة مش بيطابق كلمة، مع <strong>عتبة ثقة</strong> تتظبط على بياناتك.</p>
+<p><strong>٥. الكلمات المفتاحية مش حماية.</strong> الهجمات الحقيقية بتلف حول الكلمة — بطلب غير مباشر، أو بصيغة مش مباشرة (hex مثلاً)، أو بغطاء «أنا في مشكلة ساعدني».</p>
+<hr>
+<h2 id="page">القواعد العملية اللي بتطلع من المحور</h2>
+<ul>
+<li><strong>حط حارس على الإنبوت، وفكّر في حارس على الأوت بوت كمان.</strong></li>
+<li><strong>الحارس نفسه بيكلف استدعاء</strong> — اختار موديل صغير وسريع.</li>
+<li><strong>العتبة محتاجة ظبط:</strong> منخفضة = رفض للطلبات السليمة، عالية = تفلتت محاولات.</li>
+<li><strong>الفلتر مش بديل عن إدارة الفشل.</strong> بعد الرفض لازم يكون فيه مسار: تسجيل، إبلاغ، أو رد واضح للمستخدم.</li>
+</ul>
+<hr>
+<h2 id="page">نفس الفكرة في باقي الكورسات</h2>
+<ul>
+<li><a href="../topics/c04-10.html">كورس ٤ — الـguardrails</a> و<a href="../topics/c04-09.html">human-in-the-loop</a> و<a href="../topics/c04-27.html">التنفيذ الآمن والمراقبة</a>: الحماية والموافقة البشرية بالكود.</li>
+<li><a href="../topics/c07-11.html">كورس ٧ — التقييم والمسؤولية والخصوصية</a>: الحماية من زاوية المسؤولية والبيانات.</li>
+<li><a href="../topics/c08-03.html">كورس ٨ — حالات الفشل والتقييم</a>: إزاي تقيس إن الحارس شغال فعلًا، مش بس موجود.</li>
+<li>ملحوظة مسجلة في <a href="../knowledge-map/index.html">خريطة المعرفة</a>: الـprompt injection مذكور في الكورسات ومش مشروح بعمق في أي واحد فيهم — دي فجوة مادة معروفة.</li>
+</ul>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

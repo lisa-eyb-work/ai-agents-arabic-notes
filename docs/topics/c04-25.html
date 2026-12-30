@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٢٥ — نظام دعم عملاء متعدد الوكلاء بمشرف (Supervisor) — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="supervisor">٢٥ — نظام دعم عملاء متعدد الوكلاء بمشرف (Supervisor)</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Build Multi-Agent Customer Support System in LangGraph — يبدأ عند <strong>09:48:50</strong> (~٣٦ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/pKgWFAaS28U</li>
+</ul>
+<h2 id="page">المشكلة: وكيل واحد لكل حاجة</h2>
+<p>لغاية هنا كان عندنا وكيل واحد بيعمل كل حاجة. لكن شركة تجارة إلكترونية بتستقبل <strong>آلاف الأسئلة يوميًا</strong>، وكل قسم بيعالج نوع مشكلة مختلف. الحل: <strong>وكلاء متخصصين + مشرف ينسّق</strong>.</p>
+<h2 id="page">الأقسام في المثال</h2>
+<div class="table-wrap"><table><thead><tr><th>الوكيل</th><th>مسؤوليته</th></tr></thead><tbody><tr><td><strong>Supervisor</strong></td><td>يفهم طلب العميل ويقرر أنهي وكيل يتولاه، وينسّق بينهم</td></tr><tr><td><strong>Technical</strong></td><td>مشاكل المنتج واستكشاف الأعطال</td></tr><tr><td><strong>Billing</strong></td><td>مشاكل الدفع والفواتير</td></tr><tr><td><strong>Refund</strong></td><td>طلبات الاسترجاع — <strong>بموافقة بشرية</strong> (HITL)</td></tr></tbody></table></div>
+<h2 id="page">إزاي بيشتغل</h2>
+<ol>
+<li>العميل يبعت رسالة، والمشرف يحلّلها.</li>
+<li>المشرف يختار الوكيل المناسب، ويبعتله المهمة.</li>
+<li>الوكيل ينفّذ ويرجّع نتيجته <strong>للمشرف</strong>.</li>
+<li>المشرف يقرر: محتاج وكيل تاني؟ ولا المهمة خلصت ويبعت الرد النهائي؟</li>
+</ol>
+<p><strong>مثاله:</strong> عميل قال «اشتريت منتج مش شغال وعايز أسترجع فلوسي». المشرف يبعت مشكلة التشغيل للـ technical، يستلم نتيجتها، وبعدها يحوّل طلب الاسترجاع للـ refund، وبعد ما الاتنين يخلصوا يرجّع رد نهائي واحد.</p>
+<h2 id="classifier">الفرق عن التوجيه بالتصنيف (classifier)</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Classifier routing</th><th>Supervisor</th></tr></thead><tbody><tr><td>عدد القرارات</td><td>قرار واحد: billing أو general</td><td><strong>قرارات متعددة</strong> على مدار المحادثة</td></tr><tr><td>الرجوع</td><td>بعد ما تدخل billing خلاص، مفيش رجوع</td><td>يقدر يوزّع مهام على أكتر من وكيل ويكمّل</td></tr><tr><td>التعقيد</td><td>بسيط ومحدود</td><td>يدعم multi-step workflows</td></tr></tbody></table></div>
+<h2 id="page">الأدوات اللي بقت في النظام</h2>
+<p>النظام ده جامع كل اللي اتبنى قبله: <strong>Postgres checkpointer</strong> للذاكرة قصيرة المدى، <strong>RAG بـ ChromaDB + Google embeddings</strong>، أداة <strong>حالة الأوردر</strong>، أداة <strong>الاسترجاع مع HITL</strong>، و<strong>Groq</strong> كمزوّد للموديل.</p>
+<h2 id="page">أهم فكرة</h2>
+<p><strong>كل وكيل مسؤول عن مجاله</strong>، والمشرف هو اللي شايل عبء التنسيق — وده اللي بيخلي النظام يتوسّع (تضيف قسم جديد = تضيف وكيل، مش تعيد كتابة كل حاجة).</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-15.html">أول graph: الحالة والتوجيه الشرطي</a> (كورس ٤) · <a href="../topics/c04-24.html">ReAct وPlanner-Executor</a> (كورس ٤)</li>
+<li><strong>بعده — الموضوع ده بيفتح:</strong> <a href="../topics/c04-26.html">Reflection وHandoffs</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>Supervisor (تعدد وكلاء):</strong> <a href="../courses/c01.html">الكوكب ١٠: الوكلاء المتعددين والمشرف</a> (كورس ١ — 8:16:00 – النهاية) · <a href="../topics/c02-08.html">وكلاء متعددين وتواصلهم</a> (كورس ٢) · <a href="../topics/c03-16.html">أنظمة متعددة الوكلاء</a> (كورس ٣) · <a href="../topics/c07-10.html">الأطر وMCP والأنظمة متعددة الوكلاء</a> (كورس ٧) · و٢ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

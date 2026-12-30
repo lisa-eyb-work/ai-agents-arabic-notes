@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١١ — CrewAI: فريق وكلاء بيشتغل مع بعض — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="crewai">١١ — CrewAI: فريق وكلاء بيشتغل مع بعض</h1>
+<p><strong>الفيديو:</strong> Tech With Mala · <strong>التوقيت:</strong> ٨:٢٣ – ١٠:٠٤ · <strong>الفصول:</strong> Multi-Agent Frameworks · CrewAI Introduction · Components · CrewAI + LangChain Tools · Web Scraping Agent · Personalized Email Agent · Financial Trading Agent</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>بدل وكيل واحد بيعمل كل حاجة، <strong>CrewAI</strong> بتخليك تعمل <strong>فريق</strong>: كل وكيل ليه دور وهدف وقصة، وكل واحد بيعمل مهمة، وفيه <strong>process</strong> بيحدد الترتيب (تسلسلي أو هرمي بمدير).</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="multi-agent">١. ليه multi-agent؟</h3>
+<ul>
+<li>الوكيل الواحد <strong>محدود</strong> بمهمة واحدة وموديل واحد وذاكرة واحدة.</li>
+<li>الـ multi-agent: أكتر من وكيل مستقل، كل واحد <strong>مختلف</strong>، وممكن كل واحد يكون ليه <strong>موديل</strong> و<strong>ذاكرة</strong> و<strong>أدوات</strong> مختلفة.</li>
+</ul>
+<p><strong>مثال من الفيديو:</strong> وكيل يدخل على الداتابيز ويشغّل SQL → وكيل تاني يكتب تقرير → وكيل تالت عنده تكامل مع Outlook ويبعت الإيميل.</p>
+<p><strong>فريموركات:</strong> <strong>CrewAI</strong> (اللي الكورس بيستخدمها)، <strong>LangGraph</strong> (من LangChain)، <strong>AutoGen</strong>.</p>
+<h3 id="crew">٢. مكونات الـ Crew</h3>
+<div class="table-wrap"><table><thead><tr><th>المكوّن</th><th>معناه</th></tr></thead><tbody><tr><td><strong>Process</strong></td><td>استراتيجية سير العمل: <strong>sequential</strong> أو <strong>hierarchical</strong></td></tr><tr><td><strong>Agent</strong></td><td>المنفّذ؛ كل CrewAI agent هو <strong>LangChain agent</strong></td></tr><tr><td><strong>Task</strong></td><td>الشغل المحدد: وصف + مخرَج متوقع + أدوات + الوكيل المسؤول</td></tr><tr><td><strong>Tool</strong></td><td>أداة (بحث، سكرابينج، قراءة ملف…)</td></tr><tr><td><strong>Memory</strong></td><td>ذاكرة الفريق</td></tr></tbody></table></div>
+<p><strong>الـ Process:</strong></p>
+<ul>
+<li><strong>Sequential:</strong> مخرج وكيل = مدخل اللي بعده.</li>
+<li><strong>Hierarchical:</strong> فيه <strong>manager LLM</strong> بيوزّع الشغل ويراجع النتيجة قبل التسليم.</li>
+</ul>
+<h3 id="page">٣. أدوات جاهزة</h3>
+<ul>
+<li><strong>CrewAI tools:</strong> RAG tool، code interpreter، CSV search، DALL·E، file read، web crawl، <strong>PDF search</strong>، vision، <strong>YouTube channel search</strong>…</li>
+<li><strong>LangChain tools</strong> شغالة جوه CrewAI برضه (زي <strong>Apify Actors</strong> للسكرابينج).</li>
+</ul>
+<h3 id="page">٤. أول ديمو: سكرابينج + بحث نصي</h3>
+<ul>
+<li><strong>ScrapeWebsiteTool</strong> على صفحة Wikipedia عن AI → النص اتحفظ في ملف.</li>
+<li><strong>TextSearchTool</strong> على الملف، يدوّر على السياق المتعلق بـ <strong>NLP</strong>.</li>
+<li>بعدها: <strong>agent</strong> (role/goal/backstory) + <strong>task</strong> (description + tools + agent) + <strong>crew</strong> + <code>kickoff()</code>.</li>
+<li><strong>النتيجة:</strong> إجابة عن «What is natural language processing؟» من النص المسحوب، مع <strong>execution log</strong> كامل (verbose).</li>
+</ul>
+<h3 id="page">٥. تاني ديمو: إيميلات مخصصة (وكيلين + أداة مخصصة)</h3>
+<ul>
+<li><strong>الوكيل ١:</strong> Sales Representative — بيحلل الـ lead.</li>
+<li><strong>الوكيل ٢:</strong> Lead Sales Representative — بيكتب الإيميلات.</li>
+<li><strong>الأدوات:</strong> <code>DirectoryReadTool</code>, <code>FileReadTool</code>, <strong><code>SerperDevTool</code></strong> (بحث)، وأداة <strong>مخصصة</strong> (custom tool) اسمها <strong>sentiment analysis tool</strong> مبنية على <code>BaseTool</code>.</li>
+<li><strong>المدخلات:</strong> اسم الشركة، الصناعة، صاحب القرار، المنصب، والحدث (product launch).</li>
+<li><strong>النتيجة:</strong> إيميل مخصص بيبارك على إطلاق المنتج ويكلم عن قيمة محددة.</li>
+</ul>
+<p><strong>نقطة على الـ Serper:</strong> بيدي <strong>credits مجانية</strong>، ولما تخلص تقدر تستخدم <strong>DuckDuckGo</strong> (مفتوح المصدر).</p>
+<h3 id="page">٦. تالت ديمو: تحليل أسهم بـ٤ وكلاء (هيراركي)</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>الوكيل</th><th>المهمة</th></tr></thead><tbody><tr><td>١</td><td><strong>Data Analyst</strong></td><td>مراقبة بيانات السوق وتحديد الاتجاهات</td></tr><tr><td>٢</td><td><strong>Trading Strategy Developer</strong></td><td>بناء استراتيجية من التحليل</td></tr><tr><td>٣</td><td><strong>Execution Agent</strong></td><td>تنفيذ الاستراتيجية المعتمدة</td></tr><tr><td>٤</td><td><strong>Risk Advisor</strong></td><td>تقييم المخاطر قبل/what بعد التنفيذ</td></tr></tbody></table></div>
+<ul>
+<li><strong>الـ process = hierarchical</strong> + <strong>manager LLM</strong> بيراجع ويوافق.</li>
+<li><strong>النتيجة:</strong> قرار نهائي (يشتري سهم Apple ولا لأ) + ملف <strong>output.md</strong> فيه التقرير الكامل.</li>
+</ul>
+<h3 id="page">٧. ملاحظات تقنية</h3>
+<ul>
+<li>التثبيت: <code>pip install crewai crewai-tools</code> (+ <code>tokenizers</code> في الديمو التالت).</li>
+<li><strong><code>allow_delegation</code></strong>: لو <code>true</code> بيسمح للوكلاء يفوّضوا الشغل لبعض.</li>
+<li><strong><code>verbose=True</code></strong> بيوريك كل خطوة (thought / tool / outcome).</li>
+</ul>
+<hr>
+<h2 id="page">أمثلة من الفيديو نفسه</h2>
+<div class="table-wrap"><table><thead><tr><th>العنصر</th><th>القيمة</th></tr></thead><tbody><tr><td>الديمو ١</td><td>Wikipedia + TextSearchTool (NLP)</td></tr><tr><td>الديمو ٢</td><td>٢ وكلاء + Serper + أداة sentiment مخصصة</td></tr><tr><td>الديمو ٣</td><td>٤ وكلاء، hierarchical، سهم Apple</td></tr><tr><td>الأدوات</td><td>Scrape، TextSearch، Directory، FileRead، Serper</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>الفرق بين sequential وhierarchical</strong> هو أهم قرار: التسلسلي أرخص وأسرع، والهرمي أدق لأنه فيه <strong>مراجعة</strong>.</li>
+<li><strong>الأداة المخصصة (BaseTool)</strong> هي الباب لأي تكامل مش موجود: بتكتب name وdescription و<code>_run</code> وخلاص.</li>
+<li><strong>4 وكلاء على مهمة واحدة</strong> = ٤ أضعاف التوكنز؛ استخدمه لما المهمة تستاهل.</li>
+<li><strong><code>allow_delegation</code></strong> مفيد، لكنه ممكن يخلي الوكلاء <strong>يتكلموا أكتر من اللازم</strong> ويزودوا التكلفة.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Tech With Mala في كورس ٦ — https://youtu.be/QPMqFh-kn3g</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤) · <a href="../topics/c04-14.html">LangGraph: إيه هو وليه</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>CrewAI:</strong> <a href="../topics/c07-10.html">الأطر وMCP والأنظمة متعددة الوكلاء</a> (كورس ٧) · <a href="../topics/c07-24.html">الوسائط المتعددة والوكلاء وتعددهم</a> (كورس ٧)</li>
+<li><strong>مقارنة الأطر:</strong> <a href="../topics/c07-10.html">الأطر وMCP والأنظمة متعددة الوكلاء</a> (كورس ٧)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

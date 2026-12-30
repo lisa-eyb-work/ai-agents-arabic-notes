@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٧ — الستريمنج، والذاكرة بـ checkpointer، ومعالجة الأخطاء — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="checkpointer">٠٧ — الستريمنج، والذاكرة بـ checkpointer، ومعالجة الأخطاء</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Agents in LangChain (الجزء التاني) — من حوالي <strong>03:00</strong> لحد <strong>03:10:58</strong></li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/pKgWFAaS28U</li>
+</ul>
+<h2 id="stream-events">١. الستريمنج (stream events)</h2>
+<p>لما تحب تشوف الوكيل بيشتغل لحظة بلحظة، بتستخدم <code>astream_events</code>. الأحداث اللي بتطلع:</p>
+<ul>
+<li><code>on_chain_start</code> / <code>on_chain_end</code> — على مستوى السلسلة أو الـ graph.</li>
+<li><code>on_chat_model_start</code> / <code>on_chat_model_stream</code> / <code>on_chat_model_end</code> — على مستوى الموديل.</li>
+<li><code>on_tool_start</code> / <code>on_tool_end</code> — على مستوى الأداة.</li>
+</ul>
+<p>الفايدة: سجل تنفيذ (execution logs) للتصحيح، وواجهة مستخدم بتعرض للعميل اللي بيحصل في اللحظة.</p>
+<p><strong>ملاحظة تقنية:</strong> <code>astream_events</code> مش بيتنادى من جوه event loop شغال، فبيتنفّذ بـ <code>asyncio.run</code> من بره (في Jupyter كان بيلعب شوية).</p>
+<h2 id="checkpointer">٢. الذاكرة: checkpointer</h2>
+<p>عشان المحادثة تفضل محفوظة بين النداءات، بتستخدم <strong>checkpointer</strong> من LangGraph — هنا <code>InMemorySaver</code>:</p>
+<ul>
+<li>بيحفظ المحادثة في <strong>الرام</strong>، وتضيع بمجرد ما البرنامج يقفل.</li>
+<li>في البرودكشن: <strong>Postgres</strong> (أو أي مخزن دائم) بدل الـ InMemorySaver.</li>
+</ul>
+<p>طريقة الاستخدام: تمرّره للوكيل وقت الإنشاء، ومع كل <code>invoke</code> تمرّر <code>config</code> فيه <strong><code>thread_id</code></strong>:</p>
+<pre dir="ltr"><code class="language-">agent.invoke({...}, config={&quot;configurable&quot;: {&quot;thread_id&quot;: &quot;22&quot;}})</code></pre>
+<p><strong>الـ thread_id هو المفتاح</strong>: كل محادثة ليها thread_id فريد. جرّب في الفيديو:</p>
+<ul>
+<li>سأل «إيه اسمي؟» قبل ما يقوله → الوكيل قال ما عندوش المعلومة.</li>
+<li>قال «اسمي أسد الله AI» → وبعدها سأل تاني «إيه اسمي؟» → رد بالاسم صح (نفس الـ thread).</li>
+<li>غيّر الـ thread_id من ٢٢ لـ ١ → الوكيل مردّش بالاسم، لأنه محادثة جديدة.</li>
+</ul>
+<h2 id="page">٣. معالجة الأخطاء</h2>
+<p>أخطاء شائعة بيذكرها: اتصال API، argument غلط لأداة، استثناء جوه الأداة، وrate limiting. والطبقات اللي بيستخدمها:</p>
+<ol>
+<li><strong>جوه الأداة:</strong> <code>try/except</code>، وبترجّع رسالة خطأ مفهومة بدل ما تكسر التنفيذ. مثاله: أداة قسمة بترفض القسمة على صفر وترجّع «Division by zero is not allowed» — والموديل بدوره تعامل معاها بذوق وقال إن القسمة على صفر غير معرّفة.</li>
+<li><strong>على مستوى التطبيق:</strong> تلفّ نداء الوكيل نفسه في <code>try/except</code> وتطبع/ترجّع خطأ واضح.</li>
+<li><strong>حد للدوران:</strong> <code>recursion_limit</code> في الـ config (مثلًا ٥ أو ١٠) عشان الوكيل ما يفضلش يلف في حلقة للأبد. ونبّه إن الحد ده على <strong>عدد خطوات الـ graph</strong> (دورات الوكيل)، مش على عدد استدعاءات الأدوات.</li>
+</ol>
+<h2 id="langgraph">٤. ليه ننتقل لـ LangGraph</h2>
+<p>الخلاصة اللي قالها: <code>create_agent</code> في LangChain كفاية للوكلاء البسيطين اللي بيستخدموا أدوات، بحالة قياسية وستريمنج جاهز. لكن بننتقل لـ <strong>LangGraph</strong> لما نحتاج: workflows معقدة، أنظمة متعددة الوكلاء، موافقة بشرية، أو تحكم دقيق في دورة التنفيذ. وكمان <code>create_agent</code> نفسه <strong>مبني فوق LangGraph</strong> — طبقة تبسيط فوقه.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-08.html">الذاكرة في LangChain</a> (كورس ٦) · <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>الذاكرة في أنظمة الوكلاء:</strong> <a href="../courses/c01.html">الكوكب ٧: الذاكرة (checkpointers وPostgresSaver)</a> (كورس ١ — 6:55:55 – 7:22:32) · <a href="../topics/c02-10.html">الذاكرة والوكيل النهائي</a> (كورس ٢) · <a href="../topics/c07-07.html">وكيل بذاكرة وتجهيز بيئة العمل</a> (كورس ٧) · <a href="../topics/c08-02.html">الأربع حاجات اللي بتتغيّر</a> (كورس ٨) · و٢ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+<li><strong>الستريمنج ومعالجة الأخطاء:</strong> <a href="../courses/c01.html">الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)</a> (كورس ١ — 13:35 – 2:55:53) · <a href="../topics/c02-17.html">جاهز للبرودكشن: الاسترجاع من الأخطاء</a> (كورس ٢)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

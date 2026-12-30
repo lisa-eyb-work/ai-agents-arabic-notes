@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٨ — جاهزية البرودكشن: guardrails، تقييم، ومراقبة — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="guardrails">١٨ — جاهزية البرودكشن: guardrails، تقييم، ومراقبة</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Production readiness: guardrails, evals, monitoring — يبدأ عند <strong>10:59:09</strong> (~٥٥ دقيقة) + الخاتمة (11:54:07)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/rSD2smHw_R8</li>
+</ul>
+<h2 id="page">الفكرة</h2>
+<p>الجملة اللي بيفتح بيها: <strong>«الفرق بين اللي بيشتغل على جهازك واللي بيشتغل في الشغل الحقيقي اسمه production readiness — وهو عادات معروفة، مش لغز.»</strong></p>
+<h2 id="page">الحاجات الستة اللي بيسميهم</h2>
+<p>بيعدّهم مرة واحدة في قايمة واضحة:</p>
+<ol>
+<li><strong>Guardrails</strong> (حواجز الحماية)</li>
+<li><strong>Red teaming</strong> (محاولة كسر النظام بنفسك)</li>
+<li><strong>Evaluation</strong> (تقييم الجودة)</li>
+<li><strong>Human review</strong> (مراجعة بشرية)</li>
+<li><strong>Uptime monitoring</strong> (مراقبة إنه شغال)</li>
+<li><strong>Fallbacks + audit logs</strong> (خطة بديلة وسجل)</li>
+</ol>
+<h2 id="guardrails">Guardrails بالتفصيل</h2>
+<ul>
+<li><strong>التعريف:</strong> «حاجز بيلف حوالين الـAI نفسه» — طبقة <strong>قبل</strong> ما الرسالة توصل للموديل، وطبقة <strong>بعد</strong> ما الرد يرجع.</li>
+<li><strong>التشبيه:</strong> الحواجز اللي على جانب الطريق — مش بتمنعك تسوق، بتمنعك تقع من الجبل. «بتساعدنا نفضل في الحدود.»</li>
+<li><strong>فايدتها العملية:</strong> تمنع الطلبات الغلط من الأساس، وتمنع الردود اللي مفيهاش ضوابط من إنها تطلع.</li>
+</ul>
+<h2 id="red-teaming">Red teaming</h2>
+<ul>
+<li>إنك تحاول <strong>تكسر</strong> النظام بنفسك قبل ما حد تاني يعمل كده: أسئلة ملتوية، محاولات استدراج، مدخلات غريبة.</li>
+<li>النتيجة بتوريك نقاط الضعف قبل المستخدمين.</li>
+</ul>
+<h2 id="evaluation">Evaluation</h2>
+<ul>
+<li><strong>إزاي تعرف إن النظام كويس؟</strong> مش بإحساسك — بمجموعة حالات ومقياس نجاح لكل رد.</li>
+<li>من غيرها، أي تغيير في الـprompt أو الموديل بيبقى مقامرة.</li>
+</ul>
+<h2 id="page">المراقبة والسجل</h2>
+<ul>
+<li><strong>Uptime monitoring:</strong> النظام شغال ولا لأ.</li>
+<li><strong>Audit logs:</strong> مين عمل إيه وامتى — ضروري لو فيه أدوات بتعمل أفعال (إرسال، حجز، دفع).</li>
+<li><strong>Fallbacks:</strong> لو المزوّد وقع أو الحد خلص، إيه اللي يحصل؟ نظام من غير خطة بديلة بيقف.</li>
+</ul>
+<h2 id="page">الخاتمة: إيه اللي تقدر تبنيه دلوقتي</h2>
+<p>بيقفل الكورس بإن اللي اتعلمه كفاية إنه يبني: أتمتة، AI automation، وكيل، RAG على بياناته، وأدوات موصولة بـMCP — <strong>بشرط</strong> إنه يفتكر إن الـAI بيكلف، وإن الجاهزية للبرودكشن مش رفاهية.</p>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>الـguardrails مش فلتر كلمات.</strong> لو بتمنع كلمات بس، أي محاولة ملتوية هتعدي.</li>
+<li><strong>التقييم مش اختبار مرة واحدة.</strong> كل تغيير في الموديل أو الـprompt محتاج إعادة تقييم.</li>
+<li><strong>السجل مش رفاهية.</strong> لو الوكيل بعت إيميل غلط، السجل هو اللي بيقول إيه اللي حصل.</li>
+</ul>
+<h2 id="page">أهم حاجة تاخدها</h2>
+<p><strong>الحواجز قبل الموديل وبعده، وتقييم قبل النشر، وسجل بعد النشر.</strong> التلاتة دول اللي بيفرقوا بين ديمو ونظام تقدر تسيبه يشتغل.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Mayank Aggarwal — https://youtu.be/rSD2smHw_R8</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-10.html">الـGuardrails</a> (كورس ٤) · <a href="../topics/c04-27.html">التنفيذ الآمن والمراقبة بـLangSmith</a> (كورس ٤) · <a href="../topics/c04-19.html">interrupt وresume</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>التنفيذ الآمن في البرودكشن:</strong> <a href="../topics/c04-27.html">التنفيذ الآمن والمراقبة بـLangSmith</a> (كورس ٤) · <a href="../topics/c02-17.html">جاهز للبرودكشن: الاسترجاع من الأخطاء</a> (كورس ٢)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

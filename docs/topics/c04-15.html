@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٥ — أول graph: الحالة والـ nodes والـ edges والتوجيه الشرطي — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="graph-nodes-edges">١٥ — أول graph: الحالة والـ nodes والـ edges والتوجيه الشرطي</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Getting Started with LangGraph + MessageState &amp; StateReducer — يبدأ عند <strong>05:25:28</strong> (~٤٥ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/pKgWFAaS28U</li>
+</ul>
+<h2 id="page">المكوّنات الأساسية (تعريفه لكل واحد)</h2>
+<div class="table-wrap"><table><thead><tr><th>المكوّن</th><th>معناه</th></tr></thead><tbody><tr><td><strong>State</strong></td><td>بيانات مشتركة بين كل الـ nodes؛ الـ node بتقرأ منها وترجّع تحديث جزئي</td></tr><tr><td><strong>Node</strong></td><td>دالة بايثون عادية: بتاخد الحالة وترجّع تحديث لها</td></tr><tr><td><strong>Edge</strong></td><td>الوصلة بين node والتانية</td></tr><tr><td><strong>Conditional edge</strong></td><td>وصلة بتختار الـ node الجاي على حسب قيمة في الحالة</td></tr><tr><td><strong>START / END</strong></td><td>بداية الـ graph ونهايته</td></tr><tr><td><strong>compile</strong></td><td>بيجهّز الـ graph للتنفيذ</td></tr><tr><td><strong>invoke</strong></td><td>بيشغّل الـ graph</td></tr></tbody></table></div>
+<h2 id="page">أول مثال: شات بوت</h2>
+<ol>
+<li><strong>State:</strong> كلاس فيه حقلين — <code>question</code> (سؤال المستخدم) و<code>answer</code> (رد الموديل).</li>
+<li><strong>Node:</strong> دالة <code>chat_node</code> بتاخد الحالة، تستخرج السؤال، تنادي <code>llm.invoke(question)</code>، وترجّع <code>{&quot;answer&quot;: response.content}</code>.</li>
+<li><strong>البناء:</strong> <code>StateGraph(ChatState)</code> → <code>add_node(&quot;chat&quot;, chat_node)</code> → <code>add_edge(START, &quot;chat&quot;)</code> → <code>add_edge(&quot;chat&quot;, END)</code> → <code>compile()</code>.</li>
+<li><strong>التشغيل:</strong> <code>graph.invoke({&quot;question&quot;: &quot;What is AI?&quot;})</code> → بترجع الحالة بعد التحديث، يعني فيها <code>answer</code>.</li>
+</ol>
+<p><strong>درس من غلطة وقع فيها:</strong> نسي يمرّر كلاس الحالة لـ <code>StateGraph</code> فطلع خطأ إن الـ graph عنده state قديمة؛ بعد ما مرّره (مع type hint اختياري) اشتغل.</p>
+<p><strong>نقطة جوهرية بيقولها:</strong> في LangGraph، <strong>مدخلات المستخدم عبارة عن state</strong> — بتدّي قيم، الـ workflow بيشتغل ويحدّث الحالة، وفي الآخر بتقرأ الحالة.</p>
+<h2 id="nodes">تعدد الـ nodes: نظام دعم عملاء بسيط</h2>
+<p>حالة فيها تلات حقول: <code>customer_query</code> (سؤال العميل)، <code>category</code> (تصنيف السؤال)، <code>response</code> (رد الوكيل النهائي).</p>
+<p>الـ nodes:</p>
+<ul>
+<li><strong>classify_query:</strong> بيصنّف بكلمات مفتاحية (heuristic): لو السؤال فيه «payment» أو «refund» → التصنيف <code>billing</code>، غير كده <code>general</code>. بيرجّع <code>{&quot;category&quot;: ...}</code> بس — والباقي بيفضل زي ما هو، لأن LangGraph بيحدّث الحقول اللي رجعت بس.</li>
+<li><strong>billing_support:</strong> بيرجّع رد للفواتير.</li>
+<li><strong>general_support:</strong> بيرجّع رد عام.</li>
+</ul>
+<p>والربط: <code>START → classify → billing → END</code>، ولاحظ إن <code>general</code> <strong>كان موجود لكن مش متوصل</strong> — فالـ workflow كان بيبعت أي سؤال للفواتير مهما كان.</p>
+<h2 id="conditional-edge">الحل: conditional edge</h2>
+<p>بدل التسلسل الثابت، بتعمل <strong>دالة توجيه (routing function)</strong> بتقرأ الحالة وترجّع اسم الـ node الجاي:</p>
+<ul>
+<li>لو <code>category == &quot;billing&quot;</code> → <code>&quot;billing&quot;</code>.</li>
+<li>غير كده → <code>&quot;general&quot;</code>.</li>
+</ul>
+<p>وبعدها <code>add_conditional_edges(&quot;classify&quot;, route_query, {...})</code>، والـ dict بيوضّح كل قيمة راجعة بتوصل لأنهي node.</p>
+<p>النتيجة: الـ graph بقى بيوجّه حسب نوع السؤال، وده اللي بيخلي الـ workflows تشبه الواقع — مش كل الخطوات بتتنفّذ بنفس الترتيب لكل مدخل.</p>
+<h2 id="reducer">ملاحظة على الـ reducer</h2>
+<p>الفصل اسمه <code>MessageState &amp; StateReducer</code>، والفكرة الأساسية اللي بيوضّحها: الحالة <strong>مش</strong> بتتبدّل بالكامل مع كل node — الـ node بترجّع <strong>تحديث جزئي</strong>، وLangGraph بيدمجه في الحالة. وفي حالات زي تراكم الرسائل، بيستخدم <strong>reducer</strong> بيحدد إزاي القيمة القديمة تتدمج مع الجديدة (مثلًا <code>add_messages</code> اللي بتضيف الرسائل الجديدة لقائمة الرسائل بدل ما تستبدلها).</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤)</li>
+<li><strong>بعده — الموضوع ده بيفتح:</strong> <a href="../topics/c04-19.html">interrupt وresume</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٧: الذاكرة (checkpointers وPostgresSaver)</a> (كورس ١ — 6:55:55 – 7:22:32) · <a href="../topics/c04-18.html">الذاكرة في LangGraph: checkpointer وstore</a> (كورس ٤) · <a href="../topics/c04-21.html">الستريمنج والـSubgraph</a> (كورس ٤) · <a href="../topics/c09-06.html">خدمة الوكيل ومعمارية LangGraph</a> (كورس ٩) · <a href="../topics/c04-16.html">Tool Calling وToolNode</a> (كورس ٤) · <a href="../topics/c04-17.html">التنفيذ المتوازي</a> (كورس ٤) · <a href="../topics/c07-24.html">الوسائط المتعددة والوكلاء وتعددهم</a> (كورس ٧) · <a href="../topics/c04-20.html">Time Travel وفحص الحالة</a> (كورس ٤) · <a href="../topics/c04-22.html">Send API والتوجيه الديناميكي</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ١٠: الوكلاء المتعددين والمشرف</a> (كورس ١ — 8:16:00 – النهاية) · <a href="../topics/c02-08.html">وكلاء متعددين وتواصلهم</a> (كورس ٢) · <a href="../topics/c03-16.html">أنظمة متعددة الوكلاء</a> (كورس ٣) · <a href="../topics/c04-25.html">نظام دعم عملاء متعدد الوكلاء بمشرف</a> (كورس ٤) · <a href="../topics/c07-10.html">الأطر وMCP والأنظمة متعددة الوكلاء</a> (كورس ٧) · <a href="../topics/c10-13.html">مساعد تنفيذي على Telegram</a> (كورس ١٠) · <a href="../topics/c09-01.html">نظرة على المشروع: المعمارية والست خدمات</a> (كورس ٩)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>ليه graph + state:</strong> <a href="../courses/c01.html">الكوكب ٩: LangGraph (الحالة والتوجيه الشرطي)</a> (كورس ١ — 7:35:03 – 8:16:00) · <a href="../topics/c09-06.html">خدمة الوكيل ومعمارية LangGraph</a> (كورس ٩)</li>
+<li><strong>الحالة والـreducers والتوجيه الشرطي:</strong> <a href="../courses/c01.html">الكوكب ٩: LangGraph (الحالة والتوجيه الشرطي)</a> (كورس ١ — 7:35:03 – 8:16:00) · <a href="../topics/c09-07.html">تنفيذ الـGraph والراوتر والموديلات</a> (كورس ٩)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

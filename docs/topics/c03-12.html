@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٢ — «AI مجرد API call»، وإزاي يتحوّل لوكيل — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="ai-api-call">١٢ — «AI مجرد API call»، وإزاي يتحوّل لوكيل</h1>
+<ul>
+<li><strong>الفصلان في الفيديو:</strong> AI is just an API call (06:07:05) + From API call to agent: memory and tools (06:39:07)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/rSD2smHw_R8</li>
+</ul>
+<h2 id="page">الفكرة</h2>
+<p>جملة الفصل الأول بتفكك اللغز: <strong>كل تطبيق فيه ذكاء هو في الأساس استدعاء API لموديل</strong>. والجملة اللي بعدها بتكمّل: <strong>لما تضيف ذاكرة وأدوات، الاستدعاء ده يبقى وكيل</strong>.</p>
+<h2 id="ai-api-call">أولًا: AI = API call</h2>
+<ul>
+<li><strong>Claude وChatGPT (التطبيقات) مش «الموديل»</strong> — هما تطبيقات فوق الموديل. الموديل نفسه بتوصله برسالة وبيرجع لك رد.</li>
+<li><strong>جربها بنفسه:</strong> طلب من Claude يكتب له <strong>أمر curl</strong> ينادي <strong>موديل Haiku</strong> بتاع Anthropic، وحط مفتاحه وبعت الطلب — ورجع الرد.</li>
+<li><strong>الخلاصة:</strong> أي تطبيق عنده ذكاء، وراه استدعاء API. وده اللي بيخليك تقدر تحط AI في أي تطبيق بتعمله.</li>
+</ul>
+<p><strong>ليه ده مهم:</strong> لو فهمت إن ده مجرد استدعاء، هتبطّل تعامل مع AI كصندوق أسود، وتبدأ تسأل الأسئلة الصح: إيه اللي بيتبعت؟ إيه اللي بيرجع؟ بكام؟</p>
+<h2 id="page">ثانيًا: من استدعاء لوكيل</h2>
+<p>الفرق بين الاتنين في الفصل:</p>
+<div class="table-wrap"><table><thead><tr><th>استدعاء API عادي</th><th>وكيل</th></tr></thead><tbody><tr><td>رسالة → رد</td><td>رسالة → <strong>قرار</strong> → أداة → نتيجة → رد</td></tr><tr><td>مفيش ذاكرة</td><td><strong>ذاكرة</strong> بتحفظ السياق</td></tr><tr><td>مفيش أدوات</td><td><strong>أدوات</strong> بيقرر يستخدمها</td></tr></tbody></table></div>
+<p><strong>الأمثلة اللي عملها بالترتيب:</strong></p>
+<ol>
+<li><strong>الذاكرة:</strong> قال للوكيل «هاي، أنا جوكو (Goku)» — ورد بعدها إنه <strong>حفظ المعلومة</strong> واستخدمها في الرسالة اللي بعدها. الذاكرة مش رفاهية: هي اللي بتخلي المحادثة محادثة.</li>
+<li><strong>أداة بحث:</strong> ضاف <strong>Tavily</strong> كأداة، وقال للوكيل «إنت عندك أداة Tavily» → بقى يقدر يبحث على النت لما يحتاج.</li>
+<li><strong>أداة إرسال:</strong> ضاف <strong>Gmail</strong> و<strong>Gmail send</strong> → بقى يقدر يبعت إيميل.</li>
+<li><strong>النتيجة:</strong> «بقى وكيل» — بيحفظ الذاكرة، وبيستخدم الأدوات، وبيقرر.</li>
+</ol>
+<p><strong>الجملة اللي لخصت الفصل:</strong> «الطريقة اللي Claude أو أي وكيل بيشتغل بيها — واللي خلت الناس كلها بتتحمس — إنه <strong>يقدر يشتغل لوحده</strong>.»</p>
+<h2 id="page">نقطة مهمة عن الأدوات</h2>
+<p>بيقول إن الأداة المتوصلة <strong>بقت جزء من الوكيل</strong>، زي الـconnectors في Claude. يعني لما تدي وكيل Tavily وGmail، إنت مش بس بتوسّع قدراته — إنت <strong>بتغيّر سلوكه</strong>، لأنه هيبدأ يقرر يستخدمهم.</p>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>كل أداة = صلاحية.</strong> أداة الإرسال معناها إن الوكيل يقدر يبعت بإسمك. ابدأ بأقل صلاحية، وزوّد لما تحتاج.</li>
+<li><strong>الذاكرة بتكلف.</strong> كل رسالة قديمة بتتبعت مع الجديدة (في حدود السياق)، فالمحادثة الطويلة أغلى.</li>
+<li><strong>الوكيل من غير أدوات = موديل بيلف.</strong> لو مش محتاج أدوات، استدعاء عادي أبسط وأرخص وأسهل في التنبؤ.</li>
+</ul>
+<h2 id="page">أهم حاجة تاخدها</h2>
+<p><strong>الذكاء في الموديل، والقدرة في الأدوات.</strong> لو عايز وكيل شغال، ابدأ بالاستدعاء، ضيف ذاكرة، وبعدين أضف أداة واحدة في المرة واختبر.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Mayank Aggarwal — https://youtu.be/rSD2smHw_R8</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-09.html">السلاسل (Chains)</a> (كورس ٦) · <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>create_agent والـharness:</strong> <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c02-06.html">بناء أول وكيل بـPython وOpenAI</a> (كورس ٢)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

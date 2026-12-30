@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٩ — Human in the Loop في LangGraph: interrupt وresume — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="human-in-the-loop-langgraph-interrupt-resume">١٩ — Human in the Loop في LangGraph: interrupt وresume</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Human in the Loop, Interrupt &amp; Resume Command — يبدأ عند <strong>07:21:37</strong> (~١٦ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/pKgWFAaS28U</li>
+</ul>
+<h2 id="page">ليه في البرودكشن</h2>
+<p>الوكيل ممكن يقرأ ويستدعي أدوات ويولّد ردود، لكن <strong>في الإنتاج مش بتسمح</strong> للوكيل يعالج حاجة حسّاسة من غير موافقة بشرية. المثال اللي بيميّز بيه:</p>
+<ul>
+<li><strong>التحقق من حالة أوردر في قاعدة البيانات</strong> = عملية عادية، ينفع تحصل تلقائيًا.</li>
+<li><strong>تحويل مبلغ/استرجاع فلوس</strong> = مهمة حرجة، لازم موافقة بشرية.</li>
+</ul>
+<h2 id="page">الفكرة</h2>
+<p><strong>HITL pattern</strong>: الوكيل <strong>يوقف</strong> التنفيذ عند خطوة حسّاسة، ويسأل الإنسان يراجع/يوافق/يرفض/يعدّل، وبعدين يكمل.</p>
+<h2 id="page">إزاي بيشتغل تقنيًا</h2>
+<ul>
+<li><code>interrupt()</code> من <code>langgraph.types</code> — دالة بتناديها جوه الـ node (أو الأداة) فتوقف تنفيذ الـ graph، وتبعت الطلب (بالبيانات اللي محتاجها للمراجعة) للتطبيق اللي شغّله.</li>
+<li>لما الـ interrupt يحصل، LangGraph <strong>بيحفظ حالة الـ graph</strong> في طبقة التخزين (checkpointer) ويستنى <strong>بلا حد زمني</strong> لحد ما قرار المستخدم يوصل.</li>
+<li>الاستئناف بـ <code>Command(resume=...)</code> من <code>langgraph.types</code>، ومعاها <strong>نفس thread_id</strong>، وبتحط القرار (approve / reject / تعديل) جوه الـ node عند نقطة الـ interrupt.</li>
+</ul>
+<h2 id="page">الشكل اللي بناه</h2>
+<ol>
+<li><strong>أداة <code>process_refund</code></strong> — جوّاها <code>interrupt(...)</code> بيوقف التنفيذ ويرسل للبشري: «موافق على الاسترجاع ده؟» مع رقم الأوردر والمبلغ.</li>
+<li>لو القرار <code>approve</code> → الأداة ترجّع «Refund is successful»، والـ workflow يكمل.</li>
+<li>لو reject أو تعديل → التنفيذ بيتوقف أو بيتعدّل قبل ما يحصل أي تحويل.</li>
+</ol>
+<h2 id="page">تفاصيل مهمة</h2>
+<ul>
+<li><strong>مطلوبين اتنين</strong>: <strong>checkpointer</strong> (عشان الـ interrupt يقدر يحفظ الحالة) و<strong>thread_id</strong> (عشان تقدر تستأنف نفس التنفيذ).</li>
+<li>لما الـ graph يستأنف، <strong>الـ nodes اللي خلصت مش بتتنفّذ من الأول</strong> — بيكمل من الـ checkpoint.</li>
+<li>بيوزّع الصلاحيات: <strong>general LLM</strong> عنده أداة قراءة حالة الأوردر، و<strong>billing LLM</strong> عنده أداة الاسترجاع — عشان كل موديل يبقى عارف حدوده، والتحكم يبقى أسهل.</li>
+<li>بعد تنفيذ الأداة، دالة توجيه (<code>route_after_tools</code>) بترجّع التنفيذ للـ node اللي ناداه (billing أو general) على حسب <code>category</code> في الحالة.</li>
+</ul>
+<h2 id="page">الخلاصة</h2>
+<p>الحماية هنا مش في الـ prompt، لكن في <strong>بنية الـ graph</strong>: خطوة معيّنة مش قادرة تكمل من غير قرار بشري، والحالة محفوظة تسمح بالاستئناف بعد ساعات لو المطلوب.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤) · <a href="../topics/c04-18.html">الذاكرة في LangGraph: checkpointer وstore</a> (كورس ٤) · <a href="../topics/c04-15.html">أول graph: الحالة والتوجيه الشرطي</a> (كورس ٤)</li>
+<li><strong>بعده — الموضوع ده بيفتح:</strong> <a href="../topics/c04-27.html">التنفيذ الآمن والمراقبة بـLangSmith</a> (كورس ٤) · <a href="../topics/c02-17.html">جاهز للبرودكشن: الاسترجاع من الأخطاء</a> (كورس ٢) · <a href="../topics/c03-18.html">جاهزية البرودكشن</a> (كورس ٣)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>Human-in-the-loop:</strong> <a href="../topics/c07-08.html">مفاهيم الـagentic AI ووكلاء Bedrock</a> (كورس ٧)</li>
+<li><strong>الـCheckpointing وtime travel:</strong> <a href="../courses/c01.html">الكوكب ٧: الذاكرة (checkpointers وPostgresSaver)</a> (كورس ١ — 6:55:55 – 7:22:32)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

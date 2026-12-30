@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٤ — RAG: امتحان الكتاب المقفول والكتاب المفتوح — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="rag">١٤ — RAG: امتحان الكتاب المقفول والكتاب المفتوح</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> RAG: how it works and the library analogy — يبدأ عند <strong>07:57:07</strong> (~٧٣ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/rSD2smHw_R8</li>
+</ul>
+<h2 id="page">الفكرة في تشبيه واحد</h2>
+<p><strong>RAG = Retrieval Augmented Generation</strong> — «استرجاع + توليد».</p>
+<p>التشبيه اللي بنى عليه الفصل: <strong>امتحان كتاب مقفول ضد امتحان كتاب مفتوح</strong>.</p>
+<ul>
+<li><strong>كتاب مقفول:</strong> الموديل بيجاوب من معرفته العامة — ممكن يكون صح، وممكن يألّف.</li>
+<li><strong>كتاب مفتوح:</strong> بتديه <strong>المستند</strong>، فبيجاوب منه هو.</li>
+</ul>
+<p>والمشكلة اللي بيحلها: «AI يقدر يقولك أي حاجة عن العالم، بس أول ما تحتاج معلومة تخص <strong>شركتك أو بياناتك</strong>، مش هيعرفها.»</p>
+<p><strong>تحذير قاله في الأول:</strong> أغلب اللي بيسمعه عن RAG <strong>فهمه غلط</strong>، والموضوع مش سحر — هو خطوات واضحة.</p>
+<h2 id="page">الخطوات (زي ما شرحها بالترتيب)</h2>
+<p><strong>١. التقطيع (Chunking)</strong></p>
+<ul>
+<li>المستند الواحد بيتقسم لـ<strong>قطع صغيرة (chunks)</strong>.</li>
+<li>ليه؟ لأنك مش هتبعت ١٠٠ صفحة للموديل مع كل سؤال. بتاخد الجزء اللي يخص السؤال.</li>
+</ul>
+<p><strong>٢. الـEmbeddings</strong></p>
+<ul>
+<li>كل قطعة بتتحول لـ<strong>ڤيكتور</strong> (تمثيل رقمي) بموديل مخصص للـembeddings.</li>
+<li>القطع اللي <strong>قريبة في المعنى</strong> بتطلع <strong>قريبة في الفضاء</strong> — مثال قاله: قطعة فيها كلمة «RAG» بتقرب من كل اللي ليها علاقة بيها.</li>
+</ul>
+<p><strong>٣. التخزين والاسترجاع</strong></p>
+<ul>
+<li>الڤيكتورز بتتخزن في مكان يقدر يدور فيها.</li>
+<li>لما يجي سؤال: يتحول هو كمان لڤيكتور، وبيتبحث عن <strong>أقرب القطع</strong> ليه.</li>
+</ul>
+<p><strong>٤. التوليد (Generation)</strong></p>
+<ul>
+<li>القطع المسترجعة بتتحط مع السؤال، والموديل بيجاوب <strong>منها</strong>.</li>
+</ul>
+<h2 id="page">أمثلة من الفيديو</h2>
+<ul>
+<li><strong>في Claude:</strong> بترفع مستند وتتكلم عنه — ده RAG جاهز من غير ما تبني حاجة.</li>
+<li><strong>بإيدك:</strong> بتقطّع، تعمل embeddings، تخزن، تسترجع، وتولّد.</li>
+<li><strong>بيقول إنه بيستخدم RAG في كل مشاريعه تقريبًا</strong> — مش خيار متقدم، ده الأساس لأي تطبيق بيشتغل على بيانات خاصة.</li>
+</ul>
+<h2 id="rag">ليه RAG مهم للفلوس</h2>
+<ul>
+<li><strong>أرخص من تدريب موديل على بياناتك.</strong> مفيش تدريب ولا Fine-tuning؛ بتضيف معرفة وقت السؤال.</li>
+<li><strong>التحديث سهل.</strong> غيّرت المستند؟ غيّرت القطع. مش محتاج تعيد تدريب أي حاجة.</li>
+<li><strong>المصدر واضح.</strong> الإجابة بتتسند لمستند، فتقدر تقول «من الصفحة كذا».</li>
+</ul>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>جودة الإجابة = جودة الاسترجاع.</strong> لو جبت قطعة غلط، الموديل هيجاوب غلط بثقة.</li>
+<li><strong>التقطيع بيحدد كل حاجة.</strong> قطعة قصيرة أوي = سياق ناقص؛ قطعة طويلة أوي = معلومات زيادة وتكلفة أعلى.</li>
+<li><strong>RAG مش بديل عن الدقة.</strong> لو المعلومة مش في مستنداتك، RAG مش هيخترعها (ولا المفروض).</li>
+<li><strong>Embeddings مش بحث بالكلمات.</strong> البحث بيشتغل بالمعنى، فممكن يرجّع حاجة مفيدة بكلمات مختلفة — وده قوته وعيبه في نفس الوقت.</li>
+</ul>
+<h2 id="page">أهم حاجة تاخدها</h2>
+<p>اسأل نفسك قبل أي RAG: <strong>المعلومة اللي محتاجها موجودة في مستند عندي؟</strong> لو أيوه، RAG هو الطريق. لو لأ، RAG مش هيساعدك.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Mayank Aggarwal — https://youtu.be/rSD2smHw_R8</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../topics/c06-09.html">السلاسل (Chains)</a> (كورس ٦) · <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../topics/c06-06.html">قواعد المتجهات وطرق التقطيع</a> (كورس ٦)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>خط RAG الكامل:</strong> <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</a> (كورس ١ — 3:58:35 – 5:26:02) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · <a href="../topics/c04-05.html">سلسلة RAG وretriever وLCEL</a> (كورس ٤) · و٣ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٢ — الهيكل والميكروسيرفس والـ Gateway — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="gateway">٠٢ — الهيكل والميكروسيرفس والـ Gateway</h1>
+<p><strong>الفيديو:</strong> VIRTUAL CODE · <strong>التوقيت:</strong> ١٦:٠٠ – ٤٧:٠٠ · <strong>الفصول:</strong> Setting Up Microservices Architecture · Setting Up Gateway</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>المشروع <strong>monorepo</strong>: فولدر <code>backend</code> فيه <strong>gateway</strong> + <code>services</code> (auth / chat / agent) + فولدر <strong>shared</strong>، وكل خدمة بتشتغل على <strong>بورت</strong> لوحدها، والـ <strong>gateway</strong> بيوجّه الطلبات.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="microservices">١. ليه microservices؟</h3>
+<ul>
+<li>في الميكروسيرفس، <strong>كل خدمة ليها سيرفر لوحدها</strong>.</li>
+<li>الفايدة: كل خدمة تتطور وتتصلّح لوحدها، والفرونت إند بيتكلم مع <strong>نقطة واحدة</strong> بس.</li>
+</ul>
+<h3 id="page">٢. الهيكل</h3>
+<pre dir="ltr"><code class="language-">project/
+  backend/
+    gateway/            → بورت 8000
+    services/
+      auth/             → بورت 8001
+      chat/             → بورت 8002
+      agent/            → بورت 8003
+    shared/             → كود مشترك (models، utilities)
+  frontend/</code></pre>
+<p><strong>سبب فولدر <code>shared</code>:</strong> الكود المشترك (زي الـ models والـ utilities) محتاج يتستخدم من <strong>أكتر من خدمة</strong>، فبيتحط في مكان واحد بدل ما يتكرر.</p>
+<h3 id="gateway">٣. الـ Gateway</h3>
+<ul>
+<li><strong>Express</strong> + <code>dotenv</code> + <code>cors</code> + <strong><code>morgan</code></strong> (لوج الطلبات) + <strong><code>http-proxy-middleware</code></strong>.</li>
+<li><code>package.json</code> فيه <code>&quot;type&quot;: &quot;module&quot;</code> عشان تستخدم <code>import/export</code>.</li>
+<li><strong>الملف الأساسي:</strong> <code>index.js</code>:</li>
+</ul>
+<pre dir="ltr"><code class="language-js">const port = process.env.PORT;
+app.use(morgan(&#x27;dev&#x27;));
+app.use(&#x27;/auth&#x27;, createProxyMiddleware({ target: &#x27;http://localhost:8001&#x27;, changeOrigin: true }));
+app.use(&#x27;/chat&#x27;, createProxyMiddleware({ target: &#x27;http://localhost:8002&#x27;, ... }));
+app.use(&#x27;/agent&#x27;, createProxyMiddleware({ target: &#x27;http://localhost:8003&#x27;, ... }));
+app.listen(port, ...);</code></pre>
+<p><strong>المنطق:</strong> أي طلب على <code>/auth</code> بيروح لخدمة الـ auth، و<code>/chat</code> لخدمة الشات، و<code>/agent</code> لخدمة الوكيل — والفرونت إند مش عارف عن البورتات دي حاجة.</p>
+<h3 id="auth">٤. خدمة الـ Auth</h3>
+<ul>
+<li>فولدر <code>services/auth</code> بـ<code>package.json</code> لوحده.</li>
+<li><strong>الحزم:</strong> <code>express</code>, <code>mongoose</code>, <code>dotenv</code>, <code>cors</code> + (بعدين) <strong><code>firebase-admin</code></strong>.</li>
+<li><strong>البورت:</strong> <strong>8001</strong>.</li>
+<li><strong>قاعدة البيانات:</strong> <strong>MongoDB Atlas</strong> — الاتصال بـ<code>mongoose.connect(process.env.MONGO_URI)</code> جوه <code>connectDb()</code> بتتنادى قبل <code>app.listen</code>.</li>
+<li><strong>مشكلة IP:</strong> في Atlas لازم تضيف الـ IP في <strong>Network Access → IP Access List</strong>، والـ IP بيتغير، فبيحط <code>0.0.0.0/0</code> للتطوير.</li>
+</ul>
+<h3 id="endpoint">٥. أول endpoint واختباره</h3>
+<ul>
+<li>في الـ auth: <code>GET /</code> بيرجع <strong>«Hello from auth»</strong>.</li>
+<li>الاختبار: <code>http://localhost:8000/auth</code> (عن طريق الـ gateway) → الرد جاي من الخدمة التانية.</li>
+<li><strong>ده أهم اختبار</strong> إن الـ proxy شغال.</li>
+</ul>
+<h3 id="page">٦. مشاكل واجهها وحلولها</h3>
+<div class="table-wrap"><table><thead><tr><th>المشكلة</th><th>الحل</th></tr></thead><tbody><tr><td><code>Module not found</code> بعد إضافة <code>connectDb</code></td><td>اتأكد من مسار الاستيراد والامتداد</td></tr><tr><td>الـ gateway مش بيروح للخدمة</td><td>تأكد من الـ target والبورت الصح</td></tr><tr><td>قاعدة البيانات مش بتوصل</td><td>IP Access List في Atlas</td></tr><tr><td>سكربت التشغيل</td><td><code>npm run dev</code> (nodemon) لكل خدمة في تيرمنال منفصل</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">أمثلة من الفيديو نفسه</h2>
+<div class="table-wrap"><table><thead><tr><th>العنصر</th><th>القيمة</th></tr></thead><tbody><tr><td>بورت الـ gateway</td><td>٨٠٠٠</td></tr><tr><td>بورت الـ auth</td><td>٨٠٠١</td></tr><tr><td>بورت الـ chat</td><td>٨٠٠٢</td></tr><tr><td>بورت الـ agent</td><td>٨٠٠٣</td></tr><tr><td>قاعدة البيانات</td><td>MongoDB Atlas</td></tr><tr><td>مكتبة الـ proxy</td><td>http-proxy-middleware</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>الـ gateway هو اللي بيمنع الفوضى:</strong> الفرونت بيتكلم مع بورت واحد، والباقي تفاصيل داخلية.</li>
+<li><strong>فولدر <code>shared</code></strong> ضروري من الأول، وإلا هتلاقي نفس الـ model متكرر في ٣ خدمات.</li>
+<li><strong><code>0.0.0.0/0</code> في Atlas</strong> مقبول للتطوير، <strong>مرفوض</strong> في الإنتاج — لازم IP محدد أو VPC.</li>
+<li><strong>اختبار «hello from auth» عبر البورت ٨٠٠٠</strong> هو أول اختبار تعمله في أي microservices.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو VIRTUAL CODE في كورس ٩ — https://youtu.be/HqXltXGn16E</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-22.html">LLM APIs وFastAPI</a> (كورس ٧)</li>
+<li><strong>بعده — الموضوع ده بيفتح:</strong> <a href="../topics/c09-10.html">العنوان ووكيل البحث والعرض</a> (كورس ٩) · <a href="../topics/c09-09.html">الرسائل والإدخال وذاكرة Redis</a> (كورس ٩) · <a href="../topics/c09-03.html">تسجيل الدخول بجوجل والسيشن</a> (كورس ٩) · <a href="../topics/c09-04.html">Redis والسيشن والحماية</a> (كورس ٩) · <a href="../topics/c09-05.html">خدمة الشات وRedux Toolkit</a> (كورس ٩) · <a href="../topics/c09-08.html">الواجهة والسايدبار</a> (كورس ٩)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

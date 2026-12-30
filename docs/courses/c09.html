@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة وكلاء AI متعددة على MERN — ميكروسيرفس + LangGraph — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="ai-mern-langgraph">منصة وكلاء AI متعددة على MERN — ميكروسيرفس + LangGraph</h1>
+<p><strong>كورس عملي واحد طويل:</strong> بناء منصة AI كاملة من الصفر — تسجيل دخول، ميكروسيرفس، Gateway، شات، وكلاء متعددين بـLangGraph، ذاكرة في Redis، وواجهة React. الشرح بالهندي مع مصطلحات تقنية إنجليزية.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>الفيديو</th><th>القناة</th><th>المدة</th><th>الفصول</th><th>المواضيع</th></tr></thead><tbody><tr><td>١</td><td>Build a Production-Ready Multi-Agent AI Platform \</td><td>MERN, Microservices, RAG, LangGraph, Docker &amp; AWS</td><td>VIRTUAL CODE</td><td>١٠س٤٣د</td><td>٢٥ فصل</td><td>٠١–١٠</td></tr></tbody></table></div>
+<ul>
+<li><strong>لينك الفيديو:</strong> https://youtu.be/HqXltXGn16E</li>
+<li><strong>اللغة:</strong> هندي/هينجليش (الشرح عربي)</li>
+<li><strong>إجمالي المحتوى:</strong> ١٠س٤٣د صوت + ١٢٩ ألف كلمة تفريغ</li>
+<li><strong>تاريخ النشر:</strong> ٥ يوليو ٢٠٢٦</li>
+</ul>
+<blockquote><p><strong>الفيديو الأصلي:</strong> https://youtu.be/HqXltXGn16E الملاحظات دي شرح وفهم، مش بديل عن الفيديو. لو هتتعلم منه، اتفرج من المصدر.</p></blockquote>
+<hr>
+<h2 id="page">تنويه</h2>
+<p>الملاحظات دي <strong>مش تابعة لقناة VIRTUAL CODE ولا معتمدة منها</strong>، وحقوق الفيديو لصاحبها. الشرح بأسلوبي مبني على <strong>تفريغ كامل</strong> للفيديو.</p>
+<p><strong>عن التفريغ:</strong> الفيديو مفيهوش كابشن بشري، والكابشن الإنجليزي التلقائي رفض التحميل (يوتيوب طلب تسجيل دخول)، فاستخدمت <strong>الكابشن الهندي التلقائي</strong> — كان كامل (١٢٩ ألف كلمة بعد شيل التكرار). نضّفته على مستوى الكلمات ودمجت المقاطع في فقرات، وصحّحت أسماء الأدوات يدويًا في <code>transcript-en.md</code>، والخام في <code>transcript-raw.md</code>. <strong>ده مش تفريغ من الصوت</strong>، فلو جملة مش واضحة اتسيبت زي ما هي من غير تخمين.</p>
+<p><strong>تنبيه مهم:</strong> كل الأسعار والأرقام والإصدارات في الكورس ده <strong>ديال وقت تصوير الفيديو (٢٠٢٦)</strong>. أسعار الموديلات (Groq / Gemini) وأدوات البحث (Tavily) وأي خدمة سحابية بتتغير. راجعها قبل ما تحسب تكلفة حقيقية.</p>
+<p><strong>تنبيه تاني:</strong> الفيديو <strong>الجزء الأول</strong> وبينتهي عند بداية وكيل الكود (coding agent). الدفع والاشتراكات (Razorpay/credits) اتشاف في <strong>الديمو</strong> بس ومتعملش في الكود، وكذلك RAG وQdrant وDocker وAWS — مذكورين في وصف الفيديو كخطة، ومشروحين هنا. <strong>الكود المصدري مدفوع</strong> من صاحب الفيديو، والملاحظات دي مبنية على الشرح بس.</p>
+<hr>
+<h2 id="page">الكورس ده إيه</h2>
+<p>الكورس بيبني <strong>منتج SaaS حقيقي</strong> مش سكريبت: ست ميكروسيرفس منفصلة ورا Gateway واحد، تسجيل دخول بجوجل، سيشن في Redis، شات محفوظ في MongoDB، و<strong>٧ نودز LangGraph</strong> فيهم راوتر بيوزّع على ٦ وكلاء متخصصين. وفي الآخر واجهة React كاملة بـRedux Toolkit.</p>
+<p><strong>اللي بيميزه:</strong> بيوريك <strong>الحدود بين الخدمات</strong> (مين بيكلم مين، والهيدر اللي بيمشي بينهم)، وبيوريك <strong>الذاكرة</strong> إزاي تتعمل بـRedis عشان الوكيل يفتكر المحادثة — دي الحاجة اللي بتفشل في معظم المشاريع الصغيرة.</p>
+<p><strong>اللي مش بيركز عليه:</strong> الاختبارات، الأمان التفصيلي، والنشر. الفيديو تعليمي بناء، مش production checklist.</p>
+<hr>
+<h2 id="page">خريطة المواضيع</h2>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>الموضوع</th><th>الفصول</th><th>التوقيت</th><th>الملف</th></tr></thead><tbody><tr><td>١</td><td>نظرة على المشروع: المعمارية والست خدمات</td><td>Intro · Project Overview</td><td>٠٠:٠٠</td><td><a href="../topics/c09-01.html">٠١</a></td></tr><tr><td>٢</td><td>الهيكل والميكروسيرفس والـGateway</td><td>Setting Up Microservices · Gateway</td><td>١٦:٢٩</td><td><a href="../topics/c09-02.html">٠٢</a></td></tr><tr><td>٣</td><td>خدمة الدخول: تسجيل بجوجل والسيشن</td><td>Creating Auth Service · Authentication</td><td>٣٢:٥٨</td><td><a href="../topics/c09-03.html">٠٣</a></td></tr><tr><td>٤</td><td>Redis والحماية والـmiddleware</td><td>Redis · Session Management · Auth Middleware · Get Current User</td><td>١:٤٦</td><td><a href="../topics/c09-04.html">٠٤</a></td></tr><tr><td>٥</td><td>خدمة الشات وRedux Toolkit</td><td>Redux Toolkit · Creating Chat Service</td><td>٢:٣٦</td><td><a href="../topics/c09-05.html">٠٥</a></td></tr><tr><td>٦</td><td>خدمة الوكيل ومعمارية LangGraph</td><td>Creating Agent Service · Langgraph Workflow diagram</td><td>٣:٥٢</td><td><a href="../topics/c09-06.html">٠٦</a></td></tr><tr><td>٧</td><td>تنفيذ الـGraph والراوتر والموديلات</td><td>Implementing Langgraph in Project</td><td>٤:١٤</td><td><a href="../topics/c09-07.html">٠٧</a></td></tr><tr><td>٨</td><td>الواجهة: السايدبار والحالة</td><td>Home Page UI · Sidebar Component</td><td>٥:١٦</td><td><a href="../topics/c09-08.html">٠٨</a></td></tr><tr><td>٩</td><td>الرسائل والإدخال وذاكرة Redis</td><td>Chatarea Components · Adding AI Memory Using Redis</td><td>٦:٥٣</td><td><a href="../topics/c09-09.html">٠٩</a></td></tr><tr><td>١٠</td><td>العنوان التلقائي واختيار الوكيل ووكيل البحث</td><td>Enhancing the UI · Creating Search Agent · Cleaning AI Response</td><td>٨:٤٨</td><td><a href="../topics/c09-10.html">١٠</a></td></tr></tbody></table></div>
+<hr>
+<h2 id="page">الترتيب اللي أنصح بيه</h2>
+<ol>
+<li><strong>٢ → ٤</strong> (الهيكل والـauth) — من غيرهم مش هتفهم باقي الكود.</li>
+<li><strong>٥</strong> (الشات) — أول خدمة كاملة من الـroute للـDB.</li>
+<li><strong>٦ → ٧</strong> (LangGraph) — قلب المشروع.</li>
+<li><strong>٨ → ١٠</strong> (الواجهة) — لو مش مهتم بالـUI، اقرا ٩ (الذاكرة) بس.</li>
+</ol>
+<hr>
+<h2 id="page">لينكات من الوصف</h2>
+<blockquote><p>اللينكات دي <strong>من وصف الفيديو</strong>، مش مني. اللي ليها فلوس أو بتبيع حاجة، مكتوب جنبها.</p></blockquote>
+<div class="table-wrap"><table><thead><tr><th>اللينك</th><th>النوع</th><th>ملاحظة</th></tr></thead><tbody><tr><td>https://rzp.io/rzp/igcb4WWk</td><td><strong>بيع</strong></td><td>كود المشروع المصدري <strong>مدفوع</strong> من صاحب الفيديو (٥٩ دولار حسب كلامه في آخر الفيديو). مش مطلوب للتعلم — الملاحظات دي مبنية على الشرح.</td></tr><tr><td>https://youtu.be/_gqUwdgYgpI</td><td>فيديو</td><td>فيديو إعداد الكود المصدري للي هيشتريه.</td></tr></tbody></table></div>
+<p>الفيديو مذكرش أي لينكات أدوات في الوصف، فمفيش لينكات repos أو docs هنا. الأدوات اللي استُخدمت في الشرح (LangChain, LangGraph, Tavily, Redis, MongoDB) اتذكرت <strong>جوه المواضيع</strong> بأسمائها.</p>
+<hr>
+<h2 id="page">مترابط مع</h2>
+<ul>
+<li><strong><a href="../courses/c06.html">كورس ٦ — AI Engineering Full Course</a></strong> — أساسيات LLMs وRAG وLangChain، والكورس ده بيكمّل عليهم بـLangGraph عملي.</li>
+<li><strong><a href="../courses/c04.html">كورس ٤ — Asadullah AI</a></strong> — شرح نظري أوسع للوكلاء وحدودهم.</li>
+<li><strong><a href="../courses/c08.html">كورس ٨ — التقييم والتحسين الذاتي</a></strong> — إزاي تقيس جودة الوكلاء اللي بتبنيها هنا (DeepEval).</li>
+<li><strong><a href="../courses/c03.html">كورس ٣ — Mayank</a></strong> — أنماط تانية لبناء الوكلاء بـLangGraph.</li>
+</ul>
+<hr>
+<h2 id="page">اللي الكورس ما غطّاهوش</h2>
+<ul>
+<li><strong>الدفع والاشتراكات</strong>: الديمو فيه زرار Upgrade، والكود مفيهوش تنفيذ.</li>
+<li><strong>RAG وQdrant</strong>: مذكورين في وصف الفيديو، ومش مشروحين في الجزء ده.</li>
+<li><strong>Docker وAWS</strong>: مذكورين كخطة، مفيش نشر فعلي.</li>
+<li><strong>وكيل الكود ووكيل PDF/PPT/الصور</strong>: الهيكل بتاعهم موجود، والتنفيذ الكامل في جزء تاني.</li>
+<li><strong>الاختبارات</strong>: مفيش أي اختبار.</li>
+</ul>
+<hr>
+<h2 id="page">نقدي</h2>
+<ul>
+<li><strong>إيقاع الفيديو بطيء في الواجهة</strong> (ساعتين ونص CSS) مقابل نص ساعة لـLangGraph، وده مقلوب بالنسبة لقيمة المحتوى.</li>
+<li><strong>الذاكرة بحد ٢٠ رسالة وحذف الأقدم</strong> حل سريع ومش production: الأفضل تلخيص.</li>
+<li><strong>الـ Gateway بيمرر <code>x-user-id</code></strong> من غير توقيع داخلي — أي خدمة داخلية تقدر تنتحل مستخدم. في production لازم توكن داخلي موقّع.</li>
+<li><strong>الجزء الأول بينتهي ناقص</strong>، والكود المصدري مدفوع، فالمتابع مش هيقدر يكمّل من غير شراء أو اجتهاد.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو VIRTUAL CODE — https://youtu.be/HqXltXGn16E</em></p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

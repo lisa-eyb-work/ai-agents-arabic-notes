@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٣ — إضافة قاعدة معرفة (Knowledge Base) للوكيل — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="knowledge-base">١٣ — إضافة قاعدة معرفة (Knowledge Base) للوكيل</h1>
+<ul>
+<li><strong>العنوان الأصلي:</strong> Adding a Knowledge Base to an AI Agent (Practical n8n)</li>
+<li><strong>لينك الفيديو:</strong> https://www.youtube.com/watch?v=34f1cY-9GYU</li>
+<li><strong>رقم الفيديو في البلاي ليست:</strong> ١٣ · <strong>المدة:</strong> ١٣:٠٧</li>
+</ul>
+<hr>
+<h2 id="page">الفكرة في سطرين</h2>
+<p>الوكيل كان بيسأل الأسئلة الصح لكنه مش عارف يجاوب، لأنه مش متوصل بمعرفة. هنا بنبني له <strong>Knowledge Base</strong>: ورك فلو منفصلة بتقرأ ملف PDF من جيت هاب، تستخرج النص، وتسأل موديل يجاوب من النص ده بس. والنتيجة: أي سؤال عن الكورسات والأسعار بيترد عليه من الملف، مش من تخمين الموديل.</p>
+<hr>
+<h2 id="page">الشرح</h2>
+<h3 id="page">١. إيه اللي في ملف المعرفة؟</h3>
+<p>الفايل موجود على جيت هاب، وحجمه <strong>صفحتين بس</strong>، وفيه:</p>
+<ul>
+<li>الكورسات اللي مركز التدريب بيقدمها، البروجرام والمواضيع، والمدة.</li>
+<li><strong>الأسعار حسب عدد المشاركين</strong> — من ١ لـ١٠ مشاركين بسعر معين في اليوم، وهكذا.</li>
+<li><strong>بوليسيز:</strong> الإلغاء، وديعة ٥٠٪، والدفع عند إتمام الشغل.</li>
+<li>المتطلبات التكنيكية، وشوية أسئلة متكررة.</li>
+</ul>
+<p>وبكده الوكيل يقدر يحسب التكلفة ويجاوب على أسئلة السياسات من مصدر واحد.</p>
+<h3 id="rag">٢. ليه مش محتاجين داتابيز ولا RAG هنا؟</h3>
+<p>نقطة مهمة بيفسرها الفيديو: المعرفة هنا <strong>ملف واحد في صفحتين</strong>، فمش محتاجين أي نوع من الداتابيز ولا نظام RAG. الأمثلة اللي محتاجة داتابيز وراج هتجي بعدين، لكن في الحالة دي الاختيار الأبسط هو الصح.</p>
+<p>الدرس: حجم المعرفة هو اللي بيحدد الأداة، مش العكس.</p>
+<h3 id="page">٣. بناء الورك فلو: التريجر</h3>
+<p>بيعمل ورك فلو جديدة اسمها <strong>Knowledge Base</strong>، والتريجر بتاعها <strong>When executed by another workflow</strong> — يعني مفيش تريجر مستقل؛ الورك فلو الأساسية هي اللي بتنادي عليها.</p>
+<p>والإنبوت اسمه <strong>question</strong> ونوعه string — السؤال اللي الوكيل عايز إجابته من المعرفة.</p>
+<h3 id="page">٤. قراءة الملف من جيت هاب</h3>
+<p>بعدها <strong>GitHub node</strong> → عملية <strong>Get file</strong>:</p>
+<ul>
+<li>محتاج credential، بيعمله Create new credential ويوصل أكونته (username/password).</li>
+<li>الريسورس = <strong>File</strong>.</li>
+<li>الـ owner بيتحدد، والفايل بيتحدد بالمسار (في المثال: <code>sarah-ghanem-knowledge-base.pdf</code>).</li>
+</ul>
+<p>وبيعمل Execute للتأكد إنه جاب الملف، والتايب ظهر <strong>PDF</strong> — يعني الكونكشن صح.</p>
+<h3 id="page">٥. من باينري لتكست</h3>
+<p>الفايل اللي رجع <strong>باينري</strong>، والوكيل محتاج كلام. فبيستخدم <strong>Extract from File</strong> → <strong>Extract from PDF</strong>.</p>
+<p>وفيه تحذير مهم في الفيديو: الـ PDF لازم يكون <strong>ديجيتال مش سكاند</strong>، لأن السكاند هيدخلك في مشاكل (مش هيستخرج نص نضيف). الملف هنا ديجيتال، فاستخرج كل النص بدون مشاكل.</p>
+<h3 id="page">٦. مين اللي يجاوب؟</h3>
+<p>ما ينفعش ترجّع للمستخدم نص الملف كله وتقوله «اقرأ». فبيضيف موديل تاني — <strong>Gemini</strong> — بياخد:</p>
+<ul>
+<li><strong>السؤال</strong> بتاع المستخدم كـ prompt.</li>
+<li><strong>النص المستخرج</strong> من الملف كـ context.</li>
+<li><strong>System message</strong> بيشرح دوره: إنه بيجاوب على أسئلة العملاء، ومصدره الوحيد هو المعلومات الموجودة في النص — إجابات من المعلومات دي بس.</li>
+</ul>
+<p>الموديل المستخدم هو نفسه <strong>Gemini 2 Flash</strong>.</p>
+<h3 id="page">٧. ترتيب المخرجات والنشر</h3>
+<p>آخر خطوة: <strong>Set / Edit Fields</strong> بيحدد الـ output — فيلد اسمه <strong>answer</strong> ونوعه string، فيه إجابة الموديل. ده اللي الورك فلو الأساسية هتستلمه.</p>
+<p>وبعدين بيعمل <strong>Publish</strong> للورك فلو، لأن أي ورك فلو عايز تنادي عليها من ورك فلو تانية لازم تكون منشورة.</p>
+<h3 id="page">٨. التيست</h3>
+<p>بيعمل Execute للورك فلو بسؤال «إيه الكورسات المتاحة؟»، والنتيجة: رد فيه أسماء الورش التكنيكية المتاحة. يعني السلسلة كاملة شغالة: قراءة من جيت هاب → استخراج نص → موديل → إجابة.</p>
+<hr>
+<h2 id="page">مثال عملي متسلسل</h2>
+<p><strong>السيناريو:</strong> من ملف PDF على جيت هاب، لحد إجابة على سؤال عميل.</p>
+<ol>
+<li>تعمل ورك فلو جديدة اسمها Knowledge Base، والتريجر «When executed by another workflow».</li>
+<li>تعرّف الإنبوت: <code>question</code> (string).</li>
+<li>تضيف GitHub → Get file، وتوصل الأكونت، وتحدد المسار للـ PDF.</li>
+<li>تعمل Execute وتتأكد إن الملف رجع وإن نوعه PDF.</li>
+<li>تضيف Extract from File → Extract from PDF، وتتأكد إن النص اتاستخرج.</li>
+<li>تضيف Gemini: البرومت = السؤال، والكونتكست = النص، والـ system message بيحدد إن الإجابة من المعلومات دي بس.</li>
+<li>تضيف Set Fields وتعرف فيلد <code>answer</code>.</li>
+<li>تنشر الورك فلو، وتعمل تيست بسؤال زي «إيه الكورسات المتاحة؟».</li>
+</ol>
+<hr>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>PDF سكاند مش هينفع.</strong> لازم ديجيتال عشان استخراج النص يشتغل.</li>
+<li><strong>الـ system message شرط.</strong> من غيره الموديل ممكن يجاوب من معرفته العامة، وده أخطر من إنه يقول «مش عارف».</li>
+<li><strong>الورك فلو لازم تكون Published.</strong> من غير كده مش هتتنادى من الورك فلو الأساسية.</li>
+<li><strong>الملف الكبير بيغيّر الاختيار.</strong> مع صفحتين مفيش مشكلة؛ مع مئات الصفحات محتاج RAG وداتابيز.</li>
+</ul>
+<hr>
+<h2 id="page">أهم حاجة تاخدها من الفيديو</h2>
+<p>قاعدة المعرفة في أبسط صورها = ملف + استخراج نص + موديل بيتجاوب من النص بس + فيلد إجابة. وحجم المعرفة هو اللي يقرر تحتاج داتابيز وراج ولا لأ.</p>
+<hr>
+<p><em>المصدر: التفريغ التلقائي (عربي) لفيديو «Adding a Knowledge Base to an AI Agent» من بلاي ليست AI Agents من الصفر للاحتراف. الشرح والصياغة من إعداد أحمد عبدالله.</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../topics/c06-09.html">السلاسل (Chains)</a> (كورس ٦) · <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤) · <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../topics/c06-06.html">قواعد المتجهات وطرق التقطيع</a> (كورس ٦)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>ليه RAG:</strong> <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../courses/c01.html">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</a> (كورس ١ — 3:58:35 – 5:26:02) · <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤) · <a href="../topics/c07-06.html">RAG وLlamaIndex</a> (كورس ٧)</li>
+<li><strong>خط RAG الكامل:</strong> <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</a> (كورس ١ — 3:58:35 – 5:26:02) · <a href="../topics/c03-14.html">RAG</a> (كورس ٣) · <a href="../topics/c04-05.html">سلسلة RAG وretriever وLCEL</a> (كورس ٤) · و٣ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+<li><strong>n8n وZapier والربط بين الأدوات:</strong> <a href="../topics/c07-12.html">مشاريع: RAG وn8n/Zapier وFastAPI</a> (كورس ٧) · <a href="../topics/c03-05.html">أساسيات n8n</a> (كورس ٣) · <a href="../topics/c03-06.html">الـtriggers وأول workflow حقيقي</a> (كورس ٣) · <a href="../topics/c03-11.html">curl وPostman ومشروع الأخبار</a> (كورس ٣) · و٤ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1885" viewBox="0 0 1254 1885" font-family="'Noto Sans Arabic','Segoe UI','Tahoma',sans-serif">
+<!-- خريطة كورس ٣: Agentic AI 2027 — Mayank Aggarwal — من إعداد أحمد عبدالله — مولّدة بـ knowledge-map/mindmaps.py من map.json -->
+<rect width="1254" height="1885" fill="#ffffff"/>
+<text x="627" y="52" text-anchor="middle" font-size="30" font-weight="bold" fill="#0f172a" direction="rtl">خريطة كورس ٣: Agentic AI 2027 — Mayank Aggarwal</text>
+<text x="627" y="86" text-anchor="middle" font-size="16" fill="#94a3b8" direction="rtl">المواضيع بالترتيب، وتحت كل موضوع توقيته والمفاهيم اللي بيغطيها</text>
+<path d="M 820 972 C 782 972, 782 161, 744 161" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 972 C 782 972, 782 256, 744 256" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 972 C 782 972, 782 352, 744 352" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 972 C 782 972, 782 447, 744 447" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 972 C 782 972, 782 543, 744 543" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 972 C 782 972, 782 638, 744 638" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 972 C 782 972, 782 734, 744 734" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 972 C 782 972, 782 829, 744 829" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 972 C 782 972, 782 925, 744 925" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 972 C 782 972, 782 1020, 744 1020" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 972 C 782 972, 782 1116, 744 1116" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 972 C 782 972, 782 1211, 744 1211" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 972 C 782 972, 782 1307, 744 1307" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 972 C 782 972, 782 1402, 744 1402" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 972 C 782 972, 782 1498, 744 1498" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 972 C 782 972, 782 1593, 744 1593" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 972 C 782 972, 782 1689, 744 1689" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 972 C 782 972, 782 1784, 744 1784" fill="none" stroke="#eab308" stroke-width="2.5" opacity="0.55"/>
+<rect x="820" y="918" width="390" height="110" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+<text x="1015" y="951" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff" direction="rtl">Agentic AI 2027 — Mayank</text>
+<text x="1015" y="984" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff" direction="rtl">Aggarwal</text>
+<text x="1015" y="1012" text-anchor="middle" font-size="15" fill="#cbd5e1" direction="rtl">كورس ٣ • ١٨ موضوع • فيديو واحد</text>
+<rect x="44" y="118" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="146" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">مقدمة الكورس</text>
+<text x="394" y="168" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-01 • 00:00:00</text>
+<text x="394" y="188" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">خريطة AI/ML/DL/GenAI</text>
+<rect x="44" y="214" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="242" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الأتمتة وAI automation وagents</text>
+<text x="394" y="264" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-02 • 00:04:32</text>
+<text x="394" y="283" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">تشريح الوكيل، خريطة AI/ML/DL/GenAI</text>
+<rect x="44" y="309" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="337" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">تطبيق عملي: تلات طرق</text>
+<text x="394" y="359" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-03 • 00:39:33</text>
+<text x="394" y="379" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">تشريح الوكيل</text>
+<rect x="44" y="404" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="433" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">خريطة الأدوات وكلود</text>
+<text x="394" y="455" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-04 • 01:10:31</text>
+<text x="394" y="474" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الأدوات (tools)</text>
+<rect x="44" y="500" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="528" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">أساسيات n8n</text>
+<text x="394" y="550" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-05 • 01:21:38</text>
+<text x="394" y="570" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">n8n وZapier والربط بين الأدوات</text>
+<rect x="44" y="596" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="624" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الـtriggers وأول workflow حقيقي</text>
+<text x="394" y="646" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-06 • 02:03:36 + 02:21:32</text>
+<text x="394" y="665" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">n8n وZapier والربط بين الأدوات</text>
+<rect x="44" y="691" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="719" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">صندوق عدّة كلود</text>
+<text x="394" y="741" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-07 • 02:54:44</text>
+<text x="394" y="761" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الأدوات (tools)</text>
+<rect x="44" y="786" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="815" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">JSON</text>
+<text x="394" y="837" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-08 • 03:18:32</text>
+<text x="394" y="856" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">JSON</text>
+<rect x="44" y="882" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="910" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">APIs: تشبيه المطعم</text>
+<text x="394" y="932" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-09 • ~03:51</text>
+<text x="394" y="952" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">APIs وأكواد الحالة والتكلفة</text>
+<rect x="44" y="978" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="1006" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">مفاتيح API وأكواد الحالة والتكلفة</text>
+<text x="394" y="1028" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-10 • 04:24:37</text>
+<text x="394" y="1047" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">APIs وأكواد الحالة والتكلفة</text>
+<rect x="44" y="1073" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="1101" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">curl وPostman ومشروع الأخبار</text>
+<text x="394" y="1123" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-11 • 05:07:10 + 05:18:05</text>
+<text x="394" y="1143" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">APIs وأكواد الحالة والتكلفة، n8n وZapier والربط بين الأدوات</text>
+<rect x="44" y="1168" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="1197" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">من API call لوكيل</text>
+<text x="394" y="1219" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-12 • 06:07:05 + 06:39:07</text>
+<text x="394" y="1238" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">create_agent والـharness</text>
+<rect x="44" y="1264" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="1292" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">MCP</text>
+<text x="394" y="1314" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-13 • 07:02:07</text>
+<text x="394" y="1334" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">MCP</text>
+<rect x="44" y="1360" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="1388" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">RAG</text>
+<text x="394" y="1410" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-14 • 07:57:07</text>
+<text x="394" y="1429" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">خط RAG الكامل</text>
+<rect x="44" y="1455" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="1483" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">Skills وأول وكيل</text>
+<text x="394" y="1505" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-15 • 09:10:06</text>
+<text x="394" y="1525" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">create_agent والـharness</text>
+<rect x="44" y="1550" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="1579" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">أنظمة متعددة الوكلاء</text>
+<text x="394" y="1601" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-16 • 09:28:12</text>
+<text x="394" y="1620" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">Supervisor (تعدد وكلاء)</text>
+<rect x="44" y="1646" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="1674" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">Open vs Closed وOllama</text>
+<text x="394" y="1696" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-17 • 10:12:39 + 10:31:07</text>
+<text x="394" y="1716" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">موديلات مفتوحة vs مغلقة</text>
+<rect x="44" y="1742" width="700" height="86" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+<text x="394" y="1770" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">جاهزية البرودكشن</text>
+<text x="394" y="1792" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C03-18 • 10:59:09 + 11:54:07</text>
+<text x="394" y="1811" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">التنفيذ الآمن في البرودكشن</text>
+<text x="627" y="1863" text-anchor="middle" font-size="16" fill="#64748b" direction="rtl">من إعداد أحمد عبدالله</text>
+</svg>

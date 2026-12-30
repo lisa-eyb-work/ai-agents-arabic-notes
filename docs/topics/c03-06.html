@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٦ — الـtriggers والـnodes، وأول workflow حقيقي — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="triggers-nodes-workflow">٠٦ — الـtriggers والـnodes، وأول workflow حقيقي</h1>
+<ul>
+<li><strong>الفصول في الفيديو:</strong> Triggers and conditions (02:03:36) + Build your first real workflow (02:21:32)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/rSD2smHw_R8</li>
+</ul>
+<h2 id="page">الفكرة</h2>
+<p>كل workflow بيبدأ بـ<strong>حاجة بتشغّله</strong>، وبعدها خطوات بتتنفذ على <strong>بيانات</strong>. الفصلين دول بيفكّوا الحاجتين دول: إيه اللي بيشغّل، وإيه اللي بيعدّي بين الخطوات.</p>
+<h2 id="triggers-workflow">أولًا: الـtriggers (إيه اللي بيشغّل الـworkflow)</h2>
+<p>اللي بيعدده في الفيديو:</p>
+<div class="table-wrap"><table><thead><tr><th>الـtrigger</th><th>إمتى بيشتغل</th><th>مثال من الفصل</th></tr></thead><tbody><tr><td>Schedule</td><td>بمواعيد</td><td>hourly، daily، weekdays، weekly، يوم معين، أو <strong>manual</strong></td></tr><tr><td>Form</td><td>لما حد يملا فورم</td><td>«عن طريق n8n تقدر تعمل فورم بسهولة» — الفورم هنا <strong>trigger</strong> مش مجرد صفحة</td></tr><tr><td>Webhook</td><td>لما حد ينادي اللينك</td><td>«بتعمل لينك تقدر تنادي بيه الـworkflow من برّه»</td></tr><tr><td>Email/App event</td><td>لما حاجة توصل</td><td>زي سيناريو الإيميل في الفصل اللي قبله</td></tr></tbody></table></div>
+<p><strong>نقطة عن الـcron:</strong> بيقول إنه زمان كان بيطلب منك تكتب <strong>cron expression</strong>، ودلوقتي فيه واجهة بسيطة (كل ساعة/يومي/أيام الأسبوع). وبيقول إن cron مجرد <strong>لغة</strong> بتوصف بيها التوقيت — لو مش عارفها، اسأل Claude يكتبهالك.</p>
+<p><strong>مثال عملي للـschedule في Claude:</strong> طلب منه مهمة <strong>يوميًا الساعة 9 الصبح</strong> تلخّص التقويم والإنبوكس، وشرح إنها هتشتغل كل يوم في نفس الميعاد من غير تدخل.</p>
+<h2 id="nodes">تانيًا: أنواع الـnodes</h2>
+<ul>
+<li><strong>Action node</strong> — بتعمل حاجة: تبعت إيميل، تضيف صف، تنادي API.</li>
+<li><strong>Data node</strong> — بتعدّل البيانات وتظبطها.</li>
+<li><strong>Code node</strong> — تكتب سطر كود صغير لما الـnodes الجاهزة متكفيش. بيقول: <strong>«مش محتاج تعرف برمجة»</strong> — بتقدر تولّد الكود لما تكون البيانات واصلة للنود.</li>
+<li><strong>HTTP request node</strong> — تنادي أي API في الدنيا، وده باب الكورس كله بعدين.</li>
+<li><strong>AI nodes</strong> — chat model، memory، tools، agent.</li>
+</ul>
+<p><strong>حاجة عملية:</strong> بتدوس <strong>double click</strong> على النود عشان تدخل جواها وتظبطها.</p>
+<h2 id="page">ثالثًا: البيانات اللي بتعدّي (أهم جزء)</h2>
+<ul>
+<li>لما تختار قيمة من نود سابقة، بتظهر كـ<strong>متغير</strong>، وأي نود بعدها تقدر تستخدمه.</li>
+<li>فيه سحب وإفلات للقيم من نتيجة النود السابقة، وبيتولد تعبير (expression) جاهز.</li>
+<li><strong>درس الفصل:</strong> إنت بتشوف جدول على الشاشة، لكن الـworkflow <strong>مش بيشوف الشاشة</strong> — لازم تكون البيانات متاحة له فعلًا (اتصال بالـGoogle Sheet أو غيره).</li>
+</ul>
+<h2 id="workflow">رابعًا: «أول workflow حقيقي» — طريقته في التحضير</h2>
+<p>قبل أي بناء، طلبه:</p>
+<ol>
+<li><strong>ورقة وقلم</strong> — اكتب الخطوات بالظبط، بالترتيب.</li>
+<li><strong>شوف كل الاعتماديات</strong> — كل مصدر بيانات محتاج اتصال (Google Sheet، إيميل، …).</li>
+<li><strong>حدد كل خطوة بتاخد بيانات إيه وتطلع بيانات إيه.</strong></li>
+<li><strong>قرر محتاج مخ ولا لأ</strong> — لو محتاج فهم/كتابة نص، حط موديل؛ لو محتاج قرار وأدوات، حط وكيل.</li>
+</ol>
+<p><strong>نقطة مهمة قالها بصراحة:</strong> في وقت تصوير الفصل، <strong>Claude connectors مكانش بيوصل لـGoogle Sheets</strong> — يعني لو شغلك على شيت، لازم تبني المسار بنفسك في أداة أتمتة. «حتى Claude أو ChatGPT، أقوى AI، مش هيقدر» لو مفيش وصول للبيانات.</p>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>«AI بيشتغل بقدر شغلك إنت»</strong> — الجملة دي بتتكرر: لو إنت نفسك مش عارف خطواتك، مفيش أداة هتعملها بدالك.</li>
+<li><strong>الفرق بين trigger وaction هو أول سؤال</strong> — لو مش عارف إيه اللي بيشغّل، مش هتعرف تبني.</li>
+<li><strong>اختبار النود قبل ما تكمّل</strong> — بيشغّل الـworkflow وهو في وضع الاختبار ويشوف البيانات الواصلة، مش يفترض.</li>
+</ul>
+<h2 id="page">أهم حاجة تاخدها</h2>
+<p><strong>ارسم بالورقة قبل ما تفتح الأداة.</strong> اللي بيحدد نجاح الـworkflow هو وضوح الخطوات والبيانات، مش شكل الـcanvas.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Mayank Aggarwal — https://youtu.be/rSD2smHw_R8</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>n8n وZapier والربط بين الأدوات:</strong> <a href="../topics/c07-12.html">مشاريع: RAG وn8n/Zapier وFastAPI</a> (كورس ٧) · <a href="../topics/c02-11.html">وكيل مبيعات على n8n من الصفر</a> (كورس ٢) · <a href="../topics/c02-12.html">التحكم في التصرف بالـinstructions</a> (كورس ٢) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · و٦ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

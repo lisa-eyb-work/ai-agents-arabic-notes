@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٢ — مشاريع: RAG على أوراق بحثية + n8n وZapier + FastAPI — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="rag-n8n-zapier-fastapi">١٢ — مشاريع: RAG على أوراق بحثية + n8n وZapier + FastAPI</h1>
+<p><strong>التوقيت:</strong> ١٨:٢٠ – ٢١:٠٠ · <strong>الوحدات:</strong> ١٧ و١٨</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>الوحدة دي هي «الشغل الحقيقي»: بناء RAG على أوراق بحثية، وأتمتة بلا كود على n8n وZapier، وAPI بـFastAPI — التلاتة اللي بتحوّل المعرفة لمنتج.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<p><strong>١. RAG على أوراق بحثية:</strong></p>
+<ul>
+<li><strong>LlamaIndex nodes</strong> — كل قطعة مستند معاها <strong>metadata</strong>: رقم الصفحة، اسم الملف، المسار، الحجم، تواريخ. الـmetadata هي اللي بتخلي الاقتباس ممكن.</li>
+<li>بناء <strong>vector store index</strong> فوق الـnodes، وبعدها query engine.</li>
+<li>تحميل أوراق من <strong>OpenReview</strong> بصيغة PDF عبر قايمة روابط، وكل رابط ليه اسم ملف مقابل.</li>
+<li>مقارنة نماذج/تقنيات (زي <strong>LoRA</strong> و<strong>LoftQ</strong>) بسؤال واحد، والوكيل بيرجّع ملخص لكل ورقة ثم مقارنة.</li>
+</ul>
+<p><strong>٢. n8n (أتمتة):</strong></p>
+<ul>
+<li>خطط وأسعار ذكرها: خطة مجانية محدودة، <strong>Pro</strong> ~٥٠ يورو (٣ مشاريع مشتركة، ٢٠ تنفيذ متزامن، ١٥٠ كريديت، أدوار إدارة، متغيرات عامة، سجل تنفيذ)، <strong>Business</strong> ~٦٦٧ يورو (SSO/SAML/LDAP، ٦+ مشاريع، ٣٠ يوم insights، بيئات مختلفة، تحكم إصدارات بـGit)، وفوق ١٠٠ موظف خطة مؤسسات.</li>
+<li>دمج <strong>Gemini</strong> كموديل جوّه الـworkflow، مع مفتاح من Google AI Studio.</li>
+</ul>
+<p><strong>٣. Zapier Agents:</strong></p>
+<ul>
+<li>خطوة بتحلل بيانات lead جديد وتحدده كـ«high priority»، وبعدها تبعت إيميل تلقائي — والتجربة نجحت ووصل الإيميل.</li>
+</ul>
+<p><strong>٤. أتمتة تقليدية مقابل أتمتة بالـAI:</strong> التقليدية بتشتغل على بيانات منظّمة وقرارات نعم/لا وصيانتها عالية؛ الـAI بتتعامل مع صوت وصور وإيميلات وقرارات سياقية وصيانتها أقل.</p>
+<p><strong>٥. FastAPI:</strong></p>
+<ul>
+<li><code>python -m venv venv</code> وتثبيت FastAPI.</li>
+<li>عمليات CRUD على منتجات (إنشاء/قراءة/تحديث/حذف).</li>
+<li><strong>Pydantic</strong> لنماذج البيانات والتحقق، ومعالجة الأخطاء (منتج غير موجود → رسالة خطأ واضحة).</li>
+</ul>
+<hr>
+<h2 id="page">مثال من الفيديو</h2>
+<p>سؤال الوكيل: «قارن بين LoRA وLoftQ في الأوراق دي» → رجّع ملخص لكل ورقة ومقارنة، والاقتباسات معاها <strong>رقم الصفحة</strong> من الـmetadata — ده اللي بيفرق بين RAG مفيد وRAG بيخترع.</p>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li>الـ<strong>metadata</strong> هي أهم تفصيلة تقنية في الوحدة، وأكتر حاجة بتتنسى.</li>
+<li>أسعار n8n اللي ذكرها <strong>بتتغير</strong>؛ خدها كإشارة لمستوى التسعير مش كرقم مرجعي.</li>
+<li>FastAPI + Pydantic هما الطريق الأقصر إنك تحوّل أي سكربت لخدمة — والوحدة دي كانت عملية جدًا مقارنة بالوحدات النظرية.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Simplilearn في كورس ٧ — https://youtu.be/CW01eBY9rGk</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-15.html">Python للـAI</a> (كورس ٧) · <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>n8n وZapier والربط بين الأدوات:</strong> <a href="../topics/c02-11.html">وكيل مبيعات على n8n من الصفر</a> (كورس ٢) · <a href="../topics/c02-12.html">التحكم في التصرف بالـinstructions</a> (كورس ٢) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · <a href="../topics/c02-14.html">أدوات في n8n (أسعار، بيانات، APIs)</a> (كورس ٢) · و٨ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

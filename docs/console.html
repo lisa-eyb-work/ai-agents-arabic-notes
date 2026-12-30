@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>console/ — واجهة تحكم لوكيل دعم عملاء EYB Tech — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="index.html">الرئيسية</a><a href="courses/index.html">الكورسات</a><a href="concepts/index.html">المفاهيم</a><a href="study-plans/index.html">خطط الدراسة</a><a href="examples/index.html">الأمثلة</a><a href="exercises/index.html">التمارين</a><a href="projects/index.html">المشاريع</a><a href="comparisons/index.html">المقارنات</a><a href="case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="console-eyb-tech">console/ — واجهة تحكم لوكيل دعم عملاء EYB Tech</h1>
+<p>تطبيق واحد فيه حاجتين:</p>
+<ul>
+<li><strong>صفحة عامة</strong> فيها شات مع وكيل دعم، من غير تسجيل، بحد رسايل يومي لكل زائر.</li>
+<li><strong>لوحة أدمن</strong> بتسجيل دخول، بتتحكم في الوكيل: التعليمات، الحماية، المزوّد والموديل، الحدود، والمعرفة — وبتقرا سجل المحادثات.</li>
+</ul>
+<p>كله على <strong>الطبقة المجانية</strong> في Cloudflare: ستاتيك على Pages، دوال صغيرة بـJavaScript، وقاعدة D1.</p>
+<p><strong>النسخة المنشورة:</strong> https://eyb-agent-console.pages.dev — الصفحة العامة على <code>/</code>، ولوحة الأدمن على <code>/admin/login/</code>.</p>
+<blockquote><p>⚠️ الصفحة العامة <strong>عرض تجريبي</strong>، مش قناة دعم رسمية. التواصل الفعلي: <code>info@eybtech.com</code> — <code>01150466277</code>. النسخة المنشورة بترد بموديل حقيقي (المزوّد مضبوط على Cloudflare). محليًا، من غير مفتاح، الردود بتبقى جاهزة (<code>provider = mock</code>).</p></blockquote>
+<hr>
+<h2 id="page">الدوكيومنتيشن</h2>
+<p>ازاي التطبيق ده اتبنى من الأول للآخر — المشكلة والمعمارية والقرارات وربطه بمفاهيم الكورسات والمكونات السبعة وإعادة بنائه وحدوده — في <a href="case-study.html">دراسة الحالة</a>. وكل حاجة موثّقة بالتفصيل في <a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/console/docs/README.md">docs/</a>: المعمارية، كل صفحة، كل دالة، سكيما قاعدة البيانات، تسجيل الأدمن، حد الرسائل، المزوّد، الحماية، المعرفة، متغيرات البيئة، التشغيل المحلي، النشر — و<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/console/docs/DECISIONS.md">docs/DECISIONS.md</a> فيه كل قرار وسببه.</p>
+<h2 id="page">شجرة الفولدرات</h2>
+<pre dir="ltr"><code class="language-">ai-agents-arabic-notes/
+├── videos/  topics/  examples/  templates/  setup/    ← ملاحظات الكورس
+└── console/                        ← التطبيق كله هنا
+    ├── src/app/page.tsx            الصفحة العامة (الشات، بدون تسجيل)
+    ├── src/app/admin/…             لوحة الأدمن (بتسجيل)
+    ├── src/components/             مكوّنات الواجهة (الشات + تابات اللوحة)
+    ├── src/lib/                    نداءات الشبكة والتنسيق
+    ├── functions/api/chat.js       الدالة اللي بتكلم المزوّد — المفتاح هنا مش في المتصفح
+    ├── functions/api/admin/…       تسجيل الدخول، الحدود، السجل، الإعدادات، المعرفة
+    ├── functions/lib/              المنطق المشترك (قاعدة البيانات، الحماية، المزوّد)
+    ├── knowledge/                  معرفة الوكيل (Markdown) + مصادرها
+    ├── scripts/                    تحويل المعرفة، تجزئة كلمة السر، سحب المعرفة، مزوّد وهمي
+    ├── schema.sql                  جداول D1
+    ├── docs/                       الدوكيومنتيشن كله
+    ├── out/                        مخرجات البيلد الستاتيك (مولّد — مش في git)
+    └── README.md                   الملف ده</code></pre>
+<h2 id="page">التشغيل المحلي</h2>
+<pre dir="ltr"><code class="language-bash">cd console
+npm install
+cp .env.example .dev.vars          # حط القيم (القالب اسمه .env.example)
+npm run db:local                    # ينشئ قاعدة D1 محلية
+npm run dev                         # build + wrangler pages dev على 8788</code></pre>
+<p>من غير مفتاح API: <code>node scripts/mock-provider.mjs</code> في تيرمنال تاني، وبعدها من اللوحة حط Base URL = <code>http://127.0.0.1:8899/v1</code>. (ردود ثابتة — مش موديل حقيقي.)</p>
+<h2 id="page">الاختبارات</h2>
+<pre dir="ltr"><code class="language-bash">npm test        # ٦٤ اختبار، من غير مفتاح API ومن غير قاعدة بيانات</code></pre>
+<p>التفاصيل (إيه اللي مغطّى وإيه اللي لأ، وإزاي الـD1 والمزوّد بيتقلّدوا) في <a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/console/docs/testing.md">docs/testing.md</a>. نفس الاختبارات بتشتغل في GitHub Actions على كل push على main.</p>
+<h2 id="page">النشر</h2>
+<p>خطوات Cloudflare Pages + D1 + المتغيرات بالتفصيل في <a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/console/docs/deploy.md">docs/deploy.md</a>. باختصار:</p>
+<div class="table-wrap"><table><thead><tr><th>الإعداد</th><th>القيمة</th></tr></thead><tbody><tr><td>Root directory</td><td><code>console</code></td></tr><tr><td>Build command</td><td><code>npm run build</code></td></tr><tr><td>Output directory</td><td><code>out</code></td></tr><tr><td>D1 binding</td><td><code>DB</code></td></tr></tbody></table></div>
+<p>الأسرار المطلوبة: <code>AI_API_KEY</code>، <code>ADMIN_PASSWORD_HASH</code>، <code>SESSION_SECRET</code>، <code>IP_SALT</code>، و<code>ADMIN_EMAIL</code> كنص.</p>
+<h2 id="page">الحماية — باختصار</h2>
+<ul>
+<li>مفتاح المزوّد ما بيوصلش للمتصفح: كل نداء بيمر على <code>functions/api/chat.js</code>.</li>
+<li>حد رسايل يومي لكل IP + سقف عام للموقع، والزيادة ذرّية في D1.</li>
+<li>فلتر إنبوت وأوت بوت (تسريب تعليمات، مفاتيح، أرقام أسعار).</li>
+<li>الـIP بيتخزن مشفّر، والمفتاح بيتقرا من متغير بيئة اسمه في القاعدة مش قيمته.</li>
+</ul>
+<h2 id="page">المعرفة</h2>
+<p>الوكيل بيرد من <code>knowledge/</code> ومن النسخة الحيّة اللي زرار «حدّث المعرفة» بيسحبها من <code>eybtech.com/llms.txt</code> + <code>?format=txt</code>. <strong>قراءة بس — مفيش أي كتابة على موقع الشركة.</strong> التفاصيل في <a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/console/docs/knowledge.md">docs/knowledge.md</a>.</p>
+<hr>
+<h2 id="page">مين عمل ده</h2>
+<p><strong>أحمد عبدالله</strong> — <a href="https://github.com/EYB-Tech">EYB-Tech</a> — <a href="https://eybtech.com">eybtech.com</a></p>
+<p>الكود جزء من ريبو ملاحظات «AI Agents من الصفر للاحتراف»، ومبني على نفس مفاهيمه (guardrails، حدود، سجل).</p>
+<h2 id="docs">Docs</h2>
+<ul>
+<li>Part-by-part documentation: <a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/console/docs">docs/</a> — start at <a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/console/docs/README.md">docs/README.md</a></li>
+<li>New this round: <a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/console/docs/sales-agent.md">sales-agent.md</a>, <a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/console/docs/leads.md">leads.md</a>,</li>
+</ul>
+<p><a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/console/docs/handoff.md">handoff.md</a>, <a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/console/docs/visitors.md">visitors.md</a>, <a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/console/docs/funnel.md">funnel.md</a>, <a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/console/docs/operations.md">operations.md</a></p>
+<ul>
+<li>Every decision and the owner&#x27;s verbatim calls: <a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes/blob/main/console/docs/DECISIONS.md">docs/DECISIONS.md</a></li>
+</ul>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

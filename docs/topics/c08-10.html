@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٠ — تجميع المقاييس والقرارات المبنية على البيانات — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">١٠ — تجميع المقاييس والقرارات المبنية على البيانات</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Combining all evaluation metrics + Data-driven decisions — من <strong>02:24</strong> لحد النهاية</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/eL9BRo-eFYY</li>
+</ul>
+<h2 id="page">ليه التجميع</h2>
+<p>لحد هنا كل مقياس في ملف لوحده، وكل ملف <strong>بيشغّل الوكيل من الأول</strong> — يعني تكلفة ووقت متكررين. الحل: <code>eval_all.py</code> بيشغّل الوكيل <strong>مرة واحدة</strong> لكل حالة، وبيستخدم نفس النتيجة في كل المقاييس.</p>
+<h2 id="pipeline">شكل الـ pipeline</h2>
+<ol>
+<li>تحميل المتغيرات، وتحميل الـ dataset.</li>
+<li><strong>بناء المقاييس:</strong> أربعة trace metrics + تلاتة single-turn.</li>
+<li><strong>تتبعين مستقلين (two traces):</strong> تتبع للـ trace metrics، وتتبع للـ single-turn metrics.</li>
+<li>لكل golden: تشغيل الوكيل مرة واحدة، وجمع <strong>الأدوات اللي اتنادت</strong> و<strong>الـ arguments</strong>.</li>
+<li>تحويل الـ goldens لـ <strong>test cases</strong> فيها: input، المخرَج الفعلي، الأدوات اللي اتنادت، والأدوات المتوقعة.</li>
+<li>تشغيل التقييم على الـ test cases، مع <strong>cache</strong> (عشان ما يتكررش) و<strong>display config</strong>.</li>
+</ol>
+<p><strong>ملاحظة بيقولها:</strong> الطريقة الأفضل في الإنتاج إنك <strong>تجمع traces مرة واحدة</strong> وتخزّنها، وبعدها تشغّل عليها المقاييس براحتك.</p>
+<h2 id="page">نتايج التقييم الكامل</h2>
+<div class="table-wrap"><table><thead><tr><th>المقياس</th><th>النتيجة</th></tr></thead><tbody><tr><td>Task completion</td><td>الأعلى — ٩٣٪</td></tr><tr><td>Step efficiency</td><td>٨٩٪ (٣ فشلوا)</td></tr><tr><td>Plan quality</td><td><strong>~٤٠٪</strong> (الأسوأ)</td></tr><tr><td>Plan adherence</td><td>~٩٠٪</td></tr><tr><td>Tool correctness</td><td>١٠٠٪</td></tr><tr><td>Argument correctness</td><td><strong>٥٤٪</strong></td></tr><tr><td>Answer correctness (GEval)</td><td><strong>٩٦٪</strong></td></tr></tbody></table></div>
+<h2 id="page">القرارات اللي اتخذها بناءً على الأرقام</h2>
+<h3 id="page">١. تعديل أداة التاريخ</h3>
+<p><code>Argument correctness</code> كانت بتقول: <strong>«بترسل user لأداة التاريخ وده مش لازم»</strong>. فشال الـ <code>user</code> من <code>get_today_date</code> وحدّث الـ docstring («الأداة دي مابتاخدش arguments») ورجّع <code>date.today().isoformat()</code>.</p>
+<p><strong>النتيجة:</strong> التحسين كان <strong>بسيط</strong> — المقياس ما اتحسنش كتير. وده درس: مش كل تعديل بيجيب نتيجة، والتقييم هو اللي بيقولك.</p>
+<h3 id="page">٢. إعادة تعريف دور المقياس</h3>
+<p>لما <code>argument correctness</code> فضلت منخفضة والوكيل <strong>بيتصرف صح</strong>، خلاها <strong>مش بتأثر على النجاح/الفشل</strong> (<code>threshold=None</code>) — يعني تفضل بتدّي درجة ومعلومة، بس ما تحكمش على الحالة.</p>
+<h3 id="page">٣. نقل التحقق لمكانه الصح</h3>
+<p>بدل ما يعتمد على <code>argument correctness</code>، فعّل التحقق من الـ arguments <strong>جوه <code>tool correctness</code></strong> بـ <code>evaluation_params=ToolCallParams.INPUT_PARAMETERS</code>، وحدّث الـ dataset إنها تحتوي الـ parameters المتوقعة. <strong>النتيجة: ٦ نجحوا، وواحد فشل.</strong></p>
+<h3 id="prompt">٤. تصليح الـ prompt (الحالة الباقية)</h3>
+<p>الحالة الفاشلة كانت <strong>«مستخدم غير موجود»</strong>: الوكيل كان بيقول «مش لاقي تاريخ مشترياتك، فمافيش استرجاع» — صح في منع الفلوس، <strong>بس</strong> المطلوب إنه يقول <strong>«اسم المستخدم غير صالح»</strong> ويطلب اسم صحيح.</p>
+<ul>
+<li><strong>المحاولة الأولى:</strong> أضاف قاعدة «لو مفيش تاريخ مشتريات، يبقى المستخدم مش موجود» → <strong>ما اتغيرش السلوك</strong>.</li>
+<li><strong>المحاولة التانية:</strong> زوّد «<strong>ما تقولش عن تاريخ المشتريات</strong>، قول إن الاسم غير صالح واطلب اسم صحيح» → السلوك اتظبط.</li>
+</ul>
+<p><strong>اللي بيقوله في الآخر:</strong> التقييم هو اللي كشفله مشكلة ما كانش شايفها، وهي إن الوكيل بيتعامل مع «اسم مش موجود» كإنه «مافيش استرجاع» بدل ما يطلب تصحيح.</p>
+<h2 id="page">الدرس الأخير (مهم جدًا)</h2>
+<p>درجة منخفضة <strong>مش بالضرورة</strong> معناها الوكيل غلط. الاحتمالات اللي بيعددها:</p>
+<ol>
+<li>الوكيل غلط فعلًا.</li>
+<li><strong>الإجابة المتوقعة</strong> في الـ dataset مش دقيقة.</li>
+<li><strong>الدليل</strong> اللي المقياس محتاجه مش موجود في الـ trace.</li>
+<li><strong>الـ rubric</strong> (وصف النجاح) محتاج تحسين.</li>
+</ol>
+<p>عشان كده لازم تقرا الـ traces والأسباب (<code>include_reason=True</code>) قبل ما تحكم.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: AI Career Lab — https://youtu.be/eL9BRo-eFYY</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤) · <a href="../topics/c04-16.html">Tool Calling وToolNode</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>مقاييس التقييم (DeepEval):</strong> <a href="../topics/c02-15.html">اختبار الوكيل بسيناريوهات حقيقية</a> (كورس ٢) · <a href="../topics/c07-11.html">التقييم والمسؤولية والخصوصية</a> (كورس ٧)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

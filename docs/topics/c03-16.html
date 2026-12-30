@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٦ — أنظمة متعددة الوكلاء: ليه وكيل واحد مش كفاية — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">١٦ — أنظمة متعددة الوكلاء: ليه وكيل واحد مش كفاية</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Multi-agent systems and patterns — يبدأ عند <strong>09:28:12</strong> (~٤٤ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/rSD2smHw_R8</li>
+</ul>
+<h2 id="page">المشكلة اللي بيبدأ بيها</h2>
+<p><strong>وكيل واحد بأدوات كتير = خطر الهلوسة.</strong> اللي بيقول:</p>
+<blockquote><p>«وكيل دعم بيرد على إيميل، ويشوف التقويم، ويسجل في الدوكس، وعايز كل القوة دي — طلبه مش غلط. بس الوكيل اللي معاه كل الأدوات دي بيبقى عرضة إنه يهلوس ويطلع نتيجة غلط.»</p></blockquote>
+<p><strong>السبب:</strong> كل أداة بتزود الخيارات اللي قدام الموديل، وكل خيار زيادة = احتمال اختيار غلط أعلى.</p>
+<h2 id="page">الحل: التخصص</h2>
+<p><strong>التشبيه:</strong> المطبخ = شركة. المطبخ الكبير مش بيبقى فيه طباخ واحد بيعمل كل حاجة؛ فيه <strong>تخصص</strong>، وكل واحد مسؤول عن قسم.</p>
+<p>فالأنظمة متعددة الوكلاء بتقسم الشغل على وكلاء متخصصين، وده بيدي:</p>
+<div class="table-wrap"><table><thead><tr><th>الفايدة</th><th>معناها</th></tr></thead><tbody><tr><td><strong>تخصص (Specialization)</strong></td><td>كل وكيل بأدواته وتعليماته</td></tr><tr><td><strong>كفاءة (Efficiency)</strong></td><td>كل وكيل بياخد المهمة اللي هو شاطر فيها</td></tr><tr><td><strong>قابلية توسع (Scalability)</strong></td><td>تقدر تضيف وكيل جديد من غير ما تلمس الباقي</td></tr><tr><td><strong>متانة (Robustness)</strong></td><td>فشل وكيل مش بيسقط النظام كله</td></tr><tr><td><strong>مرونة (Adaptability)</strong></td><td>تغيير وكيل واحد أرخص من تغيير الوكيل الكبير</td></tr></tbody></table></div>
+<h2 id="patterns">الـpatterns</h2>
+<p>بيقول إن فيه <strong>طرق كتير</strong> للربط بين الوكلاء، بس فيه <strong>أنماط معروفة</strong> بتنظم التفاعل وبتدي نتائج أحسن من الربط العشوائي.</p>
+<p><strong>البداية اللي بيحددها:</strong> «الوكيل رقم صفر» = وكيل واحد بأدوات كتير. ده اللي بيبدأ بيه الناس، وده اللي بيظهر مشكلته بسرعة.</p>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>التقسيم بيكلّف.</strong> كل وكيل = استدعاءات إضافية وتأخير وتكلفة أعلى. متقسمش إلا لما تحتاج.</li>
+<li><strong>التنسيق هو التحدي الحقيقي.</strong> وكيلين شغالين لوحدهم من غير تنسيق = شغل مكرر أو متناقض.</li>
+<li><strong>ابدأ بوكيل واحد.</strong> لو شغال ومستقر، سيبه؛ التعدد حل لمشكلة (هلوسة/تعقيد)، مش هدف في حد ذاته.</li>
+</ul>
+<h2 id="page">أهم حاجة تاخدها</h2>
+<p>لو وكيلك بدأ يغلط كتير وكل ما تضيف أداة الأخطاء تزيد: <strong>ده مش وقت أدوات أكتر، ده وقت تقسيم</strong>. وكيل متخصص لكل مهمة بيبقى أدق من وكيل عبقري بكل الأدوات.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Mayank Aggarwal — https://youtu.be/rSD2smHw_R8</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-15.html">أول graph: الحالة والتوجيه الشرطي</a> (كورس ٤) · <a href="../topics/c04-24.html">ReAct وPlanner-Executor</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>Supervisor (تعدد وكلاء):</strong> <a href="../topics/c04-25.html">نظام دعم عملاء متعدد الوكلاء بمشرف</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ١٠: الوكلاء المتعددين والمشرف</a> (كورس ١ — 8:16:00 – النهاية) · <a href="../topics/c02-08.html">وكلاء متعددين وتواصلهم</a> (كورس ٢) · <a href="../topics/c07-10.html">الأطر وMCP والأنظمة متعددة الوكلاء</a> (كورس ٧) · و٢ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

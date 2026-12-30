@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٥ — التضمينات وقواعد البيانات المتجهية — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">٠٥ — التضمينات وقواعد البيانات المتجهية</h1>
+<p><strong>التوقيت:</strong> ٠٤:٤٠ – ٠٦:٢٠ · <strong>الوحدات:</strong> ٥</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>التضمين بيحوّل المعنى لأرقام، ولما المعنى يتقارب الأرقام تتقارب — وده اللي بيخلي البحث <strong>دلالي</strong> بدل بحث كلمات.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<p><strong>«ماكينة المعنى»:</strong> جملة «الهند فيها مهرجانات ملوّنة» → متجه. جملة «ديوالي مليان أنوار» → متجه تاني <strong>قريب</strong> منه، رغم إن مفيش كلمة مشتركة تقريبًا. الموديل مش بيهمه اللفظ، بيهمه المعنى.</p>
+<p><strong>الفايدة العملية:</strong> بحث في متجر بيرجّع منتجات مناسبة حتى لو العميل كتب الوصف بكلمات مختلفة تمامًا.</p>
+<p><strong>Chroma عمليًا:</strong></p>
+<ul>
+<li>إنشاء <strong>collection</strong>، وإضافة مستندات بـ<strong>IDs</strong> فريدة، واختيار موديل التضمين.</li>
+<li><strong>query</strong> بترجّع <strong>n</strong> نتايج الأقرب دلاليًا.</li>
+<li>المثال: مستندان — واحد عن الأناناس وواحد عن البرتقال — واستعلام «مستند عن هاواي» → رجّع مستند الأناناس، لأن هاواي والأناناس أقرب دلاليًا من البرتقال.</li>
+<li><code>in-memory client</code> للتبسيط: أي بيانات تتحط بتضيع لما البرنامج يقفل.</li>
+</ul>
+<p><strong>الفرق بين الأدوات:</strong> <strong>Chroma</strong> سهلة وسريعة للتجريب، و<strong>Pinecone</strong> خدمة سحابية مُدارة للإنتاج (توسّع واعتمادية).</p>
+<p><strong>Retrievers بديلة في LangChain:</strong> مش بس vector DB — فيه <strong>TF-IDF</strong> و<strong>SVM</strong>، وكلها بترجّع مستندات.</p>
+<hr>
+<h2 id="page">مثال من الفيديو</h2>
+<p>استعلام «This document is about Florida» على نفس المستندين بيرجّع نتيجة <strong>أقل</strong> تشابهًا من استعلام هاواي — والكلام ده استخدمه لدعم فكرة إن التشابه الدلالي مش عشوائي.</p>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li>مثال الأناناس/البرتقال/هاواي أبسط شرح شفته لفكرة التضمين، وأحسن من أي رسمة متجهات.</li>
+<li><strong>in-memory</strong> في الشرح خطر على المبتدئ: بيجرّب، يشتغل، يطفّي البرنامج، يلاقي كل حاجة راحت.</li>
+<li>الاختيار بين Chroma وPinecone مش تقني بحت: Chroma للتجربة، Pinecone لما تحتاج استضافة وتوسّع.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Simplilearn في كورس ٧ — https://youtu.be/CW01eBY9rGk</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>التضمينات:</strong> <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٣: الـEmbeddings والبحث الدلالي</a> (كورس ١ — 3:32:48 – 3:58:35) · <a href="../topics/c06-02.html">جوه الـTransformer: التوكنة والإمبيدنج والـAttention</a> (كورس ٦)</li>
+<li><strong>قواعد المتجهات:</strong> <a href="../topics/c06-06.html">قواعد المتجهات وطرق التقطيع</a> (كورس ٦) · <a href="../courses/c01.html">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</a> (كورس ١ — 3:58:35 – 5:26:02) · <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

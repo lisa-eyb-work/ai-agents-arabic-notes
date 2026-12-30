@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K43 — تشريح الوكيل — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="k43">K43 — تشريح الوكيل</h1>
+<p><strong>Agent anatomy</strong> · المجال: أنماط الوكلاء · المرحلة ٤ — الوكيل إيه</p>
+<blockquote><p>من إعداد أحمد عبدالله</p></blockquote>
+<h2 id="page">التعريف الموحد</h2>
+<p>الوكيل = موديل + تعليمات + أدوات + ذاكرة (+ معرفة)، وبيشتغل في دورة هدف→قرار→فعل→تقييم.</p>
+<h2 id="page">ليه مهم</h2>
+<p>أغلب اللخبطة في المجال ده جاية من كلمة «وكيل» نفسها: ناس تقصد بيها شات بوت، وناس تقصد بيها أتمتة ثابتة، وناس تقصد بيها نظام بيقرر وينفذ. التشريح بيحسم الكلام: لو عرفت المكونات، هتعرف أي نظام قدامك ناقصه إيه، وهتعرف المشكلة اللي بتحصل جاية من أنهي مكون بدل ما تلوم «الذكاء الاصطناعي» كله. وهو كمان الخريطة اللي باقي مفاهيم الريبو بتتوزع عليها: الأدوات والذاكرة والمعرفة والتخطيط كلها أجزاء من الصورة دي.</p>
+<h2 id="page">التفكيك والخطوات</h2>
+<ul>
+<li><strong>الموديل (المخ):</strong> اللي بيفهم وبيقرر الخطوة الجاية. لوحده من غير باقي المكونات هو مجرد مولّد نص.</li>
+<li><strong>التعليمات:</strong> الدور والقواعد والحدود اللي بتتقال للموديل قبل أي طلب. دي اللي بتفرّق وكيل مبيعات عن وكيل دعم حتى لو نفس الموديل.</li>
+<li><strong>الأدوات:</strong> إيدين الوكيل على العالم الحقيقي: بحث، قاعدة بيانات، إرسال إيميل، تنفيذ كود. من غيرها الوكيل بيتكلم بس.</li>
+<li><strong>الذاكرة:</strong> اللي بيخليه يفتكر اللي حصل في المحادثة دي، واللي يعرفه عن المستخدم من قبل كده.</li>
+<li><strong>المعرفة:</strong> مصادر خارجية بيسترجع منها وقت الحاجة (ده مدخل RAG)، بدل ما يعتمد على اللي اتدرب عليه بس.</li>
+<li><strong>الدورة:</strong> هدف → قرار → فعل → ملاحظة النتيجة → قرار جديد، لحد ما الهدف يخلص أو حد يوقفه. الدورة دي هي الفرق الجوهري بين الوكيل والرد الواحد.</li>
+</ul>
+<h2 id="page">موضعه في المراحل</h2>
+<p>المفهوم ده في <strong>المرحلة ٤ — الوكيل إيه</strong> من خطة التعلم، وهدف المرحلة: تفكيك الوكيل لمكوناته وتشوف أول أداة بتخلّيه يعمل حاجة. ومجاله في خريطة المعرفة: <strong>أنماط الوكلاء</strong>.</p>
+<h2 id="page">متطلبات قبله</h2>
+<p><a href="../concepts/k04-next-token-prediction-limits.html">K04 — الـLLM كتوقّع للكلمة وحدوده</a></p>
+<h2 id="page">بيفتح إيه بعده</h2>
+<p><a href="../concepts/k49-crewai.html">K49 — CrewAI</a> · <a href="../concepts/k52-bedrock-agents.html">K52 — وكلاء Amazon Bedrock</a> · <a href="../concepts/k53-automation-browser-challenges.html">K53 — تحديات الأتمتة والمتصفح</a> · <a href="../concepts/k54-recursive-self-improvement-evals.html">K54 — RSI والتقييم كسقف</a> · <a href="../concepts/k62-no-code-automation.html">K62 — n8n وZapier والربط بين الأدوات</a> · <a href="../concepts/k63-agent-platforms-voiceflow-retell-11labs.html">K63 — منصات بناء الوكلاء</a> · <a href="../concepts/k64-offer-value-pricing.html">K64 — العرض والتسعير على القيمة</a></p>
+<h2 id="page">النسخة الأكمل</h2>
+<p><a href="../topics/c04-01.html">C04-01 — مقدمة الكورس وما هو Agentic AI</a> — Agentic AI الكامل 2027 — Asadullah AI (الموضع 00:00:00 – 00:02:30). دي أعمق تغطية للمفهوم في الكورسات، ابدأ بيها لو وقتك ضيق.</p>
+<h2 id="page">كل مواضع ظهوره</h2>
+<div class="table-wrap"><table><thead><tr><th>الموضوع</th><th>الكورس</th><th>الموضع في الفيديو</th><th>التغطية</th></tr></thead><tbody><tr><td><a href="../courses/c01.html">C01-06 — الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a></td><td>AI Engineering كامل — neonlearn</td><td>5:26:02 – 6:18:43</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-01.html">C02-01 — يعني إيه AI Agent؟</a></td><td>AI Agents من الصفر — سارة غانم</td><td>فيديو ١</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-02.html">C02-02 — ٧ مكونات أساسية لتصميم AI Agent</a></td><td>AI Agents من الصفر — سارة غانم</td><td>فيديو ٢</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c02-11.html">C02-11 — وكيل مبيعات على n8n من الصفر</a></td><td>AI Agents من الصفر — سارة غانم</td><td>فيديو ١١</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-02.html">C03-02 — الأتمتة وAI automation وagents</a></td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>00:04:32</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c03-03.html">C03-03 — تطبيق عملي: تلات طرق</a></td><td>Agentic AI 2027 — Mayank Aggarwal</td><td>00:39:33</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c04-01.html">C04-01 — مقدمة الكورس وما هو Agentic AI</a></td><td>Agentic AI الكامل 2027 — Asadullah AI</td><td>00:00:00 – 00:02:30</td><td><strong>النسخة الأكمل</strong></td></tr><tr><td><a href="../topics/c06-12.html">C06-12 — أدوات الوكلاء: Apify وMath وSQL</a></td><td>هندسة الـAI من الصفر — Tech With Mala</td><td>10:04 – 10:58</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c07-08.html">C07-08 — مفاهيم الـagentic AI ووكلاء Bedrock</a></td><td>Simplilearn — ٢١س٥١د + ٤٢س٤٢د</td><td>09:40 – 12:20</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-05.html">C08-05 — المشروع: وكيل استرجاع فلوس</a></td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>00:00 (فيديو ٢)</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-06.html">C08-06 — الإعداد وهيكل المشروع</a></td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>00:02:45</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c08-07.html">C08-07 — الأدوات والوكيل والذاكرة</a></td><td>التقييم والتحسين الذاتي — Sean&#x27;s AI Stories + AI Career Lab</td><td>00:24 – 01:09</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-09.html">C10-09 — الأساسيات: مكونات الوكيل</a></td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>00:00 (فيديو ٢)</td><td>تغطية إضافية</td></tr><tr><td><a href="../topics/c10-14.html">C10-14 — Sales Copilot بـClaude Code</a></td><td>بيع وبناء وكلاء الـAI — ٣ قنوات</td><td>2:49 (فيديو ٢)</td><td>تغطية إضافية</td></tr></tbody></table></div>
+<h2 id="page">الفرق بين التغطيات</h2>
+<p>تلات تقسيمات لنفس الحاجة: كورس ٤-٠١ ٦ مكونات + دورة sense→reason→act→adapt + ٤ أنماط تصميم؛ كورس ٧-٠٨ موديل+أدوات+ذاكرة+تخطيط؛ كورس ١٠-٠٩ ٥ أجزاء (مخ، تعليمات، ذاكرة، معرفة، أدوات) بأنسب لغة للمبتدئ. مفيش تعارض — نفس الوكيل بتفكيك مختلف.</p>
+<h2 id="page">أخطاء شائعة</h2>
+<ul>
+<li>اعتبار أي شات بوت «وكيل»: لو مفيش أدوات ولا دورة قرار وفعل، ده شات بوت مهما كان اسمه التسويقي.</li>
+<li>اعتبار الأتمتة الثابتة (خطوات مرسومة سلفًا) وكيلًا: الوكيل بيختار الخطوة الجاية بنفسه، مش بيمشي على سكة واحدة.</li>
+<li>نسيان إن التعليمات والذاكرة والمعرفة مكونات منفصلة: خلطهم بيخلي تصليح الأخطاء تخمين.</li>
+<li>توقع إن موديل أقوى بيصلّح كل حاجة، بينما العطل غالبًا في أداة ناقصة أو تعليمات غامضة أو ذاكرة مش موجودة.</li>
+</ul>
+<h2 id="page">مثال صغير</h2>
+<p>وكيل حجز مواعيد لعيادة: الموديل يفهم طلب المريض، التعليمات تقوله إنه موظف استقبال وممنوع يدي نصيحة طبية، الأدوات هي «شوف المواعيد الفاضية» و«احجز»، الذاكرة تفتكر اسم المريض ومواعيده اللي فاتت، والمعرفة فيها أسعار الكشف وساعات العمل. المريض يقول «عايز أقرب معاد بعد الشغل» → الوكيل يقرر ينادي أداة المواعيد → يشوف النتيجة → يعرض معادين → يحجز اللي اختاره. كل خطوة من دول مكون مختلف، ولو حصل خطأ هتعرف تدور فين.</p>
+<h2 id="page">تمرين / سؤال تحقق</h2>
+<p>خد أي منتج بيتسوق على إنه «وكيل ذكاء اصطناعي» وفككه على المكونات الخمسة والدورة: إيه الموديل؟ فين التعليمات؟ إيه الأدوات فعلًا؟ بيفتكر إيه؟ وبيجيب معرفته منين؟ لو مكون مش موجود، قول ده بيأثر على إيه عمليًا.</p>
+<hr>
+<p><a href="../concepts/index.html">رجوع لفهرس المفاهيم</a> · الصفحة دي مولّدة من <code>knowledge-map/map.json</code> بالسكريبت <code>concepts/build_pages.py</code> — أي تصحيح يتعمل في البيانات هناك أو في المحتوى التحريري جوه السكريبت، وبعدين تتولد من جديد.</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

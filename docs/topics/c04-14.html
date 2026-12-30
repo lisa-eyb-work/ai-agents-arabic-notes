@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٤ — LangGraph: إيه هو وليه محتاجينه — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="langgraph">١٤ — LangGraph: إيه هو وليه محتاجينه</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> What is LangGraph + Getting Started with LangGraph — يبدأ عند <strong>05:24:28</strong> (~٢٤ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/pKgWFAaS28U</li>
+<li><strong>توثيق LangGraph:</strong> https://docs.langchain.com/oss/python/langgraph/overview</li>
+</ul>
+<h2 id="page">إيه هو</h2>
+<p>إطار عمل <strong>مفتوح المصدر</strong> لبناء أنظمة <strong>متعددة الوكلاء</strong> وworkflows <strong>stateful</strong>. بيقول إنه مستخدم في شركات كبيرة (ذكر Nvidia وCisco).</p>
+<h2 id="page">القدرات اللي بيعددها</h2>
+<ul>
+<li><strong>تحكم بشري (human in the loop):</strong> المستخدم يوافق أو يرفض قرار الوكيل، والوكيل ما يخرجش عن المسار.</li>
+<li><strong>multi-agent systems</strong> وworkflows قابلة للتخصيص زي ما تحب.</li>
+<li><strong>ذاكرة دائمة:</strong> تخزين تاريخ المحادثة والحفاظ على السياق بين الجلسات، فتبني تفاعل مخصص للمستخدم.</li>
+<li><strong>ستريمنج من الدرجة الأولى</strong> لواجهة استخدام أحسن.</li>
+<li><strong>النشر:</strong> على منصة LangSmith، أو self-host على بنيتك التحتية.</li>
+</ul>
+<h2 id="langgraph-langchain">ليه LangGraph مش كفاية LangChain</h2>
+<p>بيحط السببين الأساسيين: <strong>التحكم</strong> و<strong>الذاكرة</strong>.</p>
+<ul>
+<li><strong>التحكم:</strong> إنت اللي بتحدد التطبيق هيمشي إزاي: خطوات، شروط، وأدوات.</li>
+<li><strong>الذاكرة:</strong> تاريخ محادثة وحالة محفوظة.</li>
+</ul>
+<p>وبيضيف: أدوات للوكيل، <strong>منطق شرطي</strong> (conditional logic) على حسب الحالة، <strong>human in the loop</strong>، و<strong>persistence</strong> — أهم خاصية في نظره: تقدر تحفظ حالة الـ graph وتستأنف الـ workflow من نفس المكان.</p>
+<h2 id="graph-state">الفكرة: graph + state مشترك</h2>
+<ul>
+<li>الـ workflow بيبدأ من <strong>start node</strong> أول ما المستخدم يبعت input.</li>
+<li>الـ <strong>state</strong> هي البيانات المشتركة اللي كل الـ nodes بتقرأ منها وتكتب فيها.</li>
+<li>الـ nodes بتتنقل بينها <strong>edges</strong>، وفيه <strong>edges شرطية</strong> بتقرر الخطوة الجاية على حسب قيمة في الـ state.</li>
+</ul>
+<h2 id="state">مثال الحالة (state) اللي شرحه</h2>
+<p>state بثلاث حقول:</p>
+<div class="table-wrap"><table><thead><tr><th>الحقل</th><th>معناه</th></tr></thead><tbody><tr><td><code>messages</code></td><td>الرسائل (سؤال المستخدم وردود الوكيل)</td></tr><tr><td><code>needs_search</code></td><td>boolean — محتاج بحث على الويب ولا لأ</td></tr><tr><td><code>final_answer</code></td><td>الإجابة النهائية</td></tr></tbody></table></div>
+<p>وسير العمل: المستخدم يسأل → الـ state فاضية ما عدا الرسالة → <strong>شرط</strong>: المعلومات كافية؟ لو لأ → أداة بحث → معالجة النتايج → إجابة → تحديث <code>final_answer</code>. ولو المعلومات كافية → إجابة مباشرة والـ graph يقف.</p>
+<h2 id="page">الفرق العملي عن شات بوت عادي</h2>
+<p>سؤال زي «هات آخر الأخبار»: الشات بوت البسيط بيولّد إجابة من معرفته وممكن ما يتحققش من المعلومة. في LangGraph، الوكيل <strong>يفهم المشكلة ويستخدم أدوات</strong>، وبعدها <strong>summarizer</strong> بيلخّص النتايج ويطلع إجابة نهائية ملخّصة — وده اللي بيميّز الـ graph.</p>
+<h2 id="langgraph">وكلاء ممكن تتبني بـ LangGraph</h2>
+<ul>
+<li>وكلاء <strong>قرار</strong>: يفكروا ويقرروا ويتذكروا المحادثة ويستخدموا أدوات.</li>
+<li>workflows فيها تكرار (loop) لحد ما شرط يتحقق.</li>
+<li>workflows فيها موافقة بشرية على فعل حرج (زي تحويل مبلغ أو إرسال إيميل).</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤)</li>
+<li><strong>بعده — الموضوع ده بيفتح:</strong> <a href="../topics/c09-07.html">تنفيذ الـGraph والراوتر والموديلات</a> (كورس ٩) · <a href="../topics/c07-10.html">الأطر وMCP والأنظمة متعددة الوكلاء</a> (كورس ٧) · <a href="../topics/c06-11.html">CrewAI: فريق وكلاء</a> (كورس ٦) · <a href="../topics/c09-01.html">نظرة على المشروع: المعمارية والست خدمات</a> (كورس ٩)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>ليه graph + state:</strong> <a href="../courses/c01.html">الكوكب ٩: LangGraph (الحالة والتوجيه الشرطي)</a> (كورس ١ — 7:35:03 – 8:16:00) · <a href="../topics/c09-06.html">خدمة الوكيل ومعمارية LangGraph</a> (كورس ٩)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

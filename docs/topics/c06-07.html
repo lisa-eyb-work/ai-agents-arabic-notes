@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٧ — هندسة الـ Prompt: خمس تقنيات بكودها — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="prompt">٠٧ — هندسة الـ Prompt: خمس تقنيات بكودها</h1>
+<p><strong>الفيديو:</strong> Tech With Mala · <strong>التوقيت:</strong> ٤:٢٠ – ٥:١٨ · <strong>الفصول:</strong> Prompt Engineering Introduction · Basic · Role-Task-Context · Few-Shot · Chain of Thought · Constrained Output</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>نفس الموديل بيدي نتايج مختلفة حسب <strong>طريقة السؤال</strong>. الفصل ده خمس تقنيات، كل واحدة بتحل مشكلة مختلفة، وكلها بنفس الأدوات: <code>PromptTemplate</code> + <code>LLMChain</code>.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="page">الهيكل المشترك لكل ديمو</h3>
+<pre dir="ltr"><code class="language-">1. قراءة المفتاح من .env
+2. تهيئة الموديل (ChatOpenAI)
+3. PromptTemplate بمتغيرات
+4. LLMChain(llm, prompt)
+5. chain.run(قيمة المتغير)</code></pre>
+<p><strong>الحزم:</strong> <code>pip install langchain-community openai python-dotenv</code>.</p>
+<h3 id="basic-prompt">١. الـ Basic Prompt</h3>
+<ul>
+<li>template بسيط: «إنت مساعد خدمة عملاء، العميل بيقول: {customer_message}».</li>
+<li><strong>المشكلة:</strong> الرد عام — مثال من الفيديو، عميل غاضب بيقول: <strong>«I paid extra for express delivery… I want my money back immediately»</strong> والرد جه عام («قولّي تفاصيل الأوردر»).</li>
+</ul>
+<h3 id="role-task-context">٢. Role-Task-Context</h3>
+<ul>
+<li>بتحدد تلات حاجات:</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>الجزء</th><th>معناه</th><th>المثال</th></tr></thead><tbody><tr><td><strong>Role</strong></td><td>إنت مين</td><td>«متخصص خدمة عملاء محترف في شركة تقنية»</td></tr><tr><td><strong>Task</strong></td><td>مطلوب منك إيه</td><td>«عالج شكوى العميل بهدوء»</td></tr><tr><td><strong>Context</strong></td><td>الخلفية</td><td>«العميل دفع زيادة للتوصيل السريع»</td></tr></tbody></table></div>
+<ul>
+<li>وبيضيف <strong>شروط للرد</strong> (٤ شروط في المثال): يعترف بمشاعر العميل، يعالج المشكلة باحترافية، يقدم حلول ملموسة، وينهي بنبرة إيجابية.</li>
+<li><strong>النتيجة:</strong> رد فيه اعتذار محترف + خطوة تالية واضحة.</li>
+</ul>
+<h3 id="few-shot">٣. Few-Shot</h3>
+<ul>
+<li>بتدي الموديل <strong>أمثلة</strong> للشكل المطلوب:</li>
+<li>عميل: «عايز فلوسي دلوقتي، أسوأ خدمة» → الرد المطلوب: «أتفهم خيبة أملك تمامًا، وهساعدك في الاسترجاع فورًا…»</li>
+<li>الموديل بيلقط <strong>الأسلوب</strong> ويطبقه على رسالة جديدة.</li>
+<li><strong>متى تستخدمها:</strong> لما يكون عندك <strong>أسلوب أو فورمات</strong> معين عايز تكرره.</li>
+</ul>
+<h3 id="chain-of-thought">٤. Chain of Thought (فكّر الأول)</h3>
+<ul>
+<li>بتقول للموديل <strong>خطوات التفكير</strong> قبل الرد:</li>
+</ul>
+<ol>
+<li>حلّل مشاعر العميل وحدد المشاكل الأساسية.</li>
+<li>صياغة اعتراف متعاطف.</li>
+<li>عالج كل مشكلة.</li>
+<li>اختم بحل واضح.</li>
+</ol>
+<ul>
+<li><strong>النتيجة في المثال:</strong> الموديل طلّع الأول: <strong>sentiment = frustration</strong>، والمشاكل = <strong>late delivery، unmet expectations، refund request</strong>، وبعدين كتب الرد.</li>
+<li><strong>متى تستخدمها:</strong> أي مهمة فيها <strong>استدلال/قرار</strong>، وأي حالة عايز فيها المستخدم <strong>يشوف التفكير</strong> ويطمن.</li>
+</ul>
+<h3 id="constrained-output">٥. Constrained Output</h3>
+<ul>
+<li>بتفرض <strong>قيود صريحة</strong> على الشكل:</li>
+<li>«الرد <strong>٣ فقرات بالظبط</strong>، الفقرة الأولى <strong>جملتين</strong> بالظبط وتعبر عن التعاطف…»</li>
+<li>الموديل التزم بالشكل حرفيًا.</li>
+<li><strong>متى تستخدمها:</strong> لما الناتج هيتقرا آليًا (JSON/فورمات ثابت) أو لما العميل عايز شكل موحّد.</li>
+</ul>
+<h3 id="prompt">٦. نصائح عامة للـ prompt</h3>
+<ul>
+<li>استخدم <strong>أحدث موديل</strong> متاح.</li>
+<li>حط <strong>التعليمات في أول الـ prompt</strong>، واستخدم فواصل واضحة بين التعليمات والسياق.</li>
+<li>في توليد الكود: استخدم <strong>leading words</strong> توجّه الموديل للنمط المطلوب.</li>
+<li><strong>متكتبش من الصفر:</strong> فيه مكتبات prompts جاهزة على Hugging Face، وفيه أدوات AI تساعدك تكتب الـ prompt.</li>
+</ul>
+<h3 id="document-loaders">٧. Document Loaders (الجزء الأخير من الفصل)</h3>
+<p>عشان متحطش النص يدوي في الكود، بتستخدم <strong>loaders</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th>Loader</th><th>بيحمّل إيه</th><th>ملاحظة</th></tr></thead><tbody><tr><td><strong>CSVLoader</strong></td><td>ملف CSV → list of documents</td><td>كل صف بيبقى document</td></tr><tr><td><strong>BSHTMLLoader</strong></td><td>HTML</td><td>محتاج <code>beautifulsoup4</code></td></tr><tr><td><strong>PyPDFLoader</strong></td><td>PDF</td><td><code>load_and_split()</code> بيرجع صفحات</td></tr></tbody></table></div>
+<ul>
+<li>الـ PDF في المثال كان <strong>صفحتين</strong>، والكود طبع الصفحة الأولى (<code>index 0</code>) والتانية (<code>index 1</code>).</li>
+<li>وممكن تدور على loaders تانية في توثيق LangChain حسب نوع ملفك.</li>
+</ul>
+<hr>
+<h2 id="page">أمثلة من الفيديو نفسه</h2>
+<div class="table-wrap"><table><thead><tr><th>التقنية</th><th>المثال</th></tr></thead><tbody><tr><td>Basic</td><td>رسالة عميل غاضب عن التوصيل السريع</td></tr><tr><td>Role-Task-Context</td><td>نفس الرسالة + دور + مهمة + سياق + ٤ شروط</td></tr><tr><td>Few-Shot</td><td>مثالين لردود على عملاء غاضبين</td></tr><tr><td>Chain of Thought</td><td>٤ خطوات تفكير قبل الرد</td></tr><tr><td>Constrained</td><td>٣ فقرات، أول فقرة جملتين</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>Role-Task-Context</strong> هي أرخص تحسين في الجودة: سطرين زيادة بيرفعوا الرد كتير.</li>
+<li><strong>Chain of Thought</strong> مفيدة، لكنها <strong>بتزود التوكنز والتكلفة</strong> — استخدمها في القرارات المهمة بس.</li>
+<li><strong>Constrained Output</strong> هي الطريقة الصح لما الناتج بيتقرا بكود (JSON مثلًا).</li>
+<li><strong>Loaders</strong> هي بداية أي RAG حقيقي: من غيرها إنت بتنسخ نص بإيدك، وده مش هيشتغل في الإنتاج.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Tech With Mala في كورس ٦ — https://youtu.be/QPMqFh-kn3g</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧)</li>
+<li><strong>بعده — الموضوع ده بيفتح:</strong> <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../topics/c04-08.html">الـMiddleware</a> (كورس ٤) · <a href="../topics/c04-12.html">الـRuntime وهندسة السياق</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٦: القوالب والمخرجات المنظمة</a> (كورس ١ — 6:18:43 – 6:55:55) · <a href="../topics/c04-05.html">سلسلة RAG وretriever وLCEL</a> (كورس ٤) · <a href="../topics/c07-04.html">LangChain: القوالب والسلاسل والذاكرة</a> (كورس ٧) · <a href="../topics/c06-09.html">السلاسل (Chains)</a> (كورس ٦) · <a href="../topics/c06-10.html">سلاسل RAG وRouter وSQL</a> (كورس ٦) · <a href="../courses/c01.html">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</a> (كورس ١ — 3:58:35 – 5:26:02) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../topics/c07-23.html">LangChain وRAG وLlamaIndex (موسّعة)</a> (كورس ٧) · <a href="../topics/c03-14.html">RAG</a> (كورس ٣) · <a href="../topics/c10-10.html">أول وكيل: Voiceflow</a> (كورس ١٠) · <a href="../topics/c10-06.html">البناء التقني الكامل</a> (كورس ١٠) · <a href="../topics/c10-12.html">Speed-to-Lead</a> (كورس ١٠) · <a href="../topics/c10-03.html">بناء الديمو وحضور المكالمة</a> (كورس ١٠) · <a href="../topics/c10-11.html">Voice Agent لمكتب محامين (Retell)</a> (كورس ١٠)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>هندسة البرومبت:</strong> <a href="../courses/c01.html">الكوكب ٢: التصنيف (تحليل المشاعر، هندسة البرومبت، NLI، BERT، pipeline)</a> (كورس ١ — 2:55:53 – 3:32:48) · <a href="../topics/c02-12.html">التحكم في التصرف بالـinstructions</a> (كورس ٢) · <a href="../topics/c07-03.html">هندسة البرومبت وهندسة السياق</a> (كورس ٧) · <a href="../topics/c07-21.html">الذكاء التوليدي وهندسة البرومبت (موسّعة)</a> (كورس ٧) · و١ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+<li><strong>قوالب البرومبت:</strong> <a href="../courses/c01.html">الكوكب ٦: القوالب والمخرجات المنظمة</a> (كورس ١ — 6:18:43 – 6:55:55) · <a href="../topics/c04-05.html">سلسلة RAG وretriever وLCEL</a> (كورس ٤) · <a href="../topics/c07-04.html">LangChain: القوالب والسلاسل والذاكرة</a> (كورس ٧)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

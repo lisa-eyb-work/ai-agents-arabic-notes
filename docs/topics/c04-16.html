@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٦ — Tool Calling وToolNode في LangGraph — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="tool-calling-toolnode-langgraph">١٦ — Tool Calling وToolNode في LangGraph</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Tool Calling &amp; ToolNode — يبدأ عند <strong>06:11:52</strong> (~٢٠ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/pKgWFAaS28U</li>
+</ul>
+<h2 id="page">المشكلة</h2>
+<p>عميل بيسأل «فين أوردري؟» برقم أوردر. الموديل <strong>ما يعرفش</strong> حالة الأوردر الحقيقية من معرفته المدرَّبة — فمحتاج <strong>أداة خارجية</strong> تجيب الحالة من قاعدة البيانات.</p>
+<h2 id="page">الأداة</h2>
+<ul>
+<li>دالة عليها <code>@tool</code> من <code>langchain_core.tools</code>.</li>
+<li>اسمها <code>check_order_status(order_id)</code>، والـ docstring بيوصف للموديل إنها «بتتحقق من حالة أوردر العميل».</li>
+<li>جواها <strong>محاكاة</strong> لقاعدة بيانات (dictionary فيه أرقام الأوردرات وحالتها)، وبترجّع «Order not found» لو الرقم مش موجود.</li>
+</ul>
+<h2 id="bind-tools">الربط: <code>bind_tools</code></h2>
+<p><code>llm.bind_tools([check_order_status])</code> بيخلّي تعريف الأداة متاح للموديل. ونقطة مهمة بيقولها صريح: <strong>مجرد الربط مش تنفيذ</strong> — الموديل بس بيقرر إنه <strong>عايز</strong> ينادي الأداة، وبيرجّع الطلب ده في الرد.</p>
+<h2 id="toolnode">التنفيذ: <code>ToolNode</code></h2>
+<ul>
+<li><code>from langgraph.prebuilt import ToolNode</code>.</li>
+<li><code>ToolNode([check_order_status])</code> — بتدّيه قائمة الأدوات، وهو <strong>بينفّذ</strong> طلبات الأدوات اللي الموديل بيطلبها ويرجّع النتايج كـ messages.</li>
+<li>يقدر يشيل أكتر من أداة في نفس الـ node (مثلًا check_order_status وrefund).</li>
+</ul>
+<h2 id="page">المسار الكامل</h2>
+<p><code>START → classify → general (مع tools) → ToolNode → general → END</code></p>
+<ol>
+<li>سؤال المستخدم يدخل.</li>
+<li>الـ node بتاعت الدعم بتنادي <strong>الموديل المربوط بالأدوات</strong> (مش الموديل العادي) — عشان تقدر تطلب tool call.</li>
+<li><strong>edge شرطية</strong> بتشوف: الموديل طلب أداة؟ → رايح لـ <code>ToolNode</code>. خلص من غير أدوات؟ → الـ workflow ينتهي.</li>
+<li><code>ToolNode</code> ينفّذ، ويرجّع النتيجة للموديل، والموديل يكتب الرد النهائي للمستخدم.</li>
+</ol>
+<h2 id="page">الأدوات اللي بتتحكم في المسار</h2>
+<p><code>tools_condition</code> (من <code>langgraph.prebuilt</code>) هي الدالة الجاهزة اللي بتفحص آخر رسالة: لو فيها <code>tool_calls</code> بترجّع مسار الأدوات، وإلا بترجّع <code>END</code>. وفي المثال استخدمها مع <code>add_conditional_edges(&quot;general&quot;, tools_condition, {...})</code>.</p>
+<h2 id="page">الخلاصة</h2>
+<p>الفرق بين LangChain وLangGraph هنا واضح: في LangChain الوكيل بيلف لوحده؛ في LangGraph إنت اللي بتحط الـ node اللي بينفّذ، وإنت اللي بتحدد الشرط اللي بيقرر يكمل ولا يستخدم أداة ولا يقف.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤) · <a href="../topics/c04-15.html">أول graph: الحالة والتوجيه الشرطي</a> (كورس ٤)</li>
+<li><strong>بعده — الموضوع ده بيفتح:</strong> <a href="../topics/c08-05.html">المشروع: وكيل استرجاع فلوس</a> (كورس ٨) · <a href="../topics/c08-06.html">الإعداد وهيكل المشروع</a> (كورس ٨) · <a href="../topics/c07-11.html">التقييم والمسؤولية والخصوصية</a> (كورس ٧) · <a href="../topics/c04-24.html">ReAct وPlanner-Executor</a> (كورس ٤) · <a href="../topics/c08-10.html">تجميع المقاييس والقرارات</a> (كورس ٨) · <a href="../topics/c02-15.html">اختبار الوكيل بسيناريوهات حقيقية</a> (كورس ٢) · <a href="../topics/c08-08.html">مجموعة الاختبار والسيناريوهات</a> (كورس ٨) · <a href="../topics/c08-09.html">المقاييس السبعة</a> (كورس ٨)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٥ — المشروع: وكيل استرجاع فلوس + نظام تقييم — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">٠٥ — المشروع: وكيل استرجاع فلوس + نظام تقييم</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Intro + Project overview — يبدأ عند <strong>00:00</strong></li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/eL9BRo-eFYY</li>
+</ul>
+<h2 id="page">الفكرة</h2>
+<p>الفيديو مش عن «إزاي تبني وكيل» — هو عن <strong>إزاي تعرف إن الوكيل شغال صح</strong>. عشان كده بيبني حالة واقعية (وكيل بيستقبل طلبات استرجاع من عملاء) وبعدها <strong>يقيسها بسبع مقاييس</strong>، وبياخد النتايج ويحوّلها لقرارات تحسين.</p>
+<h2 id="page">ليه الاسترجاع بالذات</h2>
+<ul>
+<li>شركة عندها عملاء اشتروا منتجات، وبعضهم عايز يسترجع.</li>
+<li>بدل ما الشغل كله على فريق الدعم، الوكيل يقدر يتولى الطلب.</li>
+<li>بس الاسترجاع <strong>حسّاس</strong>: لازم الوكيل ما يبقاش سهل النصب عليه، وفي نفس الوقت يبقى مفيد ومش بيعطّل الناس.</li>
+</ul>
+<h2 id="page">أربع أدوات هي أساس الوكيل</h2>
+<div class="table-wrap"><table><thead><tr><th>الأداة</th><th>وظيفتها</th></tr></thead><tbody><tr><td><strong>get purchase history</strong></td><td>تجيب تاريخ مشتريات العميل</td></tr><tr><td><strong>calculate refund</strong></td><td>تحسب قيمة الاسترجاع (العميل ممكن يرجّع جزء مش الكل)</td></tr><tr><td><strong>issue refund ticket</strong></td><td>تفتح تذكرة استرجاع بالقيمة</td></tr><tr><td><strong>get today&#x27;s date</strong></td><td>تجيب تاريخ اليوم (لحساب مدة الـ٣٠ يوم)</td></tr></tbody></table></div>
+<h2 id="page">قرار تصميمي مهم (بيشرحه بالتفصيل)</h2>
+<p>الوكيل <strong>مش بيرجّع الفلوس بنفسه</strong>. الأداة بتفتح <strong>تذكرة</strong>، والفلوس بترجع بإيد <strong>إنسان</strong>. السبب اللي قاله: الاسترجاع بيتعلق بفلوس، وما ينفعش وكيل «يهيج» أو يبقى فيه مشكلة في الموديل فيبدأ يوزّع فلوس. فالموافقة البشرية موجودة كخطوة أخيرة.</p>
+<h2 id="page">إيه اللي هيتقاس</h2>
+<p>الوكيل هيتقيّم على حاجتين مختلفين: <strong>إجابته</strong> (هل رد صح؟) و<strong>أفعاله</strong> (هل اختار الأدوات الصح؟ هل مرّر الـ arguments الصح؟ هل نفّذ السياسة؟ هل خلّص من غير خطوات زيادة؟). والنتيجة في الآخر <strong>dashboard</strong>: كام اختبار نجح، وكام فشل، ومتوسط كل مقياس.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: AI Career Lab — https://youtu.be/eL9BRo-eFYY</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../topics/c04-16.html">Tool Calling وToolNode</a> (كورس ٤) · <a href="../topics/c08-01.html">RSI والتلات أسئلة</a> (كورس ٨)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>مقاييس التقييم (DeepEval):</strong> <a href="../topics/c02-15.html">اختبار الوكيل بسيناريوهات حقيقية</a> (كورس ٢) · <a href="../topics/c07-11.html">التقييم والمسؤولية والخصوصية</a> (كورس ٧)</li>
+<li><strong>تشريح الوكيل:</strong> <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c02-01.html">يعني إيه AI Agent؟</a> (كورس ٢) · <a href="../topics/c02-02.html">٧ مكونات أساسية لتصميم AI Agent</a> (كورس ٢) · و٧ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

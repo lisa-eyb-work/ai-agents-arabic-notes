@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٣ — تسجيل الدخول بـ Google والسيشن — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="google">٠٣ — تسجيل الدخول بـ Google والسيشن</h1>
+<p><strong>الفيديو:</strong> VIRTUAL CODE · <strong>التوقيت:</strong> ٤٧:٠٠ – ١:٤٩ · <strong>الفصول:</strong> Creating Auth Service · Authentication</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>المستخدم بيدخل بـ <strong>Google</strong> من الفرونت (Firebase)، والفرونت بيبعت <strong>ID token</strong> للباك إند، والباك إند <strong>يتحقق منه</strong> بـ Firebase Admin، بيدوّر على المستخدم أو يعمله، وبعدين بيعمله <strong>session ID</strong> في <strong>cookie httpOnly</strong> صالح <strong>٧ أيام</strong>.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="mongoose">١. موديل المستخدم (Mongoose)</h3>
+<p><code>user.schema</code> فيه:</p>
+<div class="table-wrap"><table><thead><tr><th>الحقل</th><th>النوع</th></tr></thead><tbody><tr><td><strong>firebaseUid</strong></td><td>String، <strong>unique</strong></td></tr><tr><td><strong>name</strong></td><td>String</td></tr><tr><td><strong>email</strong></td><td>String، unique</td></tr><tr><td><strong>avatar</strong></td><td>String (صورة)</td></tr></tbody></table></div>
+<p>+ <strong>timestamps: true</strong> (createdAt / updatedAt)، وبعدها <code>mongoose.model(&#x27;User&#x27;, schema)</code> و<code>export default</code>.</p>
+<p><strong>تشبيه قاله:</strong> الـ <strong>schema</strong> هو «التصميم» (الروبوت له إيد ورجل)، والـ <strong>model</strong> هو «الروبوت» نفسه.</p>
+<h3 id="firebase-admin">٢. Firebase Admin في الباك إند</h3>
+<ul>
+<li><code>npm i firebase-admin</code>.</li>
+<li>Firebase Console → <strong>Project settings → Service accounts → Generate new private key</strong> → تنزيل <strong>JSON</strong>.</li>
+<li>الملف بيتحط في الباك إند، وبيتعمل منه:</li>
+</ul>
+<pre dir="ltr"><code class="language-js">import { initializeApp, cert } from &#x27;firebase-admin/app&#x27;;
+import { getAuth } from &#x27;firebase-admin/auth&#x27;;
+const app = initializeApp({ credential: cert(serviceAccount) });
+export default app;</code></pre>
+<ul>
+<li><strong>الغرض:</strong> <strong>التحقق من التوكن</strong> اللي جاي من الفرونت (<code>verifyIdToken</code>).</li>
+</ul>
+<h3 id="firebase">٣. Firebase في الفرونت</h3>
+<ul>
+<li><code>npm i firebase</code>، وتكوين Firebase من إعدادات المشروع (Web app).</li>
+<li><code>getAuth(app)</code> → <code>GoogleAuthProvider</code> → <code>signInWithPopup(auth, provider)</code>.</li>
+<li><strong>اللي بيرجع:</strong> <code>displayName</code>, <code>email</code>, <code>photoURL</code>, <code>uid</code>.</li>
+</ul>
+<h3 id="page">٤. تدفق تسجيل الدخول كامل</h3>
+<pre dir="ltr"><code class="language-">زر «Continue with Google»
+   → signInWithPopup (Google)
+   → user.getIdToken()  ← JWT
+   → POST /auth/login { token }
+   → الباك إند: admin.auth().verifyIdToken(token)
+   → decoded = { uid, email, name, picture }
+   → User.findOne({ firebaseUid: decoded.uid })
+        موجود؟  → استخدمه
+        مش موجود؟ → أنشئه
+   → sessionId = randomUUID()
+   → res.cookie(&#x27;session&#x27;, sessionId, { httpOnly: true, secure: false, maxAge: 7 أيام })
+   → 200 + بيانات المستخدم</code></pre>
+<p><strong>تفاصيل مهمة:</strong></p>
+<ul>
+<li><strong><code>httpOnly: true</code></strong> عشان الجافاسكريبت في المتصفح <strong>ما تقراش</strong> الكوكي.</li>
+<li><strong><code>secure</code></strong> بتبقى <code>false</code> في التطوير (http) و<strong>true</strong> بعد النشر (https).</li>
+<li><strong><code>maxAge</code>:</strong> ٧ أيام = <code>7 * 24 * 60 * 60 * 1000</code>.</li>
+</ul>
+<h3 id="page">٥. تنظيم الكود</h3>
+<ul>
+<li><code>auth.routes.js</code>: <code>router.post(&#x27;/login&#x27;, login)</code>.</li>
+<li><strong>controller</strong> منفصل فيه المنطق + <code>try/catch</code> ورد <strong>500</strong> برسالة <code>Login error</code>.</li>
+</ul>
+<h3 id="page">٦. مشاكل واجهها (كلها مهمة)</h3>
+<div class="table-wrap"><table><thead><tr><th>المشكلة</th><th>السبب</th><th>الحل</th></tr></thead><tbody><tr><td><strong>CORS error</strong></td><td>الفرونت والباك إند على بورتات مختلفة</td><td>في الـ gateway: <code>cors({ origin: FRONTEND_URL, credentials: true })</code></td></tr><tr><td>الكوكي مش بتتحفظ</td><td>لازم <strong>cookie-parser</strong> + <code>credentials: true</code> في axios</td><td><code>app.use(cookieParser())</code> و<code>withCredentials</code></td></tr><tr><td><strong>«verifyIdToken must be a Firebase ID token»</strong></td><td>الفرونت كان بيبعت <strong>access token</strong> بدل <strong>ID token</strong></td><td>استخدام <code>getIdToken()</code> مش <code>accessToken</code></td></tr><tr><td><code>request.body</code> فاضي</td><td><code>app.use(express.json())</code> مكنش متظبط أو الترتيب غلط</td><td>ترتيب الـ middlewares قبل الراوتر</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">أمثلة من الفيديو نفسه</h2>
+<div class="table-wrap"><table><thead><tr><th>العنصر</th><th>القيمة</th></tr></thead><tbody><tr><td>اسم الكوكي</td><td><code>session</code></td></tr><tr><td>مدة السيشن</td><td>٧ أيام</td></tr><tr><td>نوع التوكن</td><td>Firebase <strong>ID token</strong> (JWT)</td></tr><tr><td>الـ unique key</td><td><code>firebaseUid</code></td></tr><tr><td>الحزم</td><td>firebase, firebase-admin, cookie-parser, axios</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong><code>getIdToken()</code> مش <code>accessToken</code></strong> هي أشهر غلطة في Firebase + باك إند، والخطأ بيبان غامض.</li>
+<li><strong><code>httpOnly</code> + <code>secure</code> + <code>sameSite</code></strong> هما تلات إعدادات لو ظبطتهم من الأول بترتاح من مشاكل كتير.</li>
+<li><strong><code>verifyIdToken</code> في الباك إند</strong> هي النقطة الأمنية الحقيقية: أي توكن جاي من العميل <strong>مش موثوق</strong> قبل التحقق.</li>
+<li><strong>تخزين <code>firebaseUid</code> كـ unique</strong> بيمنع تكرار المستخدمين لو دخل من أكتر من جهاز.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو VIRTUAL CODE في كورس ٩ — https://youtu.be/HqXltXGn16E</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c09-02.html">الهيكل والميكروسيرفس والـGateway</a> (كورس ٩)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

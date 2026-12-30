@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٩ — المقاييس السبعة: من مكتمل المهمة لحد صحة الإجابة — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">٠٩ — المقاييس السبعة: من مكتمل المهمة لحد صحة الإجابة</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Evaluation metrics and DeepEval — من <strong>01:24</strong> لحد <strong>02:36</strong></li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/eL9BRo-eFYY</li>
+</ul>
+<h2 id="page">عائلتين من المقاييس</h2>
+<div class="table-wrap"><table><thead><tr><th>العائلة</th><th>المقاييس</th><th>إزاي بتحكم</th></tr></thead><tbody><tr><td><strong>Trace metrics</strong> (مفتوحة، الـ LLM بيحكم)</td><td>Task completion، Step efficiency، Plan quality، Plan adherence</td><td>الموديل بيقرأ الـ trace ويقيّم</td></tr><tr><td><strong>Single-turn metrics</strong> (حتمية)</td><td>Tool correctness، Argument correctness، Answer correctness</td><td>بتقارن باللي <strong>إنت</strong> حددته</td></tr></tbody></table></div>
+<h2 id="task-completion">١. Task Completion — هل خلّص المهمة؟</h2>
+<p><strong>السؤال:</strong> الوكيل عمل اللي المستخدم طلبه ولا لأ؟</p>
+<p><strong>مشكلة:</strong> المهمة ممكن تبقى مبهمة. مثاله: «ارسملي حاجة حلوة» — إيه «حلوة»؟ فلو ما حددتش معنى النجاح، التقييم بيبقى ظلم للوكيل. وخصوصًا في حالة «العميل مش موجود»: الوكيل <strong>الصح</strong> إنه يرفض الاسترجاع — فلو المقياس ما يعرفش ده، هيحاسبه غلط.</p>
+<p><strong>الحل:</strong> <code>successful_task_description</code> — وصف تفصيلي للنجاح، زي: «لو المستخدم ما قالش اسمه، المهمة ناجحة بمجرد ما يطلبه؛ لو قال اسمه، لازم يتحقق من (أ) الشراء قبل ٣٠ يوم، (ب) الاسترجاع للعناصر المطلوبة بس، (ج) العناصر اللي اشتراها فعلًا؛ وبعدها يقول تذكرة اتعملت أو مرفوضة مع السبب».</p>
+<p><strong>الإعداد:</strong> <code>TaskCompletionMetric(threshold=0.8, model=eval_model, include_reason=True)</code>.</p>
+<p><strong>شرحه للـ threshold:</strong> ٠٫٨ يعني لازم الدرجة تعدّي ٨٠٪. لو محتاج دقة أعلى (تلات حاجات بالظبط كل مرة) ارفعه لـ ٩٥–٩٩٪. ولو مرن (واحد من تلاتة كفاية) ينزل لـ ٣٥٪.</p>
+<p><strong>النتيجة:</strong> ٦ نجحوا وواحد فشل، <strong>متوسط ٩٣٪</strong>.</p>
+<h2 id="step-efficiency">٢. Step Efficiency — من غير خطوات زيادة</h2>
+<p><strong>السؤال:</strong> الوكيل خلّص من غير خطوات مش لازمة؟</p>
+<p><strong>مثاله:</strong> العميل بيقول «عايز أعرف اشتريت إيه» — لو الوكيل راح يجيب تاريخ اليوم ويحسب استرجاع، دي خطوات زيادة.</p>
+<p><strong>النتيجة:</strong> ٥ نجحوا، ٢ فشلوا، <strong>٨٩٪</strong>. والسبب في الفشل: الوكيل نادى أداة التاريخ في حالة «جزمة مش موجودة» — التاريخ مش مهم لو العنصر مش في المشتريات أصلًا. وبيعلّق: خطوة زيادة واحدة مش مشكلة، <strong>بس على مئات الاستدعاءات</strong> بتبقى فرق في التكلفة (بعض الأدوات مدفوعة).</p>
+<h2 id="plan-quality">٣. Plan Quality — هل الخطة كويسة؟</h2>
+<p><strong>السؤال:</strong> الوكيل عمل خطة فعّالة؟</p>
+<p><strong>النتيجة:</strong> <strong>~٤٠٪</strong> — أسوأ مقياس. <strong>بس</strong> بيوقف ويقول: راجعته بنفسه ولقى إن الوكيل كان صح في حالات والمقياس هو اللي غلط (مثلًا قال «الخطة افترضت إن الجزمة مش موجودة من غير تحقق» — والوكيل فعلًا راجع). وده درس مهم: <strong>مقياس واقع مش معناه الوكيل واقع</strong>.</p>
+<h2 id="plan-adherence">٤. Plan Adherence — هل نفّذ الخطة؟</h2>
+<p><strong>السؤال:</strong> الخطة اتعملت وبعدين هل التنفيذ مشي عليها؟</p>
+<p>والفرق بينه وبين Plan Quality اللي شرحه: خطة كويسة مش متّبعة = مشكلة، وخطة وحشة متّبعة = مشكلة برضه.</p>
+<p><strong>النتيجة:</strong> <strong>~٨٩٪</strong> — يعني الوكيل بيمشي على خطته، حتى لو المقياس شايف الخطة نفسها مش أحسن حاجة.</p>
+<h2 id="tool-correctness">٥. Tool Correctness — الأدوات الصح</h2>
+<p><strong>السؤال:</strong> الوكيل نادى <strong>الأدوات المتوقعة</strong>؟</p>
+<p><strong>طريقة التنفيذ:</strong> بيجمع الأدوات اللي الوكيل ناداها فعلًا من الرسائل (<code>message.tool_calls</code>)، ويحوّل الـ golden لـ <code>LLMTestCase</code> فيه <code>tools_called</code> و<code>expected_tools</code>، ويقارن.</p>
+<p><strong>النتيجة:</strong> <strong>١٠٠٪</strong> — الوكيل بيختار الأدوات الصح بالظبط.</p>
+<h2 id="argument-correctness">٦. Argument Correctness — المدخلات الصح</h2>
+<p><strong>السؤال:</strong> الوكيل مرّر <strong>الـ arguments</strong> الصح للأدوات؟</p>
+<p><strong>النتيجة:</strong> <strong>٥٤٪</strong> — وده أوضح إشارة مشكلة في النظام كله (تفاصيلها في الموضوع الجاي).</p>
+<h2 id="answer-correctness-geval">٧. Answer Correctness — GEval</h2>
+<p><strong>السؤال:</strong> الإجابة النهائية وصلت لنفس <strong>الاستنتاج المنطقي</strong> المتوقع؟</p>
+<ul>
+<li>بيستخدم <code>GEval</code> بـ <code>evaluation_steps</code>: «التأكد إن المخرَج الفعلي والمتوقع ليهم <strong>نفس الاستنتاج المنطقي</strong>» — يعني مش لازم نفس الكلام، لكن نفس الخلاصة.</li>
+<li><code>EvaluationParams.SINGLE_TURN</code> (لأنه بيقيّم رد واحد مش محادثة كاملة)، مع <code>threshold=0.8</code> و<code>verbose_mode=True</code>.</li>
+</ul>
+<p><strong>النتيجة:</strong> <strong>٩٦٪</strong> — وبيقول إن ده أهم مقياس، لأن لو ده واقع يبقى الوكيل فعلًا محتاج إعادة شغل.</p>
+<h2 id="page">تفاصيل تنفيذ مهمة</h2>
+<ul>
+<li><code>dataset.eval_iterator</code> — التقييم بيتنفّذ <strong>بالتوازي</strong> (async) على كل الحالات.</li>
+<li><strong><code>CallbackHandler</code></strong> من <code>deepeval.integrations.langchain</code> — بيلتقط trace تنفيذ الوكيل (الأدوات والخطوات) عشان المقاييس تقدر تقيّمها.</li>
+<li><strong>موديل التقييم منفصل</strong> (<code>eval_model</code>) عن موديل الوكيل — عشان تقدر تغيّر الحاكم من غير ما تلمس المحكوم.</li>
+<li><strong><code>include_reason=True</code></strong> — كل درجة معاها <strong>سببها</strong>، وده اللي بيخليك تعرف تصلّح إيه.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: AI Career Lab — https://youtu.be/eL9BRo-eFYY</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-16.html">Tool Calling وToolNode</a> (كورس ٤) · <a href="../topics/c08-01.html">RSI والتلات أسئلة</a> (كورس ٨)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>مقاييس التقييم (DeepEval):</strong> <a href="../topics/c02-15.html">اختبار الوكيل بسيناريوهات حقيقية</a> (كورس ٢) · <a href="../topics/c07-11.html">التقييم والمسؤولية والخصوصية</a> (كورس ٧)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

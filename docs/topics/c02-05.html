@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٥ — مفتاح OpenAI API وتخزينه بأمان — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="openai-api">٠٥ — مفتاح OpenAI API وتخزينه بأمان</h1>
+<ul>
+<li><strong>العنوان الأصلي:</strong> 5 | Getting an OpenAI API Key</li>
+<li><strong>لينك الفيديو:</strong> https://www.youtube.com/watch?v=cotBCWCvNOk</li>
+<li><strong>رقم الفيديو في البلاي ليست:</strong> ٥ · <strong>المدة:</strong> ٣:١٨</li>
+</ul>
+<hr>
+<h2 id="page">الفكرة في سطرين</h2>
+<p>المفتاح اللي بيدّي الكود حق الوصول لموديلات OpenAI بيتحط في ملف <code>.env</code> مش جوه الكود، والملف ده هو اللي بيقرأ منه المشروع في كل الفايلات. الفيديو بيشرح كمان إزاي تجيب مفتاح جديد من المنصة لو المفتاح اللي معاك بطّل يشتغل.</p>
+<hr>
+<h2 id="page">الشرح</h2>
+<h3 id="env">١. ليه ملف <code>.env</code> أصلاً؟</h3>
+<p>بعد تثبيت المكتبات، الخطوة الجاية إنك تعمل ملف جديد اسمه <code>.env</code>. الملف ده مخصص للحاجات <strong>السيكيورد</strong> أو <strong>الهيدن</strong> — زي مفتاح الـ API — عشان تقدر تستخدمها في كل الفايلات وكل الـ workflow بتاعك من مكان واحد.</p>
+<p>السبب المنطقي إن المفتاح هيستخدم في كل الملفات، ومينفعش تحطه ستاتيك جوه الكود: أي حد يشوف الكود (أو ترفعه على جيت هب بالغلط) بيبقى معاه مفتاحك. الفصل بين الكود والسر هو الفكرة كلها.</p>
+<h3 id="page">٢. إنشاء الملف بالامتداد الصح</h3>
+<p>بتعمل New File، والاسم لازم يكون <code>.env</code> — <strong>مش</strong> <code>.txt</code> ولا <code>.env.txt</code>. النقطة اللي بيأكد عليها الفيديو: الامتداد الصح هو اللي بيخلي البيئة تقراه وتعمله load.</p>
+<p>المكان: نفس الفولدر اللي شغال فيه (فولدر المشروع).</p>
+<h3 id="page">٣. شكل السطر جوه الملف</h3>
+<p>بتكتب اسم المتغير وبعده علامة يساوي وبعده المفتاح:</p>
+<pre dir="ltr"><code class="language-">OPENAI_API_KEY=sk-...</code></pre>
+<p>ونقطة مهمة جدًا في الفيديو: <strong>من غير علامات تنصيص</strong>. لا دبل كوتيشن ولا أي حاجة — تساوي وبس. الفيديو بيقولها مرتين لأنه بيشوف ناس بتحط الكي بين علامات تنصيص فالبرنامج يقرأ علامة التنصيص جزء من المفتاح ويفشل في المصادقة.</p>
+<h3 id="page">٤. إزاي تجيب مفتاح جديد؟</h3>
+<p>الخطوات من الفيديو: تروح على منصة OpenAI (صفحة الـ API keys)، تعمل تسجيل دخول بحسابك، وتتأكد إن عندك <strong>كريديت</strong> — لازم تشحن رصيد عشان المفاتيح تشتغل. الفيديو بيذكر إن ١٠ دولار كفاية جدًا لشغل السلسلة.</p>
+<p>بعدها بتعمل <strong>Create new secret key</strong>، بتديله اسم (زي <code>sdk</code> مثلاً)، بتختار المشروع (لو عندك أكتر من مشروع؛ الفيديو بيقول إنه حاططهم كلهم في نفس المشروع ومفيش مشكلة)، وتدوس Create. المفتاح بيظهر <strong>مرة واحدة</strong> — بتعمله copy وبتلزقه في <code>.env</code>.</p>
+<h3 id="page">٥. الفرق بين المفتاح الموجود في الملفات والمفتاح اللي تجيبه بنفسك</h3>
+<p>الفيديو بيقول إن المفتاح متوفر مع ملفات الكورس عشان تبدأ، لكن لو حصل أي حاجة للمفتاح أو بطّل يشتغل، الطريقة اللي فوق هي اللي تجيب بيها واحد جديد. يعني عندك مسار بديل جاهز، مش هتقف.</p>
+<hr>
+<h2 id="page">مثال عملي متسلسل</h2>
+<p><strong>السيناريو:</strong> من مشروع فيه المكتبات مثبّتة، لحد ما المفتاح يبقى جاهز للاستخدام.</p>
+<ol>
+<li>في فولدر المشروع، تعمل ملف جديد اسمه <code>.env</code>.</li>
+<li>تكتب <code>OPENAI_API_KEY=</code> وتحط المفتاح بعدها مباشرة، من غير تنصيص.</li>
+<li>تحفظ الملف.</li>
+<li>لو المفتاح اللي معاك مش شغال: تدخل على منصة OpenAI، تتأكد من الرصيد، تعمل Create new secret key، تسميه، وتنسخه.</li>
+<li>تلزق المفتاح الجديد في <code>.env</code> مكان القديم وتحفظ.</li>
+<li>الفيديو الجاي: الكود بيقرأ المفتاح من الملف وبيستخدمه في بناء أول وكيل.</li>
+</ol>
+<hr>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>من غير علامات تنصيص.</strong> <code>OPENAI_API_KEY=&quot;sk-...&quot;</code> بتخلي القيمة غلط.</li>
+<li><strong>الامتداد <code>.env</code> مش <code>.txt</code>.</strong> لو الامتداد غلط، البيئة مش هتلاقي الملف.</li>
+<li><strong>الكريديت شرط.</strong> مفتاح صحيح من غير رصيد بيرجّع أخطاء، ومش هيشتغل.</li>
+<li><strong>المفتاح ده سر.</strong> مينفعش يتحط جوه الكود ولا يترفع على جيت هب — وده بالظبط سبب وجود الملف منفصل.</li>
+</ul>
+<hr>
+<h2 id="page">أهم حاجة تاخدها من الفيديو</h2>
+<p>السر بيتحط في <code>.env</code> بصيغة <code>KEY=VALUE</code> من غير تنصيص، والكود بيقرأه من هناك. ولو المفتاح تعطّل، تعرف تعمل واحد جديد من المنصة وتستبدله في سطر واحد.</p>
+<hr>
+<p><em>المصدر: التفريغ التلقائي (عربي) لفيديو «Getting an OpenAI API Key» من بلاي ليست AI Agents من الصفر للاحتراف. الشرح والصياغة من إعداد أحمد عبدالله.</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c03-08.html">JSON</a> (كورس ٣)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>بيئة العمل والمفاتيح:</strong> <a href="../courses/c01.html">الكوكب ٠: البداية وبيئة العمل</a> (كورس ١ — 00:00 – 13:35)</li>
+<li><strong>APIs وأكواد الحالة والتكلفة:</strong> <a href="../topics/c03-09.html">APIs: تشبيه المطعم</a> (كورس ٣) · <a href="../courses/c01.html">الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)</a> (كورس ١ — 13:35 – 2:55:53) · <a href="../topics/c03-10.html">مفاتيح API وأكواد الحالة والتكلفة</a> (كورس ٣) · <a href="../topics/c03-11.html">curl وPostman ومشروع الأخبار</a> (كورس ٣)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

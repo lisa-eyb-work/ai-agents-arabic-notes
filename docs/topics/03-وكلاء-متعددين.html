@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحور التالت — وكلاء متعددين — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">المحور التالت — وكلاء متعددين</h1>
+<p><strong>الفيديو:</strong> <a href="../topics/c02-08.html">٨ — Building Multi AI Agents</a></p>
+<hr>
+<h2 id="page">المحور ده بيتكلم في إيه؟</h2>
+<p>لما وكيل واحد بيبقى شايل تخصصات كتير، الـ instructions بتتخن والمسؤولية بتتلخبط. الفيديو ده بيشرح إزاي تقسّم الشغل على وكلاء، وإزاي يكلّموا بعض.</p>
+<hr>
+<h2 id="page">الخلاصة</h2>
+<p><strong>١. نمطين، مش نمط واحد.</strong> الـ <strong>Handoff</strong> بينقل المسؤولية كاملة للوكيل التالي (وياه الـ output والكونتكست والهيستوري)، ومفيش رجوع. والـ <strong>Agents as Tools</strong> بيسيب المسؤولية على الوكيل الرئيسي، اللي بينادي وكلاء تانيين كأنهم أدوات.</p>
+<p><strong>٢. الفرق الحقيقي: مين المسؤول؟</strong> في الـ handoff المسؤول هو الوكيل الأخير. في agents as tools المسؤول هو الأوركستريتور — هو اللي بيضمن إن الـ output شكله صح.</p>
+<p><strong>٣. الأوركستريتور يوكّل ما ينفّذش.</strong> لو الوكيل الرئيسي عنده أدوات تنفيذ، هيبدأ يشتغل بنفسه، وتظهر الهلوسة. في التطبيق العملي، أداة البحث اتشالت من الرئيسي واتسابت للفرعيين.</p>
+<p><strong>٤. كل وكيل محتاج وصف (description).</strong> من غيره الرئيسي مش هيعرف امتى ينادي عليه.</p>
+<p><strong>٥. التطبيق:</strong> تلات وكلاء (Planner, Budget, Local Guide) تحت رئيس واحد، والـ output اتوسّع بحقلين: التكلفة والنصايح.</p>
+<hr>
+<h2 id="page">القواعد العملية اللي بتطلع من المحور</h2>
+<ul>
+<li><strong>مسار خطي؟</strong> handoff. <strong>تخصصات متوازية تحت إشراف؟</strong> agents as tools.</li>
+<li><strong>وزّع الكونتكست، مش كله.</strong> كل وكيل ياخد اللي يخصه.</li>
+<li><strong>الرئيسي بيكوّدين فقط.</strong> الأدوات التنفيذية تبقى عند الفرعيين.</li>
+<li><strong>احسب التكلفة:</strong> كل وكيل = استدعاء إضافي، والوقت بيطول.</li>
+</ul>
+<hr>
+<h2 id="page">نفس الفكرة في باقي الكورسات</h2>
+<ul>
+<li><a href="../topics/c04-25.html">كورس ٤ — نظام متعدد الوكلاء بمشرف</a> و<a href="../topics/c04-26.html">Reflection وhandoffs</a>: أعمق تغطية للأنماط دي بالكود.</li>
+<li><a href="../topics/c06-11.html">كورس ٦ — CrewAI: فريق وكلاء</a>: نفس الفكرة بإطار فريق جاهز.</li>
+<li><a href="../topics/c03-16.html">كورس ٣ — أنظمة متعددة الوكلاء</a>: امتى التعدد حل وامتى تعقيد زيادة.</li>
+<li><a href="../topics/c09-06.html">كورس ٩ — خدمة الوكيل وLangGraph</a>: تعدد وكلاء جوه منصة إنتاجية كاملة.</li>
+</ul>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

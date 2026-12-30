@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٥ — LangChain و RAG: إزاي تدي الموديل معرفتك — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="langchain-rag">٠٥ — LangChain و RAG: إزاي تدي الموديل معرفتك</h1>
+<p><strong>الفيديو:</strong> Tech With Mala · <strong>التوقيت:</strong> ١:٥٦ – ٣:١٩ · <strong>الفصول:</strong> LangChain Introduction · Deep Dive · RAG Explained · Build a RAG QA System</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>الموديل الجاهز عارف <strong>الإنترنت</strong>، مش عارف <strong>شركتك</strong>. وعشان تعرّفه، عندك ٥ طرق — أذكاهم <strong>RAG</strong>: تقطّع بياناتك، تحوّلها لأرقام، تخزنها، وتبعت للموديل <strong>أقرب حتة</strong> للسؤال.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="langchain">١. ليه LangChain؟</h3>
+<ul>
+<li>عندك <strong>أكتر من مليون موديل</strong> مفتوح المصدر على Hugging Face + موديلات مدفوعة (OpenAI، Anthropic، Gemini، Grok، DeepSeek).</li>
+<li>الكود بيتغير من موديل لموديل، وإنت <strong>مش هتقدر تلتزم بموديل واحد</strong> للأبد.</li>
+<li><strong>LangChain بتوحّد الواجهة</strong>: تغيّر اسم الموديل وتكمّل — من غير ما تعيد كتابة التطبيق.</li>
+</ul>
+<p><strong>منتجات LangChain:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>المنتج</th><th>الاستخدام</th></tr></thead><tbody><tr><td><strong>LangChain</strong></td><td>بناء تطبيقات single-agent</td></tr><tr><td><strong>LangSmith</strong></td><td>متابعة/تتبع</td></tr><tr><td><strong>LangGraph</strong></td><td>multi-agent (الكورس بيستخدم <strong>CrewAI</strong> بدالها)</td></tr></tbody></table></div>
+<h3 id="page">٢. الـ ٥ طرق عشان الموديل يعرف بياناتك</h3>
+<div class="table-wrap"><table><thead><tr><th>الطريقة</th><th>التكلفة</th><th>ملاحظة</th></tr></thead><tbody><tr><td><strong>١. Fine-tuning</strong></td><td><strong>الأغلى</strong></td><td>بتعيد تدريب الموديل على بياناتك</td></tr><tr><td><strong>٢. RAG</strong> (vector DB)</td><td>متوسطة</td><td>بتخزن بياناتك وتدي الموديل وصول ليها</td></tr><tr><td><strong>٣. Tools</strong></td><td>منخفضة</td><td>الموديل بينادي API/بحث (Google، DuckDuckGo)</td></tr><tr><td><strong>٤. Computer control</strong></td><td>متوسطة</td><td>الموديل بيتحكم في الكمبيوتر زي الإنسان</td></tr><tr><td><strong>٥. Prompt engineering</strong></td><td><strong>الأرخص</strong></td><td>تسأل صح</td></tr></tbody></table></div>
+<p>وقاعدته: <strong>لو مفيش حل من دول شغال → fine-tuning</strong>. وكله مع بعض = <strong>Agentic AI</strong>.</p>
+<h3 id="context-window">٣. المشكلة الأساسية: context window</h3>
+<ul>
+<li>كل موديل ليه <strong>حد أقصى للتوكنز</strong> (input + output).</li>
+<li>أمثلة قالها: <strong>Claude</strong> لحد <strong>٢ مليون token</strong>، و<strong>Llama 4</strong> لحد <strong>١٠ مليون</strong>.</li>
+<li>فلو المستند ضخم، مش هينفع تحطه كله في الـ prompt → <strong>لازم تقطّعه</strong>.</li>
+</ul>
+<h3 id="rag">٤. خط الـ RAG (٦ خطوات)</h3>
+<pre dir="ltr"><code class="language-">1. Document (بياناتك: PDF/Word/Text)
+2. Chunking (تقطيع)         ← عشان context window
+3. Embeddings (تحويل لأرقام)
+4. Vector store (تخزين: Chroma/Pinecone/Milvus/FAISS…)
+5. Similarity search (أقرب K نتيجة)
+6. LLM + الـ context → إجابة</code></pre>
+<p><strong>ملاحظة مهمة:</strong> الـ LLM <strong>مش بيفهم نص</strong>، بيفهم <strong>أرقام/tokens</strong> — وده سبب وجود خطوة الـ embeddings.</p>
+<h3 id="chunking">٥. الـ Chunking بالأرقام</h3>
+<ul>
+<li>مثال من الفيديو: مستند <strong>٥٠٠ token</strong>، <code>chunk_size = 200</code>، <code>chunk_overlap = 50</code>.</li>
+<li>الناتج: <strong>١–٢٠٠</strong>، <strong>١٥٠–٣٥٠</strong>، <strong>٣٠٠–٥٠٠</strong> — يعني ٣ chunks.</li>
+<li><strong>الـ overlap</strong> موجود عشان الكلام اللي على الحدود ميتقطعش.</li>
+</ul>
+<h3 id="rag-demo">٦. البناء العملي (rag demo)</h3>
+<div class="table-wrap"><table><thead><tr><th>الخطوة</th><th>اللي عمله</th></tr></thead><tbody><tr><td><strong>الإعداد</strong></td><td>مجلد <code>rag demo</code>، ملف <code>.env</code> بمفتاح <strong>Anthropic API</strong></td></tr><tr><td><strong>الحزم</strong></td><td><code>langchain</code>, <code>langchain-text-splitters</code>, <code>langchain-community</code>, <code>langchain-anthropic</code>, <code>chromadb</code>, <code>sentence-transformers</code>, <code>python-dotenv</code></td></tr><tr><td><strong>قراءة المستند</strong></td><td>نص جاهز (مستند تجريبي <strong>٩٤٤ حرف</strong>)</td></tr><tr><td><strong>التقطيع</strong></td><td><code>RecursiveCharacterTextSplitter</code> (chunk 200، overlap 50، separators: سطرين/سطر/نقطة)</td></tr><tr><td><strong>الـ embeddings</strong></td><td><strong>Hugging Face sentence-transformers</strong> (مجاني) — أو OpenAI</td></tr><tr><td><strong>التخزين</strong></td><td><strong>Chroma</strong> محلي في نفس المجلد</td></tr><tr><td><strong>البحث</strong></td><td><code>similarity_search(query, k=2)</code></td></tr><tr><td><strong>السلسلة</strong></td><td><code>RetrievalQA</code> بـ<code>chain_type=&quot;stuff&quot;</code> + retriever = vector store</td></tr></tbody></table></div>
+<p><strong>ناتج التجربة:</strong> المستند اتقسم <strong>٧ chunks</strong>، والسؤال «what is reinforcement learning؟» رجّع <strong>أقرب ٢ chunks</strong>، وبعدها الأسئلة التلاتة اتردت من المستند.</p>
+<h3 id="page">٧. نصيحة تشخيصية قالها</h3>
+<blockquote><p><strong>لو تطبيق الـ RAG بيهلوس، أول حاجة تشك فيها هي التقطيع (chunking).</strong> جرّب تغيّر <code>chunk_size</code> و<code>chunk_overlap</code>.</p></blockquote>
+<h3 id="page">٨. تغيير الموديل</h3>
+<ul>
+<li><strong>Anthropic</strong>: مفتاح API (شحن <strong>٥ دولار</strong> بيفضل سنة).</li>
+<li><strong>OpenAI</strong>: نفس الفكرة بمفتاح تاني.</li>
+<li><strong>Hugging Face</strong>: موديل مفتوح مجاني.</li>
+<li>التغيير كله في <strong>سطر واحد</strong> لو الكود متبني على LangChain.</li>
+</ul>
+<hr>
+<h2 id="page">أمثلة من الفيديو نفسه</h2>
+<div class="table-wrap"><table><thead><tr><th>العنصر</th><th>القيمة</th></tr></thead><tbody><tr><td>حجم المستند التجريبي</td><td>٩٤٤ حرف</td></tr><tr><td>chunk_size / overlap</td><td>٢٠٠ / ٥٠</td></tr><tr><td>عدد الـ chunks</td><td>٧</td></tr><tr><td>k في البحث</td><td>٢</td></tr><tr><td>قاعدة المتجهات</td><td>Chroma (محلي)</td></tr><tr><td>الـ embeddings</td><td>Hugging Face sentence-transformers</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>ترتيب الطرق الخمسة</strong> أنفع حاجة في الفصل: معظم الناس بتروح لـ fine-tuning وده <strong>الأغلى والأبطأ</strong>، والـ RAG بيحل ٨٠٪ من الحالات.</li>
+<li><strong>«الـ chunking هو أول مشتبه فيه»</strong> نصيحة عملية بتوفر ساعات.</li>
+<li><strong>الـ overlap</strong> تفصيلة صغيرة، لكن من غيرها بتفقد الجملة اللي على الحدود.</li>
+<li><strong>التجربة كلها بمفاتيح وموديلات مجانية</strong> (Hugging Face + Chroma) — يعني تقدر تجرب RAG من غير ما تدفع.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Tech With Mala في كورس ٦ — https://youtu.be/QPMqFh-kn3g</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-01.html">من AI للـGenerative AI</a> (كورس ٦) · <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../topics/c06-04.html">الـFoundation Models واختيار الموديل</a> (كورس ٦) · <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../topics/c06-09.html">السلاسل (Chains)</a> (كورس ٦) · <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../topics/c06-06.html">قواعد المتجهات وطرق التقطيع</a> (كورس ٦)</li>
+<li><strong>بعده — الموضوع ده بيفتح:</strong> <a href="../topics/c04-05.html">سلسلة RAG وretriever وLCEL</a> (كورس ٤) · <a href="../topics/c06-09.html">السلاسل (Chains)</a> (كورس ٦) · <a href="../topics/c06-10.html">سلاسل RAG وRouter وSQL</a> (كورس ٦) · <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c06-12.html">أدوات الوكلاء: Apify وMath وSQL</a> (كورس ٦) · <a href="../topics/c08-07.html">الأدوات والوكيل والذاكرة</a> (كورس ٨) · <a href="../topics/c02-07.html">إضافة أدوات للوكيل</a> (كورس ٢) · <a href="../topics/c02-14.html">أدوات في n8n (أسعار، بيانات، APIs)</a> (كورس ٢) · <a href="../topics/c03-04.html">خريطة الأدوات وكلود</a> (كورس ٣) · <a href="../topics/c03-07.html">صندوق عدّة كلود</a> (كورس ٣) · <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤) · <a href="../topics/c09-10.html">العنوان ووكيل البحث والعرض</a> (كورس ٩) · <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../topics/c07-23.html">LangChain وRAG وLlamaIndex (موسّعة)</a> (كورس ٧) · <a href="../topics/c06-06.html">قواعد المتجهات وطرق التقطيع</a> (كورس ٦) · <a href="../topics/c03-14.html">RAG</a> (كورس ٣)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>ليه RAG:</strong> <a href="../courses/c01.html">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</a> (كورس ١ — 3:58:35 – 5:26:02) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤) · <a href="../topics/c07-06.html">RAG وLlamaIndex</a> (كورس ٧)</li>
+<li><strong>خط RAG الكامل:</strong> <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</a> (كورس ١ — 3:58:35 – 5:26:02) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · <a href="../topics/c03-14.html">RAG</a> (كورس ٣) · و٢ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+<li><strong>LangChain: إيه وليه:</strong> <a href="../topics/c04-02.html">البدء مع LangChain واختيار الموديل</a> (كورس ٤) · <a href="../topics/c07-04.html">LangChain: القوالب والسلاسل والذاكرة</a> (كورس ٧)</li>
+<li><strong>التوكنة ونافذة السياق:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../courses/c01.html">الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)</a> (كورس ١ — 13:35 – 2:55:53)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

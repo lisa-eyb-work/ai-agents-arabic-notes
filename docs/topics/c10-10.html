@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٠ — بناء أول وكيل: Chat Agent على الموقع بـ Voiceflow — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="chat-agent-voiceflow">١٠ — بناء أول وكيل: Chat Agent على الموقع بـ Voiceflow</h1>
+<p><strong>الفيديو:</strong> التاني (Michele Torti) · <strong>التوقيت:</strong> ٣٠:٠٠ – ٥٩:٠٠ · <strong>الفصل الرسمي:</strong> Build 1</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>بناء <strong>chat agent</strong> لمكتب/منتجع سياحي على <strong>Voiceflow</strong>: global prompt للهوية، <strong>guardrails</strong>، <strong>playbooks</strong> لكل نوع سؤال، <strong>knowledge</strong> من الموقع، وأداة <strong>Google Sheets</strong> بتحفظ الحجز — وبعدها <strong>تنزيله على الموقع</strong>.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="page">١. ليه الوكلاء دول بالذات</h3>
+<ul>
+<li>شركات عندها <strong>زيارات كتير</strong> على الموقع ومفيش وسيلة تحوّلهم لـ leads → كل زيارة ضايعة = <strong>فرصة إيراد ضايعة</strong>.</li>
+<li>الوكيل بيرد، بيأهّل (qualify)، وبيجمع بيانات.</li>
+</ul>
+<h3 id="voiceflow">٢. الإعداد في Voiceflow</h3>
+<ul>
+<li>حساب جديد → <strong>Plan &amp; billing</strong> (فيه credits، وتقدر تطلع أو تنزّل الخطة حسب عدد العملاء وتعقيد النظام).</li>
+<li>نوع الوكيل: <strong>Web chat</strong> (مش phone) — ده الفرق بين chat agent و voice agent.</li>
+</ul>
+<h3 id="global-prompt">٣. الـ Global Prompt: الهوية</h3>
+<ul>
+<li>ده الـ <strong>system prompt</strong>: «إنت مين، هدفك إيه».</li>
+<li>قاعدته: <strong>قول للـ AI هو مين، فهيصدّق نفسه</strong> ويبقى أدق في الإجابات المتخصصة.</li>
+</ul>
+<h3 id="guardrails">٤. الـ Guardrails: تشبيه البولينج</h3>
+<ul>
+<li>زي حواجز البولينج للأطفال: الكورة بترتد وترجع في المسار.</li>
+<li>الـ guardrails بتقول: <strong>لما يحصل كذا، اعمل كذا</strong> — يعني حدود وقواعد، مش خطوات.</li>
+<li>مثال من الفيديو: <strong>conversation routing</strong> — وجّه المحادثة حسب اللي الضيف محتاجه، بأربع مسارات.</li>
+</ul>
+<h3 id="playbooks">٥. الـ Playbooks: أهم فكرة في الفصل</h3>
+<p><strong>التشبيه:</strong> شركة فيها موظفين؛ لو حد سأل عن حاجة، تحوّله لـ <strong>Sarah</strong>؛ ولو عن Resort info، تحوّله لـ <strong>Jimmy</strong>. نفس الحكاية: <strong>لكل نوع سؤال playbook</strong> فيه التعليمات الكاملة.</p>
+<p>الـ playbooks اللي بناها:</p>
+<div class="table-wrap"><table><thead><tr><th>Playbook</th><th>بيتفعّل امتى</th><th>فيه إيه</th></tr></thead><tbody><tr><td><strong>Resort info</strong></td><td>أسئلة عن المنتجع، المواصلات، سياسة الإلغاء</td><td>تدفّق المحادثة، الردود، اقتراح خطوات</td></tr><tr><td><strong>Instruction</strong></td><td>أسئلة عن المدرّبين ومؤهلاتهم</td><td>نفس الهيكل</td></tr><tr><td><strong>Getting around</strong></td><td>نقاط اللقاء، خطوط الأتوبيس، تذاكر التزلج، المرافق</td><td>نفس الهيكل</td></tr><tr><td><strong>Booking</strong></td><td>حجز درس، أسعار، مواعيد، أحجام مجموعات</td><td>جمع البيانات → توصية → تأكيد → تحويل لفريق الحجوزات</td></tr></tbody></table></div>
+<p><strong>الهيكل الموحّد لأي playbook:</strong> trigger (امتى يتفعّل) + تعليمات + أمثلة + <strong>escalation</strong> (امتى يحوّل لإنسان) + rules + response guidelines.</p>
+<p><strong>الاختبار:</strong> سأل «فين نقاط اللقاء؟» → رد من <strong>resort info</strong>. بعدين «عايز أحجز درس» → <strong>اتحوّل تلقائيًا لـ booking playbook</strong>، وجمع الأسماء والأعمار والإيميل والتليفون، وقال إن فريق الحجوزات هيبعت تأكيد <strong>في خلال يومين</strong> وتعليمات الدفع في الإيميل.</p>
+<h3 id="knowledge-base">٦. الـ Knowledge base</h3>
+<ul>
+<li>تقدر تضيف <strong>URL</strong> والـ agent <strong>بيسحب (scrape)</strong> محتوى الصفحة ويجاوب منها.</li>
+<li>ينفع تضيف <strong>أكتر من صفحة</strong>، وتختار الـ <strong>folder / data sources</strong>.</li>
+<li>فيه <strong>metadata</strong> (بيقول إنه ما بيستخدمهاش).</li>
+</ul>
+<h3 id="google-sheets">٧. الأدوات: Google Sheets كقاعدة بيانات للحجوزات</h3>
+<ul>
+<li>عمل <strong>Google Sheet</strong> بأعمدة: <strong>lesson type، activity، level، time، date، number of people…</strong></li>
+<li>في Voiceflow: <strong>Tools → Google Sheets → API</strong>، وربط الأعمدة بمتغيرات المحادثة (القيم اللي الـ agent جمعها).</li>
+<li>في الاختبار: الوكيل سأل الأسئلة، وبعدها نادى أداة <strong>append spreadsheet</strong> وضاف الصف فعلًا، والأعمدة اتظبطت.</li>
+</ul>
+<p><strong>ملاحظة قالها:</strong> بيقفل الـ testing عشان «الناس بتفضل تبعت تجارب طول اليوم» — يعني اختبار الوكيل بعد النشر بيجيب سبام.</p>
+<h3 id="page">٨. النشر على الموقع</h3>
+<ul>
+<li>Voiceflow بتديك <strong>code snippet</strong>، بيتحط <strong>قبل قفل الـ body</strong> في الموقع.</li>
+<li>لو العميل مش عنده حد مسؤول عن الموقع، <strong>إنت تعملها بنفسك</strong> — وده جزء من الخدمة.</li>
+<li>بعد النشر: تغيير الشعار والاسم والشكل من إعدادات الـ widget.</li>
+</ul>
+<hr>
+<h2 id="page">أمثلة من الفيديو نفسه</h2>
+<div class="table-wrap"><table><thead><tr><th>المثال</th><th>التفاصيل</th></tr></thead><tbody><tr><td>حالة الاستخدام</td><td>منتجع تزلج: أسئلة + حجز دروس</td></tr><tr><td>عدد الـ playbooks</td><td>٤ (resort info، instructors، getting around، booking)</td></tr><tr><td>قاعدة الحجز</td><td>Google Sheets بـ append عبر API</td></tr><tr><td>وعد التأكيد</td><td>تأكيد الحجز في خلال <strong>يومين</strong> + تعليمات الدفع في الإيميل</td></tr><tr><td>النشر</td><td>code snippet قبل <code>&lt;/body&gt;</code></td></tr></tbody></table></div>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>فكرة الـ playbooks</strong> هي أنضف طريقة لتقسيم وكيل كبير: بدل prompt عملاق، عندك <strong>ملفات صغيرة كل واحدة متخصصة</strong>، وده بيقلل الأخطاء ويسهّل التعديل.</li>
+<li><strong>Google Sheets كقاعدة بيانات</strong> كويسة للعرض السريع (demo) لكنها <strong>ضعيفة</strong> كإنتاج: مفيش تحقق من التعارضات، ومفيش حماية من الحجز المكرر.</li>
+<li><strong>الـ escalation</strong> هي اللي بتمنع الكوارث: أي وكيل بيتكلم مع عميل لازم يعرف <strong>امتى يسكت ويحوّل لإنسان</strong>.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل للفيديو التاني في كورس ١٠ — https://youtu.be/0C6xYvQhjwQ</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤) · <a href="../topics/c07-11.html">التقييم والمسؤولية والخصوصية</a> (كورس ٧) · <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>الـGuardrails:</strong> <a href="../topics/c04-10.html">الـGuardrails</a> (كورس ٤) · <a href="../topics/c02-09.html">Guardrails: حماية مدخلات الوكيل</a> (كورس ٢) · <a href="../topics/c02-16.html">Guardrails في n8n</a> (كورس ٢) · <a href="../topics/c04-27.html">التنفيذ الآمن والمراقبة بـLangSmith</a> (كورس ٤) · و٢ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

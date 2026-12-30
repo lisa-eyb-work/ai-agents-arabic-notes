@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحور السادس — البناء بـ n8n — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="n8n">المحور السادس — البناء بـ n8n</h1>
+<p><strong>الفيديوهات:</strong> <a href="../topics/c02-11.html">١١ — وكيل مبيعات</a> · <a href="../topics/c02-12.html">١٢ — Instructions</a> · <a href="../topics/c02-13.html">١٣ — قاعدة معرفة</a> · <a href="../topics/c02-14.html">١٤ — الأدوات</a> · <a href="../topics/c02-15.html">١٥ — الاختبار</a> · <a href="../topics/c02-17.html">١٧ — البرودكشن</a></p>
+<hr>
+<h2 id="page">المحور ده بيتكلم في إيه؟</h2>
+<p>نفس المكونات السبعة، لكن بأداة no-code. المشروع: <strong>Sales Agent</strong> بيرد على استفسارات الشركات، ياخد بياناتهم، يحسب سعر الورشة، ويبعت عرض سعر — أو يحوّل لفريق المبيعات.</p>
+<hr>
+<h2 id="page">الخلاصة</h2>
+<p><strong>١. الأدوات مش بديل عن الفهم.</strong> n8n اتأخرت في السلسلة عشان التفكير في الوكيل يبقى هو الأساس، والأداة تبقى تسريع.</p>
+<p><strong>٢. اختيار الموديل تابع للاستخدام.</strong> GPT-5 للريسيرش والبلانينج العميق، وGemini Flash للشات اللي العميل مستني رده في ثانية. نفس الشركة، نفس الـ instructions، موديل مختلف — لأن التأخير دقيقة معناه عميل مشتري.</p>
+<p><strong>٣. الـ instructions خمسة عناصر:</strong> دور، هدف، تاسكس، أدوات، فلو. اتحسّنت بمحادثة مع ChatGPT، واتنقدت بموديل تاني (Grok) اللي كشف نواقص.</p>
+<p><strong>٤. المعرفة في أبسط صورة:</strong> ملف PDF على جيت هاب → استخراج نص → موديل يجاوب من النص بس. مفيش داتابيز ولا RAG لأن الملف صفحتين. الحجم هو اللي بيحدد الأداة.</p>
+<p><strong>٥. الموديل يقرر، والأداة تنفّذ.</strong> الحساب في كود جافا سكريبت (Code Tool)، والبحث والإرسال أدوات، والقرار والكلام على الموديل.</p>
+<p><strong>٦. الاختبار زي البرودكشن.</strong> شات حقيقي بلينك وstreaming، ومحادثة عربية كاملة من السؤال لحد إرسال الإيميل.</p>
+<p><strong>٧. الجاهزية مش نجاح التيست.</strong> البرودكشن محتاج guardrails، retry، خطة بديلة (backup agent بموديل تاني)، ومعالج أخطاء عام يسجل كل فشل.</p>
+<hr>
+<h2 id="page">القواعد العملية اللي بتطلع من المحور</h2>
+<ul>
+<li><strong>كل أداة محتاجة اسم ووصف وشكل إنبوت واضح.</strong></li>
+<li><strong>اقفل الـ n8n attribution</strong> في الإيميلات اللي بتتبعت باسم الشركة.</li>
+<li><strong>الـ streaming في الوكيل والشات لازم يتطابقوا</strong> وإلا إيرور.</li>
+<li><strong>الشات العام بلا authentication</strong> قرار أمني مش تفصيل.</li>
+<li><strong>اختبر كل أداة لوحدها</strong> قبل ما تجمعهم.</li>
+<li><strong>الفشل جزء من التصميم:</strong> سجّل، أعِد المحاولة ٣ مرات بفاصل، خطة بديلة، معالج عام.</li>
+</ul>
+<hr>
+<h2 id="page">نفس الفكرة في باقي الكورسات</h2>
+<ul>
+<li><a href="../topics/c03-05.html">كورس ٣ — أساسيات n8n</a> و<a href="../topics/c03-06.html">الـtriggers وأول workflow حقيقي</a>: نفس الأداة من الصفر وبترتيب مختلف.</li>
+<li><a href="../topics/c07-12.html">كورس ٧ — مشاريع وأتمتة وFastAPI</a>: الأتمتة في سياق مشاريع وأسعار خطط.</li>
+<li><a href="../topics/c10-10.html">كورس ١٠ — أول وكيل Voiceflow</a> و<a href="../topics/c10-06.html">البناء التقني الكامل</a>: نفس منطق الـno-code والـwebhooks، بس بهدف البيع لعميل.</li>
+</ul>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

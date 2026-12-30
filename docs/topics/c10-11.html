@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١١ — تاني وكيل: Voice Agent لمكتب محامين على Retell — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="voice-agent-retell">١١ — تاني وكيل: Voice Agent لمكتب محامين على Retell</h1>
+<p><strong>الفيديو:</strong> التاني (Michele Torti) · <strong>التوقيت:</strong> ٥٩:٠٠ – ١:٣٣ · <strong>الفصل الرسمي:</strong> Build 2</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>بناء <strong>voice agent</strong> كامل لمكتب محاماة (family law في نيويورك) على <strong>Retell</strong>: prompt قوي، <strong>دالتين</strong> (تشييك مواعيد + حجز في cal.com)، <strong>knowledge base</strong> من PDF، <strong>رقم تليفون</strong> حقيقي، وتجربة مكالمات حقيقية بالمشاكل اللي بتحصل فعلًا.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="page">١. ليه مكتب محاماة؟</h3>
+<p>الوكيل بيجاوب على أسئلة أساسية، <strong>بيأهّل (qualify)</strong> المتصل، وبيحجز <strong>استشارة ٣٠ دقيقة</strong>. الشغل ده بيوفر على المكتب وقت وبيحوّل مكالمات ضايعة لمواعيد.</p>
+<h3 id="retell">٢. جوه Retell: التبويبات المهمة</h3>
+<ul>
+<li><strong>Agent</strong> (مكان بناء الـ prompt والإعدادات)</li>
+<li><strong>Knowledge base</strong></li>
+<li><strong>Phone numbers</strong></li>
+<li><strong>Call history</strong></li>
+</ul>
+<h3 id="prompt">٣. الـ Prompt: الأجزاء اللي لازم تكون فيه</h3>
+<p>الـ prompt اللي استخدمه كان فيه:</p>
+<ol>
+<li><strong>الهوية:</strong> «إنت Grace، مساعدة رقمية في Tory Law Estate، المكالمة بتتسجل لأغراض الجودة.»</li>
+<li><strong>المتغيرات:</strong> <code>{{current_time}}</code> و <code>{{user_number}}</code> (بأقواس معرّفة في المنصة).</li>
+<li><strong>بيانات الخدمة:</strong> الاستشارة <strong>٣٠ دقيقة</strong>، <strong>٣ محامين</strong> في المكتب.</li>
+<li><strong>الحدود (scope):</strong> يقبل قضايا <strong>family law</strong> بس — طلاق، حضانة، تبنّي، نفقة، عنف أسري. <strong>مايقبلش</strong> إصابات شخصية أو حوادث عربيات، ولازم يكون <strong>داخل ولاية نيويورك</strong>.</li>
+<li><strong>الأدوات المتاحة:</strong> تشييك التوفر والحجز.</li>
+<li><strong>أمثلة محادثة</strong> (few-shot) — وبيقول: <strong>«كل ما الـ prompt يكون مفصّل أكتر، الناتج أحسن.»</strong></li>
+<li><strong>حد للتوكينات:</strong> يفضل الـ prompt تحت <strong>٣.٥K token</strong> عشان ميحصلش تحميل زايد.</li>
+</ol>
+<h3 id="functions">٤. الدالتين (Functions)</h3>
+<div class="table-wrap"><table><thead><tr><th>الدالة</th><th>بتعمل إيه</th></tr></thead><tbody><tr><td><strong>check availability</strong></td><td>بتسأل cal.com عن المواعيد الفاضية</td></tr><tr><td><strong>calendar booking</strong></td><td>بتحجز الموعد فعلًا في cal.com</td></tr></tbody></table></div>
+<p><strong>إعداد cal.com:</strong></p>
+<ul>
+<li><strong>API key</strong> جديد اسمه «retail agent»، <strong>بدون انتهاء</strong>.</li>
+<li><strong>Event type ID</strong> من cal.com.</li>
+<li><strong>التوقيت</strong> لازم يطابق توقيت الـ agent (<strong>Asia/Dubai</strong> في تجربته، ولازم يطابق <strong>America/New_York</strong> لو العميل هناك).</li>
+<li><strong>Availability</strong> في cal.com: أيام وأوقات العمل.</li>
+</ul>
+<h3 id="knowledge-base">٥. الـ Knowledge base</h3>
+<ul>
+<li>عمل PDF بأسئلة وأجوبة (إيه القضايا اللي بياخدوها، مين المحامين، إلخ) — حتى إنه ولّده بالـ AI كتجربة.</li>
+<li>رفعه كـ <strong>knowledge base</strong>، والوكيل بقى بيجاوب منه.</li>
+</ul>
+<h3 id="page">٦. الرقم والتشغيل</h3>
+<ul>
+<li><strong>Retell</strong> بتديك <strong>١٠ دولار مجانًا</strong> عند التسجيل — كفاية للتجربة.</li>
+<li>بتشتري رقم <strong>أمريكي/كندي</strong> من Retell؛ ولو إنت بره أمريكا، بينصح باستخدام <strong>Telnyx</strong> أو مزوّد تاني.</li>
+<li>نقطة مهمة في البيع: <strong>العميل عنده حساب Retell خاص بيه وبيعمل دفع بنفسه</strong>، وإنت بتاخد صلاحية على حسابه.</li>
+</ul>
+<h3 id="page">٧. المشاكل الحقيقية في التجربة (ودي أهم حتة في الفصل)</h3>
+<div class="table-wrap"><table><thead><tr><th>المشكلة</th><th>اللي حصل</th><th>الحل</th></tr></thead><tbody><tr><td><strong>المواعيد غلط</strong></td><td>الوكيل قال «مفيش الموعد ده» بعد ما قال إنه متاح</td><td>الـ <strong>time zone</strong> في cal.com مش مطابق → اتظبط</td></tr><tr><td><strong>الاسم</strong></td><td>الوكيل بينادي المتحدث <strong>«Michelle»</strong> بدل «Mikuel»</td><td>إعداد <strong>pronunciation</strong> للكلمات في إعدادات الصوت</td></tr><tr><td><strong>الإيميل</strong></td><td>ما سألش عليه</td><td>ضاف السؤال في الـ prompt <strong>وفي الأمثلة</strong></td></tr><tr><td><strong>الأسئلة الناقصة</strong></td><td>ما سألش عن عدد الأطفال</td><td>ضافها صريح في الـ prompt</td></tr></tbody></table></div>
+<p>وبيقول جملة مهمة: <strong>«كله بيتحل بالتجربة (testing) — لو مش شغال، بنشوف حاجة تانية.»</strong></p>
+<h3 id="page">٨. نصيحة إضافية</h3>
+<p>الـ <strong>voice agent</strong> ينفع يتحوّل <strong>chat agent</strong> بسهولة، لأن الاتنين <strong>conversational agents</strong> والفرق بس في <strong>طريقة الإدخال</strong> (كلام ولا كتابة).</p>
+<hr>
+<h2 id="page">أمثلة من الفيديو نفسه</h2>
+<div class="table-wrap"><table><thead><tr><th>العنصر</th><th>القيمة</th></tr></thead><tbody><tr><td>المكتب</td><td>Tory Law Estate — family law، نيويورك</td></tr><tr><td>اسم الوكيل</td><td>Grace</td></tr><tr><td>مدة الاستشارة</td><td>٣٠ دقيقة</td></tr><tr><td>عدد المحامين</td><td>٣</td></tr><tr><td>حد الـ prompt</td><td>أقل من ٣٫٥K token</td></tr><tr><td>رصيد Retell المجاني</td><td>١٠ دولار</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>الـ scope في الـ prompt</strong> («family law بس، ونيويورك بس») أهم من أي جملة تانية: بيمنع الوكيل إنه ياخد قضية مش من اختصاص المكتب.</li>
+<li><strong>مشاكل الـ time zone</strong> هي أشهر سبب لحجز غلط في voice agents، وبتظهر كأنها «الوكيل بيكدب». الحل: طابق التوقيت في <strong>كل</strong> مكان (المنصة، cal.com، الـ prompt).</li>
+<li><strong>«العميل عنده حسابه ويدفع بنفسه»</strong> نموذج بيع نضيف، وبيمنعك من إنك تحمل تكلفة تشغيل عملاء مش بتدفع.</li>
+<li><strong>الـ ٣٫٥K token</strong> رقم عملي، وأغلب الناس بتحط prompts أطول بكتير وبعدين تستغرب بطء الرد.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل للفيديو التاني في كورس ١٠ — https://youtu.be/0C6xYvQhjwQ</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤) · <a href="../topics/c04-10.html">الـGuardrails</a> (كورس ٤)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

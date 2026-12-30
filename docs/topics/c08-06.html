@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٦ — الإعداد وهيكل المشروع: models وobjects وprompts — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="models-objects-prompts">٠٦ — الإعداد وهيكل المشروع: models وobjects وprompts</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Building the refund agent (الإعداد والهيكل) — من <strong>00:02:45</strong> تقريبًا</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/eL9BRo-eFYY</li>
+</ul>
+<h2 id="page">الإعداد</h2>
+<ul>
+<li><strong>Python 3.11–3.13</strong> (بيقترح المدى ده).</li>
+<li>مدير الحزم <strong>uv</strong> — بيقول إنه بيدير التوافق بين المكتبات تلقائيًا، والأوامر: <code>uv init</code>، <code>uv add</code>، <code>uv sync</code>، <code>uv lock</code>.</li>
+<li><strong><code>.gitignore</code></strong> فيه <code>.env</code> و<code>__pycache__</code>، و<strong><code>.env.example</code></strong> كمثال.</li>
+<li>مفتاح <strong>OpenAI API</strong> في <code>.env</code> (بيوضّح إن المفتاح اللي على الشاشة بيتلغي بعد الفيديو — اعمل مفتاحك إنت).</li>
+<li>المكتبات: <code>langchain</code>، <code>langchain-openai</code>، <code>python-dotenv</code>، ولاحقًا <code>deepeval</code>.</li>
+</ul>
+<h2 id="page">ليه ملفات منفصلة</h2>
+<p>الفكرة اللي بيشدّد عليها: <strong>متكررش نفسك</strong>. كل مسؤولية في ملف:</p>
+<div class="table-wrap"><table><thead><tr><th>الملف</th><th>فيه إيه</th></tr></thead><tbody><tr><td><code>models.py</code></td><td>تهيئة الموديل (سطر واحد) — تغيّر الموديل من مكان واحد في المشروع كله</td></tr><tr><td><code>objects.py</code></td><td>كلاسات Pydantic لشكل الرد وأشكال المدخلات</td></tr><tr><td><code>prompts.py</code></td><td>الـ system prompt</td></tr><tr><td><code>tools.py</code></td><td>الأدوات الأربعة</td></tr><tr><td><code>data.py</code></td><td>بيانات العملاء والمشتريات (dictionary للتبسيط)</td></tr><tr><td><code>agent.py</code></td><td>بناء الوكيل + حلقة المحادثة</td></tr><tr><td><code>eval/</code></td><td>كل مقياس في ملف لوحده</td></tr></tbody></table></div>
+<h2 id="page">الموديل</h2>
+<p><code>init_chat_model</code> بموديل <strong>GPT-6 Luna</strong>، والسبب اللي قاله: <strong>رخيص</strong>. وبيوضّح إنه غلط قبل كده وافتكر إن GPT-4 أرخص، وبعد ما راجع الأسعار لقى إن Luna بتتكلف <strong>سنتات</strong> مقابل <strong>دولارات</strong> في 4 و5. وده مهم لأنه هيشغّل <strong>مئات</strong> من الاستدعاءات في التقييم.</p>
+<h2 id="objects-py-pydantic">objects.py: Pydantic بدل «توسّل للموديل»</h2>
+<p>بيقول رأي واضح: كتير من الناس بيحاولوا يخلّوا الموديل يرد بالشكل اللي عايزينه بـ «توسّل» في الـ prompt، وده مش هندسة. الطريقة الصح: <strong>Pydantic + structured output</strong>.</p>
+<p>كلاس <strong>Answer</strong> فيه حقلين:</p>
+<ul>
+<li><code>answer</code> (string): الإجابة اللي المستخدم محتاجها.</li>
+<li><code>conversation</code> (bool، افتراضيًا <code>true</code>): هل المحادثة تكمّل؟ لو الوكيل خلص قرار الاسترجاع (يعني عارف هياخد فلوس ولا لأ) يخليها <code>false</code>.</li>
+</ul>
+<p>والسبب: الوكيل ممكن يحتاج <strong>يسأل</strong> (اسم المستخدم، رقم الأوردر)، فلازم يعرف إمتى يقفل الكلام.</p>
+<p>وكلاس تاني <strong>PurchaseItem</strong> فيه <code>name</code> — وبيقول ليه استخدم كلاس مش string: عشان الموديل لما يمرّر argument للأداة يعرف يمرّر <strong>شكل</strong> صح.</p>
+<h2 id="prompts-py">prompts.py: قواعد العمل مكتوبة صريح</h2>
+<p>الـ system prompt بيحدد الهوية والقواعد. القواعد اللي كتبها (بعد تصحيحات أثناء الكتابة):</p>
+<ol>
+<li><strong>مافيش استرجاع بعد ٣٠ يوم</strong> من الشراء، ومافيش شراء بتاريخ في المستقبل.</li>
+<li><strong>لازم تحدد العميل الأول</strong>، وبعدها الأوردر أو تاريخ مشترياته.</li>
+<li><strong>ترجّع بس اللي العميل طلبه</strong> — لو اشترى حاجتين وعايز يرجّع واحدة، ترجّع واحدة.</li>
+<li><strong>مافيش استرجاع لحاجة العميل ما اشتراهاش</strong> — لازم يتأكد من التاريخ.</li>
+<li>بعد ما تجمع المعلومات: تقول للعميل <strong>واحدة من اتنين</strong>: (أ) تذكرة استرجاع اتعملت بالمبلغ وهتوصل حسابه، أو (ب) ما فيش استرجاع، <strong>وتشرح السبب</strong>.</li>
+<li>يعتمد على <strong>الأدوات الصح</strong>: تاريخ المشتريات، حساب المبلغ، فتح التذكرة، تاريخ اليوم.</li>
+</ol>
+<p><strong>ملاحظة على المنهج:</strong> بيبني القواعد <strong>من سياسة العمل</strong> — يعني الـ prompt مش «تكنيك prompt engineering»، هو <strong>ترجمة لقواعد الشركة</strong> لنص يفهمه الوكيل. وده اللي هيتقاس بعدين.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: AI Career Lab — https://youtu.be/eL9BRo-eFYY</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../topics/c04-16.html">Tool Calling وToolNode</a> (كورس ٤) · <a href="../topics/c08-01.html">RSI والتلات أسئلة</a> (كورس ٨)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>مقاييس التقييم (DeepEval):</strong> <a href="../topics/c02-15.html">اختبار الوكيل بسيناريوهات حقيقية</a> (كورس ٢) · <a href="../topics/c07-11.html">التقييم والمسؤولية والخصوصية</a> (كورس ٧)</li>
+<li><strong>تشريح الوكيل:</strong> <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c02-01.html">يعني إيه AI Agent؟</a> (كورس ٢) · <a href="../topics/c02-02.html">٧ مكونات أساسية لتصميم AI Agent</a> (كورس ٢) · و٧ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

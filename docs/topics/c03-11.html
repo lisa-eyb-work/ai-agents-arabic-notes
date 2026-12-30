@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١١ — curl وPostman، ومشروع «ملخص أخبار AI» اليومي — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="curl-postman-ai">١١ — curl وPostman، ومشروع «ملخص أخبار AI» اليومي</h1>
+<ul>
+<li><strong>الفصول في الفيديو:</strong> Postman and curl (05:07:10) + Project: daily AI news digest (05:18:05)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/rSD2smHw_R8</li>
+</ul>
+<h2 id="page">الفكرة</h2>
+<p>بعد ما فهم الـAPI نظريًا، الفصلين دول بيحوّلوه لإيدك: <strong>أداة تجرّب بيها الطلب لوحده</strong>، وبعدها <strong>مشروع كامل</strong> بيستخدم اللي اتعلمته.</p>
+<h2 id="curl">أولًا: curl</h2>
+<ul>
+<li><strong>curl = استدعاء مباشر للـAPI</strong> من غير أي واجهة. أمر واحد بتبعت بيه الطلب وبتشوف الرد.</li>
+<li><strong>كل خدمة تقريبًا بتديك أمر curl جاهز</strong> — في الـdocs أو من الـPostman. بتنسخه وتشغّله زي ما هو.</li>
+<li>فايدته: <strong>بتعزل المشكلة</strong>. لو الـcurl شغال والـworkflow لأ، المشكلة في الـworkflow مش في الـAPI.</li>
+</ul>
+<h2 id="postman">ثانيًا: Postman</h2>
+<ul>
+<li><strong>زرار + بيفتح request جديد</strong>، وبعدها <strong>Import</strong> وتلزق الـcurl → Postman يبني الطلب كامل بالـheaders والـbody.</li>
+<li>بيشتغل <strong>light mode / dark mode</strong>، وبيقول إن فيه فرق بينه وبين curl في العرض.</li>
+<li><strong>ليه تستخدمه:</strong> تشوف الطلب مكوّن من إيه (method، headers، body)، وتعدّل وتعيد بضغطة، وتنظم الطلبات.</li>
+</ul>
+<h2 id="ai">المشروع: ملخص أخبار AI يومي</h2>
+<p><strong>الطلب اللي بيحدده:</strong> «أجيب آخر أخبار AI كل يوم، وأبعتها كل صباح الساعة <strong>7:00 صباحًا</strong>.»</p>
+<p><strong>الخطوات اللي مشي عليها:</strong></p>
+<ol>
+<li><strong>جوجل بحث</strong> — بسأل: «latest AI news»، وأشوف إيه اللي بيرجع.</li>
+<li><strong>Tavily API</strong> — بدل ما يعتمد على بحث جوجل اليدوي، بيستخدم Tavily عشان <strong>يجيب الأخبار برمجيًا</strong> (وهنا بيقول: «دي هتكون مستخدمة في المشروع اللي جاي»).</li>
+<li><strong>المخ (الموديل)</strong> — ياخد الأخبار و<strong>يلخصها</strong>.</li>
+<li><strong>الإيميل</strong> — يبعت الملخص لأي حد محتاجه.</li>
+</ol>
+<p><strong>وصفها بنفسه:</strong> «workflow متعدد الخطوات، وفيه كل الخطوات اللي محتاجينها: بجيب الأخبار، بعدين بستخدم المخ ألخص، وبعدين أبعت الإيميل.»</p>
+<h2 id="claude">طريقة عمله مع Claude</h2>
+<p>سأل Claude: «عايز أجيب آخر أخبار AI كل يوم الساعة 7 الصبح» — وClaude رد باقتراح <strong>أتمتة الأخبار اليومية مع ترتيب/ranking</strong> للأخبار. النقطة: <strong>استخدم الأداة في التصميم، ونفّذ بإيدك</strong>.</p>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>الـcurl والـPostman مش بديلين للـworkflow</strong> — دول أدوات تشخيص وبناء، الشغل الفعلي بيتحول لـworkflow أو كود.</li>
+<li><strong>المفتاح بيتحط في مكان آمن</strong> — في الـworkflow أو متغيرات البيئة، مش في نص الـcurl اللي هتشاركه.</li>
+<li><strong>الجدولة مش تفصيلة</strong> — «كل يوم 7 الصبح» معناها trigger مجدول، ولو نسيت الجدولة المشروع كله هيبقى يدوي.</li>
+</ul>
+<h2 id="page">أهم حاجة تاخدها</h2>
+<p>ابنِ المشروع على مرحلتين: <strong>جرّب الـAPI بالـcurl/Postman الأول</strong> لحد ما تشوف الرد الصح، وبعدها حط نفس الطلب في الـworkflow. تشخيص المشكلة بيبقى أسهل بكتير كده.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Mayank Aggarwal — https://youtu.be/rSD2smHw_R8</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c02-03.html">تجهيز بيئة التطوير بـPython</a> (كورس ٢) · <a href="../topics/c03-08.html">JSON</a> (كورس ٣) · <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>APIs وأكواد الحالة والتكلفة:</strong> <a href="../courses/c01.html">الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)</a> (كورس ١ — 13:35 – 2:55:53) · <a href="../topics/c02-05.html">مفتاح OpenAI API وتخزينه بأمان</a> (كورس ٢)</li>
+<li><strong>n8n وZapier والربط بين الأدوات:</strong> <a href="../topics/c07-12.html">مشاريع: RAG وn8n/Zapier وFastAPI</a> (كورس ٧) · <a href="../topics/c02-11.html">وكيل مبيعات على n8n من الصفر</a> (كورس ٢) · <a href="../topics/c02-12.html">التحكم في التصرف بالـinstructions</a> (كورس ٢) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · و٦ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

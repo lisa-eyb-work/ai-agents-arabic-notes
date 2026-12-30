@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٥ — أساسيات n8n: أول workflow — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="n8n-workflow">٠٥ — أساسيات n8n: أول workflow</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> n8n basics: your first workflow — يبدأ عند <strong>01:21:38</strong> (~٤٢ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/rSD2smHw_R8</li>
+</ul>
+<h2 id="page">الفكرة</h2>
+<p>الفصل ده بيبدأ من الصفر خالص: حساب جديد، أول workflow، وإيه اللي بيحصل على الشاشة. وفيه فكرة واحدة بتتكرر وهي أهم من أي إعداد.</p>
+<h2 id="page">البداية العملية (زي ما عملها)</h2>
+<ol>
+<li><strong>حساب جديد</strong> — فتح نافذة incognito، راح على <code>n8n.io</code>، عمل حساب (اسم الحساب لازم يكون <strong>unique</strong>، ولو محجوز مش هتقدر تكمّل).</li>
+<li><strong>التجربة المجانية: ١٤ يوم</strong> على نسخة السحابة، بحد <strong>٠–١٠٠٠ تنفيذ</strong>، وبعدها بترقّي.</li>
+<li><strong>قوالب جاهزة: أكتر من ١٠,٠٠٠ قالب</strong> — بيقول إنه بيعتمد عليها كتير لأنها بتوريك الشكل الصح بدل ما تبدأ من صفحة بيضا.</li>
+<li><strong>Build a workflow</strong> — زي «شات جديد» بالظبط. اللي بتفتحه اسمه <strong>canvas</strong>، وبتضيف نود وتوصلها ببعض.</li>
+</ol>
+<h2 id="canvas-sticky-notes">الـcanvas والـsticky notes</h2>
+<ul>
+<li>النود بتتضاف على الـcanvas، والتوصيل بينها هو اللي بيحدد المسار.</li>
+<li>فيه <strong>sticky note</strong> تقدر تكتب فيها شرح للمسار، وبتدعم <strong>markdown</strong> — نصيحة عملية: اكتب فيها اسم الـworkflow والهدف، لأن أي حد (أو إنت بعد شهر) هيفتح الرسمة ويفهم.</li>
+</ul>
+<h2 id="page">الفكرة الأهم في الفصل: الملفات النصية</h2>
+<p>بيوقف عند حاجة بتتكرر في الكورس كله: <strong><code>skills.md</code>، <code>agents.md</code>، <code>CLAUDE.md</code></strong> — كل دي <strong>ملفات markdown</strong>، مش كود.</p>
+<ul>
+<li>بتفتح الـskill في Claude → بتشوفها زي ما هي → لو شفتها raw هتلاقيها MD.</li>
+<li><strong>ليه markdown؟</strong> بيقول: لأن الـAI بيشتغل أحسن مع MD، ولأنه <strong>أقل استهلاكًا للتوكنز</strong> من HTML أو JSON أو Python — نفس المعنى بحروف أقل.</li>
+<li>عنده في إعدادات Claude قسم <strong>Skills</strong> فيه ملفات كتير عاملها بنفسه، وكلها في الأصل MD.</li>
+</ul>
+<h2 id="page">النود والموديلات</h2>
+<ul>
+<li>بيدوّر في النود على <strong>Anthropic</strong> ويختار <strong>AI agent</strong> أو chat model.</li>
+<li><strong>نقطة تكلفة:</strong> بيقول إنه في حساب معين كان بياخد <strong>$5 كريدت</strong> على Anthropic، وفي حساب تاني لأ — يعني العروض بتختلف من حساب لحساب وبتتغير، فمتخططش على أساسها.</li>
+<li>بيقارن: <strong>n8n / Make / Zapier / Power Automate / Apple Shortcuts</strong> — كلهم نفس الفكرة، والفرق في الشكل والسعر والحدود.</li>
+</ul>
+<h2 id="trigger-claude">الـtrigger في Claude</h2>
+<p>جملة بتوصّل الفكرة: <strong>«في Claude، الـtrigger هو زرار Enter اللي بتدوسه»</strong>. تدوس → Claude اتنادى → رد. خطوة واحدة. أي workflow هو سلسلة من الخطوات دي، أولها الـtrigger.</p>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>التجربة المجانية بتخلص.</strong> ١٤ يوم و١٠٠٠ تنفيذ بيمشوا بسرعة لو بتجرب كتير؛ اخطّط تجاربك.</li>
+<li><strong>الاسم الفريد</strong> مش تفصيلة: لو محجوز، مش هتقدر تفتح حساب بالاسم ده، جرّب اسم تاني.</li>
+<li><strong>الـcanvas مش مستند.</strong> اللي بتشوفه على الشاشة مش هو اللي الـworkflow بيشوفه؛ الـworkflow بيشوف <strong>بيانات</strong>، مش الشاشة (النقطة دي هتتكرر في فصل «أول workflow حقيقي»).</li>
+</ul>
+<h2 id="page">أهم حاجة تاخدها</h2>
+<p>ابدأ من <strong>قالب</strong> مش من صفحة بيضا، واكتب في <strong>sticky note</strong> إيه اللي الـworkflow بيعمله — الاتنين بيوفروا وقت أكتر من أي إعداد.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Mayank Aggarwal — https://youtu.be/rSD2smHw_R8</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>n8n وZapier والربط بين الأدوات:</strong> <a href="../topics/c07-12.html">مشاريع: RAG وn8n/Zapier وFastAPI</a> (كورس ٧) · <a href="../topics/c02-11.html">وكيل مبيعات على n8n من الصفر</a> (كورس ٢) · <a href="../topics/c02-12.html">التحكم في التصرف بالـinstructions</a> (كورس ٢) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · و٦ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

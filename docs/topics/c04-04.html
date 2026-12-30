@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٤ — تنفيذ RAG: التحميل والتقسيم والـ embeddings وقاعدة الفيكتور — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="rag-embeddings">٠٤ — تنفيذ RAG: التحميل والتقسيم والـ embeddings وقاعدة الفيكتور</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> RAG Implementation — يبدأ عند <strong>01:40:07</strong> (~ساعة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/pKgWFAaS28U</li>
+<li><strong>كود الكورس:</strong> https://github.com/AsadullahShehbaz/advance-AI-Engineering-Course</li>
+</ul>
+<h2 id="document-loaders">١. تحميل المستندات (Document loaders)</h2>
+<p>LangChain فيه loader لكل نوع مصدر: PDF، CSV، Word، صفحات ويب، ومجلدات كاملة. اللي استخدمه:</p>
+<ul>
+<li><code>PyPDFLoader</code> لملف PDF (محتاج <code>pip install langchain-community pypdf</code>).</li>
+<li><code>TextLoader</code> لملف نص (مع <code>encoding=&quot;utf-8&quot;</code>).</li>
+<li><code>WebBaseLoader</code> لصفحة ويب (بتمرّر اللينك كنص، وبيرجّع محتوى الصفحة كله في نداء واحد).</li>
+<li><code>DirectoryLoader</code> لمجلد فيه كل الـ PDFs (محتاج مكتبة <code>unstructured</code>).</li>
+</ul>
+<p>كلهم بواجهة واحدة: <code>.load()</code>، وبيرجّعوا <strong>list of Document</strong>. وكل Document فيه حاجتين:</p>
+<div class="table-wrap"><table><thead><tr><th>الجزء</th><th>إيه فيه</th></tr></thead><tbody><tr><td><code>page_content</code></td><td>نص الصفحة</td></tr><tr><td><code>metadata</code></td><td>بيانات وصفية: اسم الملف، المنتج اللي أنشأ الـ PDF، المؤلف، التاريخ، رقم الصفحة، وأي تصنيف تضيفه إنت</td></tr></tbody></table></div>
+<p>وبيّن كمان إنك تقدر تعمل <code>Document</code> بإيدك من <code>langchain_core.documents</code> وتحدد <code>page_content</code> و<code>metadata</code> (مثلًا <code>page: 1</code>, <code>category: &quot;AI&quot;</code>).</p>
+<h2 id="chunks-overlap">٢. التقسيم لـ chunks — وليه الـ overlap</h2>
+<p>المشكلة: PDF ٥٠٠ صفحة لو دخل كله مرة واحدة، التوكنز هتبقى كتير والـ context window مش هتستوعبه، والاسترجاع هيبقى غير دقيق. الحل: تقسيم لـ chunks، وكل مرة نسترجع <strong>أجزاء صغيرة ملائمة</strong> بس.</p>
+<p>شرحه للـ <strong>chunk size</strong> و<strong>chunk overlap</strong>: لو قسّمت كل ٢٠٠ صفحة لوحدها، ممكن فكرة مهمة تكون في آخر chunk الأول وبداية الـ chunk اللي بعده، فتنفصل. عشان كده بتخلي في <strong>overlap</strong> (مثاله: ٥٠) بحيث آخر جزء من كل chunk يتكرر في اللي بعده، والسياق يفضل متواصل.</p>
+<h2 id="recursivecharactertextsplitter">٣. الأداة: RecursiveCharacterTextSplitter</h2>
+<p>من <code>langchain_text_splitters</code>. الإعدادات اللي استخدمها:</p>
+<ul>
+<li><code>chunk_size</code> — أقصى عدد <strong>حروف</strong> في الـ chunk.</li>
+<li><code>chunk_overlap</code> — عدد الحروف المتكررة بين chunk واللي بعده.</li>
+<li><code>separators</code> — حدود التقسيم المفضّلة بالترتيب: فقرة، بعدها سطر جديد، بعدها مسافة، وأخيرًا تقسيم بالحرف.</li>
+</ul>
+<p>وسبب اسمه <strong>recursive</strong>: بيحاول يحافظ على الفقرات والجمل الأول، ولو لسه الـ chunk أكبر من الحجم المطلوب ينزل لمستوى تقسيم أصغر (سطر، بعدها مسافة، بعدها حرف).</p>
+<p>مثال عملي من الفيديو: ٣ مستندات، <code>chunk_size=300</code> و<code>chunk_overlap=100</code> → طلعوا <strong>٢١ chunk</strong> (٧ chunks لكل صفحة)، ولما عرض chunk ١ و٢ و٣ بان إن آخر سطور في chunk متكررة في اللي بعده — ده الـ overlap شغال.</p>
+<p><strong>أرقام إرشادية بيقولها:</strong> ٤٠٠–٨٠٠ حرف كبداية عامة، ٢٠٠–٤٠٠ لو عايز استرجاع مركّز، و٨٠٠–١٥٠٠ لو محتاج سياق أطول. ونبّه إن دي <strong>نقاط بداية مش قواعد ثابتة</strong>، لازم تجرّب وتقيس على مستنداتك.</p>
+<h2 id="embeddings">٤. الـ Embeddings: تحويل النص لأرقام</h2>
+<p>الكمبيوتر مش بيفهم معنى النص، فبنحوّله لـ <strong>vectors</strong> بموديل embeddings، والفيكتور بيمثل المعنى. مثاله: «How can I learn AI?» و«Best way to start learning AI» كلماتهم مختلفة بس معناهم قريب → الفيكتورين قريبين من بعض في الـ vector space؛ وسؤال زي «What&#x27;s the weather today?» بعيد عنهم.</p>
+<p><strong>فرق مهم بيوضّحه:</strong> الـ vector هو قائمة أرقام، والـ embedding نوع خاص من الـ vector بيمثل المعنى الدلالي. فكل embedding هو vector، بس مش كل vector embedding.</p>
+<p><strong>الموديل اللي استخدمه:</strong> <code>HuggingFaceEmbeddings</code> مع موديل <code>sentence-transformers/all-MiniLM-L6-v2</code> — مجاني ومفتوح المصدر، ٣٨٤ بُعد (dimension)، ٢٢٫٧ مليون بارامتر، حجمه ~٨٠ ميجا. وبرّر الاختيار إن موديلات OpenAI وGemini للـ embeddings <strong>مدفوعة</strong> وتحتاج API key.</p>
+<p><strong>قاعدة حرجة:</strong> لازم تستخدم <strong>نفس موديل الـ embeddings</strong> في الفهرسة وفي الاستعلام. مثال: OpenAI بيرجّع ١٠٢٤ بُعد وMiniLM ٣٨٤، ولو اختلفوا البحث مش هيشتغل صح.</p>
+<p>والدالتين: <code>embed_query()</code> لسؤال واحد، و<code>embed_documents()</code> لقائمة مستندات.</p>
+<h2 id="vector-store">٥. قاعدة الفيكتور (Vector store)</h2>
+<p>قواعد البيانات التقليدية بتخزن بيانات منظمة وتدوّر على قيم مطابقة؛ قاعدة الفيكتور بتخزن الـ embeddings وبتدور بـ <strong>semantic search</strong> (مقارنة الفيكتورات). أنواع ذكرها:</p>
+<div class="table-wrap"><table><thead><tr><th>القاعدة</th><th>وصفه ليها</th></tr></thead><tbody><tr><td>Pinecone</td><td>مُدارة على السحابة، قابلة للتوسع، بتستخدمها شركات كبيرة</td></tr><tr><td>ChromaDB</td><td>مفتوحة المصدر، سهلة للمطورين، زي SQLite في الفكرة، تشتغل محليًا وعلى السحابة — وهي اللي بيستخدمها</td></tr><tr><td>Qdrant</td><td>متقدمة في الفلترة والبحث بالتشابه، عالية الأداء</td></tr><tr><td>FAISS</td><td>من Meta، مفتوحة المصدر، أبسطهم</td></tr></tbody></table></div>
+<p><strong>استخدام Chroma في LangChain:</strong> <code>Chroma(collection_name=&quot;...&quot;, embedding_function=embeddings, persist_directory=&quot;...&quot;)</code>. الـ <strong>collection</strong> هي المكافئ للجدول (table) في قواعد البيانات. ولو ما حددتش <code>persist_directory</code>، البيانات بتتحفظ في الرام وتضيع بمجرد ما تقفل البرنامج؛ عشان تفضل موجودة لازم تحدد مجلد للتخزين.</p>
+<h2 id="page">الخلاصة العملية</h2>
+<p>الفهرسة عندك بقت: تحميل → تقسيم بـ overlap → embedding بنفس الموديل → تخزين في Chroma مع الـ metadata. الجزء الباقي (استرجاع + بناء prompt + توليد) هو اللي بيكمّل الـ RAG، وبيتعمل بـ retriever وقالب prompt.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../topics/c06-09.html">السلاسل (Chains)</a> (كورس ٦)</li>
+<li><strong>بعده — الموضوع ده بيفتح:</strong> <a href="../topics/c02-18.html">GenAI وAgentic وRAG: المصطلحات والفرق</a> (كورس ٢) · <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../topics/c04-05.html">سلسلة RAG وretriever وLCEL</a> (كورس ٤) · <a href="../topics/c06-10.html">سلاسل RAG وRouter وSQL</a> (كورس ٦) · <a href="../courses/c01.html">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</a> (كورس ١ — 3:58:35 – 5:26:02) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · <a href="../topics/c07-06.html">RAG وLlamaIndex</a> (كورس ٧) · <a href="../topics/c06-06.html">قواعد المتجهات وطرق التقطيع</a> (كورس ٦) · <a href="../topics/c03-14.html">RAG</a> (كورس ٣) · <a href="../topics/c04-23.html">Agentic RAG</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>التضمينات:</strong> <a href="../courses/c01.html">الكوكب ٣: الـEmbeddings والبحث الدلالي</a> (كورس ١ — 3:32:48 – 3:58:35) · <a href="../topics/c06-02.html">جوه الـTransformer: التوكنة والإمبيدنج والـAttention</a> (كورس ٦) · <a href="../topics/c07-05.html">التضمينات وقواعد المتجهات</a> (كورس ٧) · <a href="../topics/c07-23.html">LangChain وRAG وLlamaIndex (موسّعة)</a> (كورس ٧)</li>
+<li><strong>التقطيع (chunking):</strong> <a href="../topics/c06-06.html">قواعد المتجهات وطرق التقطيع</a> (كورس ٦) · <a href="../courses/c01.html">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</a> (كورس ١ — 3:58:35 – 5:26:02) · <a href="../topics/c07-06.html">RAG وLlamaIndex</a> (كورس ٧)</li>
+<li><strong>قواعد المتجهات:</strong> <a href="../topics/c06-06.html">قواعد المتجهات وطرق التقطيع</a> (كورس ٦) · <a href="../courses/c01.html">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</a> (كورس ١ — 3:58:35 – 5:26:02) · <a href="../topics/c07-05.html">التضمينات وقواعد المتجهات</a> (كورس ٧) · <a href="../topics/c07-23.html">LangChain وRAG وLlamaIndex (موسّعة)</a> (كورس ٧)</li>
+<li><strong>خط RAG الكامل:</strong> <a href="../courses/c01.html">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</a> (كورس ١ — 3:58:35 – 5:26:02) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · <a href="../topics/c03-14.html">RAG</a> (كورس ٣) · <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · و٢ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

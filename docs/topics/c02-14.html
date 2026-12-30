@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٤ — إضافة Tools للـ AI Agent (أسعار – بيانات – APIs) — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="tools-ai-agent-apis">١٤ — إضافة Tools للـ AI Agent (أسعار – بيانات – APIs)</h1>
+<ul>
+<li><strong>العنوان الأصلي:</strong> إضافة Tools للـ AI Agent (أسعار – بيانات – APIs)</li>
+<li><strong>لينك الفيديو:</strong> https://www.youtube.com/watch?v=lJX-fnIpP54</li>
+<li><strong>رقم الفيديو في البلاي ليست:</strong> ١٤ · <strong>المدة:</strong> ٧:٣٠</li>
+</ul>
+<hr>
+<h2 id="page">الفكرة في سطرين</h2>
+<p>الوكيل في n8n كان بيعرف يتكلم بس؛ هنا بنوصل له تلات أدوات: <strong>قاعدة المعرفة</strong> (ورك فلو تانية)، و<strong>آلة حاسبة بكود جافا سكريبت</strong>، و<strong>جيميل</strong> لإرسال الإيميلات. وأهم قاعدة في الفيديو: الأرقام تتحسب بأداة، مش بالموديل.</p>
+<hr>
+<h2 id="page">الشرح</h2>
+<h3 id="page">١. الأداة الأولى: نداء الورك فلو بتاعة المعرفة</h3>
+<p>الأداة اسمها <strong>Call n8n Workflow Tool</strong>، وبتخلي الوكيل ينادي على ورك فلو تانية كأنها أداة. اختار ورك فلو الـ Knowledge Base اللي اتبنت في الفيديو السابق.</p>
+<p>ومهم إنك تكتب <strong>Description</strong> — لأن ده اللي الوكيل بيقراه عشان يعرف الأداة دي بتعمل إيه. الوصف في الفيديو معناه: «استخدمها للرد على أسئلة العملاء بخصوص مركز التدريب».</p>
+<p>والباراميتر: <strong>question</strong> = نص الرسالة اللي جاية من الشات. يعني الوكيل بياخد كلام العميل ويرسله كسؤال للمعرفة.</p>
+<h3 id="page">٢. الأداة التانية: الآلة الحاسبة بكود جافا سكريبت</h3>
+<p>الأداة دي <strong>Code Tool</strong> — كود جافا سكريبت عادي، مفيش فيه أي AI ولا API. مجرد function بتاخد باراميترز وتعمل الحساب.</p>
+<p>الباراميترز: <strong>عدد المشاركين</strong>، <strong>عدد الأيام</strong>، و<strong>صيغة التقديم</strong> (أون سايت ولا فيرتوال). والقواعد جواها: لو المشاركين من ١ لـ١٠ السعر كذا، من ١١ لـ٢٠ كذا، وهكذا.</p>
+<p>والسبب اللي بيقوله الفيديو صريح: الموديلات بقت أقوى وبقت تعمل حسابات، لكن <strong>أي حاجة خاصة بالأرقام أو بالتواريخ والمواعيد، خليها لأداة مخصصة</strong>. السبب إن الموديل ده generative بيشتغل على التكست، ومش المفروض نحمّله مسؤولية الحساب.</p>
+<h3 id="schema">٣. تعريف شكل الإنبوت للأداة (Schema)</h3>
+<p>n8n بيسألك: «حدد الإنبوت سكيما بتاعة الفانكشن دي». يعني الوكيل لازم يعرف شكل الباراميترز اللي يبعتها.</p>
+<p>الفيديو بيعرّفها JSON: <code>participants</code> و<code>days</code> و<code>deliveryFormat</code>. وقاعدة مهمة: <strong>لو المستخدم ما تكلمش عن صيغة التقديم، بنفترض إنها فيرتوال</strong> — لأن الأون سايت ليه حسابات تانية.</p>
+<p>وبكده الفانكشن عادية جدًا: الـ AI بينادي عليها، وهي اللي بتعمل الحساب.</p>
+<h3 id="page">٤. الأداة التالتة: جيميل</h3>
+<p>الأخيرة <strong>Gmail</strong>، واختيارها لأن الكونكشن بتاعها سهل: Start Credential → تسجيل بالجيميل → تختار الأكونت اللي هتبعت منه → Confirm.</p>
+<p>الأوبريشن: <strong>Send</strong> — بس إرسال رسائل. وباقي الحاجات الوكيل هو اللي يحددها:</p>
+<ul>
+<li><strong>To:</strong> الوكيل يقرر — إما العميل أو فريق المبيعات، على حسب حجم الشركة والجمهور زي ما اتكتب في الـ instructions.</li>
+<li><strong>Subject:</strong> الوكيل يحدده.</li>
+<li><strong>Message:</strong> نص الإيميل، والوكيل هو اللي يكتبه.</li>
+</ul>
+<h3 id="page">٥. تفصيلة صغيرة بس مهمة</h3>
+<p>في إعدادات جيميل فيه خيار اسمه <strong>Append n8n Attribution</strong> — لما بيبعت إيميل بيحط «Sent by n8n» في آخره. الفيديو بيقول إن ده مش حلو إنه يظهر للعميل، فبيعمله <strong>Off</strong>.</p>
+<h3 id="page">٦. قرار: التيست في الآخر</h3>
+<p>نقطة عملية في الفيديو: المفروض كل أداة تتست لوحدها، لكن لأنه مستخدم موديل فري ومش عايز يستهلكه في التيستنج، قرر يعمل التيست في الآخر خالص.</p>
+<p>القرار مفهوم في سياق التعلّم، لكنه مش الأفضل عمليًا: لو الأداة فيها غلط، هتكتشفه متأخر ومختلط بأخطاء حاجات تانية.</p>
+<hr>
+<h2 id="page">مثال عملي متسلسل</h2>
+<p><strong>السيناريو:</strong> من وكيل بيعرف يتكلم، لحد وكيل بيجاوب ويحسب ويبعت.</p>
+<ol>
+<li>في الـ AI Agent node، تضيف <strong>Call n8n Workflow Tool</strong> وتختار ورك فلو Knowledge Base.</li>
+<li>تكتب الوصف: «للرد على أسئلة العملاء عن مركز التدريب».</li>
+<li>تظبط الباراميتر: question = نص رسالة الشات.</li>
+<li>تضيف <strong>Code Tool</strong> وتكتب فيه فانكشن السعر (participants, days, deliveryFormat) بقواعد الشرائح.</li>
+<li>تكتب وصف الأداة: «استخدمها لحساب السعر»، وتعرف الإنبوت سكيما JSON.</li>
+<li>تضيف <strong>Gmail → Send</strong>، وتوصل الأكونت، وتخلي الـ To والـ Subject والـ Message من الوكيل.</li>
+<li>تقفل <strong>Append n8n Attribution</strong>.</li>
+<li>تحفظ، وبعدها تعمل الران والتيست.</li>
+</ol>
+<hr>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>الوصف هو اللي بيخلي الأداة تتستخدم.</strong> من غير Description واضح، الوكيل مش هيعرف امتى ينادي عليها.</li>
+<li><strong>متحسبش بالموديل.</strong> الحسابات في كود، والقرار في الموديل.</li>
+<li><strong>الإنبوت سكيما إلزامية.</strong> لو الشكل مش معرف، الوكيل هيبعت باراميترز غلط.</li>
+<li><strong>تأجيل التيست بيجمع الأخطاء.</strong> لو كل أداة ما اتستتش لوحدها، تصحيح المشكلة بيبقى أصعب.</li>
+<li><strong>الأتريبيوشن بيبان للعميل.</strong> اقفلها لو الإيميل بيتبعت باسم الشركة.</li>
+</ul>
+<hr>
+<h2 id="page">أهم حاجة تاخدها من الفيديو</h2>
+<p>التقسيم الصح: <strong>الموديل يقرر ويكتب، والأداة تحسب وتنفّذ</strong>. وكل أداة محتاجة اسم ووصف وشكل إنبوت واضح عشان الوكيل يعرف يستخدمها صح.</p>
+<hr>
+<p><em>المصدر: التفريغ التلقائي (عربي) لفيديو «إضافة Tools للـ AI Agent (أسعار – بيانات – APIs)» من بلاي ليست AI Agents من الصفر للاحتراف. الشرح والصياغة من إعداد أحمد عبدالله.</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>الأدوات (tools):</strong> <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c03-04.html">خريطة الأدوات وكلود</a> (كورس ٣) · <a href="../topics/c03-07.html">صندوق عدّة كلود</a> (كورس ٣) · و٤ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+<li><strong>n8n وZapier والربط بين الأدوات:</strong> <a href="../topics/c07-12.html">مشاريع: RAG وn8n/Zapier وFastAPI</a> (كورس ٧) · <a href="../topics/c03-05.html">أساسيات n8n</a> (كورس ٣) · <a href="../topics/c03-06.html">الـtriggers وأول workflow حقيقي</a> (كورس ٣) · <a href="../topics/c03-11.html">curl وPostman ومشروع الأخبار</a> (كورس ٣) · و٤ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

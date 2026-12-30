@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٦ — البناء التقني الكامل: تلات أنظمة متوصّلة — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">٠٦ — البناء التقني الكامل: تلات أنظمة متوصّلة</h1>
+<p><strong>الفيديو:</strong> الأول (Albert Olgaard) · <strong>التوقيت:</strong> ٣:٥٨ – ٥:٥٧ · <strong>الفصل الرسمي:</strong> Full Technical Build</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>الفصل ده هو <strong>الورشة</strong>: إعداد 11Labs من الصفر (prompt، procedures، knowledge base، أدوات، تقييم)، وبعدها توصيل الـ agent بـ <strong>GoHighLevel</strong> عن طريق <strong>Make</strong> عشان يبعت SMS بلينك الحجز، وتشغيل رقم تليفون حقيقي، وبناء <strong>text agent</strong> بـ Python مستضاف على <strong>Fly.io</strong> لمخاطبة ٢١ ألف lead قديم.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="11labs">١. حساب 11Labs: الأرقام الحقيقية</h3>
+<div class="table-wrap"><table><thead><tr><th>الخطة</th><th>السعر</th><th>الدقايق المتاحة</th></tr></thead><tbody><tr><td>Free</td><td>٠ دولار</td><td><strong>١٥ دقيقة</strong> مكالمات (١٠ آلاف credit)</td></tr><tr><td>Starter</td><td><strong>٦ دولار</strong>/شهر</td><td><strong>٧٥ دقيقة</strong></td></tr><tr><td>—</td><td><strong>٢٢ دولار</strong>/شهر</td><td>للاستخدام بعد ما تقفل عملاء</td></tr><tr><td>Pro / Scale / Business</td><td>أعلى</td><td>لمكالمات كثيرة</td></tr></tbody></table></div>
+<p>وقبل كده كان <strong>٣١ مكالمة متوسط دقيقتها</strong> كلفته <strong>١٠ آلاف credit</strong> — يعني الديمو والتجارب بتاكل credits بسرعة.</p>
+<h3 id="agent-production">٢. إعداد الـ agent الجديد (production)</h3>
+<ul>
+<li>نوع الـ agent: <strong>Business agent</strong>، الصناعة <strong>automotive</strong>، الاستخدام <strong>service scheduling</strong>.</li>
+<li>الموديل: <strong>Gemini 2.5 Flash</strong> (سرعة).</li>
+<li>أول رسالة: بيبدأها بـ <strong>«this is this is»</strong> (تكرار متعمّد) لأن الصوت بيبان <strong>أبشري</strong>.</li>
+<li>الصوت: <strong>Jessica</strong> للنسائي (بيقول إنها بتدي إحساس <strong>موظفة استقبال</strong>)، و<strong>Denver</strong> للرجالي.</li>
+<li>ملاحظة مهمة: الأصوات اللي فيها <strong>شوية distortion</strong> بتبان <strong>أكتر طبيعية</strong>.</li>
+<li>عشان تخلّي الصوت أسرع: أضف <strong>«confidently»</strong> أو <strong>«fast»</strong> في وصف الصوت — <strong>«confidently»</strong> كانت الأفضل.</li>
+<li><strong>اللغة:</strong> إنجليزي، والمنطقة الزمنية حسب العميل.</li>
+</ul>
+<h3 id="procedures-agent">٣. الـ Procedures: تعليم الـ agent إزاي يتصرف في كل موقف</h3>
+<p>فيتشر جديدة في 11Labs: <strong>Procedures</strong> — تقدر ترفع فيها <strong>SOP</strong> (Standard Operating Procedure) أو مقال help center أو playbook، أو تكتبها من الصفر.</p>
+<ul>
+<li>مثال من الفيديو: رفع <strong>SOP</strong> جاهز، والـ agent استخرج منه الإجراءات وبنى خطوات.</li>
+<li>مثال عملي كتبه: <strong>«لو العميل سأل عن السعر: قوله السعر بيعتمد على احتياجه، وعندنا باقات كتير، واسأله عن حالة العربية، وقوله إنه ممكن يوفر ١٠٠ دولار على باقة gold.»</strong></li>
+<li>الـ agent نفّذ النص ده حرفيًا في المحادثة، والمتحدث قال: <strong>حط الحاجات دي في الـ procedures مش في الـ prompt</strong> — «زي قسم FAQ».</li>
+</ul>
+<h3 id="workflow-editor">٤. الـ Workflow Editor: منطق القرار والأدوات</h3>
+<ul>
+<li><strong>Inspector</strong> = إعدادات الـ node، ومنها <strong>Add tool</strong>.</li>
+<li><strong>تلات أنواع أدوات:</strong> تكاملات جاهزة (native integrations)، <strong>webhooks</strong>، و<strong>MCP</strong>.</li>
+<li><strong>Force hang up:</strong> تقدر تخلي الـ agent يقفل المكالمة بعد ما ينفّذ أداة.</li>
+<li><strong>قوالب جاهزة:</strong> qualification flow، <strong>authentication flow</strong>، <strong>enterprise tier escalation</strong> (تحويل لسبورت فني ولا فواتير)، وكله بيستخدم <strong>sub-agents</strong>.</li>
+<li><strong>Branches واختبارات:</strong> بدل ما تعدّل على الـ agent الرئيسي وتخاطر، تعمل <strong>branch</strong> أو <strong>test agent</strong>، تقارن، وبعدها تعمل <strong>traffic split</strong> — مثال: <strong>٥٠/٥٠</strong> بين نسختين وتشوف أنهي نسبة إغلاقها أعلى.</li>
+</ul>
+<h3 id="knowledge-base-rag">٥. الـ Knowledge base و RAG</h3>
+<ul>
+<li><strong>Add document → URL →</strong> موقع العميل → <strong>auto refresh</strong> (كل ٧ أيام) → <strong>whole website</strong>.</li>
+<li>ميزة الـ auto refresh: لو الأسعار اتغيرت على الموقع، الـ agent يتحدّث <strong>خلال ٧ أيام</strong> من غير تدخل يدوي.</li>
+<li><strong>RAG:</strong> لما الـ knowledge base صغيرة، 11Labs <strong>بتحطها في الـ prompt مباشرة</strong> (أسرع)، وبتحذّرك إن RAG مش مستحسن. RAG يبقى لازم لما يكون عندك <strong>حجم كبير</strong> من المستندات.</li>
+<li>الفهرسة (indexing) بتحوّل النص لـ <strong>vectors</strong> للبحث بالتشابه.</li>
+</ul>
+<h3 id="analysis-evaluations">٦. التحليل والتقييم (Analysis &amp; Evaluations)</h3>
+<ul>
+<li><strong>Analysis:</strong> agent تاني بيقرا الـ transcript ويطلّع منه <strong>بيانات</strong> — وبإمكانك تحدد <strong>data points</strong> (نص، رقم، نعم/لا). مثال من الفيديو: <strong>service price، booking outcome، رقم العميل، نوع الخدمة، لو اتدى خصم ولا لأ</strong>.</li>
+<li>البيانات دي بتتصدّر (export) وبتتحط في تقارير.</li>
+<li><strong>Evaluations:</strong> تحدد <strong>criteria</strong> للنجاح (مثلًا: «هل قاد المحادثة ناحية الحجز؟»، «هل كان مهني؟»)، والـ agent بيتقيّم على كل مكالمة: <strong>١٠٠٪ مهني</strong> مثلًا، لكن <strong>فشل</strong> في إرسال لينك الحجز لأنه ما كانش متظبط.</li>
+<li><strong>Widget:</strong> نفس الـ agent يشتغل كـ widget على موقع (وضع صوتي أو نصي فقط، ألوان، صورة، بداية مفتوحة أو مقفولة).</li>
+</ul>
+<h3 id="page">٧. أهم لقطة بيعية في الفصل: الـ ١٠٠ دولار</h3>
+<p>المتحدث فتح <strong>إعلان العميل على فيسبوك</strong> ولقى إنهم بيعرضوا <strong>١٠٠ دولار خصم</strong>، لكن <strong>رسالة الـ SMS الأولى بتاعتهم ما بتذكرش العرض</strong>. تعليقه:</p>
+<blockquote><p>«ده بيقص نسبة الرد للنص تقريبًا. المفروض يقولوا العرض في أول رسالة.»</p></blockquote>
+<p>فكتب العرض في <strong>أول رسالة الـ voice agent</strong>: «I saw you just reached out on Facebook for the $100 off voucher for your first car detail.»</p>
+<h3 id="page">٨. تدفّق المحادثة: مبني على محادثات العميل الحقيقية</h3>
+<p>العميل بعتله <strong>سكرين شوتس لمحادثاته اليدوية</strong>، فبنى التدفق على كلامه الفعلي:</p>
+<div class="table-wrap"><table><thead><tr><th>الخطوة</th><th>النص</th></tr></thead><tbody><tr><td>١</td><td>«Are you looking for an interior only or a full detail?»</td></tr><tr><td>٢ (interior only)</td><td>«Our interior detail is $159 and it takes 1–2 hours»</td></tr><tr><td>٢ (full detail)</td><td>«It&#x27;s normally $289, but with your voucher it comes down to $189, and it takes 2–3 hours»</td></tr><tr><td>٣</td><td>«What kind of vehicle is it?»</td></tr><tr><td>٤</td><td>«I&#x27;ve just sent you a link so you can book and claim your voucher»</td></tr><tr><td>٥</td><td>«Great, see you soon»</td></tr></tbody></table></div>
+<p><strong>قرارات تصميم مهمة:</strong></p>
+<ul>
+<li><strong>مفيش حجز جوه المكالمة</strong> — بيتبعت <strong>لينك حجز</strong> بدل ما الـ AI يحجز ويغلط. كلامه: «الحجز كله على التليفون صعب، واللينك أأمن وأقل أخطاء.»</li>
+<li><strong>Assumed close</strong> في الأسئلة: مش «عايز تلميع؟» لكن <strong>«أنهي باقة؟»</strong>.</li>
+<li><strong>الأسعار مكتوبة أرقام</strong> («١٥٩»، «١٨٩») عشان النطق يبقى صح.</li>
+</ul>
+<h3 id="prompt-claude">٩. حلقة تعديل الـ prompt مع Claude</h3>
+<p>بيدخل ويخرج بين Claude و11Labs لحد ما الصوت يبقى طبيعي. أمثلة على اللي اتصلح:</p>
+<ul>
+<li><strong>«That&#x27;s a great choice»</strong> → اتشالت، لأنها «بتوحّي AI».</li>
+<li>«I warmly understand» → اتشالت قبل كده.</li>
+<li><strong>«Got it»</strong> و<strong>«For sure»</strong> → طبيعية.</li>
+<li>لو العميل قال <strong>«رقم غلط»</strong> → الـ agent يقفل المكالمة بدل ما يكمّل محادثة.</li>
+<li>لو العميل قال <strong>«مش قادر النهاردة ولا بكرة»</strong> → يفكّره إن الڤاوتشر <strong>٧ أيام</strong> ويحجزه.</li>
+</ul>
+<h3 id="sms-make-gohighlevel">١٠. إرسال الـ SMS: Make + GoHighLevel</h3>
+<p><strong>التدفق كامل:</strong></p>
+<pre dir="ltr"><code class="language-">11Labs (tool: send SMS)
+   → webhook على Make
+   → HTTP POST لـ Make (بـ API key في الهيدر)
+   → Search contact في GoHighLevel (بالرقم)
+   → Add tag: &quot;booking link sent&quot;
+   → GoHighLevel Automation (trigger = tag اتضاف)
+   → Send SMS فيه لينك الحجز</code></pre>
+<p><strong>التفاصيل التقنية اللي قالها:</strong></p>
+<ul>
+<li>في 11Labs: نوع الأداة <strong>webhook</strong>، method <strong>POST</strong>، هيدر <strong>X-Make-Api-Key</strong> من نوع <strong>secret</strong>.</li>
+<li>الـ parameter: <strong>phone_number</strong> كنوع <strong>dynamic variable</strong> = <strong>system called number</strong>.</li>
+<li>في Make: <strong>Search contacts</strong> على الـ sub-account الصح.</li>
+<li>في GHL: <strong>Automation → trigger: Tag added → Send SMS</strong>، والنص فيه <strong>first name</strong> كـ dynamic field.</li>
+<li><strong>Follow-ups</strong> (مهمة): لو العميل ما حجزش → رسالة بعد <strong>ساعة</strong>، وبعد <strong>٥ ساعات</strong>، وبعد <strong>٢٤ ساعة</strong>، وفيها تذكير إن الڤاوتشر بينتهي.</li>
+</ul>
+<h3 id="page">١١. النشر على رقم حقيقي</h3>
+<ul>
+<li><strong>Deploy → Channels → Phone:</strong> اختيار <strong>Twilio</strong> أو <strong>Telnyx</strong> أو <strong>SIP trunk</strong>.</li>
+<li>إدخال <strong>رقم التليفون</strong> بصيغة دولية (+1…) و<strong>Account SID</strong> و<strong>Auth Token</strong> من Twilio.</li>
+<li><strong>Traffic split → 100% على main</strong> ثم <strong>Deploy</strong>.</li>
+</ul>
+<h3 id="funnel">١٢. صفحة الـ Funnel: اللي بتتحاسب عليها</h3>
+<p>سبب وجودها مش جمالي: <strong>تتبّع الحجوزات</strong>. المتحدث بياخد <strong>٢٠٪ من كل شغلانة</strong>، فلازم صفحة هو اللي بيسوقلها عشان يقدر يثبت كام حجز جاب.</p>
+<ul>
+<li>بناها في <strong>GoHighLevel funnels</strong>، قالب <strong>automotive</strong> فاتح (لأن العميل families مش عربيات سبور).</li>
+<li>شال أقسام كتير (team، about، high-performance)، وحط <strong>services</strong>: full interior detail، gold، platinum، بأسعارهم ووصف قصير.</li>
+<li>واجه مشكلة <strong>DNS مكرر</strong> على دومين العميل، فاحتاج يكلمه.</li>
+</ul>
+<h3 id="agent-reactivation">١٣. الـ agent التاني: reactivation (بالنسخ)</h3>
+<ul>
+<li><strong>Duplicate agent</strong> → غيّر <strong>أول رسالة</strong> و<strong>تدفق المحادثة</strong> بس، وخلّى نفس الصوت ونفس الأداة ونفس الـ webhook.</li>
+<li><strong>ملاحظة نفسية مهمة</strong> قالها (وهو بيطلب من Claude يصيغ الـ prompt): <strong>الـ leads القديمة مختلفة نفسيًا عن leads فيسبوك الجديدة</strong> — مش فاكرينك، وممكن يكونوا خلاص عملوا التلميع، والنية بقت أضعف. فالرسالة الأولى لازم تكون: <strong>«Hey, it&#x27;s Jessica from Design Detailing — did you ever get that detail done?»</strong></li>
+<li>عدّل الـ prompt كذا مرة لحد ما بقى طبيعي، وشال أي حاجة «salesy».</li>
+</ul>
+<h3 id="text-agent-python">١٤. الـ Text Agent: بناء بـ Python من الصفر</h3>
+<p>اختار إنه <strong>يبني بنفسه</strong> بدل 11Labs، للأسباب دي: <strong>أرخص</strong>، <strong>متكامل مع GHL</strong> (اللي بيبعت الـ SMS)، و<strong>قابل للتخصيص جدًا</strong>.</p>
+<p><strong>المعمارية:</strong></p>
+<pre dir="ltr"><code class="language-">GHL (رسالة جاية من lead)
+  → Automation (trigger: reply + tag &quot;lead reactivation&quot;)
+  → Webhook → السيرفر (FastAPI/Flask)
+  → يقرا تاريخ المحادثة من custom field
+  → OpenRouter (موديل) → يولّد الرد
+  → Webhook تاني → GHL يبعت الـ SMS</code></pre>
+<p><strong>قرارات هندسية قالها:</strong></p>
+<ul>
+<li><strong>Debounce دقيقة</strong>: لو العميل بعت رسالتين ورا بعض، يتجمّعوا في رد واحد.</li>
+<li><strong>تقسيم الرد</strong> لجمل وإرسالها كأجزاء (chunk) بفاصل بسيط — بيبان زي إنسان بيكتب.</li>
+<li><strong>History limit</strong> في متغيرات البيئة.</li>
+<li><strong>API key</strong> على الـ webhook (اتولّد random واتحط في <code>.env</code>).</li>
+<li>الاستضافة على <strong>Fly.io</strong> (وذكر <strong>Railway</strong> كبديل)، وقاعدة بيانات على <strong>Neon</strong> (connection string + user + password).</li>
+</ul>
+<p><strong>مشاكل حقيقية واجهها وإزاي اتحلت:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>المشكلة</th><th>الحل</th></tr></thead><tbody><tr><td>السيرفر رجّع <strong>402</strong> ومش لاقي الـ contact ID</td><td>الـ payload من GHL كان بيلف الـ custom fields تحت <strong>customData</strong> → اتصلح الـ mapping</td></tr><tr><td>الردود بتبان «AI»</td><td>شال <strong>الشرطات الطويلة (em dashes)</strong>، وقلّل علامات التعجب والفواصل، وقصّر الجمل</td></tr><tr><td>مش عارف يقرا نص الرسالة</td><td>الـ workflow بياخد <strong>message body</strong> من آخر رسالة</td></tr><tr><td>الأتمتة بتشتغل على كل حد</td><td>شرط: الـ tag <strong>lead reactivation</strong> بس</td></tr></tbody></table></div>
+<h3 id="page">١٥. إيه اللي لسه فاضل بعد الفصل</h3>
+<p>قاله صريح في الآخر: توصيل الـ inbound agent بإعلانات فيسبوك، وتشغيل الـ voice + text agents على الـ ٢١ ألف lead. و«أصعب حاجة خلصت: عرفت تبني وتوصّل».</p>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>الفصل ده هو أثمن حاجة في الكورس تقنيًا</strong>، لأنه بيبني ٣ أنظمة كاملة ويعرض الأخطاء الحقيقية (402، الـ mapping، الـ DNS).</li>
+<li><strong>قرار اللينك بدل الحجز الصوتي</strong> صح ١٠٠٪: الـ voice AI بيغلط في التواريخ، والحجز على الكاليندر بيخلي الغلطة مكلفة.</li>
+<li><strong>الـ follow-ups (١س / ٥س / ٢٤س)</strong> هي اللي بتجيب الفلوس فعلًا، وأغلب الناس بتنساها.</li>
+<li><strong>الـ text agent بـ Python</strong> أنفع اقتصاديًا لكنه <strong>مسؤولية صيانة</strong>: سيرفر، API keys، قاعدة بيانات. لو الشغل كتير، صيانته بتاكل الوقت.</li>
+<li><strong>الـ ٢٠٪ من الحجوزات</strong> معناها إن صفحة الـ funnel هي <strong>أداة إثبات</strong>، مش ماركتنج. أي حد هيشتغل performance لازم يعمل حاجة زيها.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل للفيديو الأول في كورس ١٠ — https://youtu.be/8OPntXxTRg0</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤) · <a href="../topics/c04-10.html">الـGuardrails</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>n8n وZapier والربط بين الأدوات:</strong> <a href="../topics/c07-12.html">مشاريع: RAG وn8n/Zapier وFastAPI</a> (كورس ٧) · <a href="../topics/c02-11.html">وكيل مبيعات على n8n من الصفر</a> (كورس ٢) · <a href="../topics/c02-12.html">التحكم في التصرف بالـinstructions</a> (كورس ٢) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · و٥ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

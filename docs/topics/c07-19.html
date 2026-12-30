@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٩ — التعلّم العميق وPyTorch — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="pytorch">١٩ — التعلّم العميق وPyTorch</h1>
+<p><strong>التوقيت:</strong> ١٢:٠٠ – ١٥:٠٠</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>شبكة عصبية بتتدرب بحلقة واضحة: forward → loss → backprop → تحديث الأوزان، وPyTorch بيديك التحكم في كل خطوة.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<p><strong>الشبكة العصبية:</strong> طبقات، أوزان، دوال تنشيط، ومخرجات. والتدريب بيقلل الفرق بين التوقع والحقيقة.</p>
+<p><strong>حلقة التدريب في PyTorch:</strong></p>
+<ol>
+<li>تجهيز البيانات (tensors وdataloader).</li>
+<li><strong>Forward pass</strong>.</li>
+<li>حساب <strong>الخسارة</strong> (loss).</li>
+<li><code>loss.backward()</code> لحساب التدرجات.</li>
+<li>خطوة المُحسِّن (<code>optimizer.step()</code>).</li>
+<li>تصفير التدرجات (<code>zero_grad</code>) وإعادة.</li>
+</ol>
+<p><strong>المفاهيم:</strong> epochs، معدل التعلّم (learning rate)، حجم الدفعة (batch size)، وتأثير كل واحد في سرعة التعلّم واستقراره.</p>
+<p><strong>التحقق من التثبيت:</strong> <code>conda list | grep pytorch</code> للتأكد من النسخة قبل أي كود.</p>
+<p><strong>القراءة من المنحنى:</strong> رسم loss مقابل التكرار — لو الـloss واقف أو بيطلع، المشكلة في معدل التعلّم أو البيانات.</p>
+<hr>
+<h2 id="page">مثال من الفيديو</h2>
+<p>موديل اتدرب على ١٠٠٠ epoch، والرسم طلع منحنى loss نازل، والنتيجة النهائية <strong>دقة ٩٢٪</strong> — والقرار إن الموديل اتعلّم مأخوذ من المنحنى مش من الرقم لوحده.</p>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li>حلقة التدريب السبعة دي هي أهم حاجة في الوحدة: لو حفظتها، تقدر تشتغل على أي موديل.</li>
+<li>١٠٠٠ epoch رقم كبير جدًا لأي مثال تعليمي — غالبًا هيعمل overfitting لو البيانات صغيرة.</li>
+<li>اللي ناقص: مفيش كلام عن <strong>التحقق (validation)</strong> أثناء التدريب ولا early stopping، وهما اللي بيمنعوا الحفظ الأعمى.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Simplilearn في كورس ٧ — https://youtu.be/xl4dvczQWOA</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-01.html">من AI للـGenerative AI</a> (كورس ٦) · <a href="../topics/c07-16.html">الرياضيات والإحصاء</a> (كورس ٧)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>الـTransformer والـAttention:</strong> <a href="../topics/c06-02.html">جوه الـTransformer: التوكنة والإمبيدنج والـAttention</a> (كورس ٦) · <a href="../topics/c06-03.html">الـDecoder: التوليد كلمة كلمة</a> (كورس ٦)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

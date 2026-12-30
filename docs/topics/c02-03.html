@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٣ — تجهيز بيئة التطوير بـ Python — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="python">٠٣ — تجهيز بيئة التطوير بـ Python</h1>
+<ul>
+<li><strong>العنوان الأصلي:</strong> 3 | Setting up the development environment to build an AI Agent using Python</li>
+<li><strong>لينك الفيديو:</strong> https://www.youtube.com/watch?v=53T0hWbJTwA</li>
+<li><strong>رقم الفيديو في البلاي ليست:</strong> ٣ · <strong>المدة:</strong> ٥:٣٣</li>
+</ul>
+<hr>
+<h2 id="page">الفكرة في سطرين</h2>
+<p>أول خطوة عملية في السلسلة: تجهيز الجهاز بالكامل — Python، وVS Code، وبيئة افتراضية — قبل أي كود. الاختيار إن البداية تكون بـ Python مش بـ no-code، والسبب مقصود: عشان تفهم اللي بيحصل «خلف الكاميرا» وتتبع الـ building blocks السبعة بنفسك.</p>
+<hr>
+<h2 id="page">الشرح</h2>
+<h3 id="python-no-code">١. ليه Python مش أداة no-code من الأول؟</h3>
+<p>الفيديو بيبدأ بالاعتراض المتوقع: ناس مش عايزة تدخل في الكود وعايزة «الـ AI Agent اللذيذ البسيط» بالـ n8n أو Make أو Zapier. والرد إن السلسلة هتوصل للأدوات دي، بس مينفعش تبدأ بيها.</p>
+<p>السبب إن فيه تفاصيل كتير لازم تبقى عارفها الأول — الـ building blocks اللي اتكلموا عنها في الفيديو السابق (الموديل، الذاكرة، الأدوات، التحقق، التحكم، الاسترجاع، الموافقة البشرية). لو بدأت بأداة جاهزة، هتستخدم الحاجات دي من غير ما تعرف إنها موجودة، وأول مشكلة هتقف قدامها هتبقى لغز. البداية بالكود بتديك الأساس، وبعدها الأداة الجاهزة بتبقى تسريع مش بديل.</p>
+<h3 id="python">٢. المتطلبات: Python</h3>
+<p>أول حاجة: الجهاز يكون عليه Python. لو مش موجود، بتعمل داونلود من <code>python.org</code>، والسيت اب بسيط. لكن فيه نقطة على ويندوز بتحذّر منها: لازم تعلّم على خيار <strong>Add Python to PATH</strong> في أول شاشة تثبيت.</p>
+<p>بعد التثبيت، التأكد إنه اشتغل صح: افتح CMD (Command Prompt) واكتب <code>python --version</code>. لو رجّع لك رقم فيرجن، يبقى تمام. لو مفيش، أعِد التثبيت. الفيرجن المطلوب في السلسلة: من ٣.٩ وأعلى.</p>
+<h3 id="vs-code">٣. المتطلبات: VS Code</h3>
+<p>المحرر اللي اختاروه للكورس هو Visual Studio Code، داونلود من <code>code.visualstudio.com</code>. الفيديو بيبرر الاختيار: عنده extensions كويسة جدًا وهنستخدمها طول الكورس.</p>
+<p>وأهم extension: <strong>Python extension</strong> — نبحث عنها في الـ Extensions وبنعمل install. دي اللي بتساعد في التصحيح (debugging) والتعديل، فمش اختيارية.</p>
+<h3 id="openai-api">٤. المتطلبات: مفتاح OpenAI API</h3>
+<p>البيئة محتاجة كمان مفتاح OpenAI API. المفتاح بيكون موجود في ملفات الكورس اللي هتنزّلها، لكن لو مش شغال — وأشهر سبب إن الكريديت بتاعه خلص — الفيديو بيوضح إنك تقدر تولّد مفتاح جديد. الخطوة التفصيلية لتوليد المفتاح ليه فيديو لوحده (الفيديو ٥).</p>
+<h3 id="virtual-environment">٥. البيئة الافتراضية (Virtual Environment)</h3>
+<p>قبل تثبيت أي مكتبة، بتعمل بيئة افتراضية للمشروع. الفكرة إن كل مشروع يكون ليه مكتباته بعيدًا عن باقي الجهاز، فما يحصلش تعارض بين مشروع ومشروع.</p>
+<p><strong>على ويندوز:</strong></p>
+<pre dir="ltr"><code class="language-">python -m venv venv
+venv\Scripts\activate</code></pre>
+<p><strong>على macOS / Linux:</strong></p>
+<pre dir="ltr"><code class="language-">python3 -m venv venv
+source venv/bin/activate</code></pre>
+<p>كل أمر في سطر لوحده: الأول بينشئ الفولدر، والتاني بيفعّله. الفيديو بيأكد إن الأمرين مكتوبين تحت الفيديو نفسه عشان تنسخهم.</p>
+<h3 id="requirements">٦. فتح المشروع وملف الـ requirements</h3>
+<p>بعد التفعيل، بيفتحوا VS Code ويعملوا <strong>Open Folder</strong> على فولدر المشروع اللي اتنزّل من ريبو الكورس على جيت هب. أول ملف بيقفوا عنده هو <code>requirements.txt</code>.</p>
+<p>ودي عادة مش مجرد خطوة: في أي مشروع، بتكتب كل الباكدجز اللي المشروع محتاجها في ملف واحد، فتعمل install مرة واحدة وكل الباكدجز تبقى متوفرة.</p>
+<h3 id="page">٧. الباكدجز المستخدمة</h3>
+<p>الفيديو بيعدد الباكدجز اللي هتستخدمها السلسلة:</p>
+<ul>
+<li><strong>openai</strong> — باكج OpenAI الرسمي.</li>
+<li><strong>openai-agents</strong> — الباكج اللي فيه الكود بتاع الـ AI Agent نفسه.</li>
+<li><strong>python-dotenv</strong> — بتحمّل المتغيرات من ملف <code>.env</code> (وده اللي هيشيل الـ API key).</li>
+<li><strong>fastapi</strong> — لإخذ الريكوست وتكوين الـ API.</li>
+</ul>
+<p>كل دي هتتعرف عليها من خلال الملفات، لكن الشرط الأول إنها تتعمل لها install — وده موضوع الفيديو الجاي.</p>
+<hr>
+<h2 id="page">مثال عملي متسلسل</h2>
+<p><strong>السيناريو:</strong> جهاز جديد تمامًا، من أول ما تشغله لحد ما المشروع يبقى جاهز.</p>
+<ol>
+<li>تروح <code>python.org</code>، تعمل داونلود وتثبيت، وتعلّم <strong>Add Python to PATH</strong> على ويندوز.</li>
+<li>تفتح CMD وتكتب <code>python --version</code> — لازم يطلع فيرجن ٣.٩ أو أعلى.</li>
+<li>تنزّل VS Code من <code>code.visualstudio.com</code>، وتثبّت <strong>Python extension</strong> من الـ Extensions.</li>
+<li>تنزّل فولدر الكورس من ريبو جيت هب: <code>github.com/SarahGhanem/AI-Agents-with-Open-AI-SDK-and-Python</code>.</li>
+<li>تفتح CMD جوه فولدر المشروع، وتكتب <code>python -m venv venv</code> ثم <code>venv\Scripts\activate</code> (أو <code>source venv/bin/activate</code> على ماك/لينكس). هتلاقي <code>(venv)</code> ظهر في أول السطر — دي علامة إن البيئة اتفعّلت.</li>
+<li>تفتح VS Code وتعمل <strong>Open Folder</strong> على فولدر المشروع.</li>
+<li>تفتح <code>requirements.txt</code> وتقرأ أسماء الباكدجز — دي اللي هتتثبّت في الفيديو الجاي.</li>
+</ol>
+<p>لو الخطوة ٥ اتجاهلت، هتلاقي نفسك بتثبّت المكتبات على الجهاز كله، وهنا بتبدأ مشاكل النسخ.</p>
+<hr>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>Add Python to PATH على ويندوز مش تفصيلة.</strong> لو ما علّمتش عليها، أمر <code>python</code> مش هيتعرف عليه في الـ CMD.</li>
+<li><strong>فعّل البيئة الافتراضية قبل أي install.</strong> من غيرها المكتبات بتتثبّت على مستوى الجهاز.</li>
+<li><strong>مفتاح الـ API ممكن يكون خلص كريديت.</strong> لو المشروع رجّع أخطاء مصادقة، السبب غالبًا ده مش الكود.</li>
+<li><strong>الترتيب مهم:</strong> Python → VS Code + extension → البيئة الافتراضية → المكتبات. أي خطوة متخطية هتظهر كمشكلة في الخطوة اللي بعدها.</li>
+</ul>
+<hr>
+<h2 id="page">أهم حاجة تاخدها من الفيديو</h2>
+<p>بيئة نظيفة معناها: Python ٣.٩+، VS Code بامتداد Python، بيئة افتراضية مفعّلة، و<code>requirements.txt</code> جاهز. البداية بـ Python مش no-code هي اللي بتخليك فاهم الـ building blocks بدل ما تستخدمها على العمياني.</p>
+<hr>
+<p><em>المصدر: التفريغ التلقائي (عربي) لفيديو «Setting up the development environment» من بلاي ليست AI Agents من الصفر للاحتراف، مع الوصف والكوماندز المنشورة مع الفيديو. الشرح والصياغة والأمثلة من إعداد أحمد عبدالله.</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>بعده — الموضوع ده بيفتح:</strong> <a href="../courses/c01.html">الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)</a> (كورس ١ — 13:35 – 2:55:53) · <a href="../topics/c03-09.html">APIs: تشبيه المطعم</a> (كورس ٣) · <a href="../topics/c03-10.html">مفاتيح API وأكواد الحالة والتكلفة</a> (كورس ٣) · <a href="../topics/c03-11.html">curl وPostman ومشروع الأخبار</a> (كورس ٣)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>بيئة العمل والمفاتيح:</strong> <a href="../courses/c01.html">الكوكب ٠: البداية وبيئة العمل</a> (كورس ١ — 00:00 – 13:35)</li>
+<li><strong>Python للـAI:</strong> <a href="../topics/c07-15.html">Python للـAI</a> (كورس ٧) · <a href="../courses/c01.html">الكوكب ٠: البداية وبيئة العمل</a> (كورس ١ — 00:00 – 13:35)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

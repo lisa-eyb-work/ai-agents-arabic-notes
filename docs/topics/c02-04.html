@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٤ — تثبيت المكتبات المطلوبة — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">٠٤ — تثبيت المكتبات المطلوبة</h1>
+<ul>
+<li><strong>العنوان الأصلي:</strong> 4 | Installing the required libraries to build the AI Agent in Python</li>
+<li><strong>لينك الفيديو:</strong> https://www.youtube.com/watch?v=wMGRVZLrbpY</li>
+<li><strong>رقم الفيديو في البلاي ليست:</strong> ٤ · <strong>المدة:</strong> ١:٤٣</li>
+</ul>
+<hr>
+<h2 id="page">الفكرة في سطرين</h2>
+<p>فيديو قصير ومباشر: تنفيذ أمر واحد اللي بيقرأ <code>requirements.txt</code> ويثبّت كل مكتبات المشروع مرة واحدة. من غير الخطوة دي، المشروع مش هيكمّل — الفيديو بيعتبرها مكمّل إجباري لمرحلة تجهيز البيئة.</p>
+<hr>
+<h2 id="page">الشرح</h2>
+<h3 id="vs-code">١. الترمنال في VS Code</h3>
+<p>البداية من الترمنال. لو مش ظاهر، بتفتحه من قائمة <strong>Terminal</strong> وبتختار <strong>New Terminal</strong>، فهيظهر تحت.</p>
+<p>والفيديو بيوضح ليه الترمنال مهم مش بس للتثبيت: منه بتشوف المشاكل. أي مشكلة في الملف أو في الـ output اللي إنت مستنيه بيظهر هنا. فهو مكان الـ debugging الأول قبل ما تدور في أي حاجة تانية.</p>
+<h3 id="page">٢. الأمر اللي بيثبّت كل حاجة</h3>
+<p>الأمر هو:</p>
+<pre dir="ltr"><code class="language-">pip install -r requirements.txt</code></pre>
+<p><code>pip</code> هو مدير المكتبات بتاع Python، و<code>-r</code> معناها «اقرأ الأسماء من الملف»، و<code>requirements.txt</code> هو الملف اللي فيه كل الباكدجز اللي إحنا محتاجينها.</p>
+<p>بعد ما تدوس Enter، بيبدأ يجمع الداتا ويعمل داونلود للمكتبات واحدة واحدة، وبيوريك التقدّم في الترمنال.</p>
+<h3 id="page">٣. إزاي تعرف إن التثبيت نجح؟</h3>
+<p>الفيديو بيقف على اللحظة اللي بيقول فيها إن التثبيت نجح — <strong>Successfully installed</strong> ومعاها أسماء الباكدجز. اللي بتشوفه في المثال: <code>openai</code> و<code>fastapi</code> و<code>openai-agents</code> وغيرهم.</p>
+<p>لو الرسالة دي ظهرت، المشروع بقى جاهز للفيديو الجاي. لو ظهرت أخطاء باللون الأحمر، دي مشكلة لازم تتحل هنا قبل أي كود — أشهرها إنك مش مفعّل البيئة الافتراضية، أو إن اسم باكدج مكتوب غلط في الملف.</p>
+<h3 id="page">٤. الخطوة اللي فاضلة</h3>
+<p>آخر جملة في الفيديو بتحدد اللي بعده: فاضل خطوة واحدة — نجيب مفتاح OpenAI API ونخزّنه في المشروع. وده موضوع الفيديو ٥.</p>
+<hr>
+<h2 id="page">مثال عملي متسلسل</h2>
+<p><strong>السيناريو:</strong> من فولدر مشروع مفتوح في VS Code لحد ما المكتبات تبقى جاهزة.</p>
+<ol>
+<li>تتأكد إن البيئة الافتراضية مفعّلة (هتلاقي <code>(venv)</code> في أول سطر الترمنال).</li>
+<li>تفتح ترمنال جديد من <strong>Terminal → New Terminal</strong>.</li>
+<li>تكتب <code>pip install -r requirements.txt</code> وتدوس Enter.</li>
+<li>تتفرج على الداونلود والتثبيت بيعدّي مكتبة مكتبة.</li>
+<li>تستنى لحد ما تشوف <strong>Successfully installed</strong> وأسماء الباكدجز.</li>
+<li>تتأكد إن <code>fastapi</code> و<code>openai</code> و<code>openai-agents</code> من ضمن اللي اتثبّت.</li>
+</ol>
+<p>لو ظهرت أخطاء في الخطوة ٤، بترجع خطوة لورا: تتأكد من تفعيل البيئة ومن أسماء الباكدجز في الملف.</p>
+<hr>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>الأمر بيتنفّذ جوه البيئة الافتراضية.</strong> لو نسيت التفعيل، المكتبات بتتثبّت على الجهاز كله والمشروع مش هيلاقيها.</li>
+<li><strong>الترمنال هو مكان تشخيص المشاكل.</strong> الفيديو بيقولها صريح: منه بتعرف المشكلة فين.</li>
+<li><strong>متعدّيش الخطوة دي على أمل إنها هتشتغل.</strong> الفيديو بيقول إن المشروع مش هيكمّل من غيرها.</li>
+</ul>
+<hr>
+<h2 id="page">أهم حاجة تاخدها من الفيديو</h2>
+<p>أمر واحد — <code>pip install -r requirements.txt</code> — بيحوّل فولدر فيه ملف أسماء لمشروع جاهز للتشغيل. والشرط إنك تنفّذه جوه بيئة افتراضية مفعّلة وتقرأ آخر سطر في الترمنال.</p>
+<hr>
+<p><em>المصدر: التفريغ التلقائي (عربي) لفيديو «Installing the required libraries» من بلاي ليست AI Agents من الصفر للاحتراف. الشرح والصياغة من إعداد أحمد عبدالله.</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>بيئة العمل والمفاتيح:</strong> <a href="../courses/c01.html">الكوكب ٠: البداية وبيئة العمل</a> (كورس ١ — 00:00 – 13:35)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

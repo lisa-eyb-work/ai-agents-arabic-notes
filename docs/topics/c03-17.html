@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٧ — مفتوح المصدر ضد مغلق، وتشغيل موديل على جهازك بـOllama — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="ollama">١٧ — مفتوح المصدر ضد مغلق، وتشغيل موديل على جهازك بـOllama</h1>
+<ul>
+<li><strong>الفصلان في الفيديو:</strong> Open source vs closed source AI (10:12:39) + Local AI with Ollama (10:31:07)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/rSD2smHw_R8</li>
+</ul>
+<h2 id="page">الفكرة</h2>
+<p><strong>المفتوح</strong> = الموديل متاح تنزّله وتشغّله عندك. <strong>المغلق</strong> = بتستخدمه من بعيد بس. والفصل التاني بيوريك إزاي تشغّل مفتوح <strong>على جهازك فعلًا</strong>.</p>
+<h2 id="page">أولًا: الفرق الحقيقي</h2>
+<ul>
+<li><strong>المفتوح المصدر:</strong> «الموديل المتدرب بيتنشر للعامة، مجاني تنزّله وتشغّله على جهازك».</li>
+<li><strong>المغلق:</strong> الأوزان مش متاحة — «مش هتقدر تشغّل أو تعيد بناء Claude أو ChatGPT لأنهم مش بينشروا الأوزان».</li>
+<li><strong>التشبيه:</strong> <strong>الوصفة</strong> (recipe) لو منشورة = مفتوح؛ لو سر = مغلق.</li>
+</ul>
+<p><strong>تصحيح مهم قاله:</strong> ناس كتير فاكرة إن المفتوح = مجاني في كل حاجة. <strong>الموديل نفسه مجاني، بس التشغيل مش مجاني</strong> — محتاج جهاز/سيرفر، وكهربا، ووقت.</p>
+<p><strong>السؤال اللي لازم تجاوبه الأول:</strong> إنت بتدفع للموديل ولا لأ أصلًا؟ لو مش بتدفع، موضوع مفتوح/مغلق مش أولويتك.</p>
+<h2 id="page">ليه تختار مفتوح؟</h2>
+<ul>
+<li><strong>الخصوصية:</strong> البيانات مش بتطلع من جهازك — مهم في بيانات حساسة.</li>
+<li><strong>التحكم:</strong> تقدر تخصص وتضبط من غير ما تعتمد على مزوّد.</li>
+<li><strong>بدون تكلفة لكل استدعاء:</strong> بتدفع في الجهاز مرة، مش لكل رسالة.</li>
+</ul>
+<p><strong>وليه لأ:</strong></p>
+<ul>
+<li>محتاج <strong>جهاز قوي</strong> (خصوصًا الرام/كرت الشاشة).</li>
+<li>الجودة غالبًا أقل من أكبر الموديلات المغلقة.</li>
+<li>إنت المسؤول عن التحديثات والصيانة.</li>
+</ul>
+<h2 id="ollama">ثانيًا: Ollama</h2>
+<p><strong>التشبيه:</strong> «Ollama هي المطبخ، وأوزان الموديل هي الوصفة، وبنجمعهم ونطلع موديل صغير».</p>
+<ul>
+<li><strong>التثبيت:</strong> بيقول إنه ثبّته <strong>بأمر curl</strong> على جهازه.</li>
+<li><strong>التشغيل:</strong> الموديل بيشتغل ويبقى متاح على <strong>عنوان محلي</strong> (زي <code>localhost</code>) — يعني تطبيقك يبعتله طلب زي أي API تاني.</li>
+<li><strong>LM Studio:</strong> ذكره كأداة تانية مثبتة عنده لنفس الغرض.</li>
+<li><strong>التجربة:</strong> بيشغّل موديل صغير ويقارن نتيجته بالموديلات المدفوعة — «هل يقدر ينافسهم؟».</li>
+</ul>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>حجم الموديل = متطلبات.</strong> موديل كبير على جهاز صغير هيبقى بطيء أو مش هيشتغل.</li>
+<li><strong>المفتوح مش دايمًا «مجاني».</strong> لو حسبت الكهربا والجهاز، التكلفة موجودة — بس مش لكل استدعاء.</li>
+<li><strong>الخصوصية مش تلقائية.</strong> الموديل المحلي بيحمي البيانات، بس لو التطبيق بتاعك بيبعت حاجة لخدمة خارجية، الخصوصية اتحلت.</li>
+</ul>
+<h2 id="page">أهم حاجة تاخدها</h2>
+<p>اسأل: <strong>البيانات حساسة لدرجة تستاهل جهاز محلي؟</strong> لو أيوه، المفتوح + Ollama اختيار منطقي. لو لأ، الموديل المغلق هيديك جودة أعلى بشغل أقل.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Mayank Aggarwal — https://youtu.be/rSD2smHw_R8</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-04.html">الـFoundation Models واختيار الموديل</a> (كورس ٦)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

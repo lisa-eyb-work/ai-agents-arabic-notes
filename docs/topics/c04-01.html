@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠١ — مقدمة الكورس، وما هو Agentic AI — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="agentic-ai">٠١ — مقدمة الكورس، وما هو Agentic AI</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Introduction + What is Agentic AI — يبدأ عند <strong>00:00:00</strong> (نص ساعة تقريبًا)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/pKgWFAaS28U</li>
+<li><strong>كود الكورس:</strong> https://github.com/AsadullahShehbaz/advance-AI-Engineering-Course</li>
+</ul>
+<h2 id="page">وعد الكورس (من كلامه في أول دقيقتين)</h2>
+<p>كورس عملي ١٢ ساعة، الهدف منه إنك تبني أنظمة وكلاء حقيقية بـ <strong>LangChain</strong> و<strong>LangGraph</strong>، مش تكتفي بالمفاهيم. بيقول صريح: «الكورس قيمته الحقيقية في المشاريع، مش في النظري».</p>
+<p>اللي بيوعد بيه بالترتيب:</p>
+<ul>
+<li>الأساسيات: إيه هو الـ AI agent، وإزاي بيشتغل، و<strong>tool calling</strong> اللي بيخلي الوكيل ياخد فعل حقيقي في العالم.</li>
+<li><strong>RAG</strong> (retrieval augmented generation) عشان الوكيل يجاوب من بياناتك إنت.</li>
+<li>الوكلاء بالذاكرة، و<strong>human in the loop</strong> (موافقة بشرية قبل القرارات الحرجة)، و<strong>middleware</strong> و<strong>guardrails</strong> للتحكم والتنفيذ الآمن.</li>
+<li>بعدها الجزء الأقوى في نظره: <strong>LangGraph</strong> — إدارة الحالة (state)، التنفيذ المتوازي، التوجيه الديناميكي، الاستمرارية (persistence) عشان الشغل يكمل من مكانه، والستريمنج، ومعماريات متعددة الوكلاء.</li>
+<li>المشاريع اللي بيبنيها: Agentic RAG، وكيل <strong>ReAct</strong> (بيفكر وينفّذ)، وكيل <strong>Planner-Executor</strong> للبحث، ونظام دعم عملاء متعدد الوكلاء.</li>
+<li>وجملة بيقولها وهي مفتاح الكورس كله: «بناء الوكيل سهل، لكن تشغيله في البرودكشن هو الهندسة الحقيقية». عشان كده بيضيف <strong>reflection</strong>، و<strong>handoffs</strong> بين الوكلاء، و<strong>MCP</strong>، و<strong>LangSmith</strong> للمراقبة والتتبع، وضمان التنفيذ الآمن.</li>
+</ul>
+<h2 id="agentic-ai">إيه هو Agentic AI</h2>
+<p>تعريفه المباشر: نظام AI عنده <strong>أربع قدرات</strong> مع بعض:</p>
+<ol>
+<li>يفهم هدف المستخدم.</li>
+<li>يعمل <strong>reasoning</strong> على المعلومات المتاحة له.</li>
+<li>ياخد <strong>قرار</strong>.</li>
+<li>ينفّذ <strong>أفعال</strong>.</li>
+</ol>
+<p>الفرق عن تطبيق AI تقليدي: التقليدي هو «user → prompt → LLM → response». الـ agentic بيتيح للنظام يستخدم <strong>tools</strong>، يجيب معلومات بيها، يبني عليها مخرجاته، وبعد كده <strong>يقيّم</strong> المخرج ده بنفسه قبل ما يرجّعه، ويقدر يعمل <strong>خطوات متعددة</strong> عشان يخلّص المهمة.</p>
+<p>المثال اللي ضربه بنفسه للفرق: شات بوت تقليدي بيشرحلك إزاي تتابع حالة الأوردر؛ وكيل AI بيروح يجيب بيانات الأوردر من <strong>API</strong>، يشوف الحالة الحالية، ويقولك النتيجة مباشرة.</p>
+<h2 id="page">مكونات النظام (ستة)</h2>
+<div class="table-wrap"><table><thead><tr><th>المكوّن</th><th>وظيفته في كلامه</th></tr></thead><tbody><tr><td>AI agent</td><td>بيفهم الهدف وينفّذ المهمة</td></tr><tr><td>LLM</td><td>المخ ورا النظام: فهم لغة + قدرات استدلال</td></tr><tr><td>Tools</td><td>بتربط الـ LLM بالـ APIs وقواعد البيانات والخدمات الخارجية</td></tr><tr><td>Memory</td><td>تخزين واسترجاع معلومات المستخدم</td></tr><tr><td>Feedback</td><td>الوكيل يقيّم تنفيذه ويتحقق من النتيجة ويحسّنها</td></tr><tr><td>Integration</td><td>ربط الوكيل بالتطبيقات والبنية التحتية الموجودة</td></tr></tbody></table></div>
+<h2 id="sense-reason-act-adapt">دورة العمل: sense → reason → act → adapt</h2>
+<p>بيشرحها كخطوات: <strong>جمع المعلومات</strong> (من المستخدم، APIs، قواعد البيانات، البيئة) → <strong>reasoning</strong> وتحليل المشكلة وبناء خطة → <strong>تنسيق</strong> مع وكلاء ومكونات تانية → <strong>تنفيذ</strong> بالأدوات المتاحة → <strong>تقييم وتعديل</strong> الخطوات الجاية. وبيقول إن الدورة دي بتفضل تدور لحد ما المهمة تخلص أو تتحقق حالة توقف.</p>
+<p>وفي وصفه للبنية الداخلية بيضيف: perception (استقبال وتفسير المعلومات)، recognition، reasoning، decision making، planning، coordination، action، والتعلّم من تجربة المستخدم.</p>
+<h2 id="design-patterns">أربع أنماط تصميم (design patterns)</h2>
+<ol>
+<li><strong>Reflection</strong> — الوكيل يراجع مخرجاته ويكتشف نقاط ضعفه ويحسّنها. مثاله: وكيل كتابة بيكتب مقال، يراجعه بحثًا عن معلومات ناقصة، ويطلع نسخة محسّنة.</li>
+<li><strong>Planning</strong> — خطة منظمة قبل التنفيذ. مثاله: وكيل بحث بيقسّم الهدف لبحث → جمع معلومات → تحليل → تقرير.</li>
+<li><strong>Tool use</strong> — استخدام أدوات خارجية لجلب معلومة أو تنفيذ فعل. مثاله: مساعد مالي بيستعلم عن كل الحركات من قاعدة البيانات ويحسب مصروف الشهر.</li>
+<li><strong>Multi-agent</strong> — وكلاء متخصصين بيتعاونوا على مهمة مشتركة: واحد بيجمع، وواحد بيحلل، وواحد بيكتب التقرير. وبيقول إن ده أهم نمط في نظره.</li>
+</ol>
+<h2 id="page">فوائد بيذكرها</h2>
+<p>كفاءة تشغيلية (المهام المتكررة تروح للوكيل والوقت يفضى للشغل الإبداعي)، إنتاجية أعلى للفريق، دعم أذكى مبني على السياق، و<strong>workflows متكيّفة</strong>: الوكيل يعدّل تنفيذه حسب الظروف. مثاله: لو النت فصل والتذكرة ما اتحجزتش، يعيد المحاولة، ولو فشل برضه يعرض رسالة خطأ واضحة للمستخدم بدل ما يعلّق.</p>
+<h2 id="page">فين بتتطبق</h2>
+<p>قطاعات ذكرها: IT، الموارد البشرية (فرز السيرة الذاتية وتنسيق المقابلات)، هندسة البرمجيات (توليد كود، تصحيح، اختبار)، الروبوتات (ملاحة مستقلة وتنفيذ مهام)، وكمان الصحة والمال.</p>
+<h2 id="langchain-langgraph">ليه LangChain وLangGraph بالذات</h2>
+<ul>
+<li><strong>LangChain</strong>: بناء تطبيقات LLM، دمج الأدوات، إنشاء الوكلاء، وworkflows قابلة لإعادة الاستخدام.</li>
+<li><strong>LangGraph</strong>: workflows <strong>stateful</strong> وقابلة للتحكم: توجيه على شكل graph، checkpoints، human in the loop، وتنسيق متعدد الوكلاء.</li>
+</ul>
+<p>وقراره العملي في الكورس: LangChain هو الأساس وهيتعلمه الأول، بعدها ينتقل لـ LangGraph ويبني بيه المشاريع، لأن «معظم الشغل هيبقى بـ LangGraph».</p>
+<h2 id="page">اللي بعده</h2>
+<p>الفصل الجاي بيبدأ من تحت خالص: إيه هو الـ LLM ومين المزوّدين (OpenAI وGPT، Google وGemini، Anthropic وClaude، ومفتوح المصدر زي Llama وMistral وDeepSeek وGroq).</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧)</li>
+<li><strong>بعده — الموضوع ده بيفتح:</strong> <a href="../topics/c02-12.html">التحكم في التصرف بالـinstructions</a> (كورس ٢) · <a href="../topics/c03-11.html">curl وPostman ومشروع الأخبار</a> (كورس ٣) · <a href="../topics/c02-14.html">أدوات في n8n (أسعار، بيانات، APIs)</a> (كورس ٢) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · <a href="../topics/c02-16.html">Guardrails في n8n</a> (كورس ٢) · <a href="../topics/c10-10.html">أول وكيل: Voiceflow</a> (كورس ١٠) · <a href="../topics/c08-02.html">الأربع حاجات اللي بتتغيّر</a> (كورس ٨) · <a href="../topics/c07-24.html">الوسائط المتعددة والوكلاء وتعددهم</a> (كورس ٧) · <a href="../topics/c07-10.html">الأطر وMCP والأنظمة متعددة الوكلاء</a> (كورس ٧) · <a href="../topics/c10-13.html">مساعد تنفيذي على Telegram</a> (كورس ١٠) · <a href="../topics/c08-03.html">حالات الفشل والتقييم كسقف</a> (كورس ٨) · <a href="../topics/c06-11.html">CrewAI: فريق وكلاء</a> (كورس ٦) · <a href="../topics/c07-09.html">تحديات الأتمتة وأدوات المتصفح</a> (كورس ٧) · <a href="../topics/c07-12.html">مشاريع: RAG وn8n/Zapier وFastAPI</a> (كورس ٧) · <a href="../topics/c08-01.html">RSI والتلات أسئلة</a> (كورس ٨) · <a href="../topics/c08-04.html">فين الـRSI بيدفع والمعايير</a> (كورس ٨) · <a href="../topics/c08-10.html">تجميع المقاييس والقرارات</a> (كورس ٨) · <a href="../topics/c03-05.html">أساسيات n8n</a> (كورس ٣) · <a href="../topics/c03-06.html">الـtriggers وأول workflow حقيقي</a> (كورس ٣) · <a href="../topics/c10-06.html">البناء التقني الكامل</a> (كورس ١٠) · <a href="../topics/c10-12.html">Speed-to-Lead</a> (كورس ١٠) · <a href="../topics/c10-03.html">بناء الديمو وحضور المكالمة</a> (كورس ١٠) · <a href="../topics/c10-11.html">Voice Agent لمكتب محامين (Retell)</a> (كورس ١٠) · <a href="../topics/c10-04.html">مكالمة البيع الحقيقية</a> (كورس ١٠) · <a href="../topics/c10-07.html">الأخطاء والنيش والتسعير</a> (كورس ١٠) · <a href="../topics/c10-15.html">بيع الأنظمة والتسعير على القيمة</a> (كورس ١٠) · <a href="../topics/c10-16.html">حسابات البيزنس</a> (كورس ١٠) · <a href="../topics/c10-17.html">بيع مهارتك والاحتفاظ</a> (كورس ١٠) · <a href="../topics/c10-18.html">بناء العرض واختيار السوق</a> (كورس ١٠) · <a href="../topics/c10-19.html">التسعير وخطة الـ٧ أيام</a> (كورس ١٠) · <a href="../topics/c10-23.html">تجميع الخطة</a> (كورس ١٠)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>تشريح الوكيل:</strong> <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c02-01.html">يعني إيه AI Agent؟</a> (كورس ٢) · <a href="../topics/c02-02.html">٧ مكونات أساسية لتصميم AI Agent</a> (كورس ٢) · <a href="../topics/c02-11.html">وكيل مبيعات على n8n من الصفر</a> (كورس ٢) · و٩ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

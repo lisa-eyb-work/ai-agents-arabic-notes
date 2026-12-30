@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٢٢ — LLM APIs وFastAPI: من السكربت للخدمة — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="llm-apis-fastapi">٢٢ — LLM APIs وFastAPI: من السكربت للخدمة</h1>
+<p><strong>التوقيت:</strong> ٢٢:٠٠ – ٢٥:٠٠</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>الموديل في سكربت مش منتج؛ لما تحطه ورا <strong>API</strong> بـFastAPI وتتحكم في معاملاته، يبقى خدمة تقدر تبني عليها.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<p><strong>معاملات الموديل:</strong></p>
+<ul>
+<li><strong><code>temperature</code></strong>: ٠.٩ = إبداع وتنوع، وأقل = تركيز وثبات. القيمة الافتراضية اللي استخدمها كانت ٠.٩ في مثال، وشرح إن تخفيضها بيخلي الردود متوقعة أكتر.</li>
+<li><strong><code>max_tokens</code></strong>: حد طول الرد (وبيتحسب من التكلفة).</li>
+<li><strong>system / user messages</strong>: فصل التعليمات عن طلب المستخدم.</li>
+</ul>
+<p><strong>FastAPI عمليًا:</strong></p>
+<ul>
+<li><code>uvicorn</code> و<code>app = FastAPI()</code>، وتعريف الـendpoints.</li>
+<li><strong>CRUD كامل</strong>: <code>GET /items</code>, <code>GET /items/{id}</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code> — مع تخزين في الذاكرة للتبسيط.</li>
+<li><strong>Pydantic</strong> لنماذج البيانات والتحقق: تعريف <code>BaseModel</code>، وإن FastAPI بيرفض الطلب تلقائيًا لو البيانات مش مطابقة.</li>
+<li>معالجة الأخطاء: منتج غير موجود → رسالة واضحة بدل انهيار.</li>
+</ul>
+<p><strong>من السكربت للـAPI:</strong> السكربت اللي بيقرا مستند ويجاوب، اتحوّل لـendpoint بيرجّع JSON — وده الفرق بين ديمو ومنتج.</p>
+<hr>
+<h2 id="page">مثال من الفيديو</h2>
+<p><code>GET /items/{item_id}</code> على البورت المحلي: بيرجّع العنصر، و<code>POST</code> بيضيف، و<code>DELETE</code> بيحذف — كلها متجربة على نفس الـapp، والتحقق من Pydantic ظاهر في رسالة الخطأ لما البيانات ناقصة.</p>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li>الفرق بين «temperature عالية = إبداع» و«منخفضة = ثبات» هو أهم سطرين في الوحدة، وأغلب مشاكل الاتساق في المنتجات سببها هنا.</li>
+<li>FastAPI + Pydantic أسرع طريق تحوّل بيه أي سكربت لخدمة، والقيمة دي عملية جدًا.</li>
+<li>اللي ناقص: مفيش مصادقة ولا rate limiting ولا معالجة أخطاء المزوّد (timeouts/429) — ودي أهم حاجات في الإنتاج.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Simplilearn في كورس ٧ — https://youtu.be/xl4dvczQWOA</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-15.html">Python للـAI</a> (كورس ٧)</li>
+<li><strong>بعده — الموضوع ده بيفتح:</strong> <a href="../topics/c09-01.html">نظرة على المشروع: المعمارية والست خدمات</a> (كورس ٩) · <a href="../topics/c09-02.html">الهيكل والميكروسيرفس والـGateway</a> (كورس ٩)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

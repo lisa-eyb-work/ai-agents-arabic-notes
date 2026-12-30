@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كورس AI Engineering كامل (٨ ساعات ونص) — شرح وملاحظات — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="ai-engineering">كورس AI Engineering كامل (٨ ساعات ونص) — شرح وملاحظات</h1>
+<ul>
+<li><strong>العنوان الأصلي:</strong> AI Engineering Full Course | 8+ Hours | LLMs, RAG, LangChain, LangGraph, AI Agents</li>
+<li><strong>القناة:</strong> <a href="https://www.youtube.com/channel/UCGMRROa0-RfC9mTDyI3DVhQ">neonlearn</a></li>
+<li><strong>لينك الفيديو الأصلي:</strong> https://youtu.be/WIW5hN-hApQ</li>
+<li><strong>النشر:</strong> ١٦ نوفمبر ٢٠٢٦ · <strong>المدة:</strong> ٨:٣١:٣٢ · <strong>عدد الفصول:</strong> ٦٥</li>
+<li><strong>كود الكورس:</strong> https://github.com/mohamad-sw/ai-engineering-tutorial</li>
+<li><strong>مصدر الشرح:</strong> التفريغ الكامل للفيديو (حوالي ٧٢ ألف كلمة) + قائمة الفصول المنشورة في وصف الفيديو</li>
+</ul>
+<blockquote><p><strong>الفيديو الأصلي:</strong> https://youtu.be/WIW5hN-hApQ الملاحظات دي شرح وفهم للفيديو، مش بديل عنه ومش تفريغ ليه. لو هتتعلم منه، اتفرج من المصدر.</p></blockquote>
+<hr>
+<h2 id="page">تنويه</h2>
+<p>الملاحظات دي <strong>مش تابعة لقناة neonlearn ولا معتمدة منها</strong>، وحقوق الفيديو وصاحبه محفوظة له. اللي مكتوب هنا شرح بأسلوبي أنا، مبني على اللي اتقال في الفيديو فعلاً، مش نص الفيديو ولا ترجمة حرفية له. أي رقم أو اسم أداة أو أمر مكتوب تحت جه من كلام المتحدث، والملاحظات اللي في قسم «نقدي» هي رأيي أنا ومنسوبة ليّا، مش للفيديو.</p>
+<hr>
+<h2 id="page">الفكرة في سطرين</h2>
+<p>كورس واحد طويل (٨ ساعات ونص) بيبني <strong>١٠ مشاريع</strong> بالترتيب، من شات بوت بيتكلم مع موديل لحد نظام متعدد الوكلاء، بمزوّد واحد (Groq) وتلات عائلات مكتبات: OpenAI SDK، Hugging Face وsentence-transformers، وبعدها LangChain وLangGraph.</p>
+<p>أسلوبه ثابت: شرح مفهوم في ١٠ دقايق، كود على الشاشة خطوة خطوة، وبعدها المفهوم ده بيتحول لحتة في المشروع. كل «كوكب» في الكورس = مشروع، والكورس مبني على تشبيه رحلة طيران (مطار، كواكب، رحلة).</p>
+<hr>
+<h2 id="page">الشرح</h2>
+<h3 id="00-00-13-35">الكوكب صفر: البداية وبيئة العمل (00:00 → 13:35)</h3>
+<p>الافتتاحية بتحدد وعد الكورس: المفاهيم المهمة في AI Engineering كلها في كورس واحد، وكل حاجة هتتعلمها في مشروع. بعدها إعداد البيئة: Python، بيئة افتراضية (pipenv في الكورس)، VS Code، وتثبيت أول مكتبة خارجية.</p>
+<p>الجزء ده بسيط ومقصود إنه يبقى بسيط: الهدف إن أي حد مبتدئ يوصل لنفس نقطة البداية قبل ما الكود يبدأ.</p>
+<h3 id="13-35-2-55-53">الكوكب ١: الشات بوت من الصفر (13:35 → 2:55:53)</h3>
+<p>أطول كوكب في الكورس، وفيه تقريبًا نص المفاهيم الأساسية.</p>
+<p><strong>١. الشات بوت الوهمي (13:35).</strong> دالة <code>main</code> فاضية بتاخد إدخال من المستخدم وترد رد ثابت. الغرض إنه يوضح الفصل بين «حلقة المحادثة» و«الموديل» قبل ما يتوصّلوا.</p>
+<p><strong>٢. يعني إيه LLM (18:10).</strong> الموديل بيمشي خطوة خطوة: بياخد السياق، يحسب احتمال لكل توكن ممكن في القاموس بتاعه (probability distribution)، ويختار واحد، وبيعيد. التشبيه اللي بيستخدمه إن الكلام ممكن يكمل بـ &quot;tired&quot; أو &quot;happy&quot; أو &quot;sad&quot; وكل واحد له احتمال. ده التفسير العملي ليه الموديل مش «بيفهم» بالمعنى البشري.</p>
+<p><strong>٣. Hugging Face (26:51).</strong> موقع بيتجمع فيه الموديلات والداتاسيتس وأدوات التجربة. الكورس بيقف عنده لأنه هيرجع له كتير: موديل BERT للتصنيف، وموديل embeddings للـ RAG.</p>
+<p><strong>٤. مزوّد Groq (36:14).</strong> سبب الاختيار: <strong>طبقة مجانية</strong> تسمح للكورس إنه يشتغل من غير فلوس. وفيه تنويه مقصود: Groq (بالمزوّد) مش Grok (شات بوت تبع xAI) — تشابه أسماء وخلاص. الموديل المستخدم في الكورس <strong>gpt-oss بحجم 20 مليار parameter</strong>، وهو موديل من عائلة OpenAI متاح على Groq.</p>
+<p><strong>٥. الـ wrapper (41:43 → 49:42).</strong> بدل ما تكلم الـ API بـ HTTP بنفسك، بتستخدم SDK بيغلف الطلب. الكورس بيستخدم <strong>مكتبة OpenAI</strong> وبيغيّر عنوان الخدمة (base_url) للمزوّد، والفكرة إن نفس المكتبة تشتغل مع مزوّدين مختلفين. الطلب نفسه عبارة عن قائمة <code>messages</code>، كل رسالة فيها <code>role</code> (system / user / assistant) و<code>content</code>.</p>
+<p><strong>٦. باراميترز الطلب (1:04:31).</strong> الموديل، <code>temperature</code> (كل ما تقرب من صفر يبقى أكثر ثباتًا، وكل ما تعلى يبقى أكثر تنويعًا)، و<code>top_p</code> كبديل/مكمل للتحكم في العشوائية — وبيقول إن أغلب المطورين بيستخدموا <code>temperature</code> وأقل ما يغيّروا <code>top_p</code>. وكمان حد التوكنز في الرد.</p>
+<p><strong>٧. حلقة محادثة + تاريخ + system role (1:13:45 → 1:26:20).</strong> البرنامج بيتحول من «سؤال واحد وينتهي» لحلقة مستمرة، وبعدها التاريخ: قائمة بتكبر مع كل رسالة، والموديل بيقراها كلها في كل طلب. الـ <code>system</code> role هو اللي بيحدد شخصية الموديل وقواعده.</p>
+<p><strong>٨. التوكنز (1:32:52 → 2:10:45).</strong> التوكن مش كلمة، والتقسيم بيختلف حسب الموديل. بيتكلم عن مكانين للعدّ: قبل الطلب (تقدير) وبعد الرد (من <code>usage</code> في الاستجابة). والفرق بين <code>prompt_tokens</code> و<code>completion_tokens</code>، وليه لازم تعدّهم منفصلين. بعدها <strong>tiktoken</strong> لموديلات OpenAI، والسؤال المنطقي: لو الموديل مش من OpenAI؟ الإجابة إنك تستخدم الـ tokenizer بتاع الموديل نفسه، مش tokenizer OpenAI.</p>
+<p><strong>٩. التكلفة (1:57:45).</strong> خطوة مهمة ومهملة في معظم الشروحات: تحسب التكلفة = (توكنز الدخل × سعر الدخل) + (توكنز الرد × سعر الرد)، وكل مليون توكن بيتحسب لوحده. <strong>بس الأسعار في الكورس وهمية</strong> — بيقولها بنفسه: «made up pricing»، بيفترض ٥ سنت لكل مليون توكن. يعني الكود سليم، لكن الأرقام اللي هيطلعها مش أسعار حقيقية.</p>
+<p><strong>١٠. Streaming (2:19:49).</strong> بدل ما تستنى الرد كامل، بتستقبل أجزاء وتطبعها زي ما هي جاية. ده اللي بيفرق إحساس المستخدم بين «واقف» و«بيجاوب».</p>
+<p><strong>١١. إدارة الـ context window (2:30:31).</strong> الـ context window حد صلب من الموديل، مش حاجة إنت بتحددها. لما التاريخ يكبر، قدامك حلّين: <strong>نافذة متحركة</strong> (تشيل أقدم الرسايل وتسيب الأحدث) أو <strong>تلخيص</strong> (تحول القديم لملخص). الكورس بيعرض الاتنين وبيقول عيب كل واحد: النافذة بتضيع معلومات، والتلخيص بيكلف استدعاءات إضافية وبيضيع تفاصيل.</p>
+<h3 id="2-55-53-3-32-48">الكوكب ٢: التصنيف (2:55:53 → 3:32:48)</h3>
+<p><strong>١. تحليل المشاعر بموديل لغوي (2:55:53).</strong> نص داخل، تصنيف (إيجابي / سلبي / محايد) خارج. الفكرة إنك مش محتاج تدرّب موديل: prompt واضح + مخرجات محددة.</p>
+<p><strong>٢. Prompt engineering (3:03:39).</strong> المبادئ اللي بيقولها عملية: حدد المهمة، حدد شكل المخرج، إدّي مثال، حدد الحالات الغامضة.</p>
+<p><strong>٣. NLI وBERT (3:10:23 → 3:18:52).</strong> هنا الفكرة الأهم في الكوكب: <strong>مش كل مهمة محتاجة موديل ضخم</strong>. تحليل المشاعر مهمة محددة وواضحة، فموديل BERT صغير متخصص فيها أرخص وأسرع وأدق من موديل عام. BERT نفسه (Google، 2018) مبني على فهم النص في سياقه من الاتجاهين، والمهمة اللي بيستخدمها الكورس هي <strong>Natural Language Inference</strong>: عندك premise وhypothesis، والموديل يقول entailment / contradiction / neutral.</p>
+<p><strong>٤. التشغيل بـ pipeline (3:25:10).</strong> صفحة الموديل على Hugging Face بتديك خيارين: <code>pipeline</code> (سطر واحد) أو <code>Auto</code> classes (تحكم أدق). الكورس بيبدأ بالـ pipeline لأنه أسرع في الفهم.</p>
+<h3 id="embeddings-3-32-48-3-58-35">الكوكب ٣: الـ Embeddings والبحث الدلالي (3:32:48 → 3:58:35)</h3>
+<p><strong>١. يعني إيه embedding (3:32:48).</strong> النص بيتحول لڤيكتور أرقام، والمعنى بيبقى مسافة: الكلام اللي قريب في المعنى بيبقى قريب في الفضاء ده. ده أساس كل حاجة جاية بعد كده.</p>
+<p><strong>٢. الموديل (3:40:43).</strong> <code>all-MiniLM-L6-v2</code> — موديل صغير للأغراض العامة، سريع، ومعقول في الدقة. الكورس بيشرح اسمه حتة حتة عشان تعرف تختار موديل تاني بعدين.</p>
+<p><strong>٣. sentence-transformers (3:42:40).</strong> المكتبة اللي بتشغّل الموديل محليًا بأمر واحد.</p>
+<p><strong>٤. البحث الدلالي (3:47:02).</strong> عندك مجموعة جمل، وعندك سؤال: حوّل الكل لڤيكتورز، احسب التشابه (cosine similarity هي المقياس المشروح)، رجّع أقرب واحد. الفرق عن البحث بالكلمة المفتاحية إنه بيلاقي المعنى حتى لو الألفاظ مختلفة.</p>
+<h3 id="rag-3-58-35-5-26-02">الكوكب ٤: RAG (3:58:35 → 5:26:02)</h3>
+<p>أهم كوكب عملي في الكورس، وبيتبني كامل من الصفر.</p>
+<p><strong>١. الفكرة (3:58:35).</strong> الموديل عنده معرفة عامة وحد زمني (cut-off)، ومش عارف حاجة عن دوكمنتس الشركة. RAG = هات الجزء المفيد من الدوكمنتس، حطه في الـ prompt، واطلب من الموديل يجاوب منه.</p>
+<p><strong>٢. ليه محتاج retriever (4:08:10).</strong> السؤال البديهي: ليه مش تبعت الـ PDF كله؟ الإجابة: التكلفة، والحد الأقصى للسياق، وإن الموديل بيضيع في النص الطويل. الرتريفر بيختار الجزء اللي يستاهل يتحط في الـ prompt.</p>
+<p><strong>٣. قاعدة المعرفة (4:16:27).</strong> PDF عن أعراض الأمراض، <strong>٢٥ صفحة</strong>، بيتقري ويتحول لـ <strong>٢٥ document object</strong> (واحد لكل صفحة).</p>
+<p><strong>٤. التقطيع (4:27:46).</strong> التقطيع هو أهم قرار في RAG. الكورس بيستخدم <strong>chunk size = 110 وchunk overlap = 10</strong> (يعني كل قطعة حوالي ١١٠ توكن والقطعة اللي بعدها بتبدأ قبل آخر ١٠ توكن)، والنتيجة <strong>١٨٣ قطعة</strong>. وبعدها بيشرح ليه التقطيع بالتوكنز أدق من التقطيع بالحروف، وإن التقطيع بيأثر على جودة كل حاجة بعديه.</p>
+<p><strong>٥. تحويل القطع لڤيكتورز (4:38:30).</strong> نفس موديل الـ embeddings على كل قطعة.</p>
+<p><strong>٦. Chroma (4:46:09).</strong> قاعدة ڤيكتور محلية بتخزن الڤيكتورز والنص الأصلي والـ metadata (اسم الملف ورقم الصفحة) وبتدور فيهم.</p>
+<p><strong>٧. مشكلة التكرار وحل الـ IDs (4:59:29).</strong> لو شغّلت نفس السكربت مرتين هتتخزن نفس القطع مرتين. الحل: ID ثابت لكل قطعة، فالإضافة بتبقى تحديث مش تكرار.</p>
+<p><strong>٨. الاسترجاع (5:04:21).</strong> سؤال → ڤيكتور → أقرب N قطع → معاها المسافة والـ metadata. وهنا بيتكلم عن التقييم: بيقول إن أول نتيجة هي الأهم، وإن فيه مقاييس رسمية زي <strong>MRR</strong> و<strong>HitRate</strong>، بس هو بيعمل فحص يدوي ومش بيطبقهم.</p>
+<p><strong>٩. التوليد (5:13:34).</strong> القطع بتتحط جوه الـ system prompt، والسؤال بيتبعت كرسالة user، والرد بيتبني من السياق. <strong>ملاحظة مهمة:</strong> الكورس بيستخدم <code>temperature = 0.7</code> في الخطوة دي تحديدًا.</p>
+<h3 id="5-26-02-6-18-43">الكوكب ٥: الوكيل (5:26:02 → 6:18:43)</h3>
+<p><strong>١. يعني إيه agent (5:26:02).</strong> الموديل لوحده بيطلّع نص. الوكيل = موديل + أدوات + حلقة: الموديل بيطلب أداة، البرنامج بينفذها، النتيجة بترجع للموديل، وهكذا لحد ما يخلص. الفرق الجوهري إن الموديل بقى <strong>بيقرر ينفذ</strong> مش بس بيرد.</p>
+<p><strong>٢. LangChain (5:35:59).</strong> نفس مفهوم الرسايل (role/content) بس بأنواع (SystemMessage / HumanMessage / AIMessage) وwrapper للمزوّد (<code>ChatGroq</code>).</p>
+<p><strong>٣. create_agent (5:48:24).</strong> دالة بتاخد الموديل والأدوات وتطلع وكيل جاهز بالحلقة بتاعته. الكورس بيشرح الفرق بين LangChain (طبقة الموديل والأدوات والبرومبت) وLangGraph (طبقة التنسيق والحالة).</p>
+<p><strong>٤. تلات طرق لبناء وكيل (6:00:28).</strong> ترتيبها من الأعمق للأعلى:</p>
+<ul>
+<li><strong>bind tools مباشرة:</strong> تحوّل الدالة لأداة بـ decorator، وتربطها بالموديل. الموديل بيطلب، لكن <strong>إنت</strong> اللي بتنفذ الحلقة.</li>
+<li><strong>create_agent:</strong> هي اللي بتدير الحلقة لوحدها.</li>
+<li><strong>LangGraph:</strong> ترسم الخطوات بنفسك (وهو اللي جاي في الكوكب ٩).</li>
+</ul>
+<p><strong>٥. وكيل بحث ويب (6:04:37).</strong> أداة بحث (Tavily) بتتحط في الأدوات، والوكيل بيقرر لو محتاج يبحث.</p>
+<p><strong>٦. MCP (6:11:20).</strong> المشكلة: نفس الأدوات محتاجة تتكتب من أول وجديد في كل مشروع وكل لغة. الحل: بروتوكول موحّد (Model Context Protocol، من Anthropic في ٢٠٢٤) بيعرض الأدوات ومصادر البيانات بشكل موحّد، فأي تطبيق بيفهم البروتوكول يقدر يستخدم نفس السيرفر.</p>
+<h3 id="6-18-43-6-55-55">الكوكب ٦: القوالب والمخرجات المنظمة (6:18:43 → 6:55:55)</h3>
+<p><strong>١. Prompt templates.</strong> <code>PromptTemplate</code> للنص العادي، <code>ChatPromptTemplate</code> لرسايل بأدوار، و<code>MessagesPlaceholder</code> عشان تدخل تاريخ المحادثة في النص بين الـ system والرسالة الأخيرة.</p>
+<p><strong>٢. Structured output (6:39:55 → 6:50:36).</strong> بدل نص حر، تعرّف شكل المخرج بـ <strong>Pydantic</strong> (حقول وأنواع)، فالموديل يرجّع كائن تتحقق منه. ده اللي بيحوّل الرد من «كلام» لـ «داتا تنفع تدخل داتابيز أو API».</p>
+<h3 id="6-55-55-7-22-32">الكوكب ٧: الذاكرة (6:55:55 → 7:22:32)</h3>
+<p><strong>١. Checkpointer (6:55:55).</strong> الذاكرة مش جزء من الموديل؛ هي حاجة بتتخزن براه وبترجع تتحقن في الطلب الجاي.</p>
+<p><strong>٢. InMemorySaver (7:00:27).</strong> تخزين في الرام. بيشتغل، وبيموت مع البرنامج.</p>
+<p><strong>٣. أكتر من محادثة (7:06:28).</strong> الفكرة اللي بتخلي الذاكرة مفيدة فعلاً: <code>thread_id</code> — كل محادثة ليها خيط مستقل، فمش كل الناس بتشوف تاريخ بعض.</p>
+<p><strong>٤. PostgresSaver (7:10:24 → 7:18:18).</strong> نفس الفكرة بس في قاعدة بيانات، فبتفضل بعد ما البرنامج يقفل. وبيوضح إزاي تقرا الرسايل من الداتابيز بنفسك، مش تسيب المكتبة تديرها لوحدها.</p>
+<h3 id="middleware-7-22-32-7-35-03">الكوكب ٨: الـ Middleware (7:22:32 → 7:35:03)</h3>
+<p><strong>١. يعني إيه middleware.</strong> طبقة بتمشي على كل استدعاء للموديل وبتعدّل السلوك من غير ما تلمس كود الوكيل: تلخيص، حدود، تسجيل، تعديل رسايل.</p>
+<p><strong>٢. Summarization middleware (7:30:25).</strong> نسخة جاهزة من فكرة «لخّص التاريخ القديم» اللي اتكلموا عنها في الكوكب ١، بس متطبقة كمكوّن مستقل.</p>
+<h3 id="langgraph-7-35-03-8-16-00">الكوكب ٩: LangGraph (7:35:03 → 8:16:00)</h3>
+<p><strong>١. يعني إيه graph (7:35:03).</strong> البرنامج بقى رسم: nodes (خطوات) وedges (الانتقال بينها) وحالة (state) ماشية في الرسم. الفايدة إنك بتشوف المسار قدامك، وتقدر تحط شروط.</p>
+<p><strong>٢. Conditional edges (7:48:15).</strong> قرار جوه الرسم: لو الشرط كذا روح للنود دي، غير كده روح للتانية. ده اللي بيخلي الوكيل «يقرر» بشكل مقروء.</p>
+<p><strong>٣. مشروع كتابة مقال (7:55:42).</strong> التطبيق العملي: نود بتكتب مسودة، نود بتراجع وتدّي درجة، وشرط بيقرر: نرجع نعدّل ولا نخلص. وحاجتين بيوضحهم وهما مهمين:</p>
+<ul>
+<li><strong>شرط توقف</strong> (score &gt; 9 أو عدد محاولات) وإلا الرسم ممكن يلف للأبد.</li>
+<li><strong>موديلين مختلفين</strong> للكتابة والمراجعة أحسن من موديل واحد، لأن الموديل بيميل إنه يقبل كتابته.</li>
+</ul>
+<h3 id="8-16-00">الكوكب ١٠: الوكلاء المتعددين (8:16:00 → النهاية)</h3>
+<p><strong>١. الفكرة (8:16:00).</strong> وكيل واحد بأدوات كتير بيبقى مشوش. الحل: وكيل رئيسي + وكلاء متخصصين، كل واحد بأدواته وتعليماته.</p>
+<p><strong>٢. نمط الـ supervisor (8:21:31).</strong> تطبيق مصغر: وكيل «فواكه» بأداة فواكه، ووكيل «خضار» بأداة خضار، ووكيل رئيسي الـ system prompt بتاعه بيقول «حوّل كل سؤال للخبير المناسب». السؤال اللي بيسأله في الآخر: «الطماطم فاكهة؟» — والرد بييجي من أداة الفواكه، يعني التوزيع اشتغل.</p>
+<hr>
+<h2 id="page">خريطة الفصول</h2>
+<p>الفصول دي من وصف الفيديو نفسه، والتوقيتات زي ما هي منشورة (اضغط على السطر اللي عايزه وارجع للفيديو).</p>
+<details>
+<summary>٦٥ فصل بالتوقيت</summary>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>التوقيت</th><th>الفصل</th></tr></thead><tbody><tr><td>١</td><td>00:00:00</td><td>Course Introduction</td></tr><tr><td>٢</td><td>00:04:27</td><td>Setting Up the Development Environment</td></tr><tr><td>٣</td><td>00:13:35</td><td>Building the Chat Function</td></tr><tr><td>٤</td><td>00:18:10</td><td>What is an LLM</td></tr><tr><td>٥</td><td>00:26:51</td><td>What is Hugging Face?</td></tr><tr><td>٦</td><td>00:36:14</td><td>Using the Groq Provider</td></tr><tr><td>٧</td><td>00:41:43</td><td>Using a Wrapper to Interact with LLMs</td></tr><tr><td>٨</td><td>00:49:42</td><td>Sending Requests to the LLM</td></tr><tr><td>٩</td><td>01:04:31</td><td>LLM Parameters</td></tr><tr><td>١٠</td><td>01:13:45</td><td>Adding a Conversation Loop</td></tr><tr><td>١١</td><td>01:18:26</td><td>Conversation History</td></tr><tr><td>١٢</td><td>01:23:02</td><td>Implementing Conversation History</td></tr><tr><td>١٣</td><td>01:26:20</td><td>System Role</td></tr><tr><td>١٤</td><td>01:32:52</td><td>What Are Tokens?</td></tr><tr><td>١٥</td><td>01:41:26</td><td>Counting Total Tokens</td></tr><tr><td>١٦</td><td>01:48:01</td><td>Making the Program Object-Oriented</td></tr><tr><td>١٧</td><td>01:57:45</td><td>Calculating Cost</td></tr><tr><td>١٨</td><td>02:03:56</td><td>Tiktoken</td></tr><tr><td>١٩</td><td>02:10:45</td><td>Using Any Model&#x27;s Tokenizer</td></tr><tr><td>٢٠</td><td>02:19:49</td><td>Streaming</td></tr><tr><td>٢١</td><td>02:30:31</td><td>Context Window Management: The Sliding Window Strategy</td></tr><tr><td>٢٢</td><td>02:44:06</td><td>Summarizing Conversation History</td></tr><tr><td>٢٣</td><td>02:55:53</td><td>Sentiment Analysis</td></tr><tr><td>٢٤</td><td>03:03:39</td><td>Prompt Engineering</td></tr><tr><td>٢٥</td><td>03:10:23</td><td>Natural Language Inference (NLI)</td></tr><tr><td>٢٦</td><td>03:18:52</td><td>BERT Model</td></tr><tr><td>٢٧</td><td>03:25:10</td><td>Using Pipeline to Run a Model</td></tr><tr><td>٢٨</td><td>03:32:48</td><td>What Are Embeddings?</td></tr><tr><td>٢٩</td><td>03:40:43</td><td>All-MiniLM-L6-v2</td></tr><tr><td>٣٠</td><td>03:42:40</td><td>Using Sentence Transformers Models</td></tr><tr><td>٣١</td><td>03:47:02</td><td>Semantic Search</td></tr><tr><td>٣٢</td><td>03:58:35</td><td>Retrieval-Augmented Generation (RAG)</td></tr><tr><td>٣٣</td><td>04:08:10</td><td>The Retrieval Component</td></tr><tr><td>٣٤</td><td>04:16:27</td><td>Preparing the Knowledge Base</td></tr><tr><td>٣٥</td><td>04:27:46</td><td>Data Chunking</td></tr><tr><td>٣٦</td><td>04:38:30</td><td>Converting Chunks into Embeddings</td></tr><tr><td>٣٧</td><td>04:46:09</td><td>Using the Chroma Vector Database</td></tr><tr><td>٣٨</td><td>04:59:29</td><td>Generating IDs for Chunks</td></tr><tr><td>٣٩</td><td>05:04:21</td><td>Retrieving Chunks from the Vector Database</td></tr><tr><td>٤٠</td><td>05:13:34</td><td>Generation</td></tr><tr><td>٤١</td><td>05:26:02</td><td>What Is an AI Agent?</td></tr><tr><td>٤٢</td><td>05:35:59</td><td>Using the LangChain Wrapper</td></tr><tr><td>٤٣</td><td>05:42:04</td><td>Adding a Conversation Loop</td></tr><tr><td>٤٤</td><td>05:48:24</td><td>Building an Agent with create_agent Function</td></tr><tr><td>٤٥</td><td>06:00:28</td><td>Three Approaches to Building an Agent</td></tr><tr><td>٤٦</td><td>06:04:37</td><td>Building a Web Search Agent</td></tr><tr><td>٤٧</td><td>06:11:20</td><td>The MCP Protocol</td></tr><tr><td>٤٨</td><td>06:18:43</td><td>Dynamic Prompts</td></tr><tr><td>٤٩</td><td>06:21:52</td><td>The PromptTemplate Class</td></tr><tr><td>٥٠</td><td>06:26:28</td><td>The ChatPromptTemplate Class</td></tr><tr><td>٥١</td><td>06:35:15</td><td>The MessagesPlaceholder Class</td></tr><tr><td>٥٢</td><td>06:39:55</td><td>Generating Structured Output</td></tr><tr><td>٥٣</td><td>06:50:36</td><td>Extracting Information with Structured Output</td></tr><tr><td>٥٤</td><td>06:55:55</td><td>Checkpointers</td></tr><tr><td>٥٥</td><td>07:00:27</td><td>Using InMemorySaver</td></tr><tr><td>٥٦</td><td>07:06:28</td><td>Switching Between Conversations</td></tr><tr><td>٥٧</td><td>07:10:24</td><td>Using PostgresSaver</td></tr><tr><td>٥٨</td><td>07:18:18</td><td>Reading Messages from the Database</td></tr><tr><td>٥٩</td><td>07:22:32</td><td>What Are Middlewares?</td></tr><tr><td>٦٠</td><td>07:30:25</td><td>Summarization Middleware</td></tr><tr><td>٦١</td><td>07:35:03</td><td>What Is LangGraph?</td></tr><tr><td>٦٢</td><td>07:48:15</td><td>Conditional Edges</td></tr><tr><td>٦٣</td><td>07:55:42</td><td>Automated Article Writing and Revision System</td></tr><tr><td>٦٤</td><td>08:16:00</td><td>Multi-Agent Systems</td></tr><tr><td>٦٥</td><td>08:21:31</td><td>The Supervisor Approach</td></tr></tbody></table></div>
+</details>
+<hr>
+<h2 id="page">الأدوات اللي الكورس بيستخدمها</h2>
+<div class="table-wrap"><table><thead><tr><th>الطبقة</th><th>الأداة</th><th>فين في الكورس</th></tr></thead><tbody><tr><td>المزوّد</td><td>Groq (موديل gpt-oss 20B)</td><td>00:36</td></tr><tr><td>SDK</td><td>مكتبة OpenAI موجّهة لـ Groq</td><td>00:41</td></tr><tr><td>التوكنز</td><td>tiktoken + tokenizer الموديل</td><td>02:03</td></tr><tr><td>موديلات محلية</td><td>Hugging Face Transformers (BERT) + pipeline</td><td>03:18</td></tr><tr><td>Embeddings</td><td>sentence-transformers · all-MiniLM-L6-v2</td><td>03:40</td></tr><tr><td>قاعدة ڤيكتور</td><td>Chroma</td><td>04:46</td></tr><tr><td>وكيل + قوالب</td><td>LangChain (<code>create_agent</code>، PromptTemplate، Pydantic)</td><td>05:48</td></tr><tr><td>بحث ويب</td><td>Tavily</td><td>06:04</td></tr><tr><td>بروتوكول أدوات</td><td>MCP</td><td>06:11</td></tr><tr><td>ذاكرة</td><td>LangGraph checkpointers (InMemory / Postgres)</td><td>06:55</td></tr><tr><td>تنسيق</td><td>LangGraph (nodes / edges / state)</td><td>07:35</td></tr><tr><td>إعداد البيئة</td><td>pipenv + python-dotenv</td><td>00:04</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">أرقام وإعدادات تخص اللي هيقلّد الكود</h2>
+<ul>
+<li><strong>موديل الكورس:</strong> gpt-oss 20B على Groq.</li>
+<li><strong>الـ PDF:</strong> ٢٥ صفحة → ٢٥ document → <strong>١٨٣ قطعة</strong> بعد التقطيع.</li>
+<li><strong>التقطيع:</strong> chunk size ١١٠ توكن، overlap ١٠ توكن.</li>
+<li><strong>التوليد في RAG:</strong> <code>temperature = 0.7</code>.</li>
+<li><strong>التكلفة:</strong> الأسعار <strong>وهمية</strong> (٥ سنت لكل مليون) — الكود صح والأرقام لأ.</li>
+<li><strong>المقال:</strong> درجة قبول أكبر من ٩ + شرط توقف، وموديل واحد للكتابة والمراجعة (وبيقول إن الأحسن موديلين).</li>
+</ul>
+<hr>
+<h2 id="page">نقدي — اللي أنا شايفه (رأيي مش كلام الفيديو)</h2>
+<p><strong>١. حساب التكلفة بأرقام وهمية.</strong> الدرس اللي بيتكلم عن التكلفة (1:57) بيستخدم ٥ سنت لكل مليون توكن ويقولها صريح إنها «made up». المشكلة إن الدرس ده هو الوحيد اللي بيتكلم عن الفلوس، وأي حد هياخد الكود هيفتكر إنه بيحسب تكلفة حقيقية. المفروض يتقال بوضوح: هات السعر من صفحة المزوّد، وحطه في متغير في <code>.env</code>.</p>
+<p><strong>٢. <code>temperature = 0.7</code> في RAG.</strong> الغرض من RAG إن الإجابة تيجي من الدوكمنتس، وده بالضبط المكان اللي التنويع فيه ضرر. العُرف في أنظمة الاسترجاع إن الحرارة تبقى قريبة من الصفر (٠ لـ ٠.٢)، والكورس نفسه بيتكلم عن الـ hallucination في 04:02. الرقم ده مش غلط في حد ذاته، بس بيبعت إشارة عكسية للمبتدئ.</p>
+<p><strong>٣. الـ prompt مبيشترطش رفض الإجابة.</strong> اللي ظاهر في الشرح إن السياق بيتحقن في الـ system prompt والسؤال بيتبعت بعده. اللي مش موجود في الشرح قاعدة صريحة من نوع «لو الإجابة مش في السياق، قول إنك مش لاقيها». من غير القاعدة دي، الموديل بيكمّل من معرفته العامة، وساعتها الـ RAG بيبقى ديكور.</p>
+<p><strong>٤. ١١٠ توكن للقطعة صغير.</strong> ده تقطيع بحجم سطرين تلاتة. النتيجة إن القطعة بتبقى ناقصة السياق اللي حواليها، والاسترجاع بيرجع جمل مقطوعة. الرقم ده اختيار تعليمي (بيخلي الطباعة والفحص سهلين)، بس في مشروع حقيقي التقطيع المعتاد أطول من كده بكتير، وبيتظبط بالتجربة مش برقم ثابت.</p>
+<p><strong>٥. التشابه: كوساين في الشرح، ومن غير تحديد في التخزين.</strong> الكورس بيشرح <code>cosine_similarity</code> وهو بيعمل البحث الدلالي، لكن لما بيخزن في Chroma مش بيقول تحدد مسافة الكولكشن. Chroma افتراضيًا بيقيس L2، وده مش نفس ترتيب الكوساين إلا لو الڤيكتورز متطبعّة (normalized). ممكن تكون النتيجة قريبة عمليًا، بس القارئ مش هياخد باله إن ده قرار لازم ياخده بنفسه.</p>
+<p><strong>٦. مفيش تقييم ولا اختبارات ولا مراقبة.</strong> الكورس بيقول إن ده مهم (في 04:06 و04:08) وبعدها بيقول إنه هيكتفي بالفحص اليدوي. مفيش مجموعة حالات، مفيش قياس لدقة الاسترجاع، مفيش tracing. في كورس ٨ ساعات ونص، ده أهم فرق بين «شغال على جهازي» و«ينفع أسلّمه».</p>
+<p><strong>٧. مفيش حماية ولا كلام عن الـ prompt injection.</strong> وكيل بيستخدم Tavily وأدوات بيقرا نص من برّه، ومفيش ولا فصل عن إن النص اللي راجع من أداة ممكن يحتوي تعليمات. ريبو الملاحظات ده عنده محور كامل للحماية (<a href="../topics/c02-09.html">فيديو ٩</a> و<a href="../topics/c02-16.html">فيديو ١٦</a>)، فالكورس ده ناقصه الجزء ده تمامًا.</p>
+<p><strong>٨. مزوّد واحد وموديل واحد في كل الكود.</strong> مفهوم، لأن الكورس عايز طبقة مجانية للجميع. بس النتيجة إن كود «تبديل المزوّد» مش موجود، مع إن ده أول حاجة بتتقفل في مشروع حقيقي. <a href="../topics/c02-02.html">فيديو ٢</a> عندنا بيعتبر طبقة الموديل مكوّن مستقل — الكورس ده بيربطها في كل ملف.</p>
+<p><strong>٩. «You are now an AI engineer» مبالغة.</strong> الجملة دي في آخر دقيقة. اللي اتعمل فعلاً أساس قوي ومترابط، لكنه أساس: من غير تقييم، ولا نشر، ولا تعامل مع حدود المعدل وإعادة المحاولة، ولا أمان، ولا تكلفة حقيقية على نطاق.</p>
+<p><strong>١٠. نسخة المكتبات جديدة، والكود القديم على النت مش هيطابق.</strong> <code>create_agent</code> والـ middleware دي واجهات LangChain الجديدة. أي حد هيقلّد أمثلة قديمة من المدونات هيلاقي أسماء مختلفة ويرجع للفيديو. ده مش عيب في الكورس، بس لازم يتقال.</p>
+<hr>
+<h2 id="page">اللي الكورس ما غطّاهوش (خد بالك منه وإنت بتتعلم)</h2>
+<ul>
+<li><strong>التقييم:</strong> مجموعة حالات + مقياس نجاح لكل رد. ذُكر نظريًا (MRR / HitRate) وما اتطبقش.</li>
+<li><strong>المراقبة:</strong> tracing لكل خطوة، توكنز وتكلفة لكل محادثة.</li>
+<li><strong>الأمان:</strong> حدود على الأدوات، موافقة بشرية قبل أي أكشن، والحماية من تعليمات جوه نص خارجي.</li>
+<li><strong>البرودكشن:</strong> retries، حدود المعدل، مزوّد بديل، ونشر.</li>
+<li><strong>RAG المتقدم:</strong> إعادة الترتيب (re-ranking)، البحث الهجين، والتعامل مع PDF مسح ضوئي (اللي محتاج OCR).</li>
+<li><strong>الستريمنج مع الأدوات:</strong> الستريمنج اتشرح في الشات بوت، مش في الوكيل.</li>
+</ul>
+<hr>
+<h2 id="page">تبدأ إزاي لو عندك وقت محدود</h2>
+<div class="table-wrap"><table><thead><tr><th>الوقت</th><th>ابدأ من</th><th>سيب إيه</th></tr></thead><tbody><tr><td>ساعتين</td><td>00:00 → 01:32 (بيئة + أول شات + باراميترز + توكنز)</td><td>الباقي</td></tr><tr><td>٤ ساعات</td><td>+ الكوكب ٣ و٤ (embeddings وRAG كامل)</td><td>الوكلاء</td></tr><tr><td>الكورس كله</td><td>بالترتيب، والكوكب ١ مش سكيب</td><td>—</td></tr></tbody></table></div>
+<p>ولو إنت جاي من ريبو الملاحظات ده: الكورس ده بيغطي نفس أرضية <a href="../topics/01-مفاهيم-اساسية.html">المحور الأول والتاني</a> وبيزود عليها RAG وLangGraph بالتفصيل. الحماية والبرودكشن موجودين عندنا مش عنده.</p>
+<hr>
+<h2 id="page">أهم حاجة تاخدها من الفيديو</h2>
+<p><strong>الترتيب اللي بيمشي عليه الكورس هو الدرس الحقيقي:</strong> موديل عريان → توكنز وتكلفة → تصنيف → embeddings → استرجاع → وكيل → مخرجات منظمة → ذاكرة → تنسيق → وكلاء متعددين. كل خطوة بتحل مشكلة الخطوة اللي قبلها، ومفيش حاجة بتتشرح قبل ما يبقى ليها سبب. لو حفظت الترتيب ده، تقدر تتعلم أي أداة جديدة في المكان الصح منه.</p>
+<hr>
+<h2 id="page">مترابط مع</h2>
+<ul>
+<li><strong><a href="../courses/c02.html">كورس ٢ — AI Agents من الصفر</a>:</strong> الأساس النظري (سبع مكونات، guardrails، جاهزية البرودكشن) اللي الكورس ده مش بيغطيه — اقراه قبله أو بعده على طول.</li>
+<li><strong><a href="../courses/c06.html">كورس ٦ — AI Engineering (Tech With Mala)</a>:</strong> نفس الأرضية بترتيب أنضف وتفصيل أكتر في التقطيع وCrewAI وHugging Face.</li>
+<li><strong><a href="../courses/c04.html">كورس ٤ — Agentic AI (Asadullah AI)</a>:</strong> تعميق LangGraph والذاكرة والموافقة البشرية اللي هنا اتعرضت بسرعة.</li>
+<li><strong><a href="../knowledge-map/index.html">خريطة المعرفة</a>:</strong> مواضع مواضيع الكورس ده الـ١١ في الخريطة، وكل مفهوم ظهر فين تاني وأنهي نسخة أكمل — في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a>.</li>
+</ul>
+<hr>
+<p><em>المصدر: التفريغ الكامل لفيديو «AI Engineering Full Course | 8+ Hours | LLMs, RAG, LangChain, LangGraph, AI Agents» من قناة neonlearn — https://youtu.be/WIW5hN-hApQ. التوقيتات من قائمة الفصول في وصف الفيديو. الشرح والصياغة والنقد من إعداد أحمد عبدالله.</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط مواضيع الملف ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<p>الملف ده فيه ١١ موضوع (أقسام في نفس الملف)، وده ربط كل واحد فيهم باللي قبله واللي بيفتحه ونفس مفاهيمه في كورسات تانية:</p>
+<h3 id="00-00-13-35">الكوكب ٠: البداية وبيئة العمل — 00:00 – 13:35</h3>
+<ul>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong> <strong>بيئة العمل والمفاتيح:</strong> <a href="../topics/c02-03.html">تجهيز بيئة التطوير بـPython</a> (كورس ٢) · <a href="../topics/c02-04.html">تثبيت المكتبات المطلوبة</a> (كورس ٢) · <a href="../topics/c02-05.html">مفتاح OpenAI API وتخزينه بأمان</a> (كورس ٢) · <strong>Python للـAI:</strong> <a href="../topics/c07-15.html">Python للـAI</a> (كورس ٧) · <a href="../topics/c02-03.html">تجهيز بيئة التطوير بـPython</a> (كورس ٢) · <a href="../topics/c02-06.html">بناء أول وكيل بـPython وOpenAI</a> (كورس ٢)</li>
+</ul>
+<h3 id="13-35-2-55-53">الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج) — 13:35 – 2:55:53</h3>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-01.html">من AI للـGenerative AI</a> (كورس ٦) · <a href="../topics/c02-03.html">تجهيز بيئة التطوير بـPython</a> (كورس ٢) · <a href="../topics/c03-08.html">JSON</a> (كورس ٣) · <a href="../topics/c06-09.html">السلاسل (Chains)</a> (كورس ٦) · <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong> <strong>التوكنة ونافذة السياق:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../topics/c06-02.html">جوه الـTransformer: التوكنة والإمبيدنج والـAttention</a> (كورس ٦) · <a href="../topics/c06-03.html">الـDecoder: التوليد كلمة كلمة</a> (كورس ٦) · <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <strong>الـLLM كتوقّع للكلمة وحدوده:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../topics/c10-09.html">الأساسيات: مكونات الوكيل</a> (كورس ١٠) · <strong>ذاكرة LangChain:</strong> <a href="../topics/c06-08.html">الذاكرة في LangChain</a> (كورس ٦) · <a href="../topics/c07-04.html">LangChain: القوالب والسلاسل والذاكرة</a> (كورس ٧) · <strong>الستريمنج ومعالجة الأخطاء:</strong> <a href="../topics/c04-21.html">الستريمنج والـSubgraph</a> (كورس ٤) · <a href="../topics/c02-17.html">جاهز للبرودكشن: الاسترجاع من الأخطاء</a> (كورس ٢) · <a href="../topics/c04-07.html">الستريمنج والذاكرة والأخطاء</a> (كورس ٤) · <strong>APIs وأكواد الحالة والتكلفة:</strong> <a href="../topics/c03-09.html">APIs: تشبيه المطعم</a> (كورس ٣) · <a href="../topics/c02-05.html">مفتاح OpenAI API وتخزينه بأمان</a> (كورس ٢) · <a href="../topics/c03-10.html">مفاتيح API وأكواد الحالة والتكلفة</a> (كورس ٣) · <a href="../topics/c03-11.html">curl وPostman ومشروع الأخبار</a> (كورس ٣)</li>
+</ul>
+<h3 id="nli-bert-pipeline-2-55-53-3-32-48">الكوكب ٢: التصنيف (تحليل المشاعر، هندسة البرومبت، NLI، BERT، pipeline) — 2:55:53 – 3:32:48</h3>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-15.html">Python للـAI</a> (كورس ٧) · <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong> <strong>معالجة اللغة الطبيعية:</strong> <a href="../topics/c07-20.html">معالجة اللغة الطبيعية</a> (كورس ٧) · <strong>هندسة البرومبت:</strong> <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../topics/c02-12.html">التحكم في التصرف بالـinstructions</a> (كورس ٢) · <a href="../topics/c07-03.html">هندسة البرومبت وهندسة السياق</a> (كورس ٧) · <a href="../topics/c07-21.html">الذكاء التوليدي وهندسة البرومبت (موسّعة)</a> (كورس ٧) · و١ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<h3 id="embeddings-3-32-48-3-58-35">الكوكب ٣: الـEmbeddings والبحث الدلالي — 3:32:48 – 3:58:35</h3>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong> <strong>التضمينات:</strong> <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../topics/c06-02.html">جوه الـTransformer: التوكنة والإمبيدنج والـAttention</a> (كورس ٦) · <a href="../topics/c07-05.html">التضمينات وقواعد المتجهات</a> (كورس ٧) · <a href="../topics/c07-23.html">LangChain وRAG وLlamaIndex (موسّعة)</a> (كورس ٧)</li>
+</ul>
+<h3 id="rag-chroma-3-58-35-5-26-02">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد) — 3:58:35 – 5:26:02</h3>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../topics/c06-09.html">السلاسل (Chains)</a> (كورس ٦) · <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong> <strong>ليه RAG:</strong> <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤) · <a href="../topics/c07-06.html">RAG وLlamaIndex</a> (كورس ٧) · <strong>التقطيع (chunking):</strong> <a href="../topics/c06-06.html">قواعد المتجهات وطرق التقطيع</a> (كورس ٦) · <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../topics/c07-06.html">RAG وLlamaIndex</a> (كورس ٧) · <strong>قواعد المتجهات:</strong> <a href="../topics/c06-06.html">قواعد المتجهات وطرق التقطيع</a> (كورس ٦) · <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../topics/c07-05.html">التضمينات وقواعد المتجهات</a> (كورس ٧) · <a href="../topics/c07-23.html">LangChain وRAG وLlamaIndex (موسّعة)</a> (كورس ٧) · <strong>خط RAG الكامل:</strong> <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · <a href="../topics/c03-14.html">RAG</a> (كورس ٣) · <a href="../topics/c04-05.html">سلسلة RAG وretriever وLCEL</a> (كورس ٤) · و٣ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<h3 id="create-agent-mcp-5-26-02-6-18-43">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP) — 5:26:02 – 6:18:43</h3>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../topics/c06-09.html">السلاسل (Chains)</a> (كورس ٦)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong> <strong>تشريح الوكيل:</strong> <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤) · <a href="../topics/c02-01.html">يعني إيه AI Agent؟</a> (كورس ٢) · <a href="../topics/c02-02.html">٧ مكونات أساسية لتصميم AI Agent</a> (كورس ٢) · <a href="../topics/c02-11.html">وكيل مبيعات على n8n من الصفر</a> (كورس ٢) · و٩ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a> · <strong>create_agent والـharness:</strong> <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤) · <a href="../topics/c02-06.html">بناء أول وكيل بـPython وOpenAI</a> (كورس ٢) · <a href="../topics/c03-12.html">من API call لوكيل</a> (كورس ٣) · <a href="../topics/c03-15.html">Skills وأول وكيل</a> (كورس ٣) · <strong>الأدوات (tools):</strong> <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤) · <a href="../topics/c02-07.html">إضافة أدوات للوكيل</a> (كورس ٢) · <a href="../topics/c02-14.html">أدوات في n8n (أسعار، بيانات، APIs)</a> (كورس ٢) · <a href="../topics/c03-04.html">خريطة الأدوات وكلود</a> (كورس ٣) · و٥ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a> · <strong>MCP:</strong> <a href="../topics/c04-13.html">MCP</a> (كورس ٤) · <a href="../topics/c03-13.html">MCP</a> (كورس ٣) · <a href="../topics/c07-10.html">الأطر وMCP والأنظمة متعددة الوكلاء</a> (كورس ٧)</li>
+</ul>
+<h3 id="6-18-43-6-55-55">الكوكب ٦: القوالب والمخرجات المنظمة — 6:18:43 – 6:55:55</h3>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong> <strong>قوالب البرومبت:</strong> <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../topics/c04-05.html">سلسلة RAG وretriever وLCEL</a> (كورس ٤) · <a href="../topics/c07-04.html">LangChain: القوالب والسلاسل والذاكرة</a> (كورس ٧)</li>
+</ul>
+<h3 id="checkpointers-postgressaver-6-55-55-7-22-32">الكوكب ٧: الذاكرة (checkpointers وPostgresSaver) — 6:55:55 – 7:22:32</h3>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-08.html">الذاكرة في LangChain</a> (كورس ٦) · <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤) · <a href="../topics/c04-15.html">أول graph: الحالة والتوجيه الشرطي</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong> <strong>الذاكرة في أنظمة الوكلاء:</strong> <a href="../topics/c04-18.html">الذاكرة في LangGraph: checkpointer وstore</a> (كورس ٤) · <a href="../topics/c02-10.html">الذاكرة والوكيل النهائي</a> (كورس ٢) · <a href="../topics/c04-07.html">الستريمنج والذاكرة والأخطاء</a> (كورس ٤) · <a href="../topics/c04-11.html">الذاكرة قصيرة وطويلة المدى (Postgres/Supabase)</a> (كورس ٤) · و٤ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a> · <strong>الـCheckpointing وtime travel:</strong> <a href="../topics/c04-18.html">الذاكرة في LangGraph: checkpointer وstore</a> (كورس ٤) · <a href="../topics/c04-19.html">interrupt وresume</a> (كورس ٤) · <a href="../topics/c04-20.html">Time Travel وفحص الحالة</a> (كورس ٤)</li>
+</ul>
+<h3 id="middleware-7-22-32-7-35-03">الكوكب ٨: الـMiddleware — 7:22:32 – 7:35:03</h3>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong> <strong>الـMiddleware:</strong> <a href="../topics/c04-08.html">الـMiddleware</a> (كورس ٤)</li>
+</ul>
+<h3 id="langgraph-7-35-03-8-16-00">الكوكب ٩: LangGraph (الحالة والتوجيه الشرطي) — 7:35:03 – 8:16:00</h3>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong> <strong>ليه graph + state:</strong> <a href="../topics/c04-14.html">LangGraph: إيه هو وليه</a> (كورس ٤) · <a href="../topics/c04-15.html">أول graph: الحالة والتوجيه الشرطي</a> (كورس ٤) · <a href="../topics/c09-06.html">خدمة الوكيل ومعمارية LangGraph</a> (كورس ٩) · <strong>الحالة والـreducers والتوجيه الشرطي:</strong> <a href="../topics/c04-15.html">أول graph: الحالة والتوجيه الشرطي</a> (كورس ٤) · <a href="../topics/c09-07.html">تنفيذ الـGraph والراوتر والموديلات</a> (كورس ٩)</li>
+</ul>
+<h3 id="8-16-00">الكوكب ١٠: الوكلاء المتعددين والمشرف — 8:16:00 – النهاية</h3>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-15.html">أول graph: الحالة والتوجيه الشرطي</a> (كورس ٤) · <a href="../topics/c04-24.html">ReAct وPlanner-Executor</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong> <strong>Supervisor (تعدد وكلاء):</strong> <a href="../topics/c04-25.html">نظام دعم عملاء متعدد الوكلاء بمشرف</a> (كورس ٤) · <a href="../topics/c02-08.html">وكلاء متعددين وتواصلهم</a> (كورس ٢) · <a href="../topics/c03-16.html">أنظمة متعددة الوكلاء</a> (كورس ٣) · <a href="../topics/c07-10.html">الأطر وMCP والأنظمة متعددة الوكلاء</a> (كورس ٧) · و٢ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

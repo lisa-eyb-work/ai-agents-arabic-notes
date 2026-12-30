@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٠ — الأطر: CrewAI وLangGraph وAutoGen + MCP + تعدد الوكلاء — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="crewai-langgraph-autogen-mcp">١٠ — الأطر: CrewAI وLangGraph وAutoGen + MCP + تعدد الوكلاء</h1>
+<p><strong>التوقيت:</strong> ١٣:٤٠ – ١٦:٢٠ · <strong>الوحدات:</strong> ١٢ و١٣ و١٤</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>مفيش إطار «أفضل»: <strong>LangChain</strong> للتعلّم، <strong>AutoGen</strong> لتعدد الوكلاء، <strong>CrewAI</strong> لسير عمل الأعمال — و<strong>MCP</strong> هو البروتوكول اللي بيوحّد ربط الأدوات.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<p><strong>Pydantic قبل الأطر:</strong> مش بس بتحقّق من المدخلات، كمان <strong>بتنضّفها</strong>. مثال <code>field_validator</code> بيمسح المسافات الزيادة ويصحّح التنسيق قبل ما الطلب يوصل للنظام.</p>
+<p><strong>مقارنة الأطر (كلامه):</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الإطار</th><th>مناسب لإيه</th></tr></thead><tbody><tr><td><strong>LangChain</strong></td><td>التعلّم والتجريب</td></tr><tr><td><strong>AutoGen</strong></td><td>تعدد الوكلاء</td></tr><tr><td><strong>CrewAI</strong></td><td>سير عمل الأعمال</td></tr><tr><td><strong>AutoGPT / BabyAGI</strong></td><td>استكشاف وتجارب مستقلة</td></tr></tbody></table></div>
+<p><strong>CrewAI عمليًا:</strong></p>
+<ul>
+<li>المتطلبات: <strong>Python 3</strong> (استخدم 3.12.5) — وتأكيد النسخة قبل التثبيت.</li>
+<li>المفاهيم: <strong>Agent</strong> (دور + هدف + أدوات) و<strong>Task</strong> (وصف + مخرجات متوقعة + الوكيل المسؤول) و<strong>Crew</strong> (الفريق) و<strong>Process</strong>.</li>
+<li>مثال التطبيق: ٣ وكلاء — <strong>باحث</strong> بيكتب بحث، <strong>كاتب</strong> بيكتب محتوى، <strong>مراجع</strong> بيفحص الدقة والوضوح والنقص ويقترح تحسينات. كل Task مربوطة بوكيلها صريحًا.</li>
+</ul>
+<p><strong>MCP (Model Context Protocol):</strong></p>
+<ul>
+<li>بروتوكول قياسي لربط الوكيل بالأدوات والمصادر (prompts، tools، transports، sampling).</li>
+<li>التشبيه اللي استخدمه: فريق عمل من بلاد مختلفة، كل واحد بيتكلم لغته — الـMCP هو اللغة المشتركة والبروتوكول اللي بيخليهم يشتغلوا مع بعض.</li>
+<li>في العرض: MCP بيفتح المتصفح ويدخل على صفحات (موقع Simplilearn، YouTube، LinkedIn) بعد إذن المستخدم — يعني <strong>الأداة بتطلب صلاحية صريحة</strong>.</li>
+</ul>
+<p><strong>الأنظمة متعددة الوكلاء — أمثلة:</strong></p>
+<ul>
+<li><strong>دعم عملاء:</strong> وكيل فهم المشكلة + وكيل يتحقق من بيانات الحساب + وكيل سياسات + وكيل يكتب الرد.</li>
+<li><strong>تطوير برمجيات:</strong> وكيل تخطيط + وكيل كود + وكيل مراجعة/اختبار.</li>
+</ul>
+<hr>
+<h2 id="page">مثال من الفيديو</h2>
+<p>كود الـ٣ وكلاء في CrewAI: <code>research_task</code> → <code>content_task</code> → <code>review_task</code>، وكل واحد معاه <code>expected_output</code> واضح. الفصل بين الأدوار هو اللي بيمنع وكيل واحد من إنه يغلط ويراجع نفسه.</p>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li>جملة «مفيش أفضل إطار» هي أهم جملة في الوحدة؛ اختيار الإطار بالشهرة عادة غلط مكلف.</li>
+<li><strong><code>expected_output</code></strong> في كل Task هو اللي بيخلي المراجعة ممكنة — من غيره مفيش معيار.</li>
+<li>شرح MCP جه نظري أكتر من اللازم (تشبيهات وتصنيفات) والجزء العملي كان عرض متصفح، مش بناء سيرفر MCP.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Simplilearn في كورس ٧ — https://youtu.be/CW01eBY9rGk</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤) · <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤) · <a href="../topics/c04-14.html">LangGraph: إيه هو وليه</a> (كورس ٤) · <a href="../topics/c04-15.html">أول graph: الحالة والتوجيه الشرطي</a> (كورس ٤) · <a href="../topics/c04-24.html">ReAct وPlanner-Executor</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>مقارنة الأطر:</strong> <a href="../topics/c06-11.html">CrewAI: فريق وكلاء</a> (كورس ٦)</li>
+<li><strong>MCP:</strong> <a href="../topics/c04-13.html">MCP</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c03-13.html">MCP</a> (كورس ٣)</li>
+<li><strong>CrewAI:</strong> <a href="../topics/c06-11.html">CrewAI: فريق وكلاء</a> (كورس ٦)</li>
+<li><strong>Supervisor (تعدد وكلاء):</strong> <a href="../topics/c04-25.html">نظام دعم عملاء متعدد الوكلاء بمشرف</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ١٠: الوكلاء المتعددين والمشرف</a> (كورس ١ — 8:16:00 – النهاية) · <a href="../topics/c02-08.html">وكلاء متعددين وتواصلهم</a> (كورس ٢) · <a href="../topics/c03-16.html">أنظمة متعددة الوكلاء</a> (كورس ٣) · و١ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

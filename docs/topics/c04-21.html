@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٢١ — الستريمنج والـ Subgraph — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="subgraph">٢١ — الستريمنج والـ Subgraph</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Streaming in LangGraph + Subgraph — يبدأ عند <strong>07:57:23</strong> (~٣٥ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/pKgWFAaS28U</li>
+</ul>
+<h2 id="page">ليه الستريمنج</h2>
+<p>بدون ستريمنج، المستخدم بيستنى الـ workflow كله يخلص (كل الـ nodes) وبعدها بياخد الرد — وده مربك لو الخطوات كتير: مش عارف بيحصل إيه. بالستريمنج، بيشوف <strong>اللي بيحصل لحظة بلحظة</strong>: أنهي node شغال، وتحديثات الحالة، والرد نفسه <strong>كلمة كلمة</strong>.</p>
+<h2 id="page">الأوضاع الأربعة</h2>
+<div class="table-wrap"><table><thead><tr><th>الوضع</th><th>بيرجّع إيه</th><th>تستخدمه امتى</th></tr></thead><tbody><tr><td><code>updates</code></td><td>تحديث <strong>كل node</strong> بعد تنفيذها</td><td>تعرض للمستخدم الخطوات</td></tr><tr><td><code>values</code></td><td><strong>الحالة الكاملة</strong> بعد كل خطوة</td><td>تحتاج الحالة كلها مش التحديث بس</td></tr><tr><td><code>messages</code></td><td>رد الـ LLM <strong>توكن بتوكن</strong> + metadata عن الـ node اللي أنتجه</td><td>شات زي ChatGPT</td></tr><tr><td><code>custom</code></td><td>تحديثات تحدّدها إنت حسب منطق شغلك</td><td>تقدّم مخصص (نسبة، حالة، إلخ)</td></tr></tbody></table></div>
+<h2 id="page">التنفيذ</h2>
+<p><code>graph.stream(state, config=..., stream_mode=&quot;updates&quot;)</code> — بيرجّع <strong>chunks</strong>، وبتلف عليها بـ for loop.</p>
+<ul>
+<li>مع <code>messages</code>: بتقرأ <code>chunk.content</code> وبتطبعه، ولازم <code>flush=True</code> عشان الكلام يظهر <strong>فورًا</strong> مش بعد ما يتجمّع.</li>
+<li>الفرق بين <code>invoke</code> و<code>stream</code>: الأول بيرجّع الرد النهائي بعد ما التنفيذ يخلص، والتاني بيبعت التحديثات أثناء التنفيذ.</li>
+</ul>
+<p>المثال اللي جرّبه: «فين أوردري؟» بالـ <code>updates</code> طلعت الخطوات بالترتيب (remember → classify → general → tool → general → إجابة)، وبالـ <code>messages</code> ظهر الرد توكن توكن.</p>
+<h2 id="subgraph">الـ Subgraph: تقسيم النظام</h2>
+<p><strong>التعريف:</strong> graph جوه graph تاني. تستخدمه لما تقسّم workflow كبير لـ <strong>workflows صغيرة مستقلة</strong>، وكل subgraph مسؤول عن وظيفة معيّنة، ويتوصل بالـ <strong>parent graph</strong> زي أي node عادي.</p>
+<h3 id="page">ليه (الفوايد اللي عددها)</h3>
+<ul>
+<li><strong>Modularity:</strong> نظام دعم عملاء فيه معلومات عميل + تصنيف + فواتير + استعلامات عامة + أدوات — كل ده في graph واحد بيبقى صعب الإدارة.</li>
+<li><strong>Reusability:</strong> نفس الـ subgraph يتستخدم في أكتر من parent graph.</li>
+<li><strong>Maintainability:</strong> تعدّل graph واحد من غير ما تلمس باقي التطبيق.</li>
+<li><strong>Separation of concerns:</strong> كل subgraph مسؤول عن حاجة واحدة.</li>
+</ul>
+<h3 id="page">التطبيق</h3>
+<p>قسّم نظام دعم العملاء لـ:</p>
+<ul>
+<li><strong>parent graph</strong> — نقطة دخول المستخدم.</li>
+<li><strong>billing subgraph</strong> — node واحد + ToolNode فيه أداة <code>process_refund</code>.</li>
+<li><strong>general subgraph</strong> — node + ToolNode فيه أداة <code>check_order_status</code>.</li>
+</ul>
+<p>كل subgraph بيتعمل <code>StateGraph</code> لوحده و<code>compile()</code>، وبعدها بيتسجل في الـ parent <strong>كـ node عادي</strong>. والـ parent بيوجّه للـ subgraph المناسب حسب تصنيف الاستعلام.</p>
+<p><strong>ملاحظة:</strong> كل subgraph ليه حالته الخاصة، وده اللي بيخلي الفصل حقيقي مش شكلي.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤) · <a href="../topics/c04-15.html">أول graph: الحالة والتوجيه الشرطي</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>الستريمنج ومعالجة الأخطاء:</strong> <a href="../courses/c01.html">الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)</a> (كورس ١ — 13:35 – 2:55:53) · <a href="../topics/c02-17.html">جاهز للبرودكشن: الاسترجاع من الأخطاء</a> (كورس ٢)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

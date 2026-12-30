@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحور الخامس — الذاكرة — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">المحور الخامس — الذاكرة</h1>
+<p><strong>الفيديو:</strong> <a href="../topics/c02-10.html">١٠ — Memory + Final AI Agent</a></p>
+<hr>
+<h2 id="page">المحور ده بيتكلم في إيه؟</h2>
+<p>آخر مكوّن في الوكيل. من غيره كل محادثة بتبدأ من الصفر، والمستخدم بيعيد نفس الكلام كل مرة.</p>
+<hr>
+<h2 id="page">الخلاصة</h2>
+<p><strong>١. الذاكرة نوعين:</strong> short-term بتحافظ على الكونتكست والمحادثة الحالية، وlong-term بتربط الوكيل بداتابيز. الفيديو ده بيستخدم أبسط صورة: <strong>SQLite session</strong> — فايل واحد في فولدر المشروع.</p>
+<p><strong>٢. المسار مهم.</strong> لو ما حددتش مسار للفايل، بيتخزن في الميموري وبيتمسح مع نهاية الران. لما تديله <code>database path</code>، بيفضل.</p>
+<p><strong>٣. السطر اللي بيفرق:</strong> <code>session=</code> في نداء الـ Runner. من غيره كل ران أول مرة.</p>
+<p><strong>٤. الاختبار الحقيقي:</strong> بعد ما اتشالت الملفات، واتفتح ترمنال جديد، طلب «أبو ظبي بنفس المدة والبادجت» — والوكيل افتكر الاتنين من الذاكرة.</p>
+<p><strong>٥. اعتراف مهم:</strong> دي ذاكرة <strong>مش برودكشن</strong>. سيشن باسم ثابت لكل المستخدمين = خلط بينهم، ومسح الفايل = مسح الذاكرة.</p>
+<hr>
+<h2 id="page">القواعد العملية اللي بتطلع من المحور</h2>
+<ul>
+<li><strong>حدد مسار الفايل دايمًا</strong> لو عايز الذاكرة تفضل.</li>
+<li><strong>لكل مستخدم سيشن خاص</strong> لو الحاجة هتتحط للناس.</li>
+<li><strong>الجودة بتبدأ من الإنبوت:</strong> الإنبوت الجنرال بيطلّع بلان جنرال.</li>
+<li><strong>راقب الـ logs والـ traces:</strong> بتوريك الموديل والتوكنز والفانكشنز والترتيب، وإيه اللي فشل واتعاد.</li>
+</ul>
+<hr>
+<h2 id="page">نفس الفكرة في باقي الكورسات</h2>
+<ul>
+<li><a href="../topics/c04-11.html">كورس ٤ — الذاكرة قصيرة وطويلة المدى</a> و<a href="../topics/c04-18.html">الذاكرة في LangGraph</a>: checkpointer وstore والفرق بين thread_id وuser_id — أكمل نسخة في الريبو.</li>
+<li><a href="../topics/c06-08.html">كورس ٦ — الذاكرة في LangChain</a>: استراتيجيات الذاكرة الجاهزة.</li>
+<li><a href="../topics/c07-07.html">كورس ٧ — الوكيل بذاكرة وبيئة العمل</a>: الذاكرة مع مشاكل بيئة العمل والويندوز.</li>
+<li><a href="../topics/c09-09.html">كورس ٩ — الرسائل والإدخال وذاكرة Redis</a>: تنفيذ إنتاجي مبسّط بآخر ٢٠ رسالة.</li>
+</ul>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

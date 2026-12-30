@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحور الأول — المفاهيم والأساسيات — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">المحور الأول — المفاهيم والأساسيات</h1>
+<p><strong>الفيديوهات:</strong> <a href="../topics/c02-18.html">١٨ — المصطلحات</a> · <a href="../topics/c02-01.html">١ — يعني إيه AI Agent</a> · <a href="../topics/c02-02.html">٢ — ٧ مكونات أساسية</a></p>
+<hr>
+<h2 id="page">المحور ده بيتكلم في إيه؟</h2>
+<p>قبل أي كود أو أداة، إنت محتاج تعرف إنت بتبني إيه بالظبط. التلات فيديوهات دول بيرسموا الصورة: المصطلحات (إيه الفرق بين Gen AI وAgentic وRAG وLLM)، يعني إيه وكيل، وإيه المكونات السبعة اللي بتخليه يشتغل.</p>
+<p>والترتيب المقترح للقراءة: <strong>١٨ → ١ → ٢</strong>. الفيديو ١٨ آخر ترتيب البلاي ليست لكنه تأسيسي، فبدأنا بيه هنا.</p>
+<hr>
+<h2 id="page">الخلاصة</h2>
+<p><strong>١. المصطلحات مش مترادفات.</strong> الذكاء الاصطناعي هو الشجرة، والـ Generative AI فرع منها مختص بالمحتوى، والـ Agentic AI فرع مختص بالأكشن والتخطيط، والـ LLM هو الموتور اللي بيشغّل الجينيراتيف، والـ RAG طريقة تخلي الإجابة من داتا عندك مش من تأليف.</p>
+<p><strong>٢. الوكيل = موظف، مش شات بوت.</strong> بتديه هدف وصلاحيات وأدوات، وهو بيخطط ويقرر ويستخدم الأدوات لحد ما ينفّذ. الفرق الحقيقي إنه <strong>بينفّذ</strong>، ومش بيتوقف عند أول خطأ — بيعمل Replan.</p>
+<p><strong>٣. التلات صفات الأساسية:</strong> ذاكرة، تخطيط، أدوات. من غيرهم اللي قدامك شات بوت متحسّن شوية.</p>
+<p><strong>٤. الـ ٧ مكونات هي خريطة التصميم:</strong> طبقة الذكاء (الموديل)، الذاكرة، الأدوات، التحقق من الـ output (JSON schema)، التحكم والمنطق (routing وif/switch)، الاسترجاع (retry وfallback وerror handling)، والموافقة البشرية في الحاجات الحساسة.</p>
+<hr>
+<h2 id="page">القواعد العملية اللي بتطلع من المحور</h2>
+<ul>
+<li><strong>ابدأ بالسؤال الصح:</strong> محتاج AI أصلاً؟ ولو أيوه، محتاج أكشن (Agentic) ولا محتوى/سؤال وجواب (Generative + RAG)؟ الإجابة بتحدد التكلفة والمخاطر.</li>
+<li><strong>الموديل مش اختيار ذوق.</strong> موديل ضعيف على طلبات كتير = output سيء، واللوم بيقع على الأداة غلط.</li>
+<li><strong>متحسبش بالموديل.</strong> أي حاجة ليها إجابة واحدة صحيحة (حساب، تاريخ) تتساب لأداة.</li>
+<li><strong>الـ output الحر خطر.</strong> عرّف الشكل، افرض schema، وتحقق قبل ما تستخدم النتيجة.</li>
+<li><strong>التحكم أهم من الحرية.</strong> خلي الوكيل ياخد القرارات اللي محتاجة قرار، والباقي سيطر عليه إنت.</li>
+<li><strong>٩٥٪ نجاح ممكن يكون رقم سيء.</strong> لو الشغل حساس، الفشل الصغير بيكلف سمعة.</li>
+</ul>
+<hr>
+<h2 id="page">بعد المحور ده</h2>
+<p>لو فهمت المكونات السبعة، المحور التاني بيطبّقها واحدة واحدة على كود Python حقيقي، والمحور السادس بيعمل نفس الحاجة على n8n.</p>
+<hr>
+<h2 id="page">نفس الفكرة في باقي الكورسات</h2>
+<ul>
+<li><a href="../topics/c03-02.html">كورس ٣ — الأتمتة وAI automation وagents</a>: الفرق بين الأتمتة والوكيل = مين بيقرر الخطوة الجاية.</li>
+<li><a href="../topics/c06-01.html">كورس ٦ — من AI للـGenerative AI</a> و<a href="../topics/c06-02.html">جوه الـtransformer</a>: الأساس اللي تحت المصطلحات.</li>
+<li><a href="../topics/c07-01.html">كورس ٧ — المقدمة وأساسيات AI</a> و<a href="../topics/c07-08.html">مفاهيم الـAgentic AI</a>: نفس الخريطة بزوايا تانية وتفكيكات مختلفة للمكونات.</li>
+<li>التجميع الكامل لمفهوم «تشريح الوكيل» عبر ٨ كورسات في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a>.</li>
+</ul>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٢ — إزاي نتحكم في تصرّف الـ AI Agent؟ (Instructions في n8n) — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="ai-agent-instructions-n8n">١٢ — إزاي نتحكم في تصرّف الـ AI Agent؟ (Instructions في n8n)</h1>
+<ul>
+<li><strong>العنوان الأصلي:</strong> إزاي نتحكم في تصرّف AI Agent؟ (Instructions في n8n)</li>
+<li><strong>لينك الفيديو:</strong> https://www.youtube.com/watch?v=w-ECvpDQDnQ</li>
+<li><strong>رقم الفيديو في البلاي ليست:</strong> ١٢ · <strong>المدة:</strong> ٦:١٩</li>
+</ul>
+<hr>
+<h2 id="page">الفكرة في سطرين</h2>
+<p>الـ System Instructions هي أهم جزء في الوكيل، لأنها اللي بتمنع القرارات الغلط. الفيديو بيشرح <strong>إزاي تكتبها</strong>: خمس عناصر قبل ما تبدأ، وبعدها تحسين تدريجي بمحادثة مع ChatGPT ونقد من Grok. والنتيجة: وكيل عارف دوره، وبياخد البيانات المطلوبة بالترتيب، وبيقرر لوحده يحوّل لفريق المبيعات ولا يكمّل.</p>
+<hr>
+<h2 id="page">الشرح</h2>
+<h3 id="page">١. قبل ما تكتب: خمس حاجات في دماغك</h3>
+<p>الفيديو بيقول إنه قبل ما تكتب الـ instructions، بتحط في دماغك:</p>
+<ol>
+<li><strong>الدور (Role)</strong> — إنت مين في المشهد؟</li>
+<li><strong>الهدف (Goal)</strong> — بتعمل إيه بالظبط؟</li>
+<li><strong>التاسكس (Tasks)</strong> — إيه المهام اللي هتنفذها؟</li>
+<li><strong>الأدوات (Tools)</strong> — إيه اللي متاح ليك تستخدمه؟</li>
+<li><strong>الفلو (Flow)</strong> — خطوة ١، خطوة ٢، خطوة ٣، وما تعملش كذا.</li>
+</ol>
+<p>الخمسة دول هم الهيكل. من غيرهم بتكتب كلام عام، والوكيل هياخد قرارات من مزاجه.</p>
+<h3 id="page">٢. الدور والهدف في المشروع ده</h3>
+<p>الدور: <strong>Pre-Sales Assistant</strong> لمركز تدريب، اسمه سارة، بيستقبل استفسارات العملاء (inbound pre-sales)، ومهمته <strong>التأهيل (qualifying)</strong>: يجمع الداتا ويحدد هل العميل ده كبير ولا صغير.</p>
+<p>والهدف: يجمع الداتا، ويشوف إذا كان العميل ده كبير يحوّله لفريق المبيعات عشان يعملوا follow up، ولا شركة صغيرة يقدر هو يحسب لها سعر ورك شوب التدريب بنفسه.</p>
+<h3 id="page">٣. الأدوات المحددة له</h3>
+<ul>
+<li><strong>Knowledge Base</strong> — فايل صغير فيه كل بيانات مركز التدريب، بيجاوب منه.</li>
+<li><strong>Calculator</strong> — بيحسب بيها السعر.</li>
+<li><strong>Email</strong> — بيبعت الإيميلات.</li>
+</ul>
+<p>وكل أداة من دول ليه فيديو تطبيقي بعد كده؛ هنا بس اتعرّفت في الـ instructions.</p>
+<h3 id="page">٤. اللغة: عربي ولا إنجليزي؟</h3>
+<p>نقطة عملية مهمة: الرسائل ممكن تيجي عربي أو إنجليزي، فالـ instructions بتقول للوكيل إنه بيتعامل بالاتنين. والقاعدة: <strong>لو المستخدم بدأ بالعربي يكمّل بالعربي، ولو بدأ بالإنجليزي يكمّل بالإنجليزي</strong>.</p>
+<p>وفيه تحذير من التبديل في نص المحادثة (no mid-conversation language switch) — لأن ده بيبان كأنه بوت مش مركز، وكمان بيبوّظ نبرة الرد.</p>
+<h3 id="page">٥. المعلومات المطلوبة قبل أي قرار</h3>
+<p>الوكيل محتاج أربع حاجات:</p>
+<ul>
+<li><strong>اسم الشركة.</strong></li>
+<li><strong>موضوع التدريب.</strong></li>
+<li><strong>عدد المشاركين</strong> في الورك شوب.</li>
+<li><strong>بيانات التواصل (contact address)</strong> — لأنه بيعمل clarification، وكمان هيبعت إيميل.</li>
+</ul>
+<p>من غير الأربعة دول، مفيش قرار ومفيش سعر.</p>
+<h3 id="page">٦. قاعدة التحويل: إمتى يسيب الشغل لفريق المبيعات؟</h3>
+<p>الفيديو بيحدد الشروط:</p>
+<ul>
+<li><strong>شركة صغيرة + جمهور صغير</strong> → يبعت للعميل دايركت ويكمّل بنفسه.</li>
+<li><strong>شركة كبيرة + جمهور كبير</strong> → يحوّل للسيلز.</li>
+<li><strong>شركة كبيرة + جمهور صغير</strong> → يحوّل للسيلز.</li>
+</ul>
+<p>يعني المعيار مش حجم الجمهور بس، ولا حجم الشركة بس — الاتنين مع بعض. والقاعدة دي هي اللي بتمنع القرارات الغلط اللي الفيديو بيحاول يتجنبها من الأول.</p>
+<h3 id="instructions">٧. الأسلوب: إزاي اتكتبت الـ instructions فعليًا؟</h3>
+<p>دي النصيحة اللي بتفرق: هو ما كتبهاش لوحده. جمع الخمس عناصر (دور، هدف، تاسكس، أدوات، فلو)، وبعدها راح <strong>ChatGPT</strong> وقال له «ساعدني أكتب الـ instructions»، وبدأ يتحاور معاه لحد ما وصل لصيغة كويسة.</p>
+<p>ونقطة مهمة: <strong>ما خدهاش copy-paste</strong>. فضل يعمل محادثة وتحسين لحد ما وصل لأفضل نسخة.</p>
+<p>وبعدها ما وقفش: خد المحادثة كلها وراح لـ <strong>Grok</strong> وسأله «إيه رأيك في الـ system instructions دي؟ فيه حاجة ناقصة؟ فيه حاجة زيادة؟» — وفعلاً طلع له حاجات ناقصة عدّلها.</p>
+<h3 id="n8n">٨. الحط في n8n والاختبار</h3>
+<p>راح على الـ AI Agent node، وفتح الإعدادات، وحط الـ system message (لو مش ظاهرة، بتضيفها من Add Option → System Message).</p>
+<p>وبعد الحفظ عمل تيست بسيط: سأل «إيه الكورسات المتوفرة؟». الوكيل لسه مش مربوط بأي tools ولا knowledge base، فالرد كان: «أهلاً بك في مركز سارة غانم للتدريب… يرجى تزويدي باسم شركتك والمجال التدريبي الذي تهتمون به».</p>
+<p>وده دليل إن الـ instructions شغالة: أول خطوة اتفق عليها إنه يجمع الداتا، وهو عملها بالظبط.</p>
+<hr>
+<h2 id="page">مثال عملي متسلسل</h2>
+<p><strong>السيناريو:</strong> من ورك فلو فاضي، لحد وكيل بيسأل الأسئلة الصح.</p>
+<ol>
+<li>تكتب على ورقة: الدور (pre-sales)، الهدف (تأهيل وتحويل)، التاسكس، الأدوات (knowledge base، calculator، email)، والفلو خطوة خطوة.</li>
+<li>تروح لـ ChatGPT وتتحاور معاه لحد ما الـ instructions تبقى واضحة ومنظمة.</li>
+<li>تاخد النص لـ Grok وتطلب نقد: ناقص إيه وزيادة إيه.</li>
+<li>تعدّل بناءً على النقد — زي ما حصل في اللغة وقاعدة التحويل.</li>
+<li>في n8n: تفتح الـ AI Agent node وتضيف <strong>System Message</strong> وتلزق النص وتحفظ.</li>
+<li>تعمل تيست: تسأل سؤال عن الكورسات.</li>
+<li>الوكيل يرد بطلب اسم الشركة والمجال التدريبي — يعني بيمشي على الفلو اللي إنت كتبته.</li>
+</ol>
+<hr>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>متاخدش الـ instructions جاهزة من شات.</strong> النسخة الأولى دايمًا محتاجة تحسين، والتحسين بييجي من المحادثة.</li>
+<li><strong>رأي موديل تاني بيكشف النواقص.</strong> نفس النص اللي كتبته ممكن يكون فيه فجوة إنت مش شايفها.</li>
+<li><strong>الـ instructions مش بديل عن الأدوات.</strong> الوكيل في التيست ما كانش عنده knowledge base، فما قدرش يجيب الكورسات.</li>
+<li><strong>كل قاعدة لازم تكون قابلة للتنفيذ.</strong> «كن محترف» مش قاعدة؛ «لو الشركة كبيرة والجمهور كبير حوّل للسيلز» قاعدة.</li>
+</ul>
+<hr>
+<h2 id="page">أهم حاجة تاخدها من الفيديو</h2>
+<p>اكتب الـ instructions بخمس عناصر: دور، هدف، تاسكس، أدوات، فلو. حسّنها بمحادثة، وخلّي موديل تاني ينقدها، وبعدها اختبرها بسؤال بسيط — هتعرف من أول رد إذا كان الوكيل فاهم الفلو ولا لأ.</p>
+<hr>
+<p><em>المصدر: التفريغ التلقائي (عربي) لفيديو «إزاي نتحكم في تصرّف AI Agent؟ (Instructions في n8n)» من بلاي ليست AI Agents من الصفر للاحتراف. الشرح والصياغة من إعداد أحمد عبدالله.</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>هندسة البرومبت:</strong> <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../courses/c01.html">الكوكب ٢: التصنيف (تحليل المشاعر، هندسة البرومبت، NLI، BERT، pipeline)</a> (كورس ١ — 2:55:53 – 3:32:48) · <a href="../topics/c07-03.html">هندسة البرومبت وهندسة السياق</a> (كورس ٧) · <a href="../topics/c07-21.html">الذكاء التوليدي وهندسة البرومبت (موسّعة)</a> (كورس ٧) · و١ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+<li><strong>n8n وZapier والربط بين الأدوات:</strong> <a href="../topics/c07-12.html">مشاريع: RAG وn8n/Zapier وFastAPI</a> (كورس ٧) · <a href="../topics/c03-05.html">أساسيات n8n</a> (كورس ٣) · <a href="../topics/c03-06.html">الـtriggers وأول workflow حقيقي</a> (كورس ٣) · <a href="../topics/c03-11.html">curl وPostman ومشروع الأخبار</a> (كورس ٣) · و٤ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

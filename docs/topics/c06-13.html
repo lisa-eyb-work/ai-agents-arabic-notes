@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٣ — Hugging Face: تلخيص وصور وترجمة وإمبيدنج — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="hugging-face">١٣ — Hugging Face: تلخيص وصور وترجمة وإمبيدنج</h1>
+<p><strong>الفيديو:</strong> Tech With Mala · <strong>التوقيت:</strong> ١٠:٥٨ – ١١:٤٣ · <strong>الفصول:</strong> Hugging Face &amp; Text Summarization · Image Understanding &amp; Visual Q&amp;A · Sentence Translation · Text Summarization with Transformers · Sentence Embeddings</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p><strong>Hugging Face</strong> هي المكان اللي تلاقي فيه موديلات مفتوحة مجانية لمهام جاهزة: <strong>تلخيص، إجابة عن صور، ترجمة، وإمبيدنج</strong> — وبسطرين كود (<code>pipeline</code>) بتستخدمها.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="hugging-face">١. Hugging Face إيه؟</h3>
+<ul>
+<li>منصة مجتمعية للموديلات مفتوحة المصدر (نماذج، داتاسِتس، مساحات تجريب).</li>
+<li>بتعمل حساب من <code>huggingface.co/join</code>، وبعدها <strong>Access Tokens</strong> من Billing → متحفظهاش في الكود، حطها في <code>.env</code>.</li>
+<li>بتفلتر الموديلات بـ: <strong>trending / most likes / most downloads / recently created</strong>.</li>
+<li>كل موديل ليه <strong>model card</strong> فيها: هو بيعمل إيه، مميزاته، و<strong>كود جاهز</strong>.</li>
+</ul>
+<h3 id="summarization">٢. التلخيص (Summarization)</h3>
+<ul>
+<li><strong>الموديل:</strong> <strong>Facebook BART large CNN</strong>.</li>
+<li><strong>الكود:</strong> <code>pipeline(task=&quot;summarization&quot;, model=&quot;facebook/bart-large-cnn&quot;)</code> → <code>summarizer(text, min_length=10, max_length=…)</code>.</li>
+<li>مثال تاني استخدم فيه نفس الفكرة مع بارامترات <code>min_length</code> و<code>max_length</code> محددة.</li>
+</ul>
+<h3 id="visual-q-a">٣. فهم الصور والإجابة عن أسئلة (Visual Q&amp;A)</h3>
+<ul>
+<li><strong>الموديل:</strong> <strong>BLIP</strong> (<code>BlipProcessor</code> + <code>BlipForQuestionAnswering</code>).</li>
+<li><strong>الكود:</strong> تحميل صورة من URL → المعالج بيجهز الصورة والسؤال → <code>model.generate(...)</code>.</li>
+<li><strong>الأسئلة اللي سألها:</strong> «إيه لون الكلب؟» → <strong>tan</strong>، و«إيه لون قميص البنت؟» → رد.</li>
+<li><strong>استخدامات قالها:</strong> لو عايز تشتري ساعة بنفس اللون، أو تتأكد من تفصيلة في صورة.</li>
+</ul>
+<h3 id="page">٤. الترجمة</h3>
+<ul>
+<li><strong>الموديل:</strong> موديل ترجمة من <strong>Facebook</strong>.</li>
+<li><strong>الكود:</strong> <code>pipeline(task=&quot;translation&quot;, model=..., torch_dtype=float32)</code> → <code>translator(text, src_lang=&quot;English&quot;, tgt_lang=&quot;Spanish&quot;)</code>.</li>
+<li><strong>نصيحة مهمة:</strong> بعد ما تخلص موديل، <strong>افرغ الذاكرة</strong> (<code>del model</code> + <code>gc.collect()</code>) عشان تقدر تحمّل موديل تاني.</li>
+</ul>
+<h3 id="page">٥. الإمبيدنج وتشابه الجمل</h3>
+<ul>
+<li><strong>الموديل:</strong> <strong>all-MiniLM-L6-v2</strong> (من <code>sentence-transformers</code>).</li>
+<li><strong>الكود:</strong> <code>model.encode(sentences)</code> → مصفوفة أرقام لكل جملة.</li>
+<li><strong>قياس التشابه:</strong> <strong>cosine similarity</strong> بين الجملتين:</li>
+</ul>
+<pre dir="ltr"><code class="language-python">from sentence_transformers import util
+util.cos_sim(emb1, emb2)</code></pre>
+<p><strong>نتايج التجربة (بالأرقام):</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الجملة ١</th><th>الجملة ٢</th><th>الدرجة</th></tr></thead><tbody><tr><td>a man is playing guitar</td><td>a woman watches TV</td><td><strong>٢٨</strong></td></tr><tr><td>the movies are awesome</td><td>the new movie is so great</td><td><strong>٦٥</strong></td></tr></tbody></table></div>
+<ul>
+<li>يعني الجملتين التانيين <strong>متشابهتين في المعنى</strong>، وده اللي بيخلي البحث الدلالي (semantic search) يشتغل.</li>
+</ul>
+<h3 id="page">٦. نصائح اختيار الموديل</h3>
+<ul>
+<li>الموديلات <strong>مجانية</strong>، لكن اختار على أساس <strong>الدقة + الحجم + السرعة</strong>.</li>
+<li>جرّب أكتر من موديل على نفس الحالة، وقارن.</li>
+<li>استخدم الـ <strong>model card</strong> قبل أي حاجة — فيه الكود والقيود.</li>
+</ul>
+<hr>
+<h2 id="page">أمثلة من الفيديو نفسه</h2>
+<div class="table-wrap"><table><thead><tr><th>المهمة</th><th>الموديل</th><th>النتيجة</th></tr></thead><tbody><tr><td>تلخيص</td><td>facebook/bart-large-cnn</td><td>ملخص قصير</td></tr><tr><td>صورة + سؤال</td><td>BLIP</td><td>«لون الكلب: tan»</td></tr><tr><td>ترجمة</td><td>موديل Facebook</td><td>إنجليزي → إسباني</td></tr><tr><td>تشابه جمل</td><td>all-MiniLM-L6-v2</td><td>٦٥ للجمل المتشابهة، ٢٨ للمختلفة</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong><code>pipeline</code></strong> هي أسرع طريقة تجرب موديل: سطر واحد وتشوف النتيجة قبل ما تقرر تستخدمه.</li>
+<li><strong>BLIP</strong> مثال حلو على multimodal، بس دقته محدودة على التفاصيل الصغيرة.</li>
+<li><strong>إفراغ الذاكرة</strong> بعد كل موديل تفصيلة عملية بتوفر عليك أخطاء غريبة.</li>
+<li><strong>الـ cosine similarity</strong> هي الأساس اللي بيقوم عليه الـ RAG كله — وفهمها بيسهّل ضبط <code>k</code> والعتبات.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Tech With Mala في كورس ٦ — https://youtu.be/QPMqFh-kn3g</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-20.html">معالجة اللغة الطبيعية</a> (كورس ٧)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>الوسائط المتعددة:</strong> <a href="../topics/c07-24.html">الوسائط المتعددة والوكلاء وتعددهم</a> (كورس ٧)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

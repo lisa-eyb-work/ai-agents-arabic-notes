@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٤ — LangChain: القوالب والسلاسل والذاكرة — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="langchain">٠٤ — LangChain: القوالب والسلاسل والذاكرة</h1>
+<p><strong>التوقيت:</strong> ٠٣:٤٠ – ٠٤:٤٠ · <strong>الوحدات:</strong> ٤</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>LangChain بيحوّل «برومبت في ملف» لنظام: <strong>قوالب</strong> بتتملى، <strong>سلاسل</strong> بتوصل خطوة بخطوة، و<strong>ذاكرة</strong> بتخلي الموديل يفتكر.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<p><strong>ليه LangChain:</strong> بيوحّد التعامل مع موديلات مختلفة، ويضيف أدوات (بحث ويب، APIs)، وذاكرة، وسلاسل، من غير ما تكتب التوصيل بنفسك.</p>
+<p><strong>قوالب البرومبت:</strong></p>
+<ul>
+<li><code>PromptTemplate</code> للنص العادي، و<code>ChatPromptTemplate</code> للرسايل (system/human/ai).</li>
+<li><code>from_template()</code> بتحوّل نص فيه <code>{placeholder}</code> لقالب جاهز، و<code>format_messages()</code> بتملاه بالقيم.</li>
+</ul>
+<p><strong>مثال من الكود:</strong> قالب بيستخرج من مراجعة عميل مفاتيح <code>gift</code> و<code>delivery days</code> و<code>price</code> → الموديل بيرجّع JSON منظّم بدل نص حر.</p>
+<p><strong>السلاسل (Chains):</strong></p>
+<ul>
+<li><code>SimpleSequentialChain</code>: كل خطوة بتاخد مخرجات اللي قبلها.</li>
+<li><code>SequentialChain</code>: بتحدد <code>input_keys</code> و<code>output_keys</code> لكل خطوة.</li>
+<li><code>verbose=True</code> بيوريك كل خطوة بتعمل إيه.</li>
+</ul>
+<p><strong>مثال الشرح (اسم شركة):</strong> سلسلة أولى تطلب «أفضل اسم شركة لمنتج كذا»، والتانية تاخد الاسم وتكتب وصف ٢٠ كلمة. الطلب واحد، والمخرجات اتنين متسلسلين.</p>
+<p><strong>مثال تاني:</strong> ترجمة مراجعة للإنجليزي في خطوة، وتلخيصها في خطوة تانية (<code>output_key=&quot;English review&quot;</code>).</p>
+<p><strong>الذاكرة:</strong> <code>BufferMemory</code> بتحفظ المحادثة، والرسايل بتتبعت كـ<strong>system / human / ai</strong>، وده اللي بيخلي الموديل يرد على «فاكر اسمي؟».</p>
+<hr>
+<h2 id="page">مثال من الفيديو</h2>
+<p>كود <code>SimpleSequentialChain</code> بيطبع اسم الشركة + وصفها في تشغيل واحد، والـ<code>verbose</code> بيوضّح إن كل سلسلة استلمت مخرجات اللي قبلها — مش تخمين.</p>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>السلاسل</strong> هي أول خطوة حقيقية من «برومبت» لـ«تطبيق»، وأول حاجة بتكسّر الناس إنهم مش بيفصلوا <code>input_keys</code>/<code>output_keys</code>.</li>
+<li><code>verbose=True</code> مش رفاهية: من غيره مش هتعرف أنهي خطوة رجّعت الغلط.</li>
+<li>الذاكرة في LangChain <strong>جوه العملية</strong>، فبتضيع مع restart — وده اللي الكورس حلّه بعدين بـRedis في كورس ٩ عندنا، وبرديسك/JSON هنا في مشروع الوكيل بذاكرة.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Simplilearn في كورس ٧ — https://youtu.be/CW01eBY9rGk</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../topics/c06-04.html">الـFoundation Models واختيار الموديل</a> (كورس ٦) · <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>LangChain: إيه وليه:</strong> <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../topics/c04-02.html">البدء مع LangChain واختيار الموديل</a> (كورس ٤)</li>
+<li><strong>السلاسل وLCEL:</strong> <a href="../topics/c06-09.html">السلاسل (Chains)</a> (كورس ٦) · <a href="../topics/c04-05.html">سلسلة RAG وretriever وLCEL</a> (كورس ٤) · <a href="../topics/c06-10.html">سلاسل RAG وRouter وSQL</a> (كورس ٦)</li>
+<li><strong>ذاكرة LangChain:</strong> <a href="../topics/c06-08.html">الذاكرة في LangChain</a> (كورس ٦) · <a href="../courses/c01.html">الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)</a> (كورس ١ — 13:35 – 2:55:53)</li>
+<li><strong>قوالب البرومبت:</strong> <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../courses/c01.html">الكوكب ٦: القوالب والمخرجات المنظمة</a> (كورس ١ — 6:18:43 – 6:55:55) · <a href="../topics/c04-05.html">سلسلة RAG وretriever وLCEL</a> (كورس ٤)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

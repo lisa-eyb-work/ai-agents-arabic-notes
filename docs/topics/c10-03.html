@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٣ — بناء الديمو وإزاي تضمن إن العميل يحضر المكالمة — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">٠٣ — بناء الديمو وإزاي تضمن إن العميل يحضر المكالمة</h1>
+<p><strong>الفيديو:</strong> الأول (Albert Olgaard) · <strong>التوقيت:</strong> ٤٦:٠٠ – ١:٤٢:٠٠ · <strong>الفصل الرسمي:</strong> Building and Selling the Demo</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>الفصل ده بيبني <strong>الديمو في 11Labs خطوة بخطوة</strong> (والديمو ده هو اللي بيبيع)، وبعدها بيحل مشكلة أكبر من الديمو نفسه: <strong>إن العميل يحضر المكالمة أصلًا</strong>. وفي الآخر بيجهّز إطار مكالمة البيع وقرار السعر.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="11labs-agents">١. البداية في 11Labs: من صفحة الـ agents</h3>
+<ul>
+<li>دخل <strong>11labs.io/app/home</strong> → <strong>11 Agents</strong> (المكان اللي بتتبني فيه الـ conversational agents).</li>
+<li>الخطة اللي كان عليها: <strong>مجاني، ١٠ آلاف credit</strong>، والتلات أضعاف بـ<strong>٦ دولار</strong> في الشهر — «فالهامش عالي جدًا».</li>
+<li>فيه <strong>templates</strong> جاهزة (customer support، hotel reservation، language tutor، front desk receptionist، appointment setter…) وكل واحدة مكتوب جنبها بتتكامل مع إيه (<strong>Sendesk، Savior، cal.com، Salesforce</strong>). <strong>قرر ما يستخدمش template</strong> وبنى من الصفر.</li>
+<li>اختار <strong>Business agent</strong> (نبرة أكثر احترافية) → <strong>الصناعة: automotive</strong> → <strong>الاستخدام: service scheduling</strong>.</li>
+<li>اسم الوكيل: <strong>Jeremy</strong> — بيقول إنه اسم «ودود في خدمة العملاء».</li>
+<li>حط <strong>موقع الشركة الحقيقي</strong> (designdetailing.com) عشان الـ agent يسحب منه المعلومات. ولاحظ إن <strong>الموقع بطيء</strong>، وده في حد ذاته عرض بيع إضافي («نقدر نسرّع موقعك»).</li>
+</ul>
+<h3 id="prompt-claude">٢. كتابة الـ prompt بـ Claude</h3>
+<p>الطريقة اللي بيستخدمها: يروح لـ <strong>Claude</strong> ويكتب: «اعمل كـ expert prompt engineer، عايز main goal لـ voice agent بيحجز مواعيد بإنه يبعت SMS فيه لينك حجز، ويجاوب كل سؤال، ويستخدم sales frameworks، في ٣–٤ جمل». الناتج:</p>
+<blockquote><p>«الهدف الأساسي إنه يحجز موعد مع المتصل، يجاوب على كل سؤال بوضوح، لكن <strong>يرجّع المحادثة دايمًا ناحية الحجز</strong>. لما المتصل يبدي اهتمام ويوافق، يبعتله SMS بلينك الحجز، ويتأكد إنه وصله، وما ينهيش المكالمة غير لما يبعت اللينك أو المتصل يرفض صريح.»</p></blockquote>
+<p>وبعدها عدّل بنفسه: <strong>مش محتاج يأكد رقم الموبايل</strong> لأنه هيبعت على نفس الرقم اللي بيتصل منه.</p>
+<h3 id="page">٣. أول تجربة وأول مشكلة</h3>
+<p>الـ agent قعد وقت طويل على «finalizing» فما اشتغلش، <strong>فعمل refresh وبناه تاني</strong>. وبعد ما فتح:</p>
+<ul>
+<li><strong>Guardrails</strong>: blocks prompt injection — <strong>dismiss</strong> في الديمو (مهم في الـ production).</li>
+<li><strong>Workflows</strong>: مش محتاجها في الديمو.</li>
+<li><strong>الاسم جوه الـ personality كان «Maya»</strong> (من الـ template) فغيّره لـ <strong>Jeremy</strong>.</li>
+<li>عدّل في نبرة الكلام: شال «I warmly understand» لأنها <strong>بتحسّسك إنه AI</strong>، وحط بدالها <strong>«Okay» و«Sounds good» و«Yes»</strong> بدل «Absolutely».</li>
+<li>وسّع الـ script: <strong>conversation flow</strong> + <strong>guardrails</strong> (ميتكلمش غير في خدمات detailing، ميفترضش معلومات، ميقاطعش، ميديش رأي شخصي).</li>
+</ul>
+<h3 id="page">٤. اختيار الصوت — أهم قرار في الديمو</h3>
+<p>جملته: <strong>«الصوت هو أكبر حاجة بتحدد إذا كان العميل عايز يركّبه ولا لأ.»</strong></p>
+<ul>
+<li>جرّب أصوات: <strong>Eric</strong>، <strong>Ronald</strong>، <strong>Nick</strong>، <strong>Denver</strong>، وغيرهم، بفلترة gender=male وage=middle-aged/old.</li>
+<li>ملاحظة على اللهجة: استخدم <strong>accent مختلف شوية عن لهجة المنطقة</strong>، لأن الناس هتلاحظ اللهجة ومش هتلاحظ إنه AI.</li>
+<li>اختار في الآخر: <strong>Denver</strong> (وبيذكر Ronald وNick كبدائل)، <strong>وسجّلهم في نوتة</strong> عشان يعرضهم على العميل.</li>
+<li>موديل الـ LLM: <strong>Gemini 2.5 Flash</strong> — لأنه <strong>سريع</strong>، والسرعة مهمة عشان مفيش تأخير في المكالمة.</li>
+<li>المنطقة الزمنية: <strong>New York</strong>.</li>
+<li>أول رسالة (first message): «Hey, this is Jeremy from Design Detailing. I saw that you just reached out via Facebook. What car were you thinking about giving a clean?» — وبيقول إن تكرار «this is this is» بيخلي الصوت <strong>يبدو بشري</strong> أكتر.</li>
+</ul>
+<h3 id="knowledge-base">٥. الـ Knowledge base</h3>
+<ul>
+<li><strong>Add document → URL →</strong> موقع الشركة → <strong>scrape كل ٧ أيام</strong> (في الـ production بس، مش في الديمو) → <strong>Whole website</strong> (مش sitemap) → <strong>RAG on</strong>.</li>
+<li>السبب: أي سؤال عن الخدمات، الـ agent يجاوبه من الموقع الحقيقي.</li>
+</ul>
+<h3 id="question-flow">٦. تدفّق الأسئلة (Question flow) — قلب البيع</h3>
+<p>دي أهم حتة عملية في الفصل. غيّر الأسئلة عشان <strong>تخدم البيع</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th>السؤال</th><th>ليه بالظبط</th></tr></thead><tbody><tr><td><strong>«What car were you thinking about giving a clean?»</strong></td><td><strong>assumed close</strong> — مش بيسأل «عايز detailing ولا لأ»، بيسأل عن العربية كأنه اتفق خلاص</td></tr><tr><td><strong>«Do you have any kids or pets making a mess?»</strong></td><td>بيرجّعله الوجع بكلامه هو («عندي عيال وكلاب وشعر») فالوكيل يستخدمه في الإغلاق</td></tr><tr><td><strong>«Do mornings or afternoons usually work best?»</strong></td><td>بدل «تحب تحجز؟» — بيسأله <strong>إمتى</strong>، وده إغلاق مفترض كمان</td></tr></tbody></table></div>
+<p>وبعد كده <strong>بيبعت لينك الحجز فورًا</strong> (بدون ما يسأل عن الرقم، لأنه معاه أصلًا من المكالمة).</p>
+<h3 id="page">٧. اختبار الديمو (قبل/بعد)</h3>
+<div class="table-wrap"><table><thead><tr><th>النسخة</th><th>اللي حصل</th></tr></thead><tbody><tr><td>النسخة الأولى (prompt عام)</td><td>ردود «generic»: «Wonderful. The gold package is a fantastic choice» — وبيقول إن <strong>ده اللي معظم الوكالات بتقدمه</strong></td></tr><tr><td>بعد تغيير الصوت لـ Ronald + prompt informal من Claude</td><td>«Oh, a Corolla. Nice. That&#x27;s a great car for the gold package» — أسرع وأقرب لإنسان</td></tr><tr><td>بعد تدفّق الأسئلة الجديد + صوت Denver</td><td>المحادثة بقت: عربية → عيال/كلاب → صباح ولا بعد الضهر → بعت اللينك → «Did you receive it?»</td></tr></tbody></table></div>
+<p><strong>أخطاء لقطها وصحّحها:</strong></p>
+<ul>
+<li>الـ agent بيقفل المكالمة بدري → ضاف <strong>completion شرط</strong>: ما يقفلش غير لما يبعت اللينك ويتأكد، أو العميل يرفض.</li>
+<li>كان بيسأل عن رقم الموبايل → شال السؤال.</li>
+<li>«warmly» بقت <strong>«confidently»</strong> (في الـ prompt وفي إعدادات الصوت)، لأنها أنسب.</li>
+</ul>
+<h3 id="page">٨. تسليم الديمو: إخفاء الأدوات</h3>
+<p>قبل ما يعرض، بيعمل <strong>Preview</strong> و <strong>Full screen</strong> — عشان العميل <strong>مايشوفش الـ prompt ولا اسم 11Labs</strong>. السبب صريح: عشان العميل ما يقولش «أنا شفت الديمو وهعمله بنفسي».</p>
+<h3 id="show-up-rate">٩. الـ show-up rate: إزاي تضمن إن العميل يحضر</h3>
+<p>المشكلة: ناس بتحجز وما بتحضرش. السبب عند المتحدث: <strong>العميل مش مقتنع إن المكالمة تستاهل وقته</strong>. والحل تلات حاجات:</p>
+<ol>
+<li><strong>بيّن إنك تعبت وحضّرت</strong> (effort).</li>
+<li><strong>سخّن المكالمة (hype).</strong></li>
+<li><strong>فكّره (reminder)</strong> — كل كام يوم لحد الميعاد، ورسالة قبل ٢٤ ساعة.</li>
+</ol>
+<p>وبيقول: لو عملت التلاتة صح، <strong>نسبة الحضور توصل ~٨٠٪</strong>.</p>
+<h3 id="hype">١٠. الطريقة العملية للـ hype: فيديو ٣٠ ثانية</h3>
+<ul>
+<li>سجّل <strong>٢٥–٣٠ ثانية</strong> من الديمو وهو شغال حلو (بـ <strong>Tella</strong> أو <strong>Loom</strong>).</li>
+<li>ابعت اللينك مع رسالة: <strong>«Working on the demo right now. Look at this man… See you tomorrow at 2:30 p.m. your time.»</strong></li>
+<li>الرسالة دي بتعمل التلاتة مرة واحدة: بتثبت إنك اشتغلت، بتسخّن، وبتفكّر.</li>
+</ul>
+<p><strong>مشكلة تقنية واجهها:</strong> Tella كان بيعمل <strong>suppress للـ background audio</strong> فصوت الوكيل ما كانش بيتسجل. الحل: استخدم <strong>QuickTime Player</strong> (أو أي برنامج بيسجل النظام + المايك) وبعدها ارفع الفيديو على Tella وقصّه.</p>
+<h3 id="page">١١. تحضير المكالمة: «أسلوب الدكتور»</h3>
+<ul>
+<li>بيكتب أسئلته في <strong>Notion</strong> (أو أي حاجة) قبل المكالمة.</li>
+<li><strong>أسلوب الدكتور:</strong> الدكتور ما بيديكش دوا من غير ما يسأل «إيه اللي وجعك؟». فإنت كمان <strong>بتشخّص</strong> الأول.</li>
+<li><strong>غلطة المبتدئين:</strong> إنه يتكلم معظم المكالمة. الصح: <strong>العميل يتكلم ٨٠٪ وإنت ٢٠٪</strong>.</li>
+</ul>
+<p>الأسئلة اللي كتبها:</p>
+<ol>
+<li><strong>تحديث الوضع:</strong> الإيراد حاليًا كام؟ بتستهدفوا أنهي مدن؟ لسه بتشغلوا إعلانات؟ (لو لسه بيشغلوا إعلانات = leads جديدة كل يوم = نقطة للوكيل).</li>
+<li><strong>إزاي بيقفلوا الـ leads دلوقتي؟</strong> رسايل بإيدهم؟ بيتصلوا؟ بيتصلوا أكتر من مرة؟ (كل «لأ» = نقطة بيع).</li>
+<li><strong>«ليه مش بتتصلوا ٥–١٠ مرات لو محدش رد؟»</strong> → «مالناش وقت» → نقطة بيع.</li>
+<li><strong>عندكم leads قديمة مركونة؟</strong> → reactivation campaigns بالـ SMS والمكالمات.</li>
+</ol>
+<h3 id="page">١٢. إطار العرض والسعر</h3>
+<ul>
+<li>بعد الأسئلة: «من اللي سمعته، يستاهل نجرّب voice agent» → <strong>يعرض الديمو</strong>.</li>
+<li>وقبل العرض بيسأل سؤال تأكيد: <strong>«Do you guys think that this would book you more appointments?»</strong> — عايز منهم «أيوه» <strong>قبل</strong> أي عرض سعر.</li>
+<li><strong>السعر:</strong> يقولهم إنه عادةً بياخد <strong>١٫٥٠٠ دولار</strong> على نظام زي ده، لكن عشان عايز <strong>testimonial</strong> ويوثّق الشغل، بيخصم <strong>٢/٣</strong> → <strong>٥٠٠ دولار</strong>.</li>
+<li><strong>منطق التسعير اللي قاله بنفسه:</strong> عايز <strong>«١٠٠٪ yes»</strong> في أول عميل، مش أعلى سعر.</li>
+</ul>
+<h3 id="page">١٣. تجهيزات تقنية قبل المكالمة (لقطها كلها)</h3>
+<ul>
+<li>افتح 11Labs في <strong>incognito</strong> (أسرع، ومفيش وقت ميت على المكالمة).</li>
+<li><strong>اتأكد إن عندك credits</strong> كفاية.</li>
+<li><strong>جرّب الوكيل قبل المكالمة</strong> وتأكد إن الطرف التاني <strong>هيسمعه</strong>.</li>
+<li>ركّب <strong>موبايل على ترايبود</strong> (حوالي ٢٠ دولار) عشان جودة الصوت، والكاميرا من الآيفون.</li>
+<li>في <strong>Google Meet</strong> اقفل <strong>noise cancellation</strong>، لأنها كانت بتشيل صوت الوكيل كأنه ضوضاء.</li>
+<li>حسّن الإضاءة، وحط الأسئلة على <strong>شاشة تانية</strong> (أو ورقة مكتوبة) عشان تتابع التدفق بسهولة.</li>
+</ul>
+<h3 id="no-show">١٤. الـ no-show اللي حصل فعلًا</h3>
+<ul>
+<li>في الميعاد، العميل ما دخلش. المتحدث كتبله <strong>«in the call now»</strong>، وبعد شوية العميل سأل <strong>«How do I join?»</strong>.</li>
+<li><strong>استنتاجه:</strong> الرسالة دي هي اللي فكّرته، ولو ما كانش بعتها كان الموضوع بقى reschedule. وده بيثبت قيمة التذكير.</li>
+</ul>
+<hr>
+<h2 id="page">أمثلة من الفيديو نفسه</h2>
+<div class="table-wrap"><table><thead><tr><th>المثال</th><th>التفاصيل</th></tr></thead><tbody><tr><td>الاسم</td><td>Jeremy (بدل Maya الافتراضي)</td></tr><tr><td>الصناعة</td><td>automotive / service scheduling</td></tr><tr><td>الموديل الصوتي</td><td>Gemini 2.5 Flash للسرعة</td></tr><tr><td>الأسعار اللي الوكيل بيقولها</td><td>exterior wash <strong>٧٩$</strong>، express detail <strong>١٣٩$</strong>، full interior <strong>١٥٩$</strong>، gold <strong>١٩٩$</strong>، platinum <strong>٢٥٩$</strong></td></tr><tr><td>عرض السعر</td><td>١٥٠٠$ → خصم ٦٦٪ → <strong>٥٠٠$</strong> مقابل testimonial</td></tr><tr><td>نسبة الحضور المستهدفة</td><td>~٨٠٪</td></tr><tr><td>قاعدة الكلام</td><td>العميل ٨٠٪ / إنت ٢٠٪</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>تدفّق الأسئلة</strong> هو أثمن حاجة في الفصل، وهو قابل للنقل لأي خدمة: سؤال «إيه العربية؟» بدل «عايز ولا لأ» بيغيّر نسبة الإغلاق أكتر من أي تعديل تقني.</li>
+<li><strong>«اقفل الـ noise cancellation»</strong> تفصيلة صغيرة بتضيّع مكالمات كتير، ومحدش بيقولها.</li>
+<li><strong>فيديو الـ ٣٠ ثانية</strong> أذكى من أي reminder عادي، لأنه بيبيع وبيحضّر في نفس الوقت.</li>
+<li><strong>الخصم مقابل testimonial</strong> منطقي لأول عميل، لكن لازم يكون <strong>مكتوب</strong> إن الشهادة مقابل الخصم، وإلا بيبقى وعد مبهم.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل للفيديو الأول في كورس ١٠ — https://youtu.be/8OPntXxTRg0</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤) · <a href="../topics/c04-10.html">الـGuardrails</a> (كورس ٤) · <a href="../topics/c10-15.html">بيع الأنظمة والتسعير على القيمة</a> (كورس ١٠)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٥ — Skills وأول وكيل بتبنيه بنفسك — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="skills">١٥ — Skills وأول وكيل بتبنيه بنفسك</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Claude Skills and your first agent — يبدأ عند <strong>09:10:06</strong> (~١٨ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/rSD2smHw_R8</li>
+</ul>
+<h2 id="page">الفكرة</h2>
+<p>بعد ما فهم إن Claude تطبيق <strong>agentic</strong> (فيه ذاكرة وأدوات وقرار)، الفصل ده بيرجعك تبني <strong>وكيلك</strong> بنفس الخطوات، ويشرح مكان الـSkills في الصورة.</p>
+<h2 id="claude-ai">Claude مش «AI بسيط»</h2>
+<ul>
+<li><strong>فيه ذاكرة</strong> — بيفتكر المحادثة.</li>
+<li><strong>فيه أدوات متعددة</strong> — connectors، بحث، تقويم، إيميل.</li>
+<li><strong>وبيقرر</strong> — عشان كده هو <strong>تطبيق agentic</strong>، مش مجرد موديل بيرد.</li>
+</ul>
+<h2 id="page">إزاي تبني وكيلك</h2>
+<p>الخطوات اللي مشي عليها:</p>
+<ol>
+<li><strong>مخ</strong> — موديل (Anthropic في مثاله).</li>
+<li><strong>ذاكرة</strong> — عشان المحادثة تفضل محادثة.</li>
+<li><strong>أدوات</strong> — Tavily للبحث، Gmail للإرسال، وغيرهم.</li>
+<li><strong>تعليمات</strong> — بتقول للوكيل إيه الأدوات اللي عنده وإمتى يستخدمها.</li>
+</ol>
+<p><strong>نقطة قالها:</strong> «الوكيل بيكبر مع الوقت» — كل ما تضيف أداة، قدرته تزيد، وسلوكه يتغير.</p>
+<h2 id="skills-prompt">الـSkills: إيه الفرق بينها وبين الـprompt</h2>
+<ul>
+<li><strong>الـprompt</strong> = طلب لمرة واحدة.</li>
+<li><strong>الـskill</strong> = <strong>ملف تعليمات (MD)</strong> بيعرّف <strong>طريقة شغل</strong> بتتكرر، وبيتحمّل وقت الحاجة.</li>
+<li>في Claude: <code>skill.md</code> ملف markdown عادي، وده اللي بيخلي الـAI يفهم المطلوب منه.</li>
+<li><strong>مثال من الفصل:</strong> skill للبحث اللي بيعمله دايمًا ويرجّع نتيجة في شكل معين — بدل ما يكتب نفس التعليمات كل مرة.</li>
+</ul>
+<p><strong>ليه MD:</strong> لأن الـAI بيشتغل أحسن معاه، ولأنه <strong>أقل توكنز</strong> من HTML أو JSON.</p>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>الـskill مش سحر.</strong> لو التعليمات غامضة، المخرج هيبقى غامض — نفس قاعدة الـprompt.</li>
+<li><strong>كل أداة بتزود احتمال الخطأ.</strong> وكيل بأدوات كتير بيبقى أقدر، بس بيبقى أسهل إنه يختار أداة غلط.</li>
+<li><strong>الذاكرة محتاجة سياسة.</strong> إيه اللي يتفضل في الذاكرة وإيه اللي يتنسي — وإلا التكلفة بتزيد والجودة بتقل.</li>
+</ul>
+<h2 id="page">أهم حاجة تاخدها</h2>
+<p>ابنِ وكيلك بترتيب: <strong>مخ → ذاكرة → أداة واحدة → اختبر → أضف التانية</strong>. الوكيل اللي بيتبني كله مرة واحدة بيبقى مستحيل تشخّصه.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Mayank Aggarwal — https://youtu.be/rSD2smHw_R8</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-09.html">السلاسل (Chains)</a> (كورس ٦) · <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>create_agent والـharness:</strong> <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c02-06.html">بناء أول وكيل بـPython وOpenAI</a> (كورس ٢)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

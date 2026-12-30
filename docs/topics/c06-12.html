@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٢ — أدوات الوكلاء: Apify والماث وقاعدة البيانات — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="apify">١٢ — أدوات الوكلاء: Apify والماث وقاعدة البيانات</h1>
+<p><strong>الفيديو:</strong> Tech With Mala · <strong>التوقيت:</strong> ١٠:٠٤ – ١٠:٥٨ · <strong>الفصول:</strong> Web Scraping with Apify · AI Agents with Math Tools · SQL Agent with LangChain &amp; SQLAlchemy</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>الوكيل بيفضل «بيكلم» لحد ما تدي له <strong>أدوات</strong>. الفصل ده بيدي الوكلاء تلات أدوات: <strong>سكرابينج (Apify)</strong>، <strong>حساب (Math)</strong>، و<strong>قاعدة بيانات (SQL)</strong> — وكل واحدة بتغيّر نوع الإجابات اللي بيقدر يقدمها.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="apify">١. Apify: سكرابينج كأداة</h3>
+<ul>
+<li><strong>Apify</strong> منصة فيها <strong>Actors</strong> (برامج سحابية جاهزة): TikTok data، Instagram، <strong>Google Maps extractor</strong>، website content crawler…</li>
+<li>بتديك <strong>credits مجانية</strong> قبل الشراء.</li>
+<li><strong>الـ token:</strong> Settings → API &amp; integrations → <strong>personal API token</strong>.</li>
+</ul>
+<p><strong>الكود:</strong></p>
+<pre dir="ltr"><code class="language-python">from langchain_apify import ApifyWrapper
+wrapper = ApifyWrapper()
+loader = wrapper.call_actor(actor_id=&quot;apify/website-content-crawler&quot;,
+                            run_input={&quot;startUrls&quot;:[{&quot;url&quot;: site}]})
+index = VectorstoreIndexCreator().from_loaders([loader])</code></pre>
+<ul>
+<li>النتيجة: <strong>RAG على الموقع</strong> — تسأل عن أي حاجة فيه ويرد، ومعاه <strong>المصدر</strong>.</li>
+</ul>
+<h3 id="llmmathchain">٢. أدوات الحساب: LLMMathChain كأداة للوكيل</h3>
+<ul>
+<li>بنى <strong>tool</strong> اسمها <code>calculator</code> من <code>LLMMathChain.run</code> ووصفها: «مفيدة للإجابة على أسئلة الرياضيات».</li>
+<li>الوكيل: <strong><code>initialize_agent</code></strong> بـ <strong><code>AgentType.ZERO_SHOT_REACT_DESCRIPTION</code></strong> + الأدوات في <strong>list</strong>.</li>
+<li><strong>التجربة ١:</strong> «What is 4.5 * 2.1 to the power of 2.2؟» → حسبها صح.</li>
+<li><strong>التجربة ٢:</strong> مسألة تفاح (Mary عندها ٤ تفاحات، Tom جاب صناديق فيها ٨…) → حسبها صح.</li>
+</ul>
+<h3 id="page">٣. حدود الأداة الواحدة (درس مهم)</h3>
+<ul>
+<li>سأل سؤال <strong>عام</strong> (مش رياضي) → <strong>error</strong>: «Variable node object is not callable. Please try again with a valid numerical expression».</li>
+<li><strong>السبب:</strong> الوكيل عنده أداة <strong>رياضيات بس</strong>، فحاول يستخدمها في كل حاجة.</li>
+<li><strong>الحل:</strong> أضاف <strong>أداة تانية</strong> (<code>LLMChain</code> كأداة عامة) وضافها للـ list → بقى يجاوب على الأسئلة العامة والرياضية.</li>
+</ul>
+<h3 id="sql-agent">٤. SQL Agent: الكلام يبقى استعلام</h3>
+<p><strong>الأدوات:</strong> <code>SQLAlchemy</code> + <code>SQLDatabase</code> + <code>create_sql_agent</code>.</p>
+<p><strong>خطوات الديمو:</strong></p>
+<ol>
+<li><strong>SQLite</strong> (قاعدة مفتوحة المصدر) في الذاكرة.</li>
+<li>تعريف جدول <code>stocks</code> بأعمدة: <code>stock_ticker</code>, <code>price</code>, <code>date</code> (+ <code>id</code>).</li>
+<li><strong><code>metadata.create_all(engine)</code></strong> لإنشاء الجدول.</li>
+<li>إدخال <strong>١٠ صفوف</strong> (ABC وXYZ بأسعار وتواريخ).</li>
+<li><code>SQLDatabaseChain</code> + <code>create_sql_agent</code> بـ <code>agent_type = ZERO_SHOT_REACT_DESCRIPTION</code> و<code>max_iterations = 3</code>.</li>
+</ol>
+<p><strong>السؤال:</strong> «إيه النسبة بين سعر ABC يوم ٣ و٤ يناير، ونفس الحاجة لـ XYZ، واضربهم؟» <strong>اللي حصل:</strong> الوكيل كتب <strong>SQL</strong> بنفسه:</p>
+<pre dir="ltr"><code class="language-sql">SELECT price FROM stocks
+WHERE stock_ticker = &#x27;ABC&#x27; AND date IN (&#x27;2025-01-03&#x27;,&#x27;2025-01-04&#x27;)
+ORDER BY date ASC;</code></pre>
+<p>وبعدها حسب النسبة والضرب.</p>
+<h3 id="page">٥. تتبع التكلفة</h3>
+<ul>
+<li>استخدم <strong><code>get_openai_callback</code></strong> لمعرفة <strong>عدد التوكنز والتكلفة</strong> لكل استدعاء — خطوة مهمة في أي تطبيق إنتاجي.</li>
+</ul>
+<hr>
+<h2 id="page">أمثلة من الفيديو نفسه</h2>
+<div class="table-wrap"><table><thead><tr><th>العنصر</th><th>القيمة</th></tr></thead><tbody><tr><td>الـ Actor</td><td>website-content-crawler</td></tr><tr><td>سؤال الرياضيات</td><td>4.5 × 2.1^2.2</td></tr><tr><td>مسألة التفاح</td><td>٤ + ٢٫٥ صندوق × ٨</td></tr><tr><td>قاعدة البيانات</td><td>SQLite (stocks، ١٠ صفوف)</td></tr><tr><td>max_iterations</td><td>٣</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>«الوكيل بيحاول يستخدم الأداة الوحيدة اللي عنده»</strong> درس عملي: لو الوكيل بيرد غلط، شوف <strong>الأدوات</strong> مش الـ prompt.</li>
+<li><strong>Apify + RAG</strong> أسرع طريقة تخلي وكيل يعرف موقع كامل، لكن تكلفة الـ actors بتحسب بالـ runs.</li>
+<li><strong>SQL agent</strong> لازم يتشغّل على <strong>مستخدم قراءة فقط</strong>، وإلا ممكن يعمل تعديل بالغلط.</li>
+<li><strong><code>get_openai_callback</code></strong> أداة بسيطة بتوريك التكلفة الحقيقية — استخدمها من أول يوم.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Tech With Mala في كورس ٦ — https://youtu.be/QPMqFh-kn3g</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>الأدوات (tools):</strong> <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c02-07.html">إضافة أدوات للوكيل</a> (كورس ٢) · <a href="../topics/c02-14.html">أدوات في n8n (أسعار، بيانات، APIs)</a> (كورس ٢) · و٤ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+<li><strong>تشريح الوكيل:</strong> <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c02-01.html">يعني إيه AI Agent؟</a> (كورس ٢) · <a href="../topics/c02-02.html">٧ مكونات أساسية لتصميم AI Agent</a> (كورس ٢) · و٩ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

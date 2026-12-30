@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٣ — تطبيق عملي: نفس المهمة بأتمتة، وبـAI automation، وبوكيل — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="ai-automation">٠٣ — تطبيق عملي: نفس المهمة بأتمتة، وبـAI automation، وبوكيل</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Hands-on: automation vs AI automation vs agent — يبدأ عند <strong>00:39:33</strong> (~٣١ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/rSD2smHw_R8</li>
+</ul>
+<h2 id="page">الفكرة</h2>
+<p>الفصل ده هو الإثبات العملي للفصل اللي قبله: نفس السيناريو (إيميل بيوصل) بيتبني <strong>تلات مرات</strong> على n8n، كل مرة بمستوى ذكاء أعلى، وبيتشغّل قدامك عشان تشوف الفرق بعينك.</p>
+<p><strong>ملاحظة على التفريغ:</strong> الأداة اسمها <strong>n8n</strong>، والتفريغ الآلي كتبها «AnyTin» و«any 10» و«Na10» — التصحيح مني، والشكل اللي في الفيديو هو n8n.</p>
+<h2 id="page">المستوى ١: أتمتة (مفيش مخ)</h2>
+<p><strong>اللي عمله:</strong> workflow فيه trigger (إيميل جاي على Gmail) → node بيبعت إيميل لنفسه.</p>
+<ul>
+<li>شغّله، وقال: «الإيميل وصل عندي في <strong>صفر دقيقة</strong>».</li>
+<li>ضاف <strong>نود تانية</strong> من نفس النوع وشغّل → وصلوا <strong>إيميلين</strong>.</li>
+</ul>
+<p><strong>الدرس:</strong> مفيش أي قرار. نفس المدخل = نفس المخرج دايمًا، والعدد بيتحدد بعدد الخطوات اللي إنت حاططها.</p>
+<h2 id="ai-automation">المستوى ٢: AI automation (مخ في خطوة واحدة)</h2>
+<p><strong>اللي عمله:</strong> نفس الـtrigger، بس بينه وبين الإرسال حط <strong>node موديل</strong> (اختار Anthropic)، وقله: خد محتوى الإيميل ده واكتب رد عليه.</p>
+<ul>
+<li>النتيجة: الإيميل اللي وصله بقى <strong>مبني على محتوى الإيميل الأصلي</strong>، مش نص ثابت.</li>
+<li>غيّر المحتوى اللي باعته → الرد اتغير. المسار هو هو، اللي اتغير جودة النص.</li>
+</ul>
+<p><strong>حدوده (اللي بيشرحه):</strong> الموديل هنا <strong>مش عنده أدوات</strong>. مش هيقدر يفتح إيميل تاني، ولا يجيب أحداث التقويم، ولا يدور على الويب — لأن مفيش أداة متوصلة، ولو عايز تديها قدرة، لازم تضيفها كخطوة في المسار.</p>
+<p><strong>نقطة عملية عن التكلفة:</strong> بيقول إن n8n بيدّي <strong>$5 كريدت</strong> لما تختار Anthropic (وإنه كان بيدي كريدت OpenAI قبل كده). رقم زي ده بيتغير، فخده كإشارة إن التجربة مجانية في البداية مش كسعر.</p>
+<h2 id="page">المستوى ٣: وكيل (أدوات + قرار)</h2>
+<p><strong>اللي عمله:</strong> نفس الشغلانة، بس ركّب على الوكيل أدوات: <strong>Gmail</strong>، <strong>Google Calendar</strong>، و<strong>آلة حاسبة</strong>.</p>
+<p>اللحظة اللي بتوضح الفرق:</p>
+<ul>
+<li>سأل الوكيل: «إيه الأدوات اللي في <strong>Google Calendar MCP</strong>؟» — يعني بيوريه الأدوات المتاحة له فعلًا.</li>
+<li>طلب منه يبص على أحداث الأسبوع الجاي ويقترح مواعيد → الوكيل <strong>نادي أداة التقويم بس</strong>، ما ناداش الإيميل ولا الحاسبة.</li>
+<li>لما طلب منه يكمّل بعد كده، <strong>ما ناداش الأداة تاني</strong> لأنه كان <strong>فاكر</strong> النتيجة اللي جابها.</li>
+</ul>
+<p><strong>الخلاصة اللي قالها بنفسه:</strong> «إحنا كده عملنا <strong>mini Claude</strong>» — نفس الفكرة اللي Claude شغال بيها: مخ + أدوات + ذاكرة، والقرار في وقت التشغيل.</p>
+<h2 id="page">المقارنة اللي الفصل بيوصلها</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>مين بينفّذ</th><th>إيه اللي بيتغير</th><th>الحد</th></tr></thead><tbody><tr><td>أتمتة</td><td>الخطوات</td><td>مفيش</td><td>مفيش فهم للنص</td></tr><tr><td>AI automation</td><td>الخطوات + موديل</td><td>النص/الرد</td><td>مفيش أدوات، المسار ثابت</td></tr><tr><td>وكيل</td><td>الموديل</td><td>القرار والمسار</td><td>محتاج أدوات متوصلة + مراجعة</td></tr></tbody></table></div>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>الأداة نفسها مش الفرق.</strong> التلاتة اتبنوا على نفس الأداة (n8n) وفي نفس الجلسة. الفرق في <strong>مين بيقرر</strong>.</li>
+<li><strong>الذاكرة بتوفر فلوس ووقت.</strong> إن الوكيل ما ناداش الأداة تاني لأنه فاكر، ده فرق مباشر في التكلفة على كل محادثة.</li>
+<li><strong>الصلاحيات جزء من التصميم.</strong> الأدوات اللي بتديها للوكيل هي حدوده — لو مش عايزه يبعت، متديبوش أداة إرسال.</li>
+</ul>
+<h2 id="page">أهم حاجة تاخدها</h2>
+<p>ابنِ نفس السيناريو تلات مرات بأيدك (زي ما عمل في الفصل)، وهتحس بالفرق في إيدك أكتر من أي شرح نظري: الأتمتة بتنفّذ، الـAI automation بتفهم، والوكيل بيقرر.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Mayank Aggarwal — https://youtu.be/rSD2smHw_R8</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>تشريح الوكيل:</strong> <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c02-01.html">يعني إيه AI Agent؟</a> (كورس ٢) · <a href="../topics/c02-02.html">٧ مكونات أساسية لتصميم AI Agent</a> (كورس ٢) · و٨ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

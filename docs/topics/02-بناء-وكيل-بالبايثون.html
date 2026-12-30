@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحور التاني — بناء وكيل بالبايثون — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">المحور التاني — بناء وكيل بالبايثون</h1>
+<p><strong>الفيديوهات:</strong> <a href="../topics/c02-03.html">٣ — تجهيز البيئة</a> · <a href="../topics/c02-04.html">٤ — تثبيت المكتبات</a> · <a href="../topics/c02-05.html">٥ — مفتاح OpenAI</a> · <a href="../topics/c02-06.html">٦ — أول وكيل</a> · <a href="../topics/c02-07.html">٧ — إضافة الأدوات</a></p>
+<hr>
+<h2 id="page">المحور ده بيتكلم في إيه؟</h2>
+<p>من جهاز فاضي لحد وكيل شغال بيبحث على الإنترنت. الفيديوهات الخمسة دول هما المسار العملي الأول: بيئة، مكتبات، مفتاح، وكيل، أدوات.</p>
+<hr>
+<h2 id="page">الخلاصة</h2>
+<p><strong>١. البداية بالكود مش بالـ no-code.</strong> السبب إن الأدوات الجاهزة بتخليك تستخدم الـ building blocks من غير ما تعرف إنها موجودة. الكود بيديك الأساس، وبعدها الأداة بتبقى تسريع.</p>
+<p><strong>٢. البيئة النظيفة شرط.</strong> Python ٣.٩+، VS Code بامتداد Python، بيئة افتراضية مفعّلة، و<code>requirements.txt</code> فيه كل المكتبات.</p>
+<p><strong>٣. السر مش في الكود.</strong> مفتاح الـ API في ملف <code>.env</code> بصيغة <code>KEY=VALUE</code> من غير تنصيص، والكود بيقراه من هناك.</p>
+<p><strong>٤. شكل الـ output قبل بناء الوكيل.</strong> في الفيديو ٦ اتعرف الـ output (وجهة، مدة، ملخص) الأول، وبعدها الوكيل اتبنى بالـ <code>output_type</code>. ده تطبيق مباشر لمكوّن التحقق.</p>
+<p><strong>٥. الوكيل الأول كان Planning/Research.</strong> مكانش بينفّذ أكشنز — وده مقصود عشان تبدأ بأبسط شكل. وفي آخر الفيديو اتراجع على الـ٧ مكونات واتقال بصراحة إيه الناقص: ذاكرة، أدوات، تحكم، وموافقة بشرية.</p>
+<p><strong>٦. الأداة محتاجة تعريف.</strong> لما اتضافت أداة البحث، اتضاف سطر في الـ instructions بيقول للوكيل إن عنده أداة. النتيجة اتغيرت من إجابة عامة لريبورت فيه أرقام ولينكات.</p>
+<hr>
+<h2 id="page">القواعد العملية اللي بتطلع من المحور</h2>
+<ul>
+<li><strong>فعّل البيئة الافتراضية قبل أي <code>pip install</code>.</strong></li>
+<li><strong>متاخدش الأخطاء الحمراء في الترمنال على إنها تفاصيل.</strong> الترمنال هو مكان التشخيص.</li>
+<li><strong>حدد إعدادات الموديل على حسب المهمة:</strong> reasoning وverbosity = وقت وتكلفة.</li>
+<li><strong><code>try/except</code> على شكل الداتا مش كفاية للبرودكشن</strong> — محتاج retry وfallback.</li>
+<li><strong>بعد كل نسخة، ارجع للـ٧ مكونات</strong> وشوف الناقص. ده اللي بيمنع الديمو اللي شكله حلو.</li>
+</ul>
+<hr>
+<h2 id="page">بعد المحور ده</h2>
+<p>المحور التالت (multi-agent) بيبني على الوكيل ده، والمحور الخامس بيضيف له الذاكرة.</p>
+<hr>
+<h2 id="page">نفس الفكرة في باقي الكورسات</h2>
+<ul>
+<li><a href="../courses/c01.html">كورس ١ — neonlearn</a>: نفس الرحلة من بيئة العمل لحد وكيل، وبيزود RAG وLangGraph بالتفصيل.</li>
+<li><a href="../topics/c03-08.html">كورس ٣ — JSON</a> و<a href="../topics/c03-09.html">APIs</a> و<a href="../topics/c03-12.html">من API call لوكيل</a>: الأساس اللي بيتبني عليه أي وكيل بالكود.</li>
+<li><a href="../topics/c04-02.html">كورس ٤ — البدء مع LangChain</a> و<a href="../topics/c04-06.html">الوكلاء في LangChain</a>: نفس البناء بإطار جاهز بدل كود خام.</li>
+<li><a href="../topics/c07-15.html">كورس ٧ — Python للـAI</a> و<a href="../topics/c07-22.html">LLM APIs وFastAPI</a>: من السكربت لخدمة بتتنده.</li>
+</ul>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

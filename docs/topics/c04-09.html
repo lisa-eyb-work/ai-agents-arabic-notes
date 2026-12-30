@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٩ — Human in the Loop: موافقة بشرية قبل التنفيذ — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="human-in-the-loop">٠٩ — Human in the Loop: موافقة بشرية قبل التنفيذ</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Human in the Loop — يبدأ عند <strong>03:25:50</strong> (~٨ دقايق)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/pKgWFAaS28U</li>
+</ul>
+<h2 id="page">الفكرة</h2>
+<p><strong>HITL middleware</strong> بيوقف تنفيذ الوكيل عند <strong>أكشن معيّن</strong> ويستنى قرارك إنت. الحاجة دي مهمة لما الفعل ميكونش قابل للرجوع: إرسال إيميل، تعديل قاعدة بيانات، عملية مالية، أو أي أداة حسّاسة.</p>
+<p>مثال بيقوله: لو بتبني مساعد إيميل، فالوكيل لازم <strong>ياخد موافقتك</strong> قبل ما يبعت، مش يبعت على طول.</p>
+<h2 id="page">إزاي بيشتغل</h2>
+<ul>
+<li>بتحدد في <code>create_agent</code> إن الـ middleware يكون <strong>interrupt</strong> على أداة بعينها — مثلًا <code>send_email</code>.</li>
+<li>الوكيل بيعمل tool call، والـ middleware بيوقف التنفيذ وبيرجّع <strong>interrupt</strong> في النتيجة.</li>
+<li>التنفيذ ما بيكملش لحد ما إنت تبعت قرار.</li>
+</ul>
+<h2 id="page">التلات خيارات عند نقطة التوقف</h2>
+<div class="table-wrap"><table><thead><tr><th>القرار</th><th>النتيجة</th></tr></thead><tbody><tr><td><strong>Approve</strong></td><td>الأداة تتنفّذ زي ما هي (الإيميل يتبعت)</td></tr><tr><td><strong>Edit</strong></td><td>تعدّل الـ arguments قبل التنفيذ (تغيّر المستلم، العنوان، النص) وبعدها تتنفّذ</td></tr><tr><td><strong>Reject</strong></td><td>الأداة ما تتنفّذش، والوكيل يرد للمستخدم إن الطلب اترفض</td></tr></tbody></table></div>
+<h2 id="page">التفاصيل التقنية</h2>
+<ul>
+<li>الاستئناف بيتم بـ <code>Command</code> من <code>langchain.types</code>، وبترجّعه للوكيل عن طريق <code>agent.invoke(Command(resume=...), config=...)</code>.</li>
+<li>لازم نفس الـ <code>thread_id</code> عشان الوكيل يكمل من نفس النقطة (الشغل بيقف على checkpoint).</li>
+<li>في المثال: أداة <code>read_email</code> <strong>من غير</strong> interrupt (قراءة عادية مش خطرة)، وأداة <code>send_email</code> <strong>بـ</strong> interrupt.</li>
+<li>التجربة اتكررت ٣ مرات بـ ٣ thread IDs: approve → الإيميل اتبعت وظهر في tool message؛ reject → الوكيل رد «معلش مقدرتش أبعت»؛ edit → عدّل المستلم والعنوان والنص قبل الإرسال، والإيميل اتبعت بالنسخة المعدّلة.</li>
+</ul>
+<h2 id="page">ليه ده مهم</h2>
+<p>بيقول إن ده الـ middleware <strong>الأهم</strong> في الأمان: الوكيل ممكن يهلوس أو يغلط، والمراجعة البشرية قبل الفعل الحسّاس هي الفرق بين مساعد موثوق ومساعد بيعمل حاجات إنت ما وافقتش عليها.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-06.html">الوكلاء في LangChain: create_agent</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>Human-in-the-loop:</strong> <a href="../topics/c07-08.html">مفاهيم الـagentic AI ووكلاء Bedrock</a> (كورس ٧)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

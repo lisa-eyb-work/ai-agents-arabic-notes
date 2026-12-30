@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٠ — سلاسل RAG والـ Router والـ SQL — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="rag-router-sql">١٠ — سلاسل RAG والـ Router والـ SQL</h1>
+<p><strong>الفيديو:</strong> Tech With Mala · <strong>التوقيت:</strong> ٧:٣٩ – ٨:٢٤ · <strong>الفصول:</strong> RAG Chain · Router Chain · LLMRouter Chain · SQL Chain</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>تلات سلاسل بتوسّع قدرة التطبيق: <strong>RAG chain</strong> بتربط الاسترجاع بالإجابة، <strong>Router chain</strong> بتحوّل السؤال للمسار الصح، و<strong>SQL chain</strong> بتحوّل الكلام لاستعلام قاعدة بيانات.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="rag-chain-lcel">١. RAG Chain (بصيغة LCEL)</h3>
+<pre dir="ltr"><code class="language-python">rag_chain = (
+    {&quot;context&quot;: retriever, &quot;question&quot;: RunnablePassthrough()}
+    | prompt | llm | parser
+)</code></pre>
+<ul>
+<li><strong><code>retriever</code></strong> بيجيب الـ chunks، و<strong><code>RunnablePassthrough</code></strong> بتمرر السؤال زي ما هو.</li>
+<li>الـ prompt بيبني: «جاوب على السؤال ده باستخدام السياق: {context} — السؤال: {question}».</li>
+<li><strong>التجربة:</strong> مستند فيه <strong>HP printer وLenovo laptop وA3 printer</strong>، والسؤال عن الـ HP printer → الإجابة جت من <strong>chunk رقم ٣</strong>.</li>
+<li>وسأل سؤال <strong>مش موجود في المستند</strong> → الموديل <strong>ما قدرش</strong> يجاوب (وده السلوك الصح).</li>
+</ul>
+<h3 id="router-chain">٢. Router Chain (بمنطق يدوي)</h3>
+<ul>
+<li>الفكرة: المستخدم ممكن يسأل <strong>علم / تاريخ / رياضة</strong>، فكل نوع ليه prompt مختلف.</li>
+<li>الخطوات:</li>
+</ul>
+<ol>
+<li>تعمل <strong>prompt لكل نوع</strong> + <strong>chain</strong> لكل نوع.</li>
+<li>تعمل <strong>router prompt</strong>: «صنّف السؤال، ورد باسم الفئة بس».</li>
+<li>تنادي الـ router → ترجع <strong>science / history / math</strong> → تنفّذ الـ chain المناسب.</li>
+</ol>
+<ul>
+<li><strong>المشكلة:</strong> المنطق هنا <strong>مكتوب بإيدك</strong> (<code>if category == ...</code>).</li>
+</ul>
+<h3 id="llm-router-chain">٣. LLM Router Chain (توجيه تلقائي)</h3>
+<ul>
+<li>بدل الـ if/else، بتستخدم <strong>MultiPromptChain</strong>:</li>
+</ul>
+<pre dir="ltr"><code class="language-python">router_chain = MultiPromptChain.from_prompts(llm, prompt_infos, ...)</code></pre>
+<ul>
+<li>كل prompt ليه <strong>name</strong> و<strong>description</strong>، والموديل <strong>بيختار</strong> الأنسب.</li>
+<li><strong>المثال:</strong> prompts لـ <strong>empty</strong> و<strong>expert</strong> و<strong>beginner</strong> في الفيزياء:</li>
+<li>سؤال بسيط → <strong>beginner</strong></li>
+<li>سؤال متقدم (زي «Feynman diagrams») → <strong>expert</strong></li>
+<li>سؤال مش مفهوم → <strong>empty</strong></li>
+<li><strong>الميزة:</strong> المنطق بقى <strong>عند الموديل</strong>، وإنت بتضيف prompts بس.</li>
+</ul>
+<h3 id="sql-chain">٤. SQL Chain</h3>
+<ul>
+<li>بياخد <strong>سؤال بلغة طبيعية</strong> ويحوّله لـ <strong>استعلام SQL</strong>.</li>
+<li><strong>التجربة:</strong> قاعدة بيانات <strong>Chinook</strong> (عينات SQL Server) + <code>SQLDatabase</code> من <code>langchain_community</code>.</li>
+<li>سؤال: <strong>«How many employees are there?»</strong> → الموديل ولّد استعلام SQL.</li>
+<li><strong>تنبيه:</strong> السلسلة دي <strong>بتولّد</strong> الاستعلام؛ تنفيذه على قاعدة حقيقية مسؤولية إضافية (لازم تتحكم في الصلاحيات).</li>
+</ul>
+<hr>
+<h2 id="page">أمثلة من الفيديو نفسه</h2>
+<div class="table-wrap"><table><thead><tr><th>العنصر</th><th>القيمة</th></tr></thead><tbody><tr><td>مستند الـ RAG</td><td>HP printer، Lenovo laptop، A3 printer</td></tr><tr><td>chunk المستخدم</td><td>الثالث</td></tr><tr><td>prompts الـ router</td><td>science / history / math</td></tr><tr><td>prompts الـ LLMRouter</td><td>empty / expert / beginner (فيزياء)</td></tr><tr><td>قاعدة الـ SQL</td><td>Chinook</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong><code>RunnablePassthrough</code></strong> هي القطعة اللي بتخلي الـ RAG chain يشتغل صح، لأنها بتحفظ السؤال الأصلي جنب السياق.</li>
+<li><strong>«سؤال مش في المستند → مفيش إجابة»</strong> هو الاختبار اللي لازم تعمله في أي RAG، وإلا هتلاقي هالوسينيشن.</li>
+<li><strong>LLMRouter</strong> أنضف من if/else، لكنه بيضيف <strong>استدعاء موديل</strong> لكل سؤال → تكلفة وزمن أعلى.</li>
+<li><strong>SQL chain</strong> قوية بس خطر: لازم <strong>مستخدم قاعدة بيانات بصلاحيات قراءة بس</strong>، وإلا ممكن توليد استعلام يمسح بيانات.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Tech With Mala في كورس ٦ — https://youtu.be/QPMqFh-kn3g</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../topics/c06-06.html">قواعد المتجهات وطرق التقطيع</a> (كورس ٦)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>السلاسل وLCEL:</strong> <a href="../topics/c04-05.html">سلسلة RAG وretriever وLCEL</a> (كورس ٤) · <a href="../topics/c07-04.html">LangChain: القوالب والسلاسل والذاكرة</a> (كورس ٧)</li>
+<li><strong>خط RAG الكامل:</strong> <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</a> (كورس ١ — 3:58:35 – 5:26:02) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · <a href="../topics/c03-14.html">RAG</a> (كورس ٣) · و٢ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+<li><strong>الأدوات (tools):</strong> <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c02-07.html">إضافة أدوات للوكيل</a> (كورس ٢) · <a href="../topics/c02-14.html">أدوات في n8n (أسعار، بيانات، APIs)</a> (كورس ٢) · و٤ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

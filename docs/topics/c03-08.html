@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٨ — JSON: اللغة اللي التطبيقات بتتكلم بيها — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="json">٠٨ — JSON: اللغة اللي التطبيقات بتتكلم بيها</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> JSON explained — يبدأ عند <strong>03:18:32</strong> (~١٠٣٠٠ كلمة، أطول فصل تقني)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/rSD2smHw_R8</li>
+</ul>
+<h2 id="page">الفكرة</h2>
+<p><strong>JSON = JavaScript Object Notation</strong>، وفي جوهره <strong>مفتاح وقيمة</strong> جوه أقواس معقوفة <code>{ }</code>. الفصل بيقولها من أول دقيقة: «JSON هو ببساطة key-value pair».</p>
+<p><strong>ليه مهم للكورس:</strong> كل التطبيقات بتتكلم JSON — n8n بياخد بياناته JSON، وClaude في الخلفية بياخد بيانات منظمة، وأي API بترجّع JSON. اللي مش فاهم JSON مش هيفهم اللي بيعدّي بين النود.</p>
+<h2 id="page">التركيب الأساسي (زي ما شرحه بالترتيب)</h2>
+<pre dir="ltr"><code class="language-json">{ &quot;name&quot;: &quot;Mayank&quot; }</code></pre>
+<ul>
+<li><strong>الأقواس المعقوفة <code>{ }</code></strong> = كائن (object) فيه مفاتيح وقيم.</li>
+<li><strong>المفتاح</strong> في <code>&quot; &quot;</code>، وبعده <code>:</code>، وبعده <strong>القيمة</strong>.</li>
+</ul>
+<p><strong>القيمة ممكن تكون:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>النوع</th><th>مثال</th><th>ملاحظة من الفصل</th></tr></thead><tbody><tr><td>string</td><td><code>&quot;Mayank&quot;</code></td><td>نص بين علامتي تنصيص</td></tr><tr><td>integer</td><td><code>30</code></td><td>رقم صحيح</td></tr><tr><td>float</td><td><code>4.5</code></td><td>رقم عشري</td></tr><tr><td>boolean</td><td><code>true</code> / <code>false</code></td><td>«بوليان هو true أو false»</td></tr><tr><td>null</td><td><code>null</code></td><td>«قيمة فاضية» مقصودة، مش صفر ومش نص فاضي</td></tr><tr><td>array</td><td><code>[ ... ]</code></td><td>«تركيبة من القيم»، والأقواس المربعة <code>[ ]</code></td></tr></tbody></table></div>
+<h2 id="nested-json">الـnested JSON</h2>
+<p>بيوضح إن القيمة نفسها ممكن تكون <strong>JSON جوه JSON</strong>:</p>
+<pre dir="ltr"><code class="language-json">{ &quot;work&quot;: { &quot;title&quot;: &quot;engineer&quot;, &quot;years&quot;: 3 } }</code></pre>
+<p>ده اسمه <strong>nested</strong>، وده اللي بيخليك تلاقي ردود APIs فيها طبقات — ولو مش متعوّد عليه، هتتلخبط في قراءة البيانات.</p>
+<h2 id="page">المثال اللي ربطه بالواقع: التقويم</h2>
+<p>سأل Claude (وهو متوصل بالتقويم): <strong>«إيه أدوات التقويم اللي عندك؟»</strong>، وطلب منه يرجع النتيجة JSON. اللي ظهر:</p>
+<ul>
+<li><code>calendar id</code></li>
+<li><code>start time</code> و<code>end time</code></li>
+<li><code>time zone</code></li>
+<li><code>full text</code></li>
+<li><code>event type</code></li>
+</ul>
+<p>وكل دي <strong>strings</strong>. النقطة: نفس البيانات اللي بتشوفها في تقويم، بتيجي في شكل حقول محددة، والـworkflow بيتعامل مع الحقول مش مع الشكل.</p>
+<h2 id="workflow-json-explained">طريقة شرحه: workflow اسمه «JSON explained»</h2>
+<p>عمل workflow في n8n فيه <strong>manual trigger</strong>، وسلسلة نود، كل نود بتعرض نوع مختلف:</p>
+<ol>
+<li>key-value بسيط.</li>
+<li>JSON فيه أكتر من قيمة.</li>
+<li>nested JSON.</li>
+<li>قيمة integer/float.</li>
+<li>boolean.</li>
+<li>null.</li>
+<li>array (فيها string وinteger وboolean وnull مع بعض).</li>
+</ol>
+<p><strong>ملاحظة ذكية في الفصل:</strong> الـmanual trigger نفسه زي ما بتدوس «send» في Claude أو ChatGPT — زرار بيشغّل الشغل.</p>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>الفواصل والأقواس.</strong> JSON صارم: فاصلة زيادة أو قوس ناقص = غير صالح. الأخطاء دي أكتر سبب لتعطّل نود.</li>
+<li><strong>null مش فاضي.</strong> <code>null</code> معناها «مفيش قيمة» ومقصودة؛ النص الفاضي <code>&quot;&quot;</code> حاجة تانية، والفرق بيفرق في الشروط.</li>
+<li><strong>الأرقام مش كلها زي بعض.</strong> <code>30</code> و<code>30.0</code> و<code>&quot;30&quot;</code> تلات حاجات مختلفة (رقم صحيح، رقم عشري، نص) — والـAPI ممكن يرفض النص لو مستني رقم.</li>
+</ul>
+<h2 id="page">أهم حاجة تاخدها</h2>
+<p>لو عايز تعرف اللي بيعدّي في أي workflow، <strong>اطبع الـJSON</strong> وشوفه بعينك: المفاتيح والأقواس بتقولك كل حاجة عن البيانات، وأي مشكلة في النود بتظهر فيه الأول.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Mayank Aggarwal — https://youtu.be/rSD2smHw_R8</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>بعده — الموضوع ده بيفتح:</strong> <a href="../topics/c02-05.html">مفتاح OpenAI API وتخزينه بأمان</a> (كورس ٢) · <a href="../courses/c01.html">الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)</a> (كورس ١ — 13:35 – 2:55:53) · <a href="../topics/c03-09.html">APIs: تشبيه المطعم</a> (كورس ٣) · <a href="../topics/c03-10.html">مفاتيح API وأكواد الحالة والتكلفة</a> (كورس ٣) · <a href="../topics/c03-11.html">curl وPostman ومشروع الأخبار</a> (كورس ٣)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

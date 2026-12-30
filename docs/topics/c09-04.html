@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٤ — Redis والسيشن والحماية والـ Redux — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="redis-redux">٠٤ — Redis والسيشن والحماية والـ Redux</h1>
+<p><strong>الفيديو:</strong> VIRTUAL CODE · <strong>التوقيت:</strong> ١:٤٩ – ٢:٤٦ · <strong>الفصول:</strong> Setting Up Redis · Session Management · Creating Login UI · Creating Auth Middleware · Get Current User API · Redux Toolkit Tutorial</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>الكوكي فيها <strong>sessionId</strong> بس، والبيانات الحقيقية في <strong>Redis</strong>، والـ <strong>middleware</strong> في الـ gateway بيقرا الكوكي → يجيب البيانات من Redis → يحطها في <code>req.user</code>. والفرونت بيستخدم <strong>Redux Toolkit</strong> يخزّن المستخدم في مكان واحد.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="redis-docker">١. تشغيل Redis بـ Docker</h3>
+<ul>
+<li><code>docker-compose.yml</code> فيه خدمة <strong>redis</strong> (الصورة الرسمية، البورت <strong>6379</strong>).</li>
+<li><strong>Docker Desktop</strong> لازم يكون شغال، وبعدها <code>docker compose up -d</code> (detached).</li>
+</ul>
+<h3 id="page">٢. الاتصال من الكود</h3>
+<pre dir="ltr"><code class="language-js">import Redis from &#x27;ioredis&#x27;;
+const redis = new Redis(process.env.REDIS_URL); // redis://localhost:6379</code></pre>
+<ul>
+<li><strong><code>shared/redis.js</code></strong> بيصدّر الـ instance، وكل الخدمات بتستورده من <code>shared</code> — عشان الاتصال يبقى في مكان واحد.</li>
+</ul>
+<h3 id="login">٣. تخزين السيشن (في الـ login)</h3>
+<p>بعد ما المستخدم يتأكد:</p>
+<pre dir="ltr"><code class="language-js">const sessionId = randomUUID();
+await redis.set(`session:${sessionId}`, JSON.stringify({ userId, name, email, avatar }), &#x27;EX&#x27;, 7*24*60*60);
+res.cookie(&#x27;session&#x27;, sessionId, { httpOnly:true, secure:false, maxAge: 7*24*60*60*1000 });</code></pre>
+<ul>
+<li><strong><code>EX</code></strong> = مدة الانتهاء بالثواني (٧ أيام) — فـ Redis بيمسحها لوحدها.</li>
+</ul>
+<h3 id="logout">٤. تسجيل الخروج (Logout)</h3>
+<ol>
+<li>اقرا <code>sessionId</code> من <code>req.cookies.session</code>.</li>
+<li><code>await redis.del(&#x27;session:&#x27; + sessionId)</code>.</li>
+<li><code>res.clearCookie(&#x27;session&#x27;)</code>.</li>
+</ol>
+<h3 id="auth-middleware-gateway">٥. الـ Auth Middleware (في الـ gateway)</h3>
+<ul>
+<li><strong>ليه في الـ gateway؟</strong> عشان كل الخدمات تستفيد من التحقق <strong>في مكان واحد</strong>، بدل ما تكرره.</li>
+</ul>
+<pre dir="ltr"><code class="language-js">export const protect = async (req, res, next) =&gt; {
+  const sessionId = req.cookies.session;
+  if (!sessionId) return res.status(401).json({ message: &#x27;Session not found&#x27; });
+  const data = await redis.get(`session:${sessionId}`);
+  if (!data) return res.status(401).json({ message: &#x27;Session expired&#x27; });
+  req.user = JSON.parse(data);
+  next();
+};</code></pre>
+<ul>
+<li><strong>شرح الميدلوير بالكلام:</strong> «بيشتغل بين الراوتر والكونترولر؛ لما ينادي <code>next()</code> يكمّل».</li>
+</ul>
+<h3 id="api-me-get-current-user">٦. <code>/api/me</code> (Get Current User)</h3>
+<ul>
+<li>الراوت في الـ gateway: <code>app.get(&#x27;/api/me&#x27;, protect, getCurrentUser)</code>.</li>
+<li>الكونترولر بيرجع <code>req.user</code> على طول — لأن الـ middleware جهزها.</li>
+<li>الفرونت: <code>getCurrentUser()</code> في ملف منفصل بـ <strong>axios</strong> و<code>withCredentials: true</code>.</li>
+</ul>
+<h3 id="redux-toolkit-state-management">٧. Redux Toolkit (State Management)</h3>
+<ul>
+<li>الحاجة: بيانات المستخدم محتاجة توصل <strong>أكتر من كومبوننت</strong> (الصفحة، النافبار…).</li>
+<li>الحل: <strong>store</strong> مركزي فيه <strong>slices</strong> — كل نوع بيانات (user، chat) ليه slice.</li>
+<li><strong>الخطوات:</strong> <code>npm i @reduxjs/toolkit react-redux</code> → <code>configureStore</code> → <code>createSlice</code> (name, initialState, reducers) → <code>Provider</code> حوالين التطبيق.</li>
+<li><strong>ملاحظة:</strong> الـ <code>useEffect</code> نادى مرتين بسبب <strong>StrictMode</strong> — عادي في التطوير.</li>
+</ul>
+<hr>
+<h2 id="page">أمثلة من الفيديو نفسه</h2>
+<div class="table-wrap"><table><thead><tr><th>العنصر</th><th>القيمة</th></tr></thead><tbody><tr><td>بورت Redis</td><td>٦٣٧٩</td></tr><tr><td>مفتاح السيشن</td><td><code>session:&lt;uuid&gt;</code></td></tr><tr><td>مدة الانتهاء</td><td>٧ أيام</td></tr><tr><td>الراوت المحمي</td><td><code>/api/me</code></td></tr><tr><td>الحزم</td><td>ioredis, @reduxjs/toolkit, react-redux</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>sessionId في الكوكي + بيانات في Redis</strong> نموذج ممتاز: الكوكي صغيرة ومحمية (<code>httpOnly</code>)، والبيانات قابلة للتغيير والحذف من السيرفر.</li>
+<li><strong>middleware في الـ gateway</strong> بيقلل التكرار، لكنه بيخلي الـ gateway <strong>نقطة فشل واحدة</strong> — لازم يكون مستقر.</li>
+<li><strong><code>EX</code> في Redis</strong> أهم من <code>maxAge</code> في الكوكي: لو الكوكي عاشت والـ session مات، المستخدم هيبقى «مسجل» ومش قادر يعمل حاجة.</li>
+<li><strong>Redux</strong> هنا مبرر فعلًا (بيانات مشتركة)، لكن في تطبيق صغير كان <code>context</code> كفاية.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو VIRTUAL CODE في كورس ٩ — https://youtu.be/HqXltXGn16E</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c09-02.html">الهيكل والميكروسيرفس والـGateway</a> (كورس ٩)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

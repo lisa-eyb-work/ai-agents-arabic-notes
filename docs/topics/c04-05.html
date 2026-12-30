@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٥ — إكمال سلسلة RAG: الاسترجاع وقالب الـ prompt وLCEL — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="rag-prompt-lcel">٠٥ — إكمال سلسلة RAG: الاسترجاع وقالب الـ prompt وLCEL</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> RAG Implementation (الجزء التاني) — من حوالي <strong>02:05</strong> لحد <strong>02:39:31</strong></li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/pKgWFAaS28U</li>
+</ul>
+<h2 id="retriever">الاسترجاع (Retriever)</h2>
+<p>من قاعدة الفيكتور بنعمل retriever:</p>
+<ul>
+<li><code>search_type=&quot;similarity&quot;</code>.</li>
+<li><code>search_kwargs={&quot;k&quot;: 4}</code> — عدد المستندات اللي ترجع (استخدم ٣ أو ٤ في التجارب).</li>
+</ul>
+<p>الـ retriever بياخد سؤال المستخدم ويرجّع الـ chunks الأقرب دلاليًا.</p>
+<h2 id="prompt">قالب الـ prompt</h2>
+<p>القالب اللي كتبه (بالفكرة): «إنت مساعد مفيد، جاوب السؤال <strong>بس</strong> من الـ context المرفق. ولو الإجابة مش موجودة في الـ context، قول إنك ما عندكش المعلومة». وفيه متغيرين: <code>{context}</code> و<code>{question}</code>.</p>
+<p>الهدف من الصياغة دي: <strong>منع الموديل من اختراع إجابة</strong> لما المعلومة مش في المستندات.</p>
+<h2 id="lcel">السلسلة (LCEL)</h2>
+<p>بنى السلسلة بـ <strong>LCEL = LangChain Expression Language</strong>: صيغة تعريفية تربط المكوّنات بعلامة <code>|</code>:</p>
+<pre dir="ltr"><code class="language-">prompt | llm | StrOutputParser()</code></pre>
+<p>كل خطوة بتاخد مخرج اللي قبلها كمدخل. و<code>StrOutputParser</code> من <code>langchain_core.output_parsers</code> بيستخرج <strong>النص</strong> من رد الموديل بس، بدل ما تتعامل مع <code>response.content</code> — لأن رد الموديل فيه كمان metadata (توكنز، تكلفة، اسم الموديل) مفيدة للتصحيح والمراقبة.</p>
+<p>التشغيل: <code>chain.invoke({&quot;context&quot;: context, &quot;question&quot;: question})</code>.</p>
+<p><strong>غلطة وقع فيها وبيوضّحها:</strong> مرّر <code>StrOutputParser</code> كـ <strong>class</strong> بدل ما يعمل instance (يعني <code>StrOutputParser</code> مش <code>StrOutputParser()</code>)، والكود رفض. الدرس: أي مكوّن في السلسلة لازم يكون <strong>instance</strong> جاهز.</p>
+<h2 id="page">تحسينات على التنفيذ النهائي</h2>
+<ol>
+<li><strong>مُعرّف لكل chunk:</strong> كل chunk بياخد ID = اسم الملف + رقم الـ chunk، بيتخزن مع الـ embeddings. من غير كده، لما تسترجع chunks مش هتعرف رقم الصفحة/الـ chunk بالظبط.</li>
+<li><strong>دالة <code>format_documents</code>:</strong> بتجمع المستندات المسترجعة في <strong>نص واحد</strong>، وكل جزء معلَّم برقم الصفحة (<code>page + 1</code> لأن بايثون بيبدأ من صفر)، عشان الموديل يعرف كل معلومة جاية من صفحة أنهي.</li>
+<li><strong>دالة طباعة المصادر:</strong> بتطبع اسم الملف ورقم الصفحة لكل مستند مسترجع، ومعاها <code>set</code> لمنع تكرار نفس المصدر.</li>
+<li><strong>حلقة محادثة في التيرمنال:</strong> بتاخد سؤال من المستخدم، ولو كتب <code>exit</code> أو <code>quit</code> بتقفل؛ غير كده بتسترجع، بتعمل format، بتنادي السلسلة، وبتطبع <strong>الإجابة + المصادر</strong>.</li>
+</ol>
+<p>النتيجة اللي عرضها: سأل «إيه اسم القناة؟» فرجّع الاسم والوصف والمصادر (صفحة ١ و٢)، وسأل «إيه لينك القناة؟» فرجّع اللينك — كله من مستند الـ PDF اللي اتحمّل.</p>
+<h2 id="page">اعتراف مهم بيقوله</h2>
+<p>الـ RAG اللي بناه <strong>أساسي (foundational)</strong>. الـ RAG المتقدم فيه: <strong>re-ranking</strong> للنتائج، <strong>query optimization</strong>، <strong>retrieval optimization</strong>، و<strong>evaluation</strong>. وقال إنه لو حد طلب، هيعمل فيديو مخصوص للـ advanced RAG.</p>
+<h2 id="page">الخلاصة: المسار الكامل اللي اتبنى</h2>
+<p>تحميل PDF → تقسيم بـ overlap → embeddings بـ HuggingFace → تخزين في ChromaDB → retriever (top-k) → قالب prompt فيه الـ context والسؤال → سلسلة LCEL → إجابة + مصادر.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../topics/c06-06.html">قواعد المتجهات وطرق التقطيع</a> (كورس ٦)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>خط RAG الكامل:</strong> <a href="../courses/c01.html">الكوكب ٤: RAG (الاسترجاع، التقطيع، Chroma، التوليد)</a> (كورس ١ — 3:58:35 – 5:26:02) · <a href="../topics/c02-13.html">إضافة قاعدة معرفة للوكيل</a> (كورس ٢) · <a href="../topics/c03-14.html">RAG</a> (كورس ٣) · <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · و٢ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+<li><strong>قوالب البرومبت:</strong> <a href="../topics/c06-07.html">هندسة الـPrompt: خمس تقنيات</a> (كورس ٦) · <a href="../courses/c01.html">الكوكب ٦: القوالب والمخرجات المنظمة</a> (كورس ١ — 6:18:43 – 6:55:55) · <a href="../topics/c07-04.html">LangChain: القوالب والسلاسل والذاكرة</a> (كورس ٧)</li>
+<li><strong>السلاسل وLCEL:</strong> <a href="../topics/c06-09.html">السلاسل (Chains)</a> (كورس ٦) · <a href="../topics/c06-10.html">سلاسل RAG وRouter وSQL</a> (كورس ٦) · <a href="../topics/c07-04.html">LangChain: القوالب والسلاسل والذاكرة</a> (كورس ٧)</li>
+<li><strong>الاسترجاع المتقدم:</strong> <a href="../topics/c07-23.html">LangChain وRAG وLlamaIndex (موسّعة)</a> (كورس ٧) · <a href="../topics/c07-06.html">RAG وLlamaIndex</a> (كورس ٧)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

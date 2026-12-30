@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٠ — عنوان المحادثة واختيار الوكيل ووكيل البحث — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="page">١٠ — عنوان المحادثة واختيار الوكيل ووكيل البحث</h1>
+<p><strong>الفيديو:</strong> VIRTUAL CODE · <strong>التوقيت:</strong> ٨:٤٠ – ١٠:٤٣ · <strong>الفصول:</strong> Chat Area (تكملة) · Implementing Search Agent · Markdown &amp; Code Rendering</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>بعد ما الذاكرة اشتغلت، الفيديو بيكمّل: <strong>عنوان المحادثة بيتسمى تلقائيًا</strong> من أول رسالة، <strong>المستخدم يختار الوكيل</strong> أو يسيبه <code>auto</code>، و<strong>وكيل البحث</strong> بيرجّع نتايج + صور، والواجهة بتعرض ماركداون وكود بلون.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="page">١. عنوان المحادثة التلقائي</h3>
+<ul>
+<li>أول رسالة في محادثة جديدة: بعد رد الوكيل، بينادي <strong><code>updateConversation</code></strong> بـ<code>{ title, id }</code>.</li>
+<li><strong>العنوان = أول prompt</strong> (أول ٤٠–٥٠ حرف غالبًا).</li>
+<li>الـ <strong>reducer</strong> بيلف على <code>state.conversations</code> ويغيّر عنوان المحادثة المطابقة، وبيحدّث <strong><code>selectedConversation</code></strong> كمان.</li>
+<li><strong>مشكلة واجهها:</strong> العنوان مش بيتحدث غير بعد refresh → السبب إن الـ controller مش بيرجّع البيانات → الحل <code>return</code> + تحديث الـ store.</li>
+<li><strong>«New Chat»</strong> بيفرّغ <code>selectedConversation</code> عشان تبدأ محادثة جديدة.</li>
+</ul>
+<h3 id="page">٢. اختيار الوكيل</h3>
+<ul>
+<li><strong>Array</strong> فيها الوكلاء: <code>{ label, icon, level }</code> — <code>chat</code>, <code>search</code>, <code>coding</code>, <code>pdf</code>, <code>ppt</code>, <code>vision</code>.</li>
+<li>الوكيل المختار بيتحفظ في <strong>state</strong> وبيتبعت مع الـ payload (<code>agent</code>)، والافتراضي <strong><code>auto</code></strong>.</li>
+<li><strong>لو <code>auto</code>:</strong> الـ router في الباك إند هو اللي يقرر. <strong>لو محدد:</strong> الباك إند بيستخدمه على طول من غير router.</li>
+<li>الأيقونات: <code>MessageSquare</code> (chat) · <code>Globe</code> (search) · <code>Code</code> (coding) · <code>FileText</code> (pdf) · <code>Presentation</code> (ppt) · <code>Image</code> (vision).</li>
+</ul>
+<h3 id="page">٣. وكيل البحث</h3>
+<ul>
+<li>الحزمة: <strong>Tavily</strong> (<code>@tavily/core</code>) — بديل جاهز لبحث الويب موجّه للـ LLM.</li>
+<li>الخطوات:</li>
+</ul>
+<ol>
+<li>استيراد <code>tavily</code> في فولدر <code>search</code>.</li>
+<li><code>tavily.search(query, { ... })</code> → <strong>results</strong> + <strong>images</strong>.</li>
+<li>الحفظ في الـ <strong>state</strong> (<code>searchResult</code>, <code>images</code>) عشان الـ chat node يقراها بعد كده.</li>
+<li><strong>الـ graph</strong> بيروح تلقائي من search → chat (زي ما اتفقنا).</li>
+</ol>
+<ul>
+<li><strong>system prompt للبحث:</strong> بيلخّص النتايج ويذكر المصادر، والصور بترجع منفصلة.</li>
+</ul>
+<h3 id="page">٤. الصور في الرسائل</h3>
+<ul>
+<li>الـ message model اتوسّع: <code>images: [String]</code> (روابط).</li>
+<li><strong>الصور مش بتتخزن في Redis</strong> (الذاكرة نص بس).</li>
+<li>في الواجهة: الصور بتتعرض جوه فقاعة الرسالة، وضغطة عليها تفتح <strong>lightbox</strong> (<code>fixed inset-0 bg-black/80 backdrop-blur</code>).</li>
+</ul>
+<h3 id="page">٥. عرض الماركداون والكود</h3>
+<ul>
+<li><strong><code>react-markdown</code> + <code>remark-gfm</code></strong> + <strong>مكوّنات مخصصة</strong>:</li>
+<li><code>h1/h2/h3</code> → خطوط أكبر وأسمك.</li>
+<li><code>table</code> → حدود و<code>overflow-x-auto</code>.</li>
+<li><code>a</code> → <code>target=&quot;_blank&quot;</code> + <code>rel=&quot;noopener noreferrer&quot;</code> + لون إنديجو + underline.</li>
+<li><code>li</code> → <code>my-1</code>.</li>
+<li><strong>الكود:</strong> <strong><code>react-syntax-highlighter</code></strong> في كومبوننت <code>CodeBlock</code>:</li>
+<li>اللغة بتتقرأ من <code>className</code> (<code>language-js</code>).</li>
+<li>زرار <strong>Copy</strong> + حالة «Copied!» (بتستخدم <code>navigator.clipboard.writeText</code>).</li>
+<li><strong>مشكلة واجهها:</strong> <code>Cannot read ... inside message bubble</code> → السبب استخدام <code>children</code> غلط في الكومبوننت → الحل <code>value</code>/<code>children</code> الصح حسب نسخة المكتبة.</li>
+</ul>
+<h3 id="page">٦. اللي متعملش في الفيديو</h3>
+<ul>
+<li>الفيديو وقف عند <strong>بداية وكيل الكود (coding agent)</strong> — التكملة في فيديو/جزء تاني.</li>
+<li><strong>الدفع (Razorpay/credits)</strong> اتشاف في <strong>الديمو</strong> بس (زرار Upgrade) ومتعملش في الكود.</li>
+</ul>
+<hr>
+<h2 id="page">أمثلة من الفيديو نفسه</h2>
+<div class="table-wrap"><table><thead><tr><th>العنصر</th><th>القيمة</th></tr></thead><tbody><tr><td>مكتبة البحث</td><td>Tavily (<code>@tavily/core</code>)</td></tr><tr><td>الماركداون</td><td>react-markdown + remark-gfm</td></tr><tr><td>تلوين الكود</td><td>react-syntax-highlighter</td></tr><tr><td>الوكيل الافتراضي</td><td><code>auto</code></td></tr><tr><td>العنوان</td><td>أول prompt</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>عنوان من أول رسالة</strong> أرخص حل لتنظيم المحادثات، بس الأفضل <strong>تلخيص</strong> بنداء صغير بدل قص النص.</li>
+<li><strong><code>auto</code> + اختيار يدوي</strong> توازن ممتاز: المستخدم العادي يسيبه، والخبير يتحكم.</li>
+<li><strong>Tavily</strong> بتوفر عليك بناء scraper، بس لازم <strong>تذكر المصادر</strong> في الرد وإلا النتيجة بتبقى بلا مرجع.</li>
+<li><strong>الصور في الـ state مش في Redis</strong> قرار صح للسرعة، بس معناها إن الردود القديمة بتفقد صورها بعد الـ refresh.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو VIRTUAL CODE في كورس ٩ — https://youtu.be/HqXltXGn16E</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-05.html">LangChain وRAG</a> (كورس ٦) · <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../topics/c09-02.html">الهيكل والميكروسيرفس والـGateway</a> (كورس ٩)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>الأدوات (tools):</strong> <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c02-07.html">إضافة أدوات للوكيل</a> (كورس ٢) · <a href="../topics/c02-14.html">أدوات في n8n (أسعار، بيانات، APIs)</a> (كورس ٢) · و٥ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

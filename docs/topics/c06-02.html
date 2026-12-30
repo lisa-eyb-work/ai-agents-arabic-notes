@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٢ — جوه الـ Transformer: التوكنة والإمبيدنج والـ Attention — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="transformer-attention">٠٢ — جوه الـ Transformer: التوكنة والإمبيدنج والـ Attention</h1>
+<p><strong>الفيديو:</strong> Tech With Mala · <strong>التوقيت:</strong> ١٧:٠٠ – ٤٤:٠٠ · <strong>الفصول:</strong> Attention Mechanism | Encoder</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>الـ Transformer بيحوّل الجملة لأرقام (tokens)، وبيدي كل رقم <strong>معنى في فضاء كبير</strong> (embedding)، وبعدين بيضيف <strong>مكان الكلمة</strong> (positional encoding)، وأخيرًا بيحسب <strong>علاقة كل كلمة بكل كلمة</strong> (attention) — ودي القوة الحقيقية.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="transformer">١. ليه بنتعلم الـ Transformer أصلًا؟</h3>
+<ul>
+<li><strong>Google</strong> نشرت الورقة سنة <strong>٢٠١٧</strong>، ومن بعدها النمو انفجر.</li>
+<li>كل الموديلات الكبيرة (GPT، BERT…) <strong>مبنية على الـ transformer</strong>.</li>
+<li>ومعرفته بتخليك قادر تفهم <strong>إزاي الموديل بيشتغل</strong> — وبالتالي تشخّص المشاكل، وتفهم الفرق بين <strong>encoder</strong> و<strong>decoder</strong>.</li>
+</ul>
+<h3 id="tokenization">٢. Tokenization: تحويل الكلام لأرقام</h3>
+<ul>
+<li>الكلام بيتقسم لـ <strong>tokens</strong> (كلمات أو أجزاء كلمات).</li>
+<li>كل token ليه <strong>ID</strong> من <strong>قاموس (vocabulary)</strong> — مثال قاله: قاموس بحجم <strong>٣٠٫٥٢٢ token</strong> (حجم قاموس BERT).</li>
+<li>التوكنة مش شرط تكون كلمة كاملة؛ ممكن تكون <strong>جزء من كلمة</strong>.</li>
+</ul>
+<h3 id="special-tokens">٣. Special tokens</h3>
+<ul>
+<li>الموديل محتاج يعرف <strong>بداية ونهاية</strong> الجملة، خصوصًا لو فيه أكتر من جملة.</li>
+<li>فبيتضاف <strong>CLS</strong> في الأول و<strong>SEP</strong> في الآخر (زي ما BERT بيعمل).</li>
+</ul>
+<h3 id="embeddings">٤. الـ Embeddings: المعنى في صورة أرقام</h3>
+<ul>
+<li>كل token بيتحوّل لـ <strong>vector</strong> بأبعاد ثابتة:</li>
+<li><strong>BERT = ٧٦٨ بُعد</strong></li>
+<li><strong>GPT = ٥١٢ بُعد</strong> (في المثال اللي شرحه)</li>
+<li>الأرقام دي <strong>مش عشوائية</strong>: الكلمات القريبة في المعنى بتقرب من بعض في الفضاء.</li>
+<li>مثال من الفيديو: <strong>eagle</strong> قريب من <strong>wings</strong> و<strong>sky</strong>، وبعيد عن <strong>machine</strong>؛ و<strong>ostrich</strong> قريب من <strong>wings</strong> لكنه <strong>مش بيطير</strong> — فالمسافات بتعكس المعنى.</li>
+<li>وإنت مش قادر تتخيل ٧٦٨ بُعد، فبيتقرب لمقارنة على بُعدين أو تلاتة للفهم.</li>
+</ul>
+<h3 id="positional-encoding">٥. Positional Encoding: الترتيب</h3>
+<ul>
+<li>الـ embedding لوحده <strong>مش عارف مكان الكلمة</strong>.</li>
+<li>فالترتيب بيتضاف بأرقام محسوبة بـ <strong>دوال sin و cos</strong>:</li>
+</ul>
+<pre dir="ltr"><code class="language-">PE(pos, 2i)   = sin(pos / 10000^(2i/d))
+PE(pos, 2i+1) = cos(pos / 10000^(2i/d))</code></pre>
+<ul>
+<li><code>pos</code> = مكان الكلمة، <code>i</code> = البُعد، <code>d</code> = حجم الـ embedding.</li>
+<li>النتيجة: <strong>embedding + positional encoding</strong> = الكلمة ومعاها مكانها.</li>
+</ul>
+<h3 id="self-attention">٦. Self-Attention: علاقة كل كلمة بكل كلمة</h3>
+<ul>
+<li>المشكلة اللي بيحلها: الموديل عايز يعرف إن <strong>she</strong> في «the girl is running. she is going to school» بيرجع لـ <strong>girl</strong>.</li>
+<li>الحل: تلات مصفوفات لكل token:</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>المصفوفة</th><th>الوظيفة</th></tr></thead><tbody><tr><td><strong>Query (Q)</strong></td><td>«أنا بدور على إيه؟»</td></tr><tr><td><strong>Key (K)</strong></td><td>«أنا بعرض إيه؟»</td></tr><tr><td><strong>Value (V)</strong></td><td>«المعلومة اللي هتتنقل»</td></tr></tbody></table></div>
+<ul>
+<li>الحساب: <strong>Q × K</strong> → درجات تشابه → <strong>softmax</strong> (يحوّلها لأرقام من ٠ لـ ١) → ضرب في <strong>V</strong>.</li>
+<li>النتيجة: <strong>attention score</strong> لكل كلمة بالنسبة لكل كلمة تانية.</li>
+<li>مثال مهم في الفيديو: <strong>«apple»</strong> في «she eats apple» مختلفة عن <strong>«apple»</strong> في «she has an apple phone» — لأن الـ attention بيديها <strong>سياق مختلف</strong> (فاكهة مقابل شركة).</li>
+</ul>
+<h3 id="add-norm">٧. Add &amp; Norm</h3>
+<p>بعد الـ attention بيتضاف <strong>الـ input الأصلي</strong> (residual connection) وبيتعمل <strong>normalization</strong> — عشان المعلومات متضيعش والتدريب يبقى مستقر.</p>
+<h3 id="encoder-vs-decoder">٨. Encoder vs Decoder (بداية المقارنة)</h3>
+<ul>
+<li><strong>BERT = encoder</strong> — مناسب للتصنيف وتحليل المشاعر واستخراج الكيانات (NER).</li>
+<li><strong>GPT = decoder</strong> — مناسب للتوليد والترجمة.</li>
+</ul>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>الـ attention هو الفكرة المركزية</strong>: قبلها كانت الموديلات بتقرا الكلام بالترتيب، وبعدها بقت تشوف <strong>كل الكلمات مع بعض</strong>.</li>
+<li><strong>مثال apple</strong> أنفع مثال في الفصل، لأنه بيوضح إن نفس الكلمة ليها <strong>تمثيل مختلف</strong> حسب السياق.</li>
+<li><strong>معادلة الـ positional encoding</strong> مش لازم تحفظها، لكن <strong>فهم إنها بتحفظ الترتيب</strong> ضروري.</li>
+<li><strong>حجم الـ embedding</strong> (٧٦٨ / ٥١٢) رقم بيتكرر في أوراق كتير، وربطه بالموديل بيسهّل قراءة التوثيق.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو Tech With Mala في كورس ٦ — https://youtu.be/QPMqFh-kn3g</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c06-01.html">من AI للـGenerative AI</a> (كورس ٦)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>الـTransformer والـAttention:</strong> <a href="../topics/c07-19.html">التعلّم العميق وPyTorch</a> (كورس ٧)</li>
+<li><strong>التوكنة ونافذة السياق:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧) · <a href="../courses/c01.html">الكوكب ١: الشات بوت من الصفر (الموديل، التاريخ، التوكنز، التكلفة، الستريمنج)</a> (كورس ١ — 13:35 – 2:55:53)</li>
+<li><strong>التضمينات:</strong> <a href="../topics/c04-04.html">تنفيذ RAG: تحميل وتقسيم وembeddings وفيكتور ستور</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٣: الـEmbeddings والبحث الدلالي</a> (كورس ١ — 3:32:48 – 3:58:35) · <a href="../topics/c07-05.html">التضمينات وقواعد المتجهات</a> (كورس ٧) · <a href="../topics/c07-23.html">LangChain وRAG وLlamaIndex (موسّعة)</a> (كورس ٧)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

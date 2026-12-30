@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="2573" viewBox="0 0 1254 2573" font-family="'Noto Sans Arabic','Segoe UI','Tahoma',sans-serif">
+<!-- خريطة كورس ٧: Simplilearn — ٢١س٥١د + ٤٢س٤٢د — من إعداد أحمد عبدالله — مولّدة بـ knowledge-map/mindmaps.py من map.json -->
+<rect width="1254" height="2573" fill="#ffffff"/>
+<text x="627" y="52" text-anchor="middle" font-size="30" font-weight="bold" fill="#0f172a" direction="rtl">خريطة كورس ٧: Simplilearn — ٢١س٥١د + ٤٢س٤٢د</text>
+<text x="627" y="86" text-anchor="middle" font-size="16" fill="#94a3b8" direction="rtl">المواضيع بالترتيب، وتحت كل موضوع توقيته والمفاهيم اللي بيغطيها</text>
+<path d="M 820 1316 C 782 1316, 782 161, 744 161" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 256, 744 256" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 352, 744 352" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 447, 744 447" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 543, 744 543" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 638, 744 638" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 734, 744 734" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 839, 744 839" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 944, 744 944" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 1040, 744 1040" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 1135, 744 1135" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 1231, 744 1231" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 1326, 744 1326" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 1422, 744 1422" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 1517, 744 1517" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 1613, 744 1613" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 1708, 744 1708" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 1804, 744 1804" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 1899, 744 1899" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 1995, 744 1995" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 2090, 744 2090" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 2186, 744 2186" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 2281, 744 2281" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 2377, 744 2377" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<path d="M 820 1316 C 782 1316, 782 2472, 744 2472" fill="none" stroke="#34d399" stroke-width="2.5" opacity="0.55"/>
+<rect x="820" y="1278" width="390" height="76" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+<text x="1015" y="1312" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff" direction="rtl">Simplilearn — ٢١س٥١د + ٤٢س٤٢د</text>
+<text x="1015" y="1340" text-anchor="middle" font-size="15" fill="#cbd5e1" direction="rtl">كورس ٧ • ٢٥ موضوع • فيديوهين</text>
+<rect x="44" y="118" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="146" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">المقدمة وأساسيات الـAI التوليدي</text>
+<text x="394" y="168" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-01 • 00:00 – 02:00</text>
+<text x="394" y="188" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">خريطة AI/ML/DL/GenAI</text>
+<rect x="44" y="214" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="242" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</text>
+<text x="394" y="264" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-02 • 02:00 – 02:40</text>
+<text x="394" y="283" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">التوكنة ونافذة السياق، الـLLM كتوقّع للكلمة وحدوده</text>
+<rect x="44" y="309" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="337" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">هندسة البرومبت وهندسة السياق</text>
+<text x="394" y="359" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-03 • 02:40 – 03:40</text>
+<text x="394" y="379" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">هندسة البرومبت، هندسة السياق</text>
+<rect x="44" y="404" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="433" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">LangChain: القوالب والسلاسل والذاكرة</text>
+<text x="394" y="455" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-04 • 03:40 – 04:40</text>
+<text x="394" y="474" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">LangChain: إيه وليه، السلاسل وLCEL، ذاكرة LangChain، قوالب البرومبت</text>
+<rect x="44" y="500" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="528" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">التضمينات وقواعد المتجهات</text>
+<text x="394" y="550" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-05 • 04:40 – 06:20</text>
+<text x="394" y="570" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">التضمينات، قواعد المتجهات</text>
+<rect x="44" y="596" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="624" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">RAG وLlamaIndex</text>
+<text x="394" y="646" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-06 • 06:20 – 08:20</text>
+<text x="394" y="665" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">ليه RAG، LlamaIndex، Agentic RAG، الاسترجاع المتقدم، التقطيع (chunking)</text>
+<rect x="44" y="691" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="719" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">وكيل بذاكرة وتجهيز بيئة العمل</text>
+<text x="394" y="741" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-07 • 08:20 – 09:40</text>
+<text x="394" y="761" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الذاكرة في أنظمة الوكلاء</text>
+<rect x="44" y="786" width="700" height="105" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="815" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">مفاهيم الـagentic AI ووكلاء Bedrock</text>
+<text x="394" y="837" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-08 • 09:40 – 12:20</text>
+<text x="394" y="856" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">تشريح الوكيل، وكلاء Amazon Bedrock، الأخلاق والمسؤولية والخصوصية، Human-in-the-loop، المراقبة</text>
+<text x="394" y="876" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">والتتبع</text>
+<rect x="44" y="902" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="930" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">تحديات الأتمتة وأدوات المتصفح</text>
+<text x="394" y="952" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-09 • 12:20 – 13:40</text>
+<text x="394" y="971" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">تحديات الأتمتة والمتصفح</text>
+<rect x="44" y="997" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="1025" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الأطر وMCP والأنظمة متعددة الوكلاء</text>
+<text x="394" y="1047" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-10 • 13:40 – 16:20</text>
+<text x="394" y="1067" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">مقارنة الأطر، MCP، CrewAI، Supervisor (تعدد وكلاء)</text>
+<rect x="44" y="1092" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="1121" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">التقييم والمسؤولية والخصوصية</text>
+<text x="394" y="1143" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-11 • 16:20 – 18:20</text>
+<text x="394" y="1162" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">مقاييس التقييم (DeepEval)، الأخلاق والمسؤولية والخصوصية، الـGuardrails</text>
+<rect x="44" y="1188" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="1216" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">مشاريع: RAG وn8n/Zapier وFastAPI</text>
+<text x="394" y="1238" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-12 • 18:20 – 21:00</text>
+<text x="394" y="1258" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">من السكربت للنشر، n8n وZapier والربط بين الأدوات، تحديات الأتمتة والمتصفح</text>
+<rect x="44" y="1284" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="1312" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">أسئلة المقابلات والمسار الوظيفي</text>
+<text x="394" y="1334" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-13 • 21:00 – 21:52</text>
+<text x="394" y="1353" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">Reflection وEvaluator-Optimizer، الـGuardrails</text>
+<rect x="44" y="1379" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="1407" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">أساسيات هندسة الـAI والمسار الوظيفي</text>
+<text x="394" y="1429" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-14 • 00:00 – 01:00 (فيديو ٢)</text>
+<text x="394" y="1449" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">خريطة AI/ML/DL/GenAI</text>
+<rect x="44" y="1474" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="1503" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">Python للـAI</text>
+<text x="394" y="1525" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-15 • 01:00 – 05:00 (فيديو ٢)</text>
+<text x="394" y="1544" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">Python للـAI</text>
+<rect x="44" y="1570" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="1598" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الرياضيات والإحصاء</text>
+<text x="394" y="1620" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-16 • 05:00 – 07:00 (فيديو ٢)</text>
+<text x="394" y="1640" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">رياضيات وإحصاء وتحليل بيانات</text>
+<rect x="44" y="1666" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="1694" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">Pandas وتحليل البيانات</text>
+<text x="394" y="1716" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-17 • 07:00 – 09:30 (فيديو ٢)</text>
+<text x="394" y="1735" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">رياضيات وإحصاء وتحليل بيانات</text>
+<rect x="44" y="1761" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="1789" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">تعلّم الآلة: المفاهيم والتقييم</text>
+<text x="394" y="1811" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-18 • 09:30 – 12:00 (فيديو ٢)</text>
+<text x="394" y="1831" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">تعلّم الآلة التقليدي وتقييمه</text>
+<rect x="44" y="1856" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="1885" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">التعلّم العميق وPyTorch</text>
+<text x="394" y="1907" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-19 • 12:00 – 15:00 (فيديو ٢)</text>
+<text x="394" y="1926" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">التعلّم العميق وPyTorch، الـTransformer والـAttention</text>
+<rect x="44" y="1952" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="1980" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">معالجة اللغة الطبيعية</text>
+<text x="394" y="2002" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-20 • 15:00 – 17:00 (فيديو ٢)</text>
+<text x="394" y="2022" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">معالجة اللغة الطبيعية</text>
+<rect x="44" y="2048" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="2076" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الذكاء التوليدي وهندسة البرومبت (موسّعة)</text>
+<text x="394" y="2098" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-21 • 17:00 – 22:00 (فيديو ٢)</text>
+<text x="394" y="2117" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">هندسة البرومبت</text>
+<rect x="44" y="2143" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="2171" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">LLM APIs وFastAPI</text>
+<text x="394" y="2193" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-22 • 22:00 – 25:00 (فيديو ٢)</text>
+<text x="394" y="2213" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">من السكربت للنشر</text>
+<rect x="44" y="2238" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="2267" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">LangChain وRAG وLlamaIndex (موسّعة)</text>
+<text x="394" y="2289" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-23 • 25:00 – 30:00 (فيديو ٢)</text>
+<text x="394" y="2308" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">خط RAG الكامل، الاسترجاع المتقدم، LlamaIndex، قواعد المتجهات، التضمينات</text>
+<rect x="44" y="2334" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="2362" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الوسائط المتعددة والوكلاء وتعددهم</text>
+<text x="394" y="2384" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-24 • 30:00 – 35:00 (فيديو ٢)</text>
+<text x="394" y="2404" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الوسائط المتعددة، التنفيذ المتوازي، Supervisor (تعدد وكلاء)، Planner-Executor، CrewAI</text>
+<rect x="44" y="2430" width="700" height="86" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="394" y="2458" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a" direction="rtl">الأخلاق والنشر بـDocker والمسار الوظيفي</text>
+<text x="394" y="2480" text-anchor="middle" font-size="13" fill="#64748b" direction="ltr">C07-25 • 35:00 – 42:52 (فيديو ٢)</text>
+<text x="394" y="2499" text-anchor="middle" font-size="13" fill="#64748b" direction="rtl">الأخلاق والمسؤولية والخصوصية، من السكربت للنشر</text>
+<text x="627" y="2551" text-anchor="middle" font-size="16" fill="#64748b" direction="rtl">من إعداد أحمد عبدالله</text>
+</svg>

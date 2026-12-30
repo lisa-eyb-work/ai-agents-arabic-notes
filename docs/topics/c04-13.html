@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٣ — MCP: توصيل الوكيل بأنظمة خارجية بمعيار واحد — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="mcp">١٣ — MCP: توصيل الوكيل بأنظمة خارجية بمعيار واحد</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> Model Context Protocol (MCP) with LangChain — يبدأ عند <strong>05:04:45</strong> (~٢٠ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/pKgWFAaS28U</li>
+</ul>
+<h2 id="page">التعريف اللي بيقوله</h2>
+<p><strong>MCP = معيار مفتوح المصدر لتوصيل تطبيقات الـ AI بأنظمة خارجية</strong>. وبيشبّهه بـ<strong>منفذ USB-C</strong>: زي ما USB-C وفّر طريقة موحّدة توصّل بيها أجهزة مختلفة، MCP بيوفّر طريقة موحّدة توصّل بيها تطبيقات AI (زي Claude أو ChatGPT أو وكلاء بتوعك) بمصادر بيانات وأدوات: ملفات محلية، قواعد بيانات، محركات بحث، APIs، ومواقع.</p>
+<h2 id="page">المشكلة اللي بيحلها</h2>
+<p>الوكيل محتاج قاعدة بيانات، API خارجي، ومحرك بحث. من غير MCP، هتكتب <strong>تكامل منفصل لكل واحد</strong>. مع MCP: تكامل واحد بمعيار واحد، وأي سيرفر MCP بيقدّم أدوات جاهزة تستهلكها من غير ما تكتب كود لكل أداة.</p>
+<h2 id="langchain">الشكل في LangChain</h2>
+<pre dir="ltr"><code class="language-">LangChain agent → MCP adapter → MCP server → tools</code></pre>
+<p>LangChain بيوفّر <strong>MCP adapter</strong>، بتوصل بيه بسيرفر MCP، والسيرفر هو اللي بيوفّر الأدوات. الأدوات دي بتربطها بالوكيل مباشرة.</p>
+<h2 id="page">الخطوات (أربع خطوات بس)</h2>
+<ol>
+<li><code>pip install langchain-mcp</code> (الحزمة اللي بتدّي الـ adapter).</li>
+<li>تفتح اتصال بسيرفر MCP بـ <code>MCPAdapter(server_url)</code>.</li>
+<li><code>adapter.list_tools()</code> — تستكشف كل الأدوات اللي السيرفر بيوفّرها (اسمها ووصفها).</li>
+<li>تمرّر الأدوات دي لـ <code>create_agent</code>، والوكيل يبقى قادر يستخدمها.</li>
+</ol>
+<p>المثال اللي عمله: استخدم <strong>سيرفر MCP لوثائق LangChain</strong> (<code>docs.langchain.com/mcp</code> — سيرفر عام)، فبقى عنده أداة <code>search_documentation</code> للبحث في التوثيق، وسأله «إيه هو الـ agent في LangChain؟» فجاوب من التوثيق.</p>
+<h2 id="transports">أنواع النقل (transports) — تلاتة</h2>
+<div class="table-wrap"><table><thead><tr><th>النوع</th><th>يستخدم إمتى</th></tr></thead><tbody><tr><td><strong>HTTP (URL)</strong></td><td>سيرفر MCP بعيد (remote) — اللي استخدمه في المثال</td></tr><tr><td><strong>مسار سكربت محلي</strong></td><td>سيرفر MCP محلي على جهازك (سكربت) — الـ adapter بيشغّله</td></tr><tr><td><strong>In-memory (FastMCP)</strong></td><td>سيرفر شغال في نفس العملية، لاختبار سريع</td></tr></tbody></table></div>
+<h2 id="page">ليه مهم</h2>
+<p>بيقول إن MCP بيخلي إضافة قدرات للوكيل مسألة <strong>توصيل</strong>، مش <strong>برمجة</strong>: أي حد عامل سيرفر MCP (لـ Notion، GitHub، قاعدة بيانات، أو أي خدمة) بتقدر توصّله للوكيل وتستخدم أدواته.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Asadullah AI — https://youtu.be/pKgWFAaS28U</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>MCP:</strong> <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c03-13.html">MCP</a> (كورس ٣) · <a href="../topics/c07-10.html">الأطر وMCP والأنظمة متعددة الوكلاء</a> (كورس ٧)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

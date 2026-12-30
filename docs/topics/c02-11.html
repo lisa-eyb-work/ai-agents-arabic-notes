@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١١ — بناء AI Sales Agent من الصفر بـ n8n — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="ai-sales-agent-n8n">١١ — بناء AI Sales Agent من الصفر بـ n8n</h1>
+<ul>
+<li><strong>العنوان الأصلي:</strong> بناء AI Sales Agent من الصفر باستخدام n8n</li>
+<li><strong>لينك الفيديو:</strong> https://www.youtube.com/watch?v=uWP6UXeD518</li>
+<li><strong>رقم الفيديو في البلاي ليست:</strong> ١١ · <strong>المدة:</strong> ١٣:٤٥</li>
+</ul>
+<hr>
+<h2 id="page">الفكرة في سطرين</h2>
+<p>بعد ما بنينا الوكيل بالكود وفهمنا المكونات، نبدأ نفس الشغل بـ <strong>n8n</strong> — أول وكيل هنا <strong>Sales Agent</strong> بيستقبل رسالة من عميل محتمل، يفهم طلبه، ويبعت له عرض سعر أو يحوّله لفريق المبيعات. والفرق الجوهري عن Travel Agent إن ده وكيل <strong>منفّذ</strong>: بيبعت كوتيشن فعلاً، مش بيطلع تقرير وخلاص.</p>
+<hr>
+<h2 id="page">الشرح</h2>
+<h3 id="n8n">١. ليه n8n متأخرة في السلسلة؟</h3>
+<p>الفيديو بيبدأ بالسؤال المنطقي: ليه ما بدأناش بـ n8n من الأول وهي أداة قوية ومعظم الكورسات قايمة عليها؟</p>
+<p>السبب إن الكورس مش متخصص في n8n نفسها، هو متخصص في <strong>بناء الـ AI Agent</strong>. فلو بدأت بالنودز والكريدنشالز والـ APIs، هتاخد حيز كبير من تفكيرك في الأداة بدل الوكيل. الأساسيات والتفكير والديزاين الأول، وبعدها اختيار الأداة أو الـ framework — وده بيرجع للمشروع والبادجت والريكوايرمنتس.</p>
+<p>n8n نفسها: الفيديو بيستخدم <strong>الفري ترايل</strong> (١٤ يوم، وتقدر تنزّل الورك فلو بتاعتك). ولو عايز، هي open source وتقدر تعمل self-host على جهازك.</p>
+<h3 id="page">٢. الخطوة الأولى: الحساب</h3>
+<p>بتعمل Get Started، وتملا فورم بالاسم والإيميل، وتعمل فيريفاي للإيميل، وبعدها بيتعمل لك workspace. وفي البداية بيسألك: تبدأ من سكراتش، ولا تعمل build بالـ AI، ولا من تمبليت؟</p>
+<p>ونصيحة الفيديو: قبل أي مشروع جديد، <strong>دوّر في التمبلتس</strong> — ممكن تلاقي واحد بيعمل بالظبط اللي محتاجه. معظم التمبلتس مجانية، وفيه advanced بيحتاج شراء بسعر مش غالي. لكن هنا بيبدأوا <strong>من سكراتش</strong> لأنهم لسه بيتعلموا.</p>
+<h3 id="page">٣. المشروع: وكيل مبيعات لشركة تدريب</h3>
+<p>السيناريو: شركة اسمها (تخيليًا) Sarah Ghanem Training Center. الشركات بتكلمها عشان تحجز ورك شوب أو تدريب لموظفيها. الوكيل:</p>
+<ul>
+<li>يستقبل الرسالة ويفهم الريكوست.</li>
+<li>يقرأ الريكوايرمنتس: اسم الشركة، عدد المشاركين (١٠، ١٥، ٣٠، أو أكثر).</li>
+<li>يقرر: يبعت <strong>كوتيشن</strong> بالأسعار، ولا يحوّل العميل لفريق المبيعات البشري لو الطلب كبير.</li>
+</ul>
+<p>الفرق عن الـ Travel Agent مهم: ده <strong>executor</strong> بينفّذ بنفسه ويبعت إيميل، مش مجرد planner بيرجّع ريبورت.</p>
+<h3 id="gpt-5">٤. اختيار الموديل: ليه مش GPT-5 هنا؟</h3>
+<p>ده أهم جزء تعليمي في الفيديو. في المشروع القديم استخدموا GPT-5 لأن الشغل كان ريسيرش وبلانينج عميق، وبالتالي كان بيتأخر — ساعات دقيقة أو دقيقتين للرد.</p>
+<p>هنا الوضع مختلف: ده <strong>شات بوت</strong>، والعميل مستني رد فوري. لو اتأخرت عليه دقيقة، ممكن يقفل الموقع. فقاعدة الاختيار اللي بيلخصها:</p>
+<ul>
+<li>حاجة داخلية للاستخدام الشخصي أو للشركة، ومحتاجة تفكير وبحث عميق → موديل قوي بيعمل reasoning.</li>
+<li>حاجة للعملاء مباشرة (شات) → محتاج حاجة أسرع.</li>
+</ul>
+<p>وبالنظر للداتا: عندهم <strong>فايل واحد</strong> فيه كل تفاصيل الشركة، مفيش داتابيز ولا إكسيل بـ١٠٠٠ صف، والقرار المطلوب بسيط (حسابات ولوجيك بسيط). فمش محتاجين موديل ضخم. الاختيار وقع على <strong>Gemini Flash</strong> — الفري فيرجن، لأنه مناسب للكيس.</p>
+<h3 id="page">٥. أول نود في الورك فلو</h3>
+<p>بعد تسمية الورك فلو «Sales Agent»، أول نود هو <strong>Chat Message</strong> — التريجر اللي بيستقبل الرسالة وبيبدأ الورك فلو.</p>
+<p>وبعدها نود الـ <strong>AI Agent</strong>، واللي جواه التلات حاجات الأساسية اللي عرفناهم من أول السلسلة: الموديل (طبقة الذكاء)، والذاكرة، والأدوات.</p>
+<h3 id="gemini">٦. ربط Gemini: الكريدنشال</h3>
+<p>أي حاجة فيها API call محتاجة credential. الفيديو بيربط Google Gemini بمفتاح من <strong>Google AI Studio</strong> — بالجوجل أكونت، مجانًا، ومن غير كريدت كارد.</p>
+<p>الخطوات: يروح على صفحة الـ API keys، يعمل Create API key، ولو ماعندوش بروجكت بيعمل <strong>Create new project</strong> ويسميه «sales agent»، وبعدها بيعمل مفتاح مربوط بالمشروع ده، وينسخه ويلزقه في n8n كـ credential، ويعمل Save. والنتيجة: «Connection tested successfully».</p>
+<h3 id="page">٧. اختيار الموديل والذاكرة</h3>
+<p>الموديل: <strong>Gemini 2 Flash</strong> — ستِبل فيرجن، mid-size، multi-modal، سبورت لحد مليون توكن. والفيديو بيقول لو محتاج قوة أكتر وتفكير، فيه Pro، لكن في الحالة دي Flash كفاية.</p>
+<p>الذاكرة: <strong>Simple Memory</strong> — لأنه شات بوت ومحتاج يشوف المحادثة والكونتكست ويخزنها. إعدادها: مربوطة بالـ Chat، وبتاخد <strong>Session ID</strong>، ومحدد لها <strong>٢٠ رسالة</strong>.</p>
+<hr>
+<h2 id="page">مثال عملي متسلسل</h2>
+<p><strong>السيناريو:</strong> من حساب جديد على n8n لحد وكيل جاهز يستقبل أول رسالة.</p>
+<ol>
+<li>تعمل حساب وتختار <strong>Start from scratch</strong>.</li>
+<li>تسمي الورك فلو «Sales Agent».</li>
+<li>تضيف نود <strong>Chat Message</strong> كتريجر.</li>
+<li>تضيف نود <strong>AI Agent</strong> وتربطه بالشات.</li>
+<li>تجيب مفتاح Gemini من Google AI Studio: تعمل مشروع اسمه «sales agent»، تعمل API key، وتنسخه.</li>
+<li>تحطه في n8n كـ credential وتعمل Save — لازم تشوف Connection tested successfully.</li>
+<li>تختار موديل <strong>Gemini 2 Flash</strong>.</li>
+<li>تضيف <strong>Simple Memory</strong> مربوطة بالشات، بحد ٢٠ رسالة.</li>
+<li>تجرب ترسل رسالة من الشات وتشوف الرد.</li>
+</ol>
+<hr>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>اختيار الموديل تابع للاستخدام مش للشهرة.</strong> شات بوت للعملاء محتاج سرعة؛ ريسيرش داخلي محتاج تفكير.</li>
+<li><strong>الكريدنشال لازم تختبره.</strong> لو الـ connection مش tested، المشكلة في المفتاح مش في الورك فلو.</li>
+<li><strong>الفري ترايل ١٤ يوم.</strong> لو هتستخدمه على مشروع حقيقي، خطط للانتقال لـ self-host أو خطة مدفوعة.</li>
+<li><strong>الذاكرة بـ٢٠ رسالة سقف.</strong> لو المحادثة أطول، الوكيل هيفقد أول الكلام.</li>
+</ul>
+<hr>
+<h2 id="page">أهم حاجة تاخدها من الفيديو</h2>
+<p>نفس المكونات بتتكرر في أي أداة: موديل، ذاكرة، أدوات. اللي بيتغير هو الأداة — والقرار الصح في الموديل بييجي من طبيعة الاستخدام: عميل مستني رد في ثانية، ولا محلل قاعد يستنى تقرير؟</p>
+<hr>
+<p><em>المصدر: التفريغ التلقائي (عربي) لفيديو «بناء AI Sales Agent من الصفر باستخدام n8n» من بلاي ليست AI Agents من الصفر للاحتراف. الشرح والصياغة من إعداد أحمد عبدالله.</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c07-02.html">الـLLM: توقّع الكلمة والتوكنز ونافذة السياق</a> (كورس ٧)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>n8n وZapier والربط بين الأدوات:</strong> <a href="../topics/c07-12.html">مشاريع: RAG وn8n/Zapier وFastAPI</a> (كورس ٧) · <a href="../topics/c03-05.html">أساسيات n8n</a> (كورس ٣) · <a href="../topics/c03-06.html">الـtriggers وأول workflow حقيقي</a> (كورس ٣) · <a href="../topics/c03-11.html">curl وPostman ومشروع الأخبار</a> (كورس ٣) · و٤ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+<li><strong>تشريح الوكيل:</strong> <a href="../topics/c04-01.html">مقدمة الكورس وما هو Agentic AI</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c03-02.html">الأتمتة وAI automation وagents</a> (كورس ٣) · <a href="../topics/c03-03.html">تطبيق عملي: تلات طرق</a> (كورس ٣) · و٧ تانيين في <a href="../knowledge-map/concepts.html">كتالوج المفاهيم</a></li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٠٧ — تنفيذ الـ Graph: الراوتر والنودز والموديلات — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="graph">٠٧ — تنفيذ الـ Graph: الراوتر والنودز والموديلات</h1>
+<p><strong>الفيديو:</strong> VIRTUAL CODE · <strong>التوقيت:</strong> ٤:٢٠ – ٥:٣٠ · <strong>الفصول:</strong> Creating Langgraph Workflow diagram · Implementing Langgraph in Project</p>
+<hr>
+<h2 id="page">الفكرة في سطر</h2>
+<p>الـ graph بيتبني على تلات خطوات: <strong>addNode</strong> لكل وكيل، <strong>router</strong> بيرجّع اسم الوكيل، و<strong>addConditionalEdges</strong> بتحوّل الاسم ده للمسار. وبعدها كل node بتستدعي الموديل بتاعها وترجّع <code>aiResponse</code> في الـ state.</p>
+<hr>
+<h2 id="page">اللي اتقال بالتفصيل</h2>
+<h3 id="graph">١. بناء الـ Graph</h3>
+<pre dir="ltr"><code class="language-js">const workflow = new StateGraph(State)
+  .addNode(&#x27;router&#x27;, routerFn)
+  .addNode(&#x27;chat&#x27;, chatNode)
+  .addNode(&#x27;search&#x27;, searchNode)
+  .addNode(&#x27;coding&#x27;, codingNode)
+  .addNode(&#x27;pdf&#x27;, pdfNode)
+  .addNode(&#x27;ppt&#x27;, pptNode)
+  .addNode(&#x27;vision&#x27;, imageNode)
+  .addEdge(START, &#x27;router&#x27;)
+  .addConditionalEdges(&#x27;router&#x27;, routeFn, {
+    chat: &#x27;chat&#x27;, search: &#x27;search&#x27;, coding: &#x27;coding&#x27;,
+    pdf: &#x27;pdf&#x27;, ppt: &#x27;ppt&#x27;, vision: &#x27;vision&#x27;
+  })
+  .addEdge(&#x27;chat&#x27;, END)
+  .addEdge(&#x27;search&#x27;, &#x27;chat&#x27;)   // البحث بيروح للشات يصيغ النتيجة
+  .addEdge(&#x27;coding&#x27;, END)
+  .addEdge(&#x27;pdf&#x27;, END).addEdge(&#x27;ppt&#x27;, END).addEdge(&#x27;vision&#x27;, END);
+
+const graph = workflow.compile();</code></pre>
+<p><strong>ملاحظة على التسمية:</strong> الوكيل اسمه <code>image</code> في الكود بس في الـ state بيرجع <strong><code>vision</code></strong> — عشان كده الـ mapping في <code>addConditionalEdges</code> لازم يطابق الاسم اللي الـ router بيرجّعه بالظبط.</p>
+<h3 id="page">٢. الراوتر</h3>
+<ul>
+<li>دالة <strong>async</strong> بتاخد الـ state وترجّع <strong>اسم الوكيل</strong>.</li>
+<li>بتنادي موديل صغير/سريع ويطلب منه يصنّف الطلب: <code>chat / search / coding / pdf / ppt / vision</code>.</li>
+<li>وفيها <strong>switch/case</strong> على القيمة، و<code>state.agent</code> بتتحول لـ <strong>lower case</strong> قبل المقارنة (عشان الموديل ممكن يرجّع <code>Chat</code>).</li>
+</ul>
+<h3 id="page">٣. الموديلات المتعددة</h3>
+<ul>
+<li><strong><code>getModel(agentName)</code></strong>: بيرجّع الموديل المناسب لكل وكيل:</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>الوكيل</th><th>الموديل</th></tr></thead><tbody><tr><td><strong>chat</strong></td><td><strong>Gemini</strong> (<code>@langchain/google-genai</code>)</td></tr><tr><td><strong>الباقي</strong> (router, search, coding…)</td><td><strong>Grok</strong> (<code>@langchain/groq</code> — Groq للسرعة)</td></tr></tbody></table></div>
+<ul>
+<li>المفاتيح: <strong>Grok API key</strong> و<strong>Google API key</strong> في <code>.env</code>.</li>
+<li><strong>الفايدة:</strong> كل وكيل ياخد الموديل اللي يناسبه (سرعة/تكلفة/قدرة) بدل موديل واحد للكل.</li>
+</ul>
+<h3 id="page">٤. النودز</h3>
+<p><strong>Chat node:</strong></p>
+<pre dir="ltr"><code class="language-js">const res = await llm.invoke([
+  { role: &#x27;system&#x27;, content: SYSTEM_PROMPT },
+  { role: &#x27;human&#x27;, content: state.prompt },
+]);
+return { aiResponse: res.content };</code></pre>
+<ul>
+<li><strong><code>system</code></strong> = دور المساعد وتعليماته، <strong><code>human</code></strong> = نص المستخدم.</li>
+</ul>
+<p><strong>باقي النودز:</strong> نفس الفكرة — كل واحد بيستخدم أداته (بحث/كود/توليد ملف) وبيكتب النتيجة في <code>state.aiResponse</code>.</p>
+<h3 id="agent-api">٥. الـ Agent API</h3>
+<ul>
+<li><strong>endpoint</strong> بياخد: <code>prompt</code> + <code>conversationId</code>.</li>
+<li>الخطوات:</li>
+</ul>
+<ol>
+<li><strong>يحفظ رسالة المستخدم</strong> (role = <code>user</code>) في خدمة الشات (عن طريق الـ gateway).</li>
+<li><strong>ينفّذ الـ graph</strong> بـ<code>graph.invoke({ prompt })</code>.</li>
+<li><strong>يحفظ رد المساعد</strong> (role = <code>assistant</code>).</li>
+<li>يرجّع <code>200</code> مع النص.</li>
+</ol>
+<ul>
+<li><strong>الراوت:</strong> <code>POST /agent</code> عبر الـ gateway.</li>
+</ul>
+<h3 id="page">٦. مشاكل واجهها</h3>
+<div class="table-wrap"><table><thead><tr><th>المشكلة</th><th>الحل</th></tr></thead><tbody><tr><td>الـ router بيرجّع اسم مختلف عن اسم النود</td><td>mapping صريح + <code>toLowerCase()</code></td></tr><tr><td><code>import</code> غلط للحزم</td><td>راجع اسم الحزمة (<code>@langchain/groq</code> مش <code>groq</code>)</td></tr><tr><td>الـ state مش بتتحدث</td><td>لازم كل node <strong>ترجّع</strong> الحقل (<code>return { aiResponse }</code>)</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">أمثلة من الفيديو نفسه</h2>
+<div class="table-wrap"><table><thead><tr><th>العنصر</th><th>القيمة</th></tr></thead><tbody><tr><td>عدد النودز</td><td>٧ (router + ٦ وكلاء)</td></tr><tr><td>موديل الشات</td><td>Gemini</td></tr><tr><td>موديل الراوتر</td><td>Groq</td></tr><tr><td>مسار البحث</td><td>search → chat → END</td></tr></tbody></table></div>
+<hr>
+<h2 id="page">اللي أنا شايفه (رأيي)</h2>
+<ul>
+<li><strong>مقارنة الاسم بالحرف</strong> بين الـ router والنودز هي أكتر حاجة بتكسر الشغل، و<code>toLowerCase</code> بتحل نص المشاكل.</li>
+<li><strong>موديل مختلف لكل وكيل</strong> قرار اقتصادي ذكي: الراوتر محتاج سرعة، الشات محتاج جودة.</li>
+<li><strong><code>search → chat</code></strong> لازم يفضل في التصميم: نتيجة البحث الخام مش صالحة للمستخدم.</li>
+<li><strong>حفظ الرسالتين (user + assistant)</strong> في الـ API هو اللي بيخلي المحادثة تكمل بعد refresh.</li>
+</ul>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو VIRTUAL CODE في كورس ٩ — https://youtu.be/HqXltXGn16E</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-14.html">LangGraph: إيه هو وليه</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>الحالة والـreducers والتوجيه الشرطي:</strong> <a href="../topics/c04-15.html">أول graph: الحالة والتوجيه الشرطي</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٩: LangGraph (الحالة والتوجيه الشرطي)</a> (كورس ١ — 7:35:03 – 8:16:00)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

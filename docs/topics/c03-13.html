@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>١٣ — MCP: «الـUSB-C» بتاع الـAI — وكلاء الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="شرح عربي ل٩ كورسات في بناء وبيع وكلاء الذكاء الاصطناعي: ١٥٥ موضوع و٧٢ مفهوم وخريطة معرفة واحدة. من إعداد أحمد عبدالله.">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../index.html">وكلاء الذكاء الاصطناعي — بالعربي</a>
+<nav class="main"><a href="../index.html">الرئيسية</a><a href="../courses/index.html">الكورسات</a><a href="../concepts/index.html">المفاهيم</a><a href="../study-plans/index.html">خطط الدراسة</a><a href="../examples/index.html">الأمثلة</a><a href="../exercises/index.html">التمارين</a><a href="../projects/index.html">المشاريع</a><a href="../comparisons/index.html">المقارنات</a><a href="../case-study.html">دراسة الحالة</a><a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a></nav>
+</header>
+<main>
+<h1 id="mcp-usb-c-ai">١٣ — MCP: «الـUSB-C» بتاع الـAI</h1>
+<ul>
+<li><strong>الفصل في الفيديو:</strong> MCP: the USB-C for AI — يبدأ عند <strong>07:02:07</strong> (~٥٥ دقيقة)</li>
+<li><strong>الفيديو الأصلي:</strong> https://youtu.be/rSD2smHw_R8</li>
+</ul>
+<h2 id="mcp">المشكلة اللي MCP بيحلها</h2>
+<p><strong>قبل MCP:</strong> الموديل مجرد «مخ» أو «صندوق أسود». لما طلبت منه يكتب إيميل، كتبه — بس <strong>مش قادر يبعته</strong>، لأنه مش متوصل بحاجة.</p>
+<p>فكل تطبيق (Claude، ChatGPT، n8n، أي حاجة) كان لازم يبني <strong>كل التوصيلات بنفسه</strong>: تكامل مع Slack، مع Google، مع التقويم، مع الإيميل… نفس الشغل يتكرر في كل تطبيق وكل لغة.</p>
+<p><strong>مثال الفصل:</strong> لو عندك Slack وعايز تأتمت شغل عليه، لازم كل تطبيق يعمل التكامل لوحده.</p>
+<h2 id="mcp">الحل: MCP</h2>
+<p><strong>MCP = Model Context Protocol</strong> — بروتوكول موحّد بيعرّف <strong>إزاي</strong> أي تطبيق يتوصل بأدوات ومصادر بيانات.</p>
+<p><strong>الفكرة اللي شرحها:</strong> بدل ما كل تطبيق يبني التكامل، <strong>الشركة صاحبة الخدمة</strong> (مثلاً Google) تعمل <strong>MCP server</strong> فيه الأدوات مرة واحدة، وأي تطبيق يفهم البروتوكول يتوصل بيه ويستخدمها.</p>
+<ul>
+<li><strong>المزوّد</strong> بيبني الـserver ويصونه.</li>
+<li><strong>التطبيق</strong> (Claude أو غيره) بيبقى <strong>client</strong>.</li>
+<li><strong>إنت</strong> بتطلب بالكلام: «ابعت إيميل»، والتطبيق بينادي الأداة من الـserver.</li>
+</ul>
+<p><strong>تشبيه العنوان:</strong> «USB-C للـAI» — منفذ واحد موحّد، بدل كابل مختلف لكل جهاز.</p>
+<h2 id="page">ليه ده فرق حقيقي</h2>
+<div class="table-wrap"><table><thead><tr><th>قبل MCP</th><th>بعد MCP</th></tr></thead><tbody><tr><td>كل تطبيق يعيد بناء التكامل</td><td>التكامل مرة واحدة في الـserver</td></tr><tr><td>أدوات مختلفة بأسماء مختلفة</td><td>بروتوكول واحد</td></tr><tr><td>كل شركة تشتغل لوحدها</td><td>أي client يستخدم أي server</td></tr></tbody></table></div>
+<h2 id="page">أمثلة من الفيديو</h2>
+<ul>
+<li><strong>Google Calendar MCP:</strong> سأل الوكيل «إيه الأدوات اللي في Google Calendar MCP؟» وشاف قايمة الأدوات المتاحة (زي <code>list events</code>)، وبعدها الوكيل نادى الأداة الصح لوحده.</li>
+<li><strong>الأدوات بقت جزء من الوكيل:</strong> لما توصل MCP، الأدوات بتبقى متاحة للوكيل، وهو بيقرر يستخدمها.</li>
+<li><strong>Claude Connectors:</strong> هي التطبيق العملي لنفس الفكرة جوه Claude (بيتكلم عنها في فصل صندوق العدة).</li>
+</ul>
+<h2 id="page">خد بالك</h2>
+<ul>
+<li><strong>MCP مش أداة، ده بروتوكول.</strong> اللي بتعمله هو إنك توصّل client بـserver، مش إنك تنزّل برنامج.</li>
+<li><strong>الصلاحيات لسه في إيدك.</strong> البروتوكول بيسهّل التوصيل، بس إنت اللي بتقرر تدّي الوكيل أنهي أدوات.</li>
+<li><strong>مين بيصون الـserver؟</strong> لو المزوّد بيصونه، التحديثات بتيجي منه — وده بيوفر عليك شغل، بس بيخليك معتمد عليه.</li>
+</ul>
+<h2 id="page">أهم حاجة تاخدها</h2>
+<p>لو بتتكلم عن تكامل بين تطبيقك وأدوات كتير: <strong>MCP بيوفّر عليك كتابة التكاملات من الأول</strong>، بس لازم تعرف أنهي أدوات معروضة للوكيل — الأدوات هي حدود الوكيل.</p>
+<hr>
+<p><em>الشرح من إعداد أحمد عبدالله، من تفريغ آلي للفيديو اتصحح يدويًا. الفيديو وصاحبه: Mayank Aggarwal — https://youtu.be/rSD2smHw_R8</em></p>
+<p>&lt;!-- link-topics:start --&gt;</p>
+<hr>
+<h2 id="page">ربط الموضوع ده بباقي الخريطة</h2>
+<p><em>قسم مولّد آليًا من <a href="../knowledge-map/index.html">خريطة المعرفة</a> بـ<code>knowledge-map/link_topics.py</code> — من إعداد أحمد عبدالله. ما تعدّلوش بإيدك؛ أي تعديل مكانه <code>map.json</code> وبعدين إعادة تشغيل السكريبت.</em></p>
+<ul>
+<li><strong>قبله — راجع/اقرا الأول:</strong> <a href="../topics/c04-03.html">الأدوات في LangChain وإيه هو RAG</a> (كورس ٤)</li>
+<li><strong>نفس المفاهيم في كورسات تانية:</strong></li>
+<li><strong>MCP:</strong> <a href="../topics/c04-13.html">MCP</a> (كورس ٤) · <a href="../courses/c01.html">الكوكب ٥: الوكيل (create_agent، تلات طرق، وكيل بحث، MCP)</a> (كورس ١ — 5:26:02 – 6:18:43) · <a href="../topics/c07-10.html">الأطر وMCP والأنظمة متعددة الوكلاء</a> (كورس ٧)</li>
+</ul>
+<p>&lt;!-- link-topics:end --&gt;</p>
+</main>
+<footer class="site">
+من إعداد أحمد عبدالله · <a href="https://eyb-agent-console.pages.dev">الإيجنت الحي</a> ·
+<a href="https://github.com/lisa-eyb-work/ai-agents-arabic-notes">الريبو على GitHub</a>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>
