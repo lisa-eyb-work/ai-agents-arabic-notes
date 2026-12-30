@@ -91,6 +91,15 @@ courses/course-03-mayank-agentic-ai-2027/
 
 ---
 
+## مترابط مع
+
+- **[كورس ٢ — AI Agents من الصفر](../course-02-sarah-ghanem-ai-agents-from-scratch/README.md):** الأساس النظري ومحور الـn8n الأصلي في الريبو — الكورس ده بيكمل عليه بـJSON وAPIs.
+- **[كورس ٤ — Asadullah AI](../course-04-asadullah-agentic-ai-12h/README.md):** نفس المواضيع (MCP وRAG وجاهزية البرودكشن) من زاوية الكود — موضوع MCP هنا ([١٣](topics/13-mcp.md)) بيقابله هناك ([١٣ — MCP](../course-04-asadullah-agentic-ai-12h/topics/13-mcp.md)).
+- **[كورس ٩ — منصة وكلاء AI على MERN](../course-09-multi-agent-platform-mern/README.md):** أنماط تانية لبناء الوكلاء بـLangGraph في منصة كاملة.
+- **[خريطة المعرفة](../../knowledge-map/README.md):** مواضيع الكورس ده الـ١٨ في الخريطة، وكل مفهوم ظهر فين تاني وأنهي نسخة أكمل — في [كتالوج المفاهيم](../../knowledge-map/concepts.md).
+
+---
+
 *الشرح من إعداد أحمد عبدالله، مبني على التفريغ الكامل لفيديو «Agentic AI Full Course 2027» لقناة Mayank Aggarwal — https://youtu.be/rSD2smHw_R8. الملاحظات مستقلة، ومش تابعة للقناة ولا معتمدة منها.*
 
 </div>

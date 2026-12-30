@@ -323,6 +323,15 @@
 
 ---
 
+## مترابط مع
+
+- **[كورس ٢ — AI Agents من الصفر](../course-02-sarah-ghanem-ai-agents-from-scratch/README.md):** الأساس النظري (سبع مكونات، guardrails، جاهزية البرودكشن) اللي الكورس ده مش بيغطيه — اقراه قبله أو بعده على طول.
+- **[كورس ٦ — AI Engineering (Tech With Mala)](../course-06-ai-engineering-full-course/README.md):** نفس الأرضية بترتيب أنضف وتفصيل أكتر في التقطيع وCrewAI وHugging Face.
+- **[كورس ٤ — Agentic AI (Asadullah AI)](../course-04-asadullah-agentic-ai-12h/README.md):** تعميق LangGraph والذاكرة والموافقة البشرية اللي هنا اتعرضت بسرعة.
+- **[خريطة المعرفة](../../knowledge-map/README.md):** مواضع مواضيع الكورس ده الـ١١ في الخريطة، وكل مفهوم ظهر فين تاني وأنهي نسخة أكمل — في [كتالوج المفاهيم](../../knowledge-map/concepts.md).
+
+---
+
 *المصدر: التفريغ الكامل لفيديو «AI Engineering Full Course | 8+ Hours | LLMs, RAG, LangChain, LangGraph, AI Agents» من قناة neonlearn — https://youtu.be/WIW5hN-hApQ. التوقيتات من قائمة الفصول في وصف الفيديو. الشرح والصياغة والنقد من إعداد أحمد عبدالله.*
 
 </div>

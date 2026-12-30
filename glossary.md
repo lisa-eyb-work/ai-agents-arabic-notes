@@ -2,7 +2,7 @@
 
 # المصطلحات — عربي / إنجليزي
 
-المصطلحات اللي بتتكرر في البلاي ليست، بترتيب أبجدي إنجليزي، ومعاها شرح بالعربي المصري وأول فيديو ظهرت فيه.
+المصطلحات اللي بتتكرر في الكورسات التسعة، بترتيب أبجدي إنجليزي، ومعاها شرح بالعربي المصري وموضع شرحها. المصطلحات اللي مصدرها كورس سارة غانم (أصل الريبو) مربوطة برقم الفيديو، واللي جت من باقي الكورسات مربوطة بموضوعها هناك. التجميع الكامل لكل مفهوم ومواضعه في [كتالوج مفاهيم خريطة المعرفة](knowledge-map/concepts.md).
 
 | المصطلح | بالعربي | يعني إيه | الفيديو |
 |---|---|---|---|
@@ -53,5 +53,27 @@
 | Validation | تحقق | التأكد إن الداتا (إنبوت أو أوت بوت) مطابقة للشكل والمتطلبات قبل استخدامها | [٢](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/02-سبع-مكونات-اساسية.md) |
 | Vector Database | داتابيز متجهات | داتابيز بتخزن الـ embeddings عشان البحث بالتشابه (أساس RAG) | [١٨](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/18-genai-agentic-rag.md) |
 | Verbosity | طول الكلام | إعداد في الموديل بيحدد الرد مختصر ولا مفصّل | [٦](courses/course-02-sarah-ghanem-ai-agents-from-scratch/videos/06-اول-وكيل-بالبايثون.md) |
+
+| Checkpoint | نقطة حفظ حالة | حفظ حالة الـgraph عند كل خطوة عشان تقدر ترجع لها أو تكمل منها | [كورس ٤](courses/course-04-asadullah-agentic-ai-12h/topics/20-time-travel-وفحص-الحالة.md) |
+| Chunking | التقطيع | تقسيم المستندات لقطع صغيرة قبل التضمين، وحجم القطعة بيحدد جودة الاسترجاع | [كورس ٦](courses/course-06-ai-engineering-full-course/topics/06-قواعد-المتجهات-والتقطيع.md) |
+| Context Engineering | هندسة السياق | ترتيب اللي الموديل بيشوفه فعلًا: تعليمات وذاكرة وأدوات ونتائج، مش مجرد صياغة برومبت | [كورس ٤](courses/course-04-asadullah-agentic-ai-12h/topics/12-الـruntime-وهندسة-السياق.md) |
+| CrewAI | إطار فريق وكلاء | إطار بيعرّف وكلاء بأدوار ومهام وبيشغّلهم كفريق | [كورس ٦](courses/course-06-ai-engineering-full-course/topics/11-crewai-فريق-وكلاء.md) |
+| DeepEval | إطار تقييم | أداة لقياس جودة وكيل الاسترجاع بمقاييس وسيناريوهات اختبار | [كورس ٨](courses/course-08-eval-self-improvement/topics/09-المقاييس-السبعة.md) |
+| Evals | التقييمات | مجموعة حالات ومقاييس بتقول الوكيل شغال صح ولا لأ، بدل التجربة اليدوية | [كورس ٨](courses/course-08-eval-self-improvement/topics/03-حالات-الفشل-والتقييم.md) |
+| Function Calling | نداء الأدوات | الموديل يطلب تنفيذ أداة بباراميترز منظمة، والكود هو اللي بينفّذ | [كورس ٤](courses/course-04-asadullah-agentic-ai-12h/topics/16-tool-calling-و-toolnode.md) |
+| Interrupt / Resume | إيقاف واستئناف | إيقاف تنفيذ الـgraph لانتظار موافقة بشرية، ثم الاستئناف من نفس النقطة | [كورس ٤](courses/course-04-asadullah-agentic-ai-12h/topics/19-interrupt-و-resume.md) |
+| LangChain | إطار بناء تطبيقات LLM | مكتبة سلاسل وأدوات وذاكرة واسترجاع لبناء تطبيقات على الموديلات | [كورس ٤](courses/course-04-asadullah-agentic-ai-12h/topics/02-البدء-مع-langchain.md) |
+| LangGraph | إطار graphs للوكلاء | بناء الوكيل كـgraph بحالة وعقد وتوجيه، فوق LangChain | [كورس ٤](courses/course-04-asadullah-agentic-ai-12h/topics/14-langgraph-مقدمة.md) |
+| MCP | بروتوكول سياق الموديل | منفذ موحّد يربط الموديل بالأدوات والبيانات بدل تكامل مكتوب لكل تطبيق | [كورس ٣](courses/course-03-mayank-agentic-ai-2027/topics/13-mcp.md) |
+| Microservices | خدمات مصغّرة | تقسيم النظام لخدمات مستقلة (شات، وكيل، مستخدمين) ورا Gateway واحد | [كورس ٩](courses/course-09-multi-agent-platform-mern/topics/02-الهيكل-والميكروسيرفس-والgateway.md) |
+| Observability | قابلية المراقبة | تسجيل وتتبّع كل خطوة وأداة وتكلفة عشان تعرف إيه حصل وليه | [كورس ٤](courses/course-04-asadullah-agentic-ai-12h/topics/27-التنفيذ-الآمن-والمراقبة.md) |
+| Productization | المنتجة | تحويل مهارة أو خدمة لمنتج بباقات وسعر وخطوات تسليم ثابتة | [كورس ١٠](courses/course-10-selling-ai-agents/topics/21-المنتجة-١٢-مرحلة.md) |
+| Redis | مخزن ذاكرة سريع | قاعدة في الذاكرة بتتستخدم للسيشن وذاكرة المحادثة القصيرة | [كورس ٩](courses/course-09-multi-agent-platform-mern/topics/09-الرسائل-والإدخال-وذاكرة-redis.md) |
+| Speed-to-Lead | سرعة الرد على العميل | الرد على العميل المحتمل في ثواني قبل ما يروح لمنافس | [كورس ١٠](courses/course-10-selling-ai-agents/topics/12-speed-to-lead.md) |
+| State | حالة الـgraph | البيانات المشتركة اللي عقد الـgraph بتقراها وتحدّثها | [كورس ٤](courses/course-04-asadullah-agentic-ai-12h/topics/15-أول-graph-والحالة-والتوجيه.md) |
+| Subgraph | graph فرعي | graph كامل شغال كعقدة جوه graph أكبر | [كورس ٤](courses/course-04-asadullah-agentic-ai-12h/topics/21-الستريمنج-والـsubgraph.md) |
+| Supervisor | المشرف | وكيل بيوجّه الشغل لوكلاء متخصصين وبيجمع نتائجهم | [كورس ٤](courses/course-04-asadullah-agentic-ai-12h/topics/25-نظام-متعدد-الوكلاء-بمشرف.md) |
+| Voice Agent | وكيل صوتي | وكيل بيكلم العميل صوت في مكالمة وينفّذ مهام زي الحجز | [كورس ١٠](courses/course-10-selling-ai-agents/topics/11-voice-agent-لمكتب-محامين.md) |
+| Webhook | نداء راجع | عنوان HTTP خدمة تانية بتناديه لما حدث يحصل، فبيشغّل workflow | [كورس ٣](courses/course-03-mayank-agentic-ai-2027/topics/06-الـtriggers-وأول-workflow-حقيقي.md) |
 
 </div>
